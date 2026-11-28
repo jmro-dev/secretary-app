@@ -12,6 +12,7 @@ import styles from './Navbar.module.css';
  * plus notifications and an integrated UserProfileDropdown.
  */
 export const Navbar = () => {
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const {
         user, logout, t, settings,
         doctors, language, toggleLanguage,
@@ -70,13 +71,25 @@ export const Navbar = () => {
     const isAdminActive = adminItems.some(i => i.isActive);
     const isSystemActive = systemItems.some(i => i.isActive);
 
-    const handleToggle = (key) => setOpenCategory(prev => prev === key ? null : key);
+    const handleToggle = (key) => {
+        setOpenCategory(prev => prev === key ? null : key);
+        // Close mobile menu when a category is toggled
+        if (mobileMenuOpen) {
+            setMobileMenuOpen(false);
+        }
+    };
 
     return (
         <header className={styles.Navbar__root}>
             <div className={styles.Navbar__container}>
                 {/* --- Left: Branding --- */}
                 <div className={styles.Navbar__left}>
+                    <button
+                        className={styles.Navbar__mobileToggle}
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    >
+                        <Icon name="menu" size="1.5rem" />
+                    </button>
                     <Link to={isAdmin ? "/config?tab=users" : "/dashboard"} className={styles.Navbar__logo}>
                         <div className={styles.Navbar__logoIcon}>
                             <Icon name="local_hospital" size="1.5rem" color="var(--primary-color)" />
@@ -86,7 +99,7 @@ export const Navbar = () => {
                 </div>
 
                 {/* --- Center: Categorized Navigation --- */}
-                <nav className={styles.Navbar__nav}>
+                <nav className={`${styles.Navbar__nav} ${mobileMenuOpen ? styles['Navbar__nav--mobileOpen'] : ''}`}>
                     <NavbarCategoryDropdown
                         label={t('category_clinical') || 'Clínica'}
                         icon="medical_services"
@@ -94,6 +107,7 @@ export const Navbar = () => {
                         isActive={isClinicalActive}
                         isOpen={openCategory === 'clinical'}
                         onToggle={() => handleToggle('clinical')}
+                        mobile={mobileMenuOpen}
                     />
 
                     <NavbarCategoryDropdown
@@ -103,6 +117,7 @@ export const Navbar = () => {
                         isActive={isAdminActive}
                         isOpen={openCategory === 'admin'}
                         onToggle={() => handleToggle('admin')}
+                        mobile={mobileMenuOpen}
                     />
 
                     <NavbarCategoryDropdown
@@ -112,6 +127,7 @@ export const Navbar = () => {
                         isActive={isSystemActive}
                         isOpen={openCategory === 'system'}
                         onToggle={() => handleToggle('system')}
+                        mobile={mobileMenuOpen}
                     />
                 </nav>
 
