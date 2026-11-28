@@ -98,3 +98,27 @@
     background: rgb(14 165 233 / 10%);
     font-weight: 700;
 }
+
+/* Mobile variant */
+.NavbarCategoryDropdown__root--mobile {
+    width: 100%;
+}
+
+.NavbarCategoryDropdown__root--mobile .NavbarCategoryDropdown__trigger {
+    width: 100%;
+    justify-content: space-between;
+}
+
+.NavbarCategoryDropdown__root--mobile .NavbarCategoryDropdown__panel {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin-top: 0.5rem;
+    animation: none;
+}
+
+.NavbarCategoryDropdown__root--mobile .NavbarCategoryDropdown__link {
+    padding: 0.5rem 0;
+}
