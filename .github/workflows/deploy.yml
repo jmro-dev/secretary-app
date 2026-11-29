@@ -24,7 +24,7 @@ jobs:
           - name: server
             context: ./server
             file: ./server/Dockerfile.prod
-            image: ${{ env.IMAGE_PREFIX }}-server
+            image: ghcr.io/${{ github.repository_owner }}/secretary-app-server
 # Disabled client build temporarily due to CI failures
 #          - name: client
 #            context: ./client
@@ -33,11 +33,11 @@ jobs:
           - name: ai-service
             context: ./edi3-ai-production
             file: ./edi3-ai-production/Dockerfile
-            image: ${{ env.IMAGE_PREFIX }}-ai-service
+            image: ghcr.io/${{ github.repository_owner }}/secretary-app-ai-service
           - name: whatsapp-bridge
             context: ./whatsapp-bridge-go
             file: ./whatsapp-bridge-go/Dockerfile
-            image: ${{ env.IMAGE_PREFIX }}-whatsapp-bridge
+            image: ghcr.io/${{ github.repository_owner }}/secretary-app-whatsapp-bridge
 
     steps:
       - name: Checkout repository
