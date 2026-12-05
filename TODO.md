@@ -173,11 +173,11 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - **Acción:** Cargar los teléfonos en un solo batch mediante `phoneRepository.findByEntities('institution', ids)` agrupando por entidad.
   - **Test:** Suite de verificación en `server/services/core/institutionService.test.js`.
 
-- [ ] **Bug: Desfase de Zona Horaria en `UserStatsService`**
-  - **Archivo:** `server/services/system/userStatsService.js` (método `getStats`).
-  - **Problema:** `d.toISOString().split('T')[0]` convierte fechas locales a UTC, causando desfase de 1 día hacia atrás en bordes horarios.
-  - **Acción:** Implementar formateo directo en fecha local (`YYYY-MM-DD`) sin pasar por `.toISOString()`.
-  - **Test:** Tests con mocks de zonas horarias en `server/services/system/userStatsService.test.js`.
+- [x] **Bug: Desfase de Zona Horaria en `UserStatsService`** — resuelto en commit `c4e71378` (resolves #758).
+  - **Archivo:** `services/api/services/system/userStatsService.js` (método `getStats`).
+  - **Problema:** `d.toISOString().split('T')[0]` convierte fechas locales a UTC, causando desfase de 1 día en bordes horarios.
+  - **Acción:** `toLocalDateString()` formatea en zona local (`YYYY-MM-DD`) con getters locales, sin `.toISOString()`.
+  - **Test:** `services/api/services/system/__tests__/userStatsService.test.js` — expectativas derivadas vía `Intl`; verificado en ART y `TZ=Europe/Madrid` (con el bug, fallan los 5).
 
 - [ ] **Seguridad: Restricción de orígenes CORS en Express**
   - **Archivo:** `server/app.js`.
