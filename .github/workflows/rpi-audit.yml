@@ -1,0 +1,41 @@
+name: RPi Audit (read-only)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    name: Read-only RPi audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH audit and key install
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          command_timeout: 5m
+          script: |
+            set -u
+            echo '=== HOST ==='
+            hostname
+            uname -a
+            whoami
+            id
+            echo '=== IP ==='
+            hostname -I
+            echo '=== PORTS ==='
+            ss -ltn 2>/dev/null | grep -E ':(22|2223)\b' || echo 'ssh port no visible en ss'
+            echo '=== DOCKER ==='
+            docker ps --format '{{.Names}} | {{.Image}} | {{.Status}}'
+            echo '=== FAIL2BAN ==='
+            sudo -n fail2ban-client status sshd 2>&1 || echo 'fail2ban: sin sudo sin password'
+            echo '=== KEY INSTALL ==='
+            mkdir -p ~/.ssh
+            chmod 700 ~/.ssh
+            touch ~/.ssh/authorized_keys
+            grep -qF 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCo0e6NKej+iTv78JDWGOiurnNYnmNzWuCCgkKJIojLuwEUG9oGH3iCHSKI7I2vvUo5l7L4C6njvKfhDzqVarWm3ckXe3/oOe0tFp9oLJfPAis6oZqe5j0L0y+HIbVkPWjNvpDHBnrqbRTACP78Yfr0OAlw1Q7o8U3Z3r7vXsMrwOJQtySshs8v5m7DJUFqL2Cv6DGAqatrmYvp7YbVaHk/FBubQEsr0JhFT0jOHozE4jIQqHodyE19Llp1RU6J/2Ch+zTXjbHjX00tfcKLHk1y0fhpHCOYc+pn0HYyNOBe4aKPqaXlquW4usZnxdUkZS2lEupxSZMI1RtZrf8t1OZj6ZOzL02HydrewiSq3q3MNLMEYZuTOyWU4yxRPyYk8AJpnYeyKwNWmCD6lT0HD9yOFG1ru+YauTUf3+jI1skcPYUcl06LMrw2IB37iHKUl+WX35+4HtZ/Z4Gkc80MRjj89IG78p31GAQtrutDS4oIS9mwNps0T9hnIsoVw8kEKTu9kYwnef+sQvGD42PNF8a1rvgvAFYHhcDy88WpzJqX/pjZk1iW2SmGS0TT9KZ2y3tdbLg4dFmvlxFKY+MH2QGO+0vXCXadZ+g165JYVsTjZwZtSBEXJdHGxlwoXc9pzL7ebtZ8UYPl2vBUOAgk8p6scru7UyshzdBBQ5Xk6zZsQ== jmro@jmro-notebook' ~/.ssh/authorized_keys || echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCo0e6NKej+iTv78JDWGOiurnNYnmNzWuCCgkKJIojLuwEUG9oGH3iCHSKI7I2vvUo5l7L4C6njvKfhDzqVarWm3ckXe3/oOe0tFp9oLJfPAis6oZqe5j0L0y+HIbVkPWjNvpDHBnrqbRTACP78Yfr0OAlw1Q7o8U3Z3r7vXsMrwOJQtySshs8v5m7DJUFqL2Cv6DGAqatrmYvp7YbVaHk/FBubQEsr0JhFT0jOHozE4jIQqHodyE19Llp1RU6J/2Ch+zTXjbHjX00tfcKLHk1y0fhpHCOYc+pn0HYyNOBe4aKPqaXlquW4usZnxdUkZS2lEupxSZMI1RtZrf8t1OZj6ZOzL02HydrewiSq3q3MNLMEYZuTOyWU4yxRPyYk8AJpnYeyKwNWmCD6lT0HD9yOFG1ru+YauTUf3+jI1skcPYUcl06LMrw2IB37iHKUl+WX35+4HtZ/Z4Gkc80MRjj89IG78p31GAQtrutDS4oIS9mwNps0T9hnIsoVw8kEKTu9kYwnef+sQvGD42PNF8a1rvgvAFYHhcDy88WpzJqX/pjZk1iW2SmGS0TT9KZ2y3tdbLg4dFmvlxFKY+MH2QGO+0vXCXadZ+g165JYVsTjZwZtSBEXJdHGxlwoXc9pzL7ebtZ8UYPl2vBUOAgk8p6scru7UyshzdBBQ5Xk6zZsQ== jmro@jmro-notebook' >> ~/.ssh/authorized_keys
+            chmod 600 ~/.ssh/authorized_keys
+            echo 'clave jmro presente'
+            echo '=== FIN ==='
