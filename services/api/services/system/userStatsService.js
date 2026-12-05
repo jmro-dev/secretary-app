@@ -2,6 +2,19 @@ const statsRepository = require('../../repositories/system/statsRepository');
 const doctorRepository = require('../../repositories/user/doctorRepository');
 
 /**
+ * Formatea una fecha en la zona horaria local como YYYY-MM-DD.
+ * `toISOString()` convierte a UTC y en ART tras las 21:00 el día local ya es
+ * el siguiente en UTC (o el anterior antes de las 03:00), desfasando los
+ * bordes de los rangos del dashboard.
+ */
+function toLocalDateString(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+/**
  * UserStatsService
  * Business logic for dashboard statistics.
  */
@@ -10,7 +23,7 @@ class UserStatsService {
         const { role, user_id } = user;
 
         const now = new Date();
-        const pad = (d) => d.toISOString().split('T')[0];
+        const pad = toLocalDateString;
 
         const todayStart = pad(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
         const todayEnd = pad(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
