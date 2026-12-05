@@ -64,4 +64,12 @@ jobs:
             sudo -n chmod 755 /home/cima 2>&1 || true
             sudo -n grep -c jmro-notebook /home/cima/.ssh/authorized_keys
             sudo -n ls -l /home/cima/.ssh/authorized_keys
+            echo '=== AK FINGERPRINTS ==='
+            sudo -n ssh-keygen -lf /home/cima/.ssh/authorized_keys 2>&1
+            echo '=== AK LINES ==='
+            sudo -n awk '{print NR, length($0)}' /home/cima/.ssh/authorized_keys
+            echo '=== SSHD CONFIG ==='
+            sudo -n sshd -T 2>/dev/null | grep -iE 'pubkey|authentication|allow|authorizedkeys'
+            echo '=== SSH LOG ==='
+            sudo -n journalctl -u ssh -n 60 --no-pager 2>&1 | tail -25
             echo '=== FIN ==='
