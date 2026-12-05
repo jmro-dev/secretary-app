@@ -146,7 +146,7 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - Verificación: `act` o push a una rama de prueba con `workflow_dispatch`; el job debe terminar en `✅ Healthcheck HTTP del backend v2 correcto`.
 - [x] Compose movidos a `infra/compose/` con `name: secretary-app` y `--project-directory .`
   (salida de `docker compose config` idéntica a la anterior para dev y prod).
-- [ ] Limpiar rama `ops/rpi-audit` (6 commits de operación SSH): borrar o quitar el trigger `push`, ya no se necesita.
+- [x] Limpiar rama `ops/rpi-audit` (6 commits de operación SSH): verificada inexistente en local y remoto tras `git fetch --prune`; ningún workflow la referencia.
 - [x] Endurecer SSH de la RPi: `PasswordAuthentication no` + `KbdInteractiveAuthentication no` + `PermitRootLogin no` en `/etc/ssh/sshd_config.d/60-hardening.conf`, aplicado el 2026-12-05 con timer de rollback automático (cancelado tras validar una sesión nueva). `sshd -T` confirma los tres valores y un intento solo-password devuelve `Permission denied (publickey)`.
 - [x] Revisar fail2ban: whitelist de la LAN `192.168.0.0/24` (más `127.0.0.1/8`, `::1` y el rango Tailscale `100.64.0.0/10`). Corregido el CIDR previo `192.168.1.0/24`, que no cubría la LAN real.
 

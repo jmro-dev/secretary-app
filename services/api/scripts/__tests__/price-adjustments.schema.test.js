@@ -1,5 +1,5 @@
 /**
- * Garantiza que el dump de instalación nueva (server/01-schema.sql) y la
+ * Garantiza que el dump de instalación nueva (db/schema/01-schema.sql) y la
  * migración para bases existentes (migrate-price-adjustments.js) definan la
  * misma tabla y las mismas rutinas. Si una copia se edita sola, divergen en
  * producción sin que nadie lo note.
@@ -14,7 +14,7 @@ const {
     CREATE_PROCEDURE
 } = require('../migrate-price-adjustments');
 
-const SCHEMA_PATH = path.join(__dirname, '..', '..', '01-schema.sql');
+const SCHEMA_PATH = path.join(__dirname, '..', '..', '..', '..', 'db', 'schema', '01-schema.sql');
 
 function normalize(sql) {
     return sql
