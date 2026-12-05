@@ -37,3 +37,12 @@ Validación: `docker compose -f docker-compose.dev.yml config -q` y
 
 Respaldo cifrado del `.env`, los compose y la configuración de Nginx Proxy Manager (fuera del repo y de la RPi):
 `~/.local/share/secretary-app/rpi-stack-<fecha>.tar.gz.gpg` en la máquina de operaciones.
+
+## Acceso SSH
+
+- Solo clave pública: `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitRootLogin no`
+  (`/etc/ssh/sshd_config.d/60-hardening.conf`, aplicado 2026-12-05).
+- sshd escucha en `2222`; el router publica `2223`.
+- fail2ban (jail `sshd`) ignora `127.0.0.0/8`, `::1`, `192.168.0.0/24` y `100.64.0.0/10` (Tailscale).
+- Respaldo previo de la configuración en la RPi: `/home/cima/backups/config-2026-12-05/`.
+- Para revertir: borrar el drop-in y `systemctl reload ssh`.
