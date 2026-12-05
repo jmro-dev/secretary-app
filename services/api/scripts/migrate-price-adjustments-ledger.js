@@ -5,7 +5,7 @@
  * price_changes, and backfills historical data from price_changes.
  * Existing installations can run this script safely multiple times.
  *
- * Usage: node server/scripts/migrate-price-adjustments-ledger.js
+ * Usage: node services/api/scripts/migrate-price-adjustments-ledger.js
  *
  * Requirements:
  * - CREATE TABLE / ALTER TABLE privileges on the target database.

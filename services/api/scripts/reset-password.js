@@ -13,9 +13,9 @@ async function run() {
 
     if (!username || !newPassword) {
         console.log('\nUso:');
-        console.log('  node server/scripts/reset-password.js <usuario> <nueva_contraseña>\n');
+        console.log('  node services/api/scripts/reset-password.js <usuario> <nueva_contraseña>\n');
         console.log('Ejemplo:');
-        console.log('  node server/scripts/reset-password.js ceci 123456\n');
+        console.log('  node services/api/scripts/reset-password.js ceci 123456\n');
 
         try {
             const rows = await pool.query(

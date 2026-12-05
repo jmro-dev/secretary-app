@@ -39,7 +39,7 @@ services/            # Deployables de backend
 packages/
   contracts/         # openapi.yaml + tipos compartidos
 db/                  # Schema, migraciones, seeds y análisis
-infra/               # Compose/deploy (mudanza pendiente)
+infra/               # Compose (infra/compose) y documentación de despliegue
 docs/                # Arquitectura y guías
 ```
 

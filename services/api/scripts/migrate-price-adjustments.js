@@ -6,7 +6,7 @@
  * carga server/01-schema.sql cuando la base está vacía, por lo que este script
  * es la vía para instalaciones existentes.
  *
- * Uso: node server/scripts/migrate-price-adjustments.js
+ * Uso: node services/api/scripts/migrate-price-adjustments.js
  *
  * Requisitos del usuario de base de datos:
  * - CREATE ROUTINE (y DROP ROUTINE) para recrear función y procedimiento.
@@ -17,7 +17,7 @@
  *
  * Nota: el cuerpo de las rutinas tiene un único espejo en server/01-schema.sql
  * porque el dump se carga standalone en instalaciones nuevas. El test
- * `server/scripts/__tests__/price-adjustments.schema.test.js` verifica que
+ * `services/api/scripts/__tests__/price-adjustments.schema.test.js` verifica que
  * ambas copias no diverjan.
  */
 

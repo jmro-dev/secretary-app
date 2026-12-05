@@ -127,7 +127,7 @@ Secretary App utiliza un lenguaje visual denominado **Executive Clinical**: una 
 
 ## Colors
 
-El sistema cromático se basa en una paleta semántica estricta definida en [variables.css](file:///home/jmro/Documents/Development/secretary-app/client/src/styles/variables.css):
+El sistema cromático se basa en una paleta semántica estricta definida en [variables.css](src/styles/variables.css):
 
 - **Primary & Accent**: `--primary-color` (`#0d9488` Teal 600) para acciones principales y estados activos; `--accent-color` (`#0284c7` Sky 600) para enlaces y focos secundarios.
 - **Superficies & Fondos**:
