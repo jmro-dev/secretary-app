@@ -2,7 +2,7 @@
 
 ## Stack v2 activo
 
-El workflow de `development` despliega el stack v2 de la Raspberry Pi mediante `docker-compose.yml` y `docker-compose.rpi.yml`. El override conecta `server` al contenedor existente `secretary-legacy-db` por la red externa `proxy-network` y selecciona `clinical_management`.
+El workflow de `development` despliega el stack v2 de la Raspberry Pi mediante `infra/compose/docker-compose.yml` y `infra/compose/docker-compose.rpi.yml`. El override conecta `server` al contenedor existente `secretary-legacy-db` por la red externa `proxy-network` y selecciona `clinical_management`.
 
 El servicio `db` de desarrollo queda bajo el perfil `standalone-db`; el servidor no depende de esa base durante el despliegue en la Raspberry. `DB_USER` y `DB_PASSWORD` se siguen leyendo del `.env` existente, sin crear ni cambiar cuentas o contraseñas. La base compartida conserva su esquema y datos; este cambio no ejecuta migraciones.
 

@@ -88,7 +88,7 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
     - `whatsapp-bridge-go/data` → `secretary-whatsapp-bridge:/app/data` (hoy 4 K, vacío)
     - `server/01-schema.sql` → `secretary-db-dev:/docker-entrypoint-initdb.d/01-schema.sql`
     - `data/dev_db` → `secretary-db-dev:/var/lib/mysql` (causa de la pérdida de `test_clinical`)
-  - Verificación: `docker inspect <c> --format '{{range .Mounts}}{{.Source}}{{println}}{{end}}'` → todos los `Source` existen; `docker compose config -q` sin errores.
+  - Verificación: `docker inspect <c> --format '{{range .Mounts}}{{.Source}}{{println}}{{end}}'` → todos los `Source` existen; `docker compose --project-directory . -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.rpi.yml config -q` sin errores.
   - ⚠️ Requiere aprobación humana (toca producción).
 
 #### 🔁 Comportamiento ante un reinicio (medido, no supuesto)
@@ -143,12 +143,17 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 - [ ] Decidir fuente de verdad única: repo → RPi, nunca al revés. Cualquier cambio aplicado a mano en la RPi debe bajar como migración en `services/api/scripts/migrations/`.
 
 ### 🚀 Despliegue
-- [ ] **Arreglar `.github/workflows/dev.yml`** (deploy de `development` roto desde 29/11; el job
-  `deploy-dev` falla con `zsh:24: unmatched "`).
+- [x] **Arreglar `.github/workflows/dev.yml`** (deploy de `development` roto desde 29/11; el job
+  `deploy-dev` fallaba con `zsh:24: unmatched "`). Resuelto al mover el JS inline a
+  `services/api/scripts/check-db.js`; queda pendiente validarlo en un run real de CI.
   - Origen: `appleboy/ssh-action` ejecuta el bloque `script:` remoto; dentro hay un `docker compose run … -e '<JS inline>'` con template literals (backticks), `$` y comillas dobles anidadas. El shell remoto (zsh) recibe el script partido y no puede balancear comillas.
-  - Fix propuesto: sacar el JS del YAML y ponerlo en `scripts/check-db.js`; invocar `docker compose -f … run --rm --no-deps server node scripts/check-db.js`.
-  - Bug adicional: en `docker compose run`, `-e` está **después** de `SERVICE`; las opciones van antes. Hoy `-e` se interpreta como `COMMAND`.
+  - Fix aplicado: el JS salió del YAML a `services/api/scripts/check-db.js`; se invoca con
+    `docker compose … run --rm --no-deps --entrypoint node server scripts/check-db.js`.
+  - Bug adicional corregido: en `docker compose run`, `-e` estaba **después** de `SERVICE`
+    (se interpretaba como `COMMAND`); el script elimina esa opción.
   - Verificación: `act` o push a una rama de prueba con `workflow_dispatch`; el job debe terminar en `✅ Healthcheck HTTP del backend v2 correcto`.
+- [x] Compose movidos a `infra/compose/` con `name: secretary-app` y `--project-directory .`
+  (salida de `docker compose config` idéntica a la anterior para dev y prod).
 - [ ] Limpiar rama `ops/rpi-audit` (6 commits de operación SSH): borrar o quitar el trigger `push`, ya no se necesita.
 - [ ] Endurecer SSH de la RPi: `PasswordAuthentication no` + `PermitRootLogin no` en `/etc/ssh/sshd_config.d/`, recargar con `systemctl reload ssh` y validar sesión nueva antes de cerrar la actual. Hoy sigue en `yes`.
 - [ ] Revisar fail2ban: whitelist de la LAN `192.168.0.0/24` y del rango Tailscale `100.64.0.0/10` para no depender de IPs CGNAT rotativas.

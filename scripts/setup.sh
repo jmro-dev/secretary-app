@@ -213,7 +213,7 @@ touch db/seeds/02-dev-seed.sql db/seeds/03-optimizations.sql
 
 if ! docker ps --format '{{.Names}}' | grep -q "^${DB_CONTAINER}$"; then
     echo -e "  Iniciando contenedor ${CYAN}${DB_CONTAINER}${NC} vía Docker Compose..."
-    docker compose up -d db
+    docker compose --project-directory . -f infra/compose/docker-compose.yml up -d db
 fi
 
 echo -n "  Esperando disponibilidad de MariaDB..."

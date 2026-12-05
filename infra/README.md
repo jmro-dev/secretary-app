@@ -1,18 +1,31 @@
 # Infraestructura
 
-## Estado actual
+## Compose
 
-Los archivos `docker-compose*.yml` siguen **en la raíz del repo** de forma temporal.
+Los archivos viven en `infra/compose/` y **siempre** se invocan desde la raíz del repo con
+`--project-directory .`, para conservar el *project name*, las rutas relativas y la carga de `.env`:
 
-Motivo: moverlos a `infra/compose/` cambia el *project name* de Compose, la resolución de rutas relativas y la carga automática de `.env`, lo que puede dejar huérfanos los contenedores/volúmenes que ya corren en la Raspberry (dev y prod).
+```bash
+# desarrollo (RPi)
+docker compose --project-directory . \
+  -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.rpi.yml up -d
 
-## Mudanza pendiente (fase separada)
+# producción
+docker compose --project-directory . \
+  -f infra/compose/docker-compose.prod.yml -f infra/compose/docker-compose.prod.rpi.yml up -d
+```
 
-1. Mover los compose a `infra/compose/`.
-2. Fijar `name: secretary-app` en el compose raíz para preservar el project name.
-3. Ejecutar siempre con `--project-directory .` (y `--env-file .env` explícito) desde la raíz.
-4. Actualizar `scripts/setup.sh`, workflows y `docs/DESPLIEGUE_RPI.md`.
-5. Validar con `docker compose config` antes de tocar la RPi.
+Ambos stacks declaran `name: secretary-app` explícitamente; sin eso, Compose derivaría el nombre
+del directorio (`compose`) y dejaría huérfanos los contenedores existentes.
+
+Riesgo residual: `--project-directory .` es obligatorio. Un `docker compose -f infra/compose/...`
+ejecutado desde `infra/compose/` resuelve los volúmenes relativos a esa carpeta y crearía carpetas
+vacías. Los workflows y `scripts/setup.sh` ya lo incluyen.
+
+### Migración desde la raíz
+
+Se validó comparando `docker compose config` antes y después: la salida es idéntica para dev y prod
+(mismos servicios, redes, volúmenes y project name).
 
 ## Deploy
 

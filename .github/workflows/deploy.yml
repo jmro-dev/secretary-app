@@ -85,10 +85,10 @@ jobs:
             git pull origin main
             
             # Descargar únicamente las nuevas imágenes compiladas desde GHCR
-            docker compose -f docker-compose.prod.yml -f docker-compose.prod.rpi.yml pull
+            docker compose --project-directory . -f infra/compose/docker-compose.prod.yml -f infra/compose/docker-compose.prod.rpi.yml pull
             
             # Levantar los contenedores de producción sin recompilar
-            docker compose -f docker-compose.prod.yml -f docker-compose.prod.rpi.yml up -d
+            docker compose --project-directory . -f infra/compose/docker-compose.prod.yml -f infra/compose/docker-compose.prod.rpi.yml up -d
             
             # Limpiar imágenes huérfanas/antiguas para liberar espacio en la RPi
             docker image prune -af

@@ -14,7 +14,7 @@ Fuente de verdad del esquema físico de **secretary-app** (MariaDB / MySQL).
 ## Regla de propiedad
 
 Ningún servicio es dueño del esquema: se versiona **acá**. `services/api` solo lo consume.
-El contenedor `db` de `docker-compose.yml` monta `db/schema/01-schema.sql` como script de inicialización.
+El contenedor `db` de `infra/compose/docker-compose.yml` monta `db/schema/01-schema.sql` como script de inicialización.
 
 ## Cómo se carga
 
