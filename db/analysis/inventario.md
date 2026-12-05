@@ -7,7 +7,7 @@
 | Tablas | 46 |
 | Vistas | 9 |
 | Triggers | 4 |
-| Procedimientos | 13 |
+| Procedimientos | 14 |
 | Funciones | 2 |
 
 ## Tablas
@@ -17,13 +17,13 @@
 | `active_holidays` | 4 | `id` | — | 1 | 5 |
 | `appointments` | 23 | `id` | consultorios, doctors, patients | 0 | 185 |
 | `audit_logs` | 7 | `id` | users | 0 | 4 |
-| `cash_box_balancings` | 8 | `id` | doctors | 0 | 1 |
+| `cash_box_balancings` | 11 | `id` | institutions, users | 0 | 1 |
 | `clinic_knowledge_documents` | 9 | `id` | — | 1 | 6 |
 | `consultorios` | 4 | `id` | — | 0 | 4 |
 | `deleted_appointments` | 17 | — | — | 0 | 0 |
 | `doctor_integrations` | 10 | `id` | doctors | 1 | 9 |
 | `doctor_schedules` | 9 | `id` | doctors | 0 | 6 |
-| `doctors` | 37 | `id` | users | 0 | 149 |
+| `doctors` | 38 | `id` | users | 0 | 149 |
 | `google_sync_queue` | 10 | `id` | — | 0 | 5 |
 | `institutions` | 6 | `id` | — | 0 | 53 |
 | `insurances` | 16 | `id` | — | 0 | 15 |
@@ -67,7 +67,8 @@
 - `appointments.doctor_id` → `doctors.id`
 - `appointments.consultorio_id` → `consultorios.id`
 - `audit_logs.user_id` → `users.id`
-- `cash_box_balancings.doctor_id` → `doctors.id`
+- `cash_box_balancings.institution_id` → `institutions.id`
+- `cash_box_balancings.closed_by_user_id` → `users.id`
 - `doctor_integrations.doctor_id` → `doctors.id`
 - `doctor_schedules.doctor_id` → `doctors.id`
 - `doctors.user_id` → `users.id`
@@ -144,6 +145,7 @@
 - `proc_pay_patient_debt`
 - `sp_book_appointment`
 - `sp_create_transaction`
+- `sp_get_daily_schedule`
 - `sp_get_free_slots`
 - `sp_get_search_suggestions`
 - `sp_mark_as_bonified`

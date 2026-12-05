@@ -25,18 +25,20 @@ Contenedores con `com.docker.compose.project=secretary-app` y `working_dir=/home
 
 ### Drift repo ↔ RPi (medido con `information_schema` + `SHOW CREATE`)
 
+Detalle completo y comandos para reproducirlo: `db/analysis/drift-rpi.md`.
+
 | Objeto | RPi (viva) | Repo (`db/schema/01-schema.sql`) |
 |---|---|---|
 | Tablas | 46 | 46 |
 | Vistas | 9 | 9 |
-| Procedimientos | **14** (incluye `sp_get_daily_schedule`) | 13 |
+| Procedimientos | 14 (incluye `sp_get_daily_schedule`) | 14 |
 | Funciones | 2 | 2 |
 | Triggers | **0** | 4 (`trg_audit_transaction_insert/update/delete`, `trg_office_rental_insert`) |
-| FKs | 52 | 53 (incluye `fk_cb_doctor`, inaplicable: no existe `cash_box_balancings.doctor_id` en prod) |
-| Columnas | 640 | 640 (mismo set, distinto orden en `appointments`) |
-| Índices | 122 | 131 |
+| FKs | 52 | 53 (incluye `fk_transaction_rental`, todavía no aplicada en prod) |
+| Columnas | 640 | 640 |
+| Índices (distintos, sin PK) | 77 | 86 |
 
-Divergencias de definición (MD5 de `routine_definition`):
+Divergencias de definición (MD5 de `routine_definition`), **resueltas** en el nuevo `01-schema.sql`:
 - `proc_apply_price_increase`: vivo `f26aec7f…` vs repo `db950129…`
 - `sp_get_free_slots`: vivo `3e3a12d2…` vs repo distinto
 - `cash_box_balancings`: prod 11 columnas (`institution_id`, `balance_date`, `total_expected`,
@@ -136,11 +138,11 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 - [ ] Resguardar fuera de git una copia de `.env`, compose vigente y config de Nginx Proxy Manager (hoy no hay forma de reconstruir el stack con solo el dump).
 
 ### 🧩 Consolidación del esquema en el repo
-- [ ] Reemplazar `db/schema/01-schema.sql` por el **esquema vivo + fusión, sin datos** (`mariadb-dump --no-data --routines --triggers`).
-- [ ] Crear `db/seeds/01-catalogos.sql` con catálogos sin PII: `system_settings`, `insurances`, `active_holidays`, `vademecum`, `consultorios`, obras sociales.
-- [ ] Separar del dump actual las ~10.400 filas de `vademecum` y los `system_settings` que hoy mezclan config de entorno (`public_base_url`, `staff_base_url`, `finance_spreadsheet_id`) con reglas de negocio y plantillas de WhatsApp.
-- [ ] Documentar el drift completo en `db/analysis/drift-rpi.md` (tabla de arriba) y dejar `db/analysis/inventario.md` regenerable con `generate_inventory.py`.
-- [ ] Decidir fuente de verdad única: repo → RPi, nunca al revés. Cualquier cambio aplicado a mano en la RPi debe bajar como migración en `services/api/scripts/migrations/`.
+- [x] Reemplazar `db/schema/01-schema.sql` por el **esquema vivo + fusión, sin datos** (`mariadb-dump --no-data --routines --triggers`), normalizado sin `DEFINER` ni `AUTO_INCREMENT`. Import verificado: 46 tablas / 9 vistas / 14 procs / 2 funciones / 4 triggers.
+- [x] Crear `db/seeds/01-catalogos.sql` con catálogos sin PII: `system_settings`, `insurances`, `active_holidays`, `vademecum`, `consultorios` e `institutions`.
+- [x] Separar del dump los ~10.400 filas de `vademecum` (ahora en el seed) y las claves de entorno de `system_settings` (`public_base_url`, `staff_base_url`, `finance_spreadsheet_id`), que se definen por instalación.
+- [x] Documentar el drift completo en `db/analysis/drift-rpi.md` y dejar `db/analysis/inventario.md` regenerable con `generate_inventory.py`.
+- [x] Decidir fuente de verdad única: repo → RPi, nunca al revés. Cualquier cambio aplicado a mano en la RPi debe bajar como migración en `services/api/scripts/migrations/`.
 
 ### 🚀 Despliegue
 - [x] **Arreglar `.github/workflows/dev.yml`** (deploy de `development` roto desde 29/11; el job

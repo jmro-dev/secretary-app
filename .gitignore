@@ -154,6 +154,7 @@ db/backups/
 !01-schema.sql
 !schema_local.sql
 !schema_pi.sql
+!db/seeds/01-catalogos.sql
 !services/api/scripts/*.sql
 !services/api/scripts/migrations/*.sql
 
