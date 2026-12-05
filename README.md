@@ -52,6 +52,7 @@ Toda la documentación detallada del proyecto se encuentra organizada dentro de 
 *   [**Arquitectura y Estándares de Código**](docs/ARQUITECTURA.md): Reglas de oro del repositorio, Atomic Design, CSS Modules, BEM y patrones del backend.
 *   [**Guía de Configuración General**](docs/GUIA_CONFIGURACION_GENERAL.md): Pasos para la instalación inicial, variables de entorno (.env) y comandos de ejecución.
 *   [**Despliegue en Raspberry Pi**](docs/DESPLIEGUE_RPI.md): Configuración de los stacks de desarrollo y producción, incluida la conexión v2 con la base legacy.
+*   [**Respaldos y restore**](docs/BACKUPS.md): Backup diario cifrado, retención, claves y restore de prueba.
 *   [**App Móvil (Expo & React Native)**](apps/mobile/README.md): Arquitectura Feature-Driven, ruteo con Expo Router y puesta en marcha de la app móvil.
 *   [**Base de Datos**](db/README.md): Esquema, migraciones, seeds y análisis de la BBDD.
 *   [**Contratos**](packages/contracts/README.md): Contratos compartidos entre clientes y servicios.

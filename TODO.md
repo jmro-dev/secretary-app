@@ -133,8 +133,8 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - Rollback: `DROP TRIGGER` / `DROP INDEX` / `DROP FOREIGN KEY` + restore del dump del día.
   - ⚠️ Requiere aprobación humana (esquema MySQL en producción).
 
-- [ ] **Backup automático diario** en la RPi: cron `07:00 America/Argentina/Buenos_Aires`, `mariadb-dump` + `gzip -9`, retención 7 días (`find -mtime +7 -delete`), y restore de prueba mensual.
-- [ ] **Cifrar los dumps** (`gpg --symmetric`) antes de persistirlos; guardar la passphrase fuera del servidor.
+- [x] **Backup automático diario** en la RPi: cron `07:00 America/Argentina/Buenos_Aires`, `mariadb-dump` + `gzip -9`, retención 7 días (`find -mtime +7 -delete`). Instalado el 2026-12-05 en el crontab de `cima`; log en `/home/cima/backups/backup.log`. Ver `docs/BACKUPS.md`.
+- [x] **Cifrar los dumps** antes de persistirlos: cifrado asimétrico GnuPG (`backup@cimasalud.local`); en la RPi solo está la clave pública, la privada y su passphrase quedan fuera. Drill de restore mensual: `infra/scripts/restore-drill.sh`.
 - [ ] Resguardar fuera de git una copia de `.env`, compose vigente y config de Nginx Proxy Manager (hoy no hay forma de reconstruir el stack con solo el dump).
 
 ### 🧩 Consolidación del esquema en el repo
