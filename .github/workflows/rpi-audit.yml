@@ -38,7 +38,7 @@ jobs:
             echo '=== FAIL2BAN ==='
             sudo -n fail2ban-client status sshd 2>&1 || echo 'fail2ban: sin sudo sin password'
             echo '=== UNBAN HOTSPOT ==='
-            sudo -n fail2ban-client set sshd unbanip 181.80.42.247 2>&1 || echo 'no se pudo desbanear'
+            sudo -n fail2ban-client set sshd unbanip 181.8.131.245 2>&1 || echo 'no se pudo desbanear'
             sudo -n fail2ban-client status sshd 2>&1 | grep 'Banned IP list' || true
             echo '=== KEY INSTALL ==='
             mkdir -p ~/.ssh
