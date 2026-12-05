@@ -161,11 +161,11 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 ---
 
 ## 🛡️ Fixes de Seguridad y Rendimiento (Identificados en ramas de Jules)
-- [ ] **Seguridad: Prevención de SQL Injection en `statsRepository`**
-  - **Archivo:** `server/repositories/system/statsRepository.js` (métodos `getAppointmentSummaryStats` y `getAllTypesRequestAggregates`).
-  - **Problema:** El parámetro `dateColumn` se interpola directamente en el template SQL (`r.${dateColumn} >= ?`).
-  - **Acción:** Validar `dateColumn` contra una lista blanca permitida (`['appointment_date', 'created_at', 'updated_at']`) lanzando error si no coincide.
-  - **Test:** Agregar suite en `server/repositories/__tests__/statsRepository.security.test.js`.
+- [x] **Seguridad: Prevención de SQL Injection en `statsRepository`** — resuelto en commit `007e8453` (issue pendiente de crear por permisos de gh).
+  - **Archivo:** `services/api/repositories/system/statsRepository.js` (métodos `getAppointmentSummaryStats` y `getAllTypesRequestAggregates`).
+  - **Problema:** El parámetro `dateColumn` se interpolaba directamente en el template SQL (`r.${dateColumn} >= ?`).
+  - **Acción:** `assertDateColumn()` valida contra la lista blanca (`['appointment_date', 'created_at', 'updated_at']`) y lanza error antes de ejecutar.
+  - **Test:** `services/api/repositories/system/__tests__/statsRepository.security.test.js` — 15 tests (3 columnas válidas + 11 payloads maliciosos sin ejecución de query).
 
 - [ ] **Rendimiento: Batching de consultas N+1 en `InstitutionService`**
   - **Archivo:** `server/services/core/institutionService.js` (método `getAllInstitutions`).
