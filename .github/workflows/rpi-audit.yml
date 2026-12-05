@@ -2,6 +2,9 @@ name: RPi Audit (read-only)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ops/rpi-audit
 
 jobs:
   audit:
