@@ -29,11 +29,17 @@ jobs:
             echo '=== IP ==='
             hostname -I
             echo '=== PORTS ==='
-            ss -ltn 2>/dev/null | grep -E ':(22|2223)\b' || echo 'ssh port no visible en ss'
+            ss -ltn 2>/dev/null | head -40
+            echo '=== SSHD PORT ==='
+            sudo -n ss -ltnp 2>/dev/null | grep -i ssh || echo 'sshd no visible'
+            sudo -n grep -iE '^[[:space:]]*Port|^[[:space:]]*ListenAddress' /etc/ssh/sshd_config 2>/dev/null || echo 'sin config legible'
             echo '=== DOCKER ==='
             docker ps --format '{{.Names}} | {{.Image}} | {{.Status}}'
             echo '=== FAIL2BAN ==='
             sudo -n fail2ban-client status sshd 2>&1 || echo 'fail2ban: sin sudo sin password'
+            echo '=== UNBAN HOTSPOT ==='
+            sudo -n fail2ban-client set sshd unbanip 181.80.42.247 2>&1 || echo 'no se pudo desbanear'
+            sudo -n fail2ban-client status sshd 2>&1 | grep 'Banned IP list' || true
             echo '=== KEY INSTALL ==='
             mkdir -p ~/.ssh
             chmod 700 ~/.ssh
