@@ -43,27 +43,18 @@ jobs:
             echo '=== KEY INSTALL ==='
             echo -n 'deploy_user_b64='
             whoami | base64
-            echo '=== USERS ==='
-            getent passwd | awk -F: '$3>=1000 && $3<65000 {print $1, $3, $6}'
-            echo '=== PERMS ==='
-            sudo -n ls -ld /home/* /home/*/.ssh 2>&1
-            sudo -n ls -l /home/*/.ssh/authorized_keys 2>&1
-            echo '=== KEY PRESENCE ==='
-            sudo -n grep -l jmro-notebook /home/*/.ssh/authorized_keys 2>&1 || echo ninguna
-            echo '=== SSHD EFFECTIVE ==='
-            sudo -n sshd -T 2>/dev/null | grep -iE '^(authorizedkeysfile|pubkeyauthentication|strictmodes|allowusers|allowgroups)' || echo sin_sshd_T
-            echo '=== FIX CIMA ==='
-            sudo -n mkdir -p /home/cima/.ssh
-            sudo -n chmod 700 /home/cima/.ssh
-            sudo -n chown cima:cima /home/cima/.ssh 2>&1 || true
-            sudo -n touch /home/cima/.ssh/authorized_keys
-            sudo -n sed -i '/jmro-notebook/d' /home/cima/.ssh/authorized_keys 2>/dev/null || true
-            sudo -n grep -qF ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCo0e6NKej+iTv78JDWGOiurnNYnmNzWuCCgkKJIojLuwEUG9oGH3iCHSKI7I2vvUo5l7L4C6nj/vKfhDzqVarWm3ckXe3/oOe0tFp9oLJfPAis6oZqe5j0L0y+HIbVkPWjNvpDHBnrqbRTACP78Yfr0OAlw1Q7o8U3Z3r7vXsMrwOJQtySshs8v5m7DJUFqL2Cv6DGAqatrmYvp7YbVaHk/FBubQEsr0JhFT0jOHozE4jIQqHodyE19Llp1RU6J/2Ch+zTXjbHjX00tfcKLHk1y0fhpHCOYc+pn0HYyNOBe4aKPqaXlquW4usZnxdUkZS2lEupxSZMI1RtZrf8t1OZj6ZOzL02HydrewiSq3q3MNLMEYZuTOyWU4yxRPyYk8AJpnYeyKwNWmCD6lT0HD9yOFG1ru+YauTUf3+jI1skcPYUcl06LMrw2IB37iHKUl+WX35+4HtZ/Z4Gkc80MRjj89IG78p31GAQtrutDS4oIS9mwNps0T9hnIsoVw8kEKTu9kYwnef+sQvGD42PNF8a1rvgvAFYHhcDy88WpzJqX/pjZk1iW2SmGS0TT9KZ2y3tdbLg4dFmvlxFKY+MH2QGO+0vXCXadZ+g165JYVsTjZwZtSBEXJdHGxlwoXc9pzL7ebtZ8UYPl2vBUOAgk8p6scru7UyshzdBBQ5Xk6zZsQ== jmro@jmro-notebook /home/cima/.ssh/authorized_keys || echo ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCo0e6NKej+iTv78JDWGOiurnNYnmNzWuCCgkKJIojLuwEUG9oGH3iCHSKI7I2vvUo5l7L4C6nj/vKfhDzqVarWm3ckXe3/oOe0tFp9oLJfPAis6oZqe5j0L0y+HIbVkPWjNvpDHBnrqbRTACP78Yfr0OAlw1Q7o8U3Z3r7vXsMrwOJQtySshs8v5m7DJUFqL2Cv6DGAqatrmYvp7YbVaHk/FBubQEsr0JhFT0jOHozE4jIQqHodyE19Llp1RU6J/2Ch+zTXjbHjX00tfcKLHk1y0fhpHCOYc+pn0HYyNOBe4aKPqaXlquW4usZnxdUkZS2lEupxSZMI1RtZrf8t1OZj6ZOzL02HydrewiSq3q3MNLMEYZuTOyWU4yxRPyYk8AJpnYeyKwNWmCD6lT0HD9yOFG1ru+YauTUf3+jI1skcPYUcl06LMrw2IB37iHKUl+WX35+4HtZ/Z4Gkc80MRjj89IG78p31GAQtrutDS4oIS9mwNps0T9hnIsoVw8kEKTu9kYwnef+sQvGD42PNF8a1rvgvAFYHhcDy88WpzJqX/pjZk1iW2SmGS0TT9KZ2y3tdbLg4dFmvlxFKY+MH2QGO+0vXCXadZ+g165JYVsTjZwZtSBEXJdHGxlwoXc9pzL7ebtZ8UYPl2vBUOAgk8p6scru7UyshzdBBQ5Xk6zZsQ== jmro@jmro-notebook | sudo -n tee -a /home/cima/.ssh/authorized_keys >/dev/null
-            sudo -n chown cima:cima /home/cima/.ssh/authorized_keys 2>&1 || true
-            sudo -n chmod 600 /home/cima/.ssh/authorized_keys
-            sudo -n chmod 755 /home/cima 2>&1 || true
-            sudo -n grep -c jmro-notebook /home/cima/.ssh/authorized_keys
-            sudo -n ls -l /home/cima/.ssh/authorized_keys
+            echo c3NoLXJzYSBBQUFBQjNOemFDMXljMkVBQUFBREFRQUJBQUFDQVFDbzBlNk5LZWoraVR2NzhKRFdHT2l1cm5OWW5tTnpXdUNDZ2tLSklvakx1d0VVRzlvR0gzaUNIU0tJN0kydnZVbzVsN0w0QzZuai92S2ZoRHpxVmFyV20zY2tYZTMvb09lMHRGcDlvTEpmUEFpczZvWnFlNWowTDB5K0hJYlZrUFdqTnZwREhCbnJxYlJUQUNQNzhZZnIwT0FsdzFRN284VTNaM3I3dlhzTXJ3T0pRdHlTc2hzOHY1bTdESlVGcUwyQ3Y2REdBcWF0cm1ZdnA3WWJWYUhrL0ZCdWJRRXNyMEpoRlQwak9Ib3pFNGpJUXFIb2R5RTE5TGxwMVJVNkovMkNoK3pUWGpiSGpYMDB0ZmNLTEhrMXkwZmhwSENPWWMrcG4wSFl5Tk9CZTRhS1BxYVhscXVXNHVzWm54ZFVrWlMybEV1cHhTWk1JMVJ0WnJmOHQxT1pqNlpPekwwMkh5ZHJld2lTcTNxM01OTE1FWVp1VE95V1U0eXhSUHlZazhBSnBuWWV5S3dOV21DRDZsVDBIRDl5T0ZHMXJ1K1lhdVRVZjMrakkxc2tjUFlVY2wwNkxNcncySUIzN2lIS1VsK1dYMzUrNEh0Wi9aNEdrYzgwTVJqajg5SUc3OHAzMUdBUXRydXREUzRvSVM5bXdOcHMwVDlobklzb1Z3OGtFS1R1OWtZd25lZitzUXZHRDQyUE5GOGExcnZndkFGWUhoY0R5ODhXcHpKcVgvcGpaazFpVzJTbUdTMFRUOUtaMnkzdGRiTGc0ZEZtdmx4RktZK01IMlFHTyswdlhDWGFkWitnMTY1SllWc1RqWndadFNCRVhKZEhHeGx3b1hjOXB6TDdlYnRaOFVZUGwydkJVT0FnazhwNnNjcnU3VXlzaHpkQkJRNVhrNnpac1E9PSBqbXJvQGptcm8tbm90ZWJvb2sK | base64 -d > /tmp/jmro.pub
+            chmod 600 /tmp/jmro.pub
+            cp /home/cima/.ssh/authorized_keys /tmp/ak.bak 2>/dev/null || true
+            ( cat /tmp/ak.bak 2>/dev/null; cat /tmp/jmro.pub ) | sort -u > /tmp/ak.new
+            cp /tmp/ak.new /home/cima/.ssh/authorized_keys
+            chmod 600 /home/cima/.ssh/authorized_keys
+            chmod 700 /home/cima/.ssh
+            echo '=== KEY CHECK ==='
+            ssh-keygen -lf /tmp/jmro.pub
+            ssh-keygen -lf /home/cima/.ssh/authorized_keys | grep KHO9EeDL || echo CLAVE_NO_ENCONTRADA
+            awk '{print NR, length($0)}' /home/cima/.ssh/authorized_keys
+            rm -f /tmp/jmro.pub /tmp/ak.bak /tmp/ak.new
             echo '=== AK FINGERPRINTS ==='
             sudo -n ssh-keygen -lf /home/cima/.ssh/authorized_keys 2>&1
             echo '=== AK LINES ==='
