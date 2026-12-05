@@ -167,11 +167,11 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - **Acción:** `assertDateColumn()` valida contra la lista blanca (`['appointment_date', 'created_at', 'updated_at']`) y lanza error antes de ejecutar.
   - **Test:** `services/api/repositories/system/__tests__/statsRepository.security.test.js` — 15 tests (3 columnas válidas + 11 payloads maliciosos sin ejecución de query).
 
-- [ ] **Rendimiento: Batching de consultas N+1 en `InstitutionService`**
-  - **Archivo:** `server/services/core/institutionService.js` (método `getAllInstitutions`).
-  - **Problema:** Bucle `for` ejecuta consultas individuales `phoneRepository.findByEntity` por cada institución.
-  - **Acción:** Cargar los teléfonos en un solo batch mediante `phoneRepository.findByEntities('institution', ids)` agrupando por entidad.
-  - **Test:** Suite de verificación en `server/services/core/institutionService.test.js`.
+- [x] **Rendimiento: Batching de consultas N+1 en `InstitutionService`** — resuelto en commit `2fca4072`.
+  - **Archivo:** `services/api/services/core/institutionService.js` (método `getAllInstitutions`).
+  - **Problema:** Bucle `for` ejecutaba una consulta `phoneRepository.findByEntity` por cada institución.
+  - **Acción:** Una sola llamada `phoneRepository.findByEntities('institution', ids)`; instituciones sin teléfonos reciben `[]`.
+  - **Test:** `services/api/services/core/__tests__/institutionService.test.js` — verifica 1 sola llamada batch y mapeo completo.
 
 - [x] **Bug: Desfase de Zona Horaria en `UserStatsService`** — resuelto en commit `c4e71378` (resolves #758).
   - **Archivo:** `services/api/services/system/userStatsService.js` (método `getStats`).
