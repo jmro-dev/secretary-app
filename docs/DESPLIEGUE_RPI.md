@@ -11,3 +11,29 @@ El servicio `db` de desarrollo queda bajo el perfil `standalone-db`; el servidor
 ## Verificación después del despliegue
 
 Antes de considerar resuelto el cambio, comprobar en la Raspberry, con consultas de solo lectura, que `server` resuelve `secretary-legacy-db`, usa `clinical_management` y puede ejecutar `SELECT 1`. Confirmar también el healthcheck HTTP del backend v2. No ejecutar migraciones ni modificar cuentas o datos durante esta verificación.
+
+## Stack operativo en `/home/cima/secretary-app`
+
+Los contenedores del proyecto `secretary-app` se crearon desde estos archivos, no desde el checkout del repo:
+
+| Archivo | Servicios |
+|---|---|
+| `docker-compose.dev.yml` | `server-dev`, `client-dev`, `db-dev` |
+| `docker-compose.prod.yml` + `docker-compose.prod.rpi.yml` | `server-prod`, `client-prod`, `ai-service-prod`, `whatsapp-bridge`, `dozzle` |
+
+Reconstruidos desde `docker inspect` el 2026-12-05. Variables en `.env` (comunes) y `.env.<servicio>` (específicas), todas con permisos `600` y fuera de git. Los binds que antes no existían ya están creados:
+
+```
+data/ai_data
+data/dev_db
+whatsapp-bridge-go/data
+server/01-schema.sql
+```
+
+Validación: `docker compose -f docker-compose.dev.yml config -q` y
+`docker compose -f docker-compose.prod.yml -f docker-compose.prod.rpi.yml config -q`.
+
+⚠️ **Ambos stacks comparten el proyecto Compose `secretary-app`.** `docker compose down` con cualquiera de los dos archivos afecta al proyecto completo; no ejecutarlo sin ventana de mantenimiento.
+
+Respaldo cifrado del `.env`, los compose y la configuración de Nginx Proxy Manager (fuera del repo y de la RPi):
+`~/.local/share/secretary-app/rpi-stack-<fecha>.tar.gz.gpg` en la máquina de operaciones.

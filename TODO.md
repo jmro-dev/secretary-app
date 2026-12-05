@@ -83,15 +83,11 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 ```
 
 ### 🔥 Alta prioridad — protege producción
-- [ ] **Recrear `/home/cima/secretary-app`** (working_dir de 8 contenedores `secretary-app`, incluido prod).
-  - Reconstruir el compose desde `docker inspect` de los contenedores vivos (env, `ports`, `networks`, `Mounts`), **no** desde `~/Documentos/secretary-app` (archivos del 17–18/11 y `docker-compose.rpi.yml` del 29/11, no necesariamente los que generaron los contenedores actuales).
-  - Crear binds faltantes detectados:
-    - `data/ai_data` → `secretary-ai-service-prod:/app/data` (hoy 4 K, vacío)
-    - `whatsapp-bridge-go/data` → `secretary-whatsapp-bridge:/app/data` (hoy 4 K, vacío)
-    - `server/01-schema.sql` → `secretary-db-dev:/docker-entrypoint-initdb.d/01-schema.sql`
-    - `data/dev_db` → `secretary-db-dev:/var/lib/mysql` (causa de la pérdida de `test_clinical`)
-  - Verificación: `docker inspect <c> --format '{{range .Mounts}}{{.Source}}{{println}}{{end}}'` → todos los `Source` existen; `docker compose --project-directory . -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.rpi.yml config -q` sin errores.
-  - ⚠️ Requiere aprobación humana (toca producción).
+- [x] **Recrear `/home/cima/secretary-app`** (working_dir de 8 contenedores `secretary-app`, incluido prod).
+  - Reconstruido desde `docker inspect` de los contenedores vivos en `docker-compose.dev.yml` y `docker-compose.prod.yml` + `docker-compose.prod.rpi.yml` (no desde el checkout del repo).
+  - Binds creados: `data/ai_data`, `whatsapp-bridge-go/data`, `server/01-schema.sql` (esquema consolidado), `data/dev_db`.
+  - `docker compose … config -q` pasa para dev y prod; los 8 contenedores siguen intactos (no se ejecutó `up`).
+  - ⚠️ Pendiente detectado: los workflows de CI esperan un checkout del repo en `DEPLOY_PATH`; este directorio es el stack operativo reconstruido, no un checkout. Definir la ruta de despliegue en un issue aparte.
 
 #### 🔁 Comportamiento ante un reinicio (medido, no supuesto)
 
@@ -117,7 +113,7 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   4. Repetir los conteos y comparar con el baseline.
   5. Criterio de aceptación: health 200, conteos idénticos, `transaction_audits` sin huecos, ningún `Source` faltante.
   6. Solo después de esto: `sudo reboot` real en ventana acordada.
-- [ ] **Reconstruir el `.env` del proyecto `secretary-app`** (hoy no existe; solo hay `.env` del legacy). Las variables se pueden recuperar de `docker inspect <c> --format '{{range .Config.Env}}{{println .}}{{end}}'` (`DB_*`, `JWT_SECRET`, `GEMINI_API_KEY`, `GOOGLE_*`, `WHATSAPP_*`, `PORT`, `TZ`, `NODE_ENV`), pero hay que decidir dónde se guarda y cómo se versiona sin exponer secretos.
+- [x] **Reconstruir el `.env` del proyecto `secretary-app`**: `.env` común + `.env.<servicio>` con permisos `600`, fuera de git. Respaldo cifrado del `.env`, compose vigente y config de Nginx Proxy Manager en `~/.local/share/secretary-app/` (máquina de operaciones).
 
 - [ ] **Aplicar a la RPi los 4 triggers de auditoría + índices + 1 FK**.
   - Triggers (DDL extraído con `SHOW CREATE TRIGGER` y normalizado sin `DEFINER`):
@@ -135,7 +131,7 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 
 - [x] **Backup automático diario** en la RPi: cron `07:00 America/Argentina/Buenos_Aires`, `mariadb-dump` + `gzip -9`, retención 7 días (`find -mtime +7 -delete`). Instalado el 2026-12-05 en el crontab de `cima`; log en `/home/cima/backups/backup.log`. Ver `docs/BACKUPS.md`.
 - [x] **Cifrar los dumps** antes de persistirlos: cifrado asimétrico GnuPG (`backup@cimasalud.local`); en la RPi solo está la clave pública, la privada y su passphrase quedan fuera. Drill de restore mensual: `infra/scripts/restore-drill.sh`.
-- [ ] Resguardar fuera de git una copia de `.env`, compose vigente y config de Nginx Proxy Manager (hoy no hay forma de reconstruir el stack con solo el dump).
+- [x] Resguardar fuera de git una copia cifrada de `.env`, compose vigente y config de Nginx Proxy Manager (`~/.local/share/secretary-app/rpi-stack-2026-12-05.tar.gz.gpg`, máquina de operaciones).
 
 ### 🧩 Consolidación del esquema en el repo
 - [x] Reemplazar `db/schema/01-schema.sql` por el **esquema vivo + fusión, sin datos** (`mariadb-dump --no-data --routines --triggers`), normalizado sin `DEFINER` ni `AUTO_INCREMENT`. Import verificado: 46 tablas / 9 vistas / 14 procs / 2 funciones / 4 triggers.
