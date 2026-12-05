@@ -33,8 +33,11 @@ jobs:
       - name: 🚀 Start Prism Mock Server
         run: |
           SPEC_FILE="$(find . -maxdepth 2 -name 'openapi.yaml' -o -name 'openapi.yml' | head -n 1)"
+          if [ -z "$SPEC_FILE" ] && [ -f "../../packages/contracts/openapi/desk.yaml" ]; then
+            SPEC_FILE="../../packages/contracts/openapi/desk.yaml"
+          fi
           if [ -z "$SPEC_FILE" ]; then
-            echo "::error::No se encontró openapi.yaml en el repositorio."
+            echo "::error::No se encontró openapi.yaml (monorepo: packages/contracts/openapi/desk.yaml)."
             exit 1
           fi
           prism mock "$SPEC_FILE" -p 4010 > prism.log 2>&1 &

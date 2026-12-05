@@ -2,7 +2,7 @@
 
 ## 1. PRINCIPIO SAGRADO: DESACOPLAMIENTO TOTAL
 - El Backend y el Frontend NO se comunican directamente en etapa de diseño ni se esperan para desarrollar.
-- La ÚNICA fuente de verdad compartida es `openapi.yaml`.
+- La ÚNICA fuente de verdad compartida es `openapi.yaml` (en el monorepo: `packages/contracts/openapi/desk.yaml`).
 - El Frontend consume `http://localhost:4010` (Prism Mock Server).
 - El Backend implementa la lógica contra `:8000` validada por `chelo-harness test` y `chelo-harness proxy`.
 
