@@ -159,7 +159,7 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 - [ ] Revisar fail2ban: whitelist de la LAN `192.168.0.0/24` y del rango Tailscale `100.64.0.0/10` para no depender de IPs CGNAT rotativas.
 
 ### 🧹 Deuda de mantenimiento
-- [ ] Actualizar rutas del resto de este TODO: `server/...` ya no existe; hoy es `services/api/...` y `apps/web|desk/...`.
+- [x] Rutas de este TODO actualizadas a `services/api/...`, `apps/web/...` y `apps/desk/...`.
 - [ ] `deleted_appointments`: sin PK ni referencias → definir si se elimina o se le agrega `id INT AUTO_INCREMENT PRIMARY KEY`.
 - [ ] `appointments`: orden de columnas distinto entre esquemas (`created_at` en pos. 19 vs 23) → normalizar al generar el nuevo `01-schema.sql`.
 - [ ] Revisar `sp_search_patients`: usa `LIKE '%…%'` y no aprovecha ningún índice; evaluar FULLTEXT real o `LIKE 'prefijo%'`.
@@ -206,13 +206,13 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - **Resiliencia:** Si el microservicio no responde o cae, degradar amablemente a notificación para respuesta manual de secretaría.
 
 - [ ] **Frontend: Panel de Gestión de Base de Conocimiento RAG:**
-  - **Archivo:** `client/src/features/whatsapp/WhatsappConfig.jsx` (o nueva pestaña en Configuración).
+  - **Archivo:** `apps/web/src/features/whatsapp/WhatsappConfig.jsx` (o nueva pestaña en Configuración).
   - **Acción:** Crear vista con editor de texto enriquecido/Markdown para que la clínica edite sus políticas (obras sociales, preparación de estudios, plazos de recetas de 72 hs).
   - **Sincronización:** Al presionar "Guardar y Actualizar IA", guardar en MySQL y despachar `POST http://localhost:8000/api/v1/knowledge/documents` para alimentar el RAG en tiempo real sin reiniciar servidores.
   - **Contrato:** Enviar `{ tenantId: "cima-salud", documentId: "normativa-...", title: "...", content: "..." }`.
 
 - [ ] **Monitoreo de Consumo y Métricas de IA en Panel Admin:**
-  - **Archivo:** `client/src/features/dashboard/` o vista de Sistema.
+  - **Archivo:** `apps/web/src/features/dashboard/` o vista de Sistema.
   - **Acción:** Consumir `GET http://localhost:8000/metrics` para visualizar en tiempo real tokens consumidos (`tokensInEstimated`, `tokensOutEstimated`), costo acumulado estimado en USD y distribución de motor (`ollama`, `gemini`, `fallback`).
 
 ---
