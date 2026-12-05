@@ -115,19 +115,13 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   6. Solo después de esto: `sudo reboot` real en ventana acordada.
 - [x] **Reconstruir el `.env` del proyecto `secretary-app`**: `.env` común + `.env.<servicio>` con permisos `600`, fuera de git. Respaldo cifrado del `.env`, compose vigente y config de Nginx Proxy Manager en `~/.local/share/secretary-app/` (máquina de operaciones).
 
-- [ ] **Aplicar a la RPi los 4 triggers de auditoría + índices + 1 FK**.
-  - Triggers (DDL extraído con `SHOW CREATE TRIGGER` y normalizado sin `DEFINER`):
-    `trg_audit_transaction_insert`, `trg_audit_transaction_update`, `trg_audit_transaction_delete`, `trg_office_rental_insert`.
-  - Efecto: `transaction_audits` hoy está **muerta** (0 triggers en prod) y los triggers además llaman a `sp_sync_appointment_payment_status`, `sp_sync_rental_payment_status`, `sp_sync_request_payment_status`.
-  - Requisitos previos ya verificados: 0 huérfanos en `transactions.rental_id`/`appointment_id`/`request_id`; tipos `int(11)` coinciden; `transaction_audits` tiene las columnas que usa el DDL.
-  - Índices a crear:
-    - `patients`: `idx_patients_dni(dni)`, `idx_patients_full_name(full_name)`, `idx_patients_phone(phone)`, `idx_patients_search` FULLTEXT(`full_name`,`dni`,`phone`)
-    - `transactions`: `idx_finance_reconcile(transaction_date,status,doctor_id,method)`, `idx_patient_debt(related_user_id,status,amount)`, `idx_transactions_appointment_status_withdrawal(appointment_id,status,is_withdrawal)`, `idx_transactions_request_status_amount(request_id,status,amount)`
-    - FK: `fk_transaction_rental` (`rental_id` → `office_rentals.id`, `ON DELETE CASCADE ON UPDATE RESTRICT`)
-  - **No** replicar `ft_idx_patient_search` (duplicado del anterior) ni `fk_cb_doctor` (columna inexistente).
-  - Ventana: aplicar con `--single-transaction` no aplica a DDL; usar `pt-online-schema-change`/`ALGORITHM=INPLACE, LOCK=NONE` donde MariaDB lo permita, o ventana de mantenimiento (tablas de 2.134 filas, riesgo bajo).
-  - Rollback: `DROP TRIGGER` / `DROP INDEX` / `DROP FOREIGN KEY` + restore del dump del día.
-  - ⚠️ Requiere aprobación humana (esquema MySQL en producción).
+- [x] **Aplicar a la RPi los 4 triggers de auditoría + índices + 1 FK** (2026-12-05, migración `36_rpi_audit_triggers_indexes_fk.sql`).
+  - Triggers: `trg_audit_transaction_insert`, `trg_audit_transaction_update`, `trg_audit_transaction_delete`, `trg_office_rental_insert`.
+  - Efecto: `transaction_audits` deja de estar muerta; los triggers llaman a `sp_sync_appointment_payment_status`, `sp_sync_rental_payment_status` y `sp_sync_request_payment_status`.
+  - Índices creados: `patients` (`idx_patients_dni`, `idx_patients_full_name`, `idx_patients_phone`, `idx_patients_search` FULLTEXT) y `transactions` (`idx_finance_reconcile`, `idx_patient_debt`, `idx_transactions_appointment_status_withdrawal`, `idx_transactions_request_status_amount`).
+  - FK: `fk_transaction_rental` (`rental_id` → `office_rentals.id`, `ON DELETE CASCADE ON UPDATE RESTRICT`).
+  - **No** se replicaron `ft_idx_patient_search` (duplicado) ni `fk_cb_doctor` (columna inexistente).
+  - Verificación: conteos idénticos antes/después (3.350 / 2.089 / 2.134), 4 triggers + 8 índices + 1 FK, health HTTP 200. Rollback disponible en `36_..._rollback.sql`.
 
 - [x] **Backup automático diario** en la RPi: cron `07:00 America/Argentina/Buenos_Aires`, `mariadb-dump` + `gzip -9`, retención 7 días (`find -mtime +7 -delete`). Instalado el 2026-12-05 en el crontab de `cima`; log en `/home/cima/backups/backup.log`. Ver `docs/BACKUPS.md`.
 - [x] **Cifrar los dumps** antes de persistirlos: cifrado asimétrico GnuPG (`backup@cimasalud.local`); en la RPi solo está la clave pública, la privada y su passphrase quedan fuera. Drill de restore mensual: `infra/scripts/restore-drill.sh`.

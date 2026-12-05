@@ -23,13 +23,15 @@
 | Vistas | 9 | 9 |
 | Procedimientos | 14 | 14 |
 | Funciones | 2 | 2 |
-| Triggers | **0** | 4 |
+| Triggers | 4 | 4 |
 | Columnas | 640 | 640 |
-| Índices (distintos, sin PK) | 77 | 86 |
-| FKs | 52 | 53 |
+| Índices (distintos, sin PK) | 86 | 86 |
+| FKs | 53 | 53 |
 
-El esquema versionado ya es el **esquema vivo + fusión**: incluye los 4 triggers, los 8 índices y
-`fk_transaction_rental` que todavía faltan en producción (issue #755).
+Aplicado en producción el **2026-12-05** con la migración
+`services/api/scripts/migrations/36_rpi_audit_triggers_indexes_fk.sql`: los 4 triggers, los 8
+índices y `fk_transaction_rental` ya existen en `clinical_management` (issue #755). El esquema
+versionado y la RPi quedan alineados en objetos; el resto de este documento es histórico.
 
 ## Divergencias de definición (histórico)
 
