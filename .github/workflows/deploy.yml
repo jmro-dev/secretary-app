@@ -22,21 +22,21 @@ jobs:
       matrix:
         include:
           - name: server
-            context: ./server
-            file: ./server/Dockerfile.prod
+            context: ./services/api
+            file: ./services/api/Dockerfile.prod
             image: ${{ env.IMAGE_PREFIX }}-server
 # Disabled client build temporarily due to CI failures
 #          - name: client
-#            context: ./client
-#            file: ./client/Dockerfile.prod
+#            context: ./apps/web
+#            file: ./apps/web/Dockerfile.prod
 #            image: ${{ env.IMAGE_PREFIX }}-client
           - name: ai-service
-            context: ./edi3-ai-production
-            file: ./edi3-ai-production/Dockerfile
+            context: ./services/ai
+            file: ./services/ai/Dockerfile
             image: ${{ env.IMAGE_PREFIX }}-ai-service
           - name: whatsapp-bridge
-            context: ./whatsapp-bridge-go
-            file: ./whatsapp-bridge-go/Dockerfile
+            context: ./services/whatsapp-bridge
+            file: ./services/whatsapp-bridge/Dockerfile
             image: ${{ env.IMAGE_PREFIX }}-whatsapp-bridge
 
     steps:

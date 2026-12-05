@@ -14,7 +14,7 @@
 // literal values there is correct and expected.
 //
 // Usage:
-//   node scripts/lint-hover-colors.mjs                 # scan client/src
+//   node scripts/lint-hover-colors.mjs                 # scan apps/web/src
 //   node scripts/lint-hover-colors.mjs <file|dir> ...  # scan specific paths
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
@@ -22,7 +22,7 @@ import { join, extname, basename } from 'node:path';
 const COLOR_RE = /(#([0-9a-fA-F]{3,8})\b)|(rgba?\([^)]*\))/g;
 const HOVER_PROP_RE = /(--[\w-]*hover[\w-]*)\s*:\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))\s*;/g;
 const targets = process.argv.slice(2);
-const roots = targets.length ? targets : ['client/src'];
+const roots = targets.length ? targets : ['apps/web/src'];
 
 function collect(dir, out) {
     for (const entry of readdirSync(dir)) {

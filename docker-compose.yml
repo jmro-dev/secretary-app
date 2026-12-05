@@ -27,7 +27,7 @@ services:
       - "3306:3306"
     volumes:
       - ./mysql_data:/var/lib/mysql
-      - ./server/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/schema/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
       interval: 10s
@@ -35,7 +35,7 @@ services:
       retries: 5
 
   server:
-    build: ./server
+    build: ./services/api
     restart: always
     container_name: secretary-app-server-1
     command: pnpm run dev
@@ -73,11 +73,11 @@ services:
       - WHATSAPP_BRIDGE_SECRET=${WHATSAPP_BRIDGE_SECRET:-local-dev-bridge-secret}
       - EDI3_AI_SERVICE_URL=http://ai-service:8000
     volumes:
-      - ./server:/app
+      - ./services/api:/app
       - /app/node_modules
 
   ai-service:
-    build: ./edi3-ai-production
+    build: ./services/ai
     restart: always
     container_name: secretary-ai-service-dev
     logging: *default-logging
@@ -93,7 +93,7 @@ services:
       - OLLAMA_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:3b}
     volumes:
-      - ./edi3-ai-production/data:/app/data
+      - ./services/ai/data:/app/data
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8000/health"]
       interval: 15s
@@ -101,7 +101,7 @@ services:
       retries: 3
 
   client:
-    build: ./client
+    build: ./apps/web
     restart: always
     container_name: secretary-app-client-1
     command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev -- --host"
@@ -117,11 +117,11 @@ services:
       - npm_config_confirm_modules_purge=false
       - npm_config_verify_deps_before_run=false
     volumes:
-      - ./client:/app
+      - ./apps/web:/app
       - /app/node_modules
 
   whatsapp-bridge:
-    build: ./whatsapp-bridge-go
+    build: ./services/whatsapp-bridge
     restart: always
     container_name: secretary-whatsapp-bridge
     dns:
@@ -131,7 +131,7 @@ services:
     networks:
       - secretary_net
     volumes:
-      - ./whatsapp-bridge-go/data:/app/data
+      - ./services/whatsapp-bridge/data:/app/data
     environment:
       - TZ=America/Argentina/Buenos_Aires
       - WHATSAPP_WEBHOOK_URL=http://server:5000/api/whatsapp/webhook

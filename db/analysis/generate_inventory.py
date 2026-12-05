@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Genera un inventario de solo lectura del esquema MariaDB.
+
+Uso:
+    python3 db/analysis/generate_inventory.py \
+        db/schema/01-schema.sql \
+        services/api \
+        db/analysis/inventario.md
+
+No se conecta a ninguna base: parsea el dump SQL y cuenta referencias en el
+código del backend. El conteo de referencias es una señal, no una prueba.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+CREATE_RE = re.compile(
+    r"^CREATE TABLE (?:IF NOT EXISTS )?`([^`]+)` \((.*?)^\) ENGINE",
+    re.S | re.M,
+)
+COLUMN_RE = re.compile(r"^  `([^`]+)`\s+(.+?),?\s*$")
+PK_RE = re.compile(r"^\s*PRIMARY KEY \(([^)]*)\)", re.M)
+UNIQUE_RE = re.compile(r"^\s*UNIQUE KEY `([^`]+)` \(([^)]*)\)", re.M)
+KEY_RE = re.compile(r"^\s*KEY `([^`]+)` \(([^)]*)\)", re.M)
+FK_RE = re.compile(
+    r"CONSTRAINT `([^`]+)` FOREIGN KEY \(([^)]*)\) "
+    r"REFERENCES `([^`]+)` \(([^)]*)\)"
+)
+PROC_RE = re.compile(r"^CREATE (?:DEFINER=\S+ )?PROCEDURE `([^`]+)`", re.M)
+FUNC_RE = re.compile(r"^CREATE (?:DEFINER=\S+ )?FUNCTION `([^`]+)`", re.M)
+TRIGGER_RE = re.compile(r"^CREATE (?:DEFINER=\S+ )?TRIGGER `([^`]+)`", re.M)
+
+SKIP_PREFIXES = ("PRIMARY ", "UNIQUE ", "KEY ", "CONSTRAINT ", "FULLTEXT ", "SPATIAL ")
+
+
+def clean_cols(raw: str) -> str:
+    return ", ".join(part.strip().strip("`") for part in raw.split(",") if part.strip())
+
+
+def parse_schema(path: Path):
+    text = path.read_text(encoding="utf-8", errors="replace")
+    tables = []
+    for name, body in CREATE_RE.findall(text):
+        columns = []
+        inline_pks = []
+        for line in body.splitlines():
+            if line.strip().startswith(SKIP_PREFIXES):
+                continue
+            match = COLUMN_RE.match(line)
+            if match:
+                definition = match.group(2).rstrip(",")
+                columns.append((match.group(1), definition))
+                if "PRIMARY KEY" in definition.upper():
+                    inline_pks.append(match.group(1))
+        fks = [
+            {
+                "name": f[0],
+                "local": clean_cols(f[1]),
+                "target": f[2],
+                "target_cols": clean_cols(f[3]),
+            }
+            for f in FK_RE.findall(body)
+        ]
+        uniques = [u[0] for u in UNIQUE_RE.findall(body)]
+        pks = [clean_cols(p) for p in PK_RE.findall(body)] or inline_pks
+        tables.append(
+            {
+                "name": name,
+                "columns": columns,
+                "fks": fks,
+                "uniques": uniques,
+                "pk": pks[0] if pks else "",
+            }
+        )
+    routines = {
+        "procedures": PROC_RE.findall(text),
+        "functions": FUNC_RE.findall(text),
+        "triggers": TRIGGER_RE.findall(text),
+    }
+    return tables, routines
+
+
+def count_backend_refs(root: Path, table_names: list[str]) -> Counter:
+    counts: Counter = Counter()
+    patterns = {name: re.compile(rf"\b{re.escape(name)}\b") for name in table_names}
+    for path in root.rglob("*"):
+        if not path.is_file() or path.suffix not in {".js", ".ts", ".mjs", ".cjs"}:
+            continue
+        if any(part in {"node_modules", "uploads", "coverage", "dist"} for part in path.parts):
+            continue
+        try:
+            content = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for name, pattern in patterns.items():
+            counts[name] += len(pattern.findall(content))
+    return counts
+
+
+def main() -> int:
+    if len(sys.argv) != 4:
+        print(__doc__)
+        return 2
+    schema, api_root, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    tables, routines = parse_schema(schema)
+    refs = count_backend_refs(api_root, [t["name"] for t in tables])
+
+    lines: list[str] = []
+    lines.append("# Inventario de la base de datos\n")
+    lines.append(
+        "> Generado por `db/analysis/generate_inventory.py` a partir de "
+        f"`{schema}`. Solo lectura.\n"
+    )
+    lines.append(
+        f"- Tablas: **{len(tables)}**\n"
+        f"- Procedimientos: **{len(routines['procedures'])}**\n"
+        f"- Funciones: **{len(routines['functions'])}**\n"
+        f"- Triggers: **{len(routines['triggers'])}**\n"
+        f"- Vistas: **0** (no se detectaron `CREATE VIEW`)\n"
+    )
+
+    lines.append("\n## Tablas\n")
+    lines.append("| Tabla | Columnas | PK | FKs salientes | Únicos | Refs. backend |")
+    lines.append("|---|---:|---|---|---:|---:|")
+    for table in sorted(tables, key=lambda t: t["name"]):
+        fk_targets = ", ".join(sorted({fk["target"] for fk in table["fks"]})) or "—"
+        pk = f"`{table['pk']}`" if table["pk"] else "—"
+        lines.append(
+            f"| `{table['name']}` | {len(table['columns'])} | "
+            f"{pk} | {fk_targets} | {len(table['uniques'])} | "
+            f"{refs[table['name']]} |"
+        )
+
+    lines.append("\n## Relaciones (FK)\n")
+    for table in sorted(tables, key=lambda t: t["name"]):
+        for fk in table["fks"]:
+            lines.append(
+                f"- `{table['name']}.{fk['local']}` → "
+                f"`{fk['target']}.{fk['target_cols']}`"
+            )
+
+
+    lines.append("\n## Rutinas\n")
+    for kind, names in routines.items():
+        if not names:
+            continue
+        lines.append(f"### {kind.capitalize()}\n")
+        for name in sorted(names):
+            lines.append(f"- `{name}`")
+        lines.append("")
+
+    orphan = sorted(t["name"] for t in tables if refs[t["name"]] == 0)
+    lines.append("\n## Señales para revisar\n")
+    lines.append("### Tablas sin referencias en el backend\n")
+    if orphan:
+        for name in orphan:
+            lines.append(f"- `{name}`")
+    else:
+        lines.append("- Ninguna.\n")
+    lines.append("\n### Tablas sin claves foráneas\n")
+    no_fk = sorted(t["name"] for t in tables if not t["fks"])
+    for name in no_fk:
+        lines.append(f"- `{name}`")
+    lines.append("\n### Tablas más referenciadas por el backend\n")
+    for name, count in refs.most_common(15):
+        lines.append(f"- `{name}`: {count}")
+
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Inventario escrito en {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

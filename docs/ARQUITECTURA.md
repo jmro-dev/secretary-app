@@ -5,7 +5,7 @@ Este documento detalla los estándares de diseño, arquitectura y convenciones t
 ---
 
 ## 1. Arquitectura de UI (Atomic Design)
-Clasificamos y ubicamos los componentes estrictamente en su nivel jerárquico correspondiente dentro de `client/src/components/` y carpetas de características (`features/`):
+Clasificamos y ubicamos los componentes estrictamente en su nivel jerárquico correspondiente dentro de `apps/web/src/components/` y carpetas de características (`features/`):
 
 - **Atoms (Átomos)**: Componentes gráficos básicos e indivisibles (ej. `Button`, `Icon`, `Loading`, `Input`). No contienen lógica de negocio.
 - **Molecules (Moléculas)**: Combinación de átomos con lógica mínima o de estado local (ej. `ReminderItem`, `SearchBar`, `FormGroup`).
@@ -19,7 +19,7 @@ Clasificamos y ubicamos los componentes estrictamente en su nivel jerárquico co
 - **CSS Modules**: Usamos exclusivamente CSS Modules (`styles.module.css`) para todos los componentes de React, previniendo colisiones de selectores en el árbol global.
 - **Metodología BEM**: Los nombres de clases dentro del CSS deben seguir la convención BEM (`bloque__elemento--modificador`).
 - **Sin Estilos inline**: Está estrictamente prohibido usar estilos en línea (`style={{...}}`) salvo para valores dinámicos calculados por JavaScript en tiempo de ejecución.
-- **Design Tokens (obligatorio)**: Todos los estilos deben usar las variables CSS definidas en `client/src/styles/variables.css` (temas dark, light y dim vía `data-theme`). Prohibido hardcodear valores si existe un token equivalente; si un valor no tiene token, se agrega como token nuevo en `variables.css` antes que inline.
+- **Design Tokens (obligatorio)**: Todos los estilos deben usar las variables CSS definidas en `apps/web/src/styles/variables.css` (temas dark, light y dim vía `data-theme`). Prohibido hardcodear valores si existe un token equivalente; si un valor no tiene token, se agrega como token nuevo en `variables.css` antes que inline.
   - **Colores semánticos**: `--primary-color` / `--primary-hover`, `--accent-color` / `--accent-hover`, `--secondary-color`, `--danger` / `--error`, `--success`, `--warning`.
   - **Superficies**: `--background-bg`, `--dashboard-card-bg`, `--dashboard-card-border`, `--modal-bg` / `--modal-bg-dark`, `--card-surface-bg`, `--card-hover-bg`, `--glass` / `--glass-dark` / `--glass-border`.
   - **Texto**: `--text-main`, `--text-secondary`, `--text-muted`.
@@ -31,7 +31,7 @@ Clasificamos y ubicamos los componentes estrictamente en su nivel jerárquico co
 ---
 
 ## 3. Backend (MVC + Repository)
-El servidor Express en `server/` sigue una separación de responsabilidades estricta:
+El servidor Express en `services/api/` sigue una separación de responsabilidades estricta:
 
 - **Routes (Rutas)**: Definen los endpoints HTTP de Express y aplican middlewares (autenticación, autorización, validación de esquemas).
 - **Controllers (Controladores)**: Manejan el ciclo de petición/respuesta (`req`, `res`), validan datos iniciales y delegan en los servicios.
@@ -42,7 +42,7 @@ El servidor Express en `server/` sigue una separación de responsabilidades estr
 
 ## 4. Internacionalización (i18n)
 - **Cero Texto Plano**: Todo texto visible para el usuario final en la interfaz debe pasar por el helper de traducción `t('key')`. 
-- **Estructura**: Las traducciones se organizan en archivos JSON/JS dentro de `client/src/constants/languages/`.
+- **Estructura**: Las traducciones se organizan en archivos JSON/JS dentro de `apps/web/src/constants/languages/`.
 
 ---
 

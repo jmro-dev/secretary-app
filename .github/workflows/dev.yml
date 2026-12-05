@@ -22,14 +22,14 @@ jobs:
       matrix:
         include:
           - name: client
-            context: ./client
-            file: ./client/Dockerfile
+            context: ./apps/web
+            file: ./apps/web/Dockerfile
           - name: ai-service
-            context: ./edi3-ai-production
-            file: ./edi3-ai-production/Dockerfile
+            context: ./services/ai
+            file: ./services/ai/Dockerfile
           - name: whatsapp-bridge
-            context: ./whatsapp-bridge-go
-            file: ./whatsapp-bridge-go/Dockerfile
+            context: ./services/whatsapp-bridge
+            file: ./services/whatsapp-bridge/Dockerfile
 
     steps:
       - name: Checkout repository
@@ -92,8 +92,8 @@ jobs:
       - name: Build and push server image
         uses: docker/build-push-action@v5
         with:
-          context: ./server
-          file: ./server/Dockerfile
+          context: ./services/api
+          file: ./services/api/Dockerfile
           platforms: ${{ matrix.platform }}
           push: true
           tags: ${{ env.IMAGE_PREFIX }}-server:dev-${{ github.sha }}-${{ matrix.arch }}

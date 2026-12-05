@@ -16,7 +16,7 @@ services:
       TZ: America/Argentina/Buenos_Aires
     volumes:
       - ./data/database/prod:/var/lib/mysql
-      - ./server/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/schema/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
     networks:
       - internal-network
     healthcheck:
@@ -27,7 +27,7 @@ services:
   server-prod:
     image: ${SERVER_IMAGE:-ghcr.io/jmro-dev/secretary-app-server:latest}
     build:
-      context: ./server
+      context: ./services/api
       dockerfile: Dockerfile.prod
     restart: always
     container_name: secretary-server-prod
@@ -72,7 +72,7 @@ services:
   ai-service-prod:
     image: ${AI_SERVICE_IMAGE:-ghcr.io/jmro-dev/secretary-app-ai-service:latest}
     build:
-      context: ./edi3-ai-production
+      context: ./services/ai
       dockerfile: Dockerfile
     restart: always
     container_name: secretary-ai-service-prod
@@ -100,7 +100,7 @@ services:
 
   whatsapp-bridge:
     image: ${WHATSAPP_BRIDGE_IMAGE:-ghcr.io/jmro-dev/secretary-app-whatsapp-bridge:latest}
-    build: ./whatsapp-bridge-go
+    build: ./services/whatsapp-bridge
     restart: always
     container_name: secretary-whatsapp-bridge
     dns:
@@ -110,7 +110,7 @@ services:
     networks:
       - internal-network
     volumes:
-      - ./whatsapp-bridge-go/data:/app/data
+      - ./services/whatsapp-bridge/data:/app/data
     environment:
       - TZ=America/Argentina/Buenos_Aires
       - WHATSAPP_WEBHOOK_URL=http://server-prod:5000/api/whatsapp/webhook
@@ -125,7 +125,7 @@ services:
   client-prod:
     image: ${CLIENT_IMAGE:-ghcr.io/jmro-dev/secretary-app-client:latest}
     build:
-      context: ./client
+      context: ./apps/web
       dockerfile: Dockerfile.prod
     restart: always
     container_name: secretary-client-prod

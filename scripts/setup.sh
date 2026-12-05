@@ -208,7 +208,8 @@ echo ""
 echo -e "${BOLD}4. Verificando contenedor de Base de Datos (MariaDB)...${NC}"
 
 DB_CONTAINER="secretary-db-dev"
-touch server/02-dev-seed.sql server/03-optimizations.sql
+mkdir -p db/seeds
+touch db/seeds/02-dev-seed.sql db/seeds/03-optimizations.sql
 
 if ! docker ps --format '{{.Names}}' | grep -q "^${DB_CONTAINER}$"; then
     echo -e "  Iniciando contenedor ${CYAN}${DB_CONTAINER}${NC} vía Docker Compose..."
@@ -240,7 +241,7 @@ TABLE_COUNT=$(docker exec "$DB_CONTAINER" mariadb -u root -p"$TARGET_DB_PASS" "$
 
 if [ "$TABLE_COUNT" = "0" ] || [ -z "$TABLE_COUNT" ]; then
     echo -e "  Cargando esquema base y catálogos en ${CYAN}${TARGET_DB_NAME}${NC}..."
-    docker exec -i "$DB_CONTAINER" mariadb -u root -p"$TARGET_DB_PASS" "$TARGET_DB_NAME" < server/01-schema.sql
+    docker exec -i "$DB_CONTAINER" mariadb -u root -p"$TARGET_DB_PASS" "$TARGET_DB_NAME" < db/schema/01-schema.sql
     echo -e "  [${GREEN}OK${NC}] Tablas, catálogos (Vademécum, Obras Sociales, Feriados) y procedimientos creados."
 else
     echo -e "  [${GREEN}OK${NC}] La base de datos ya cuenta con las tablas instaladas."
@@ -270,8 +271,8 @@ fi
 
 if [ "$FINAL_SEEDS" = "yes" ]; then
     echo -e "  Cargando datos de prueba (seeds) en ${CYAN}${TARGET_DB_NAME}${NC}..."
-    if [ -f server/seeds/dev_seed.sql ]; then
-        docker exec -i "$DB_CONTAINER" mariadb -u root -p"$TARGET_DB_PASS" "$TARGET_DB_NAME" < server/seeds/dev_seed.sql 2>/dev/null || true
+    if [ -f db/seeds/dev_seed.sql ]; then
+        docker exec -i "$DB_CONTAINER" mariadb -u root -p"$TARGET_DB_PASS" "$TARGET_DB_NAME" < db/seeds/dev_seed.sql 2>/dev/null || true
         echo -e "  [${GREEN}OK${NC}] Datos de prueba cargados con éxito."
     fi
 else
@@ -284,7 +285,7 @@ prompt_var "Contraseña para el usuario 'admin' de la aplicación" "admin123" AD
 
 if [ -n "$ADMIN_PASS" ]; then
     # Hashear contraseña con bcrypt mediante Node.js
-    ADMIN_HASH=$(node -e "try { const b = require('./server/node_modules/bcrypt'); console.log(b.hashSync(process.argv[1], 10)); } catch(e) { console.log(''); }" "$ADMIN_PASS" 2>/dev/null || true)
+    ADMIN_HASH=$(node -e "try { const b = require('./services/api/node_modules/bcrypt'); console.log(b.hashSync(process.argv[1], 10)); } catch(e) { console.log(''); }" "$ADMIN_PASS" 2>/dev/null || true)
     
     if [ -n "$ADMIN_HASH" ]; then
         docker exec "$DB_CONTAINER" mariadb -u root -p"$TARGET_DB_PASS" "$TARGET_DB_NAME" -e "
@@ -302,16 +303,16 @@ fi
 echo ""
 echo -e "${BOLD}6. WhatsApp Bridge (Go)...${NC}"
 if command -v go >/dev/null 2>&1; then
-    if [ -d "whatsapp-bridge-go" ]; then
+    if [ -d "services/whatsapp-bridge" ]; then
         echo -e "  Compilando binario de WhatsApp Bridge..."
-        (cd whatsapp-bridge-go && go build -o whatsapp-bridge .)
+        (cd services/whatsapp-bridge && go build -o whatsapp-bridge .)
         echo -e "  [${GREEN}OK${NC}] whatsapp-bridge compilado exitosamente."
     fi
 else
-    if [ -f "whatsapp-bridge-go/whatsapp-bridge" ]; then
-        echo -e "  [${GREEN}OK${NC}] Binario preexistente detectado en whatsapp-bridge-go/whatsapp-bridge."
+    if [ -f "services/whatsapp-bridge/whatsapp-bridge" ]; then
+        echo -e "  [${GREEN}OK${NC}] Binario preexistente detectado en services/whatsapp-bridge/whatsapp-bridge."
     else
-        echo -e "  [${YELLOW}AVISO${NC}] Go no está instalado. Si vas a usar WhatsApp Bridge, instala Go y ejecuta: cd whatsapp-bridge-go && go build -o whatsapp-bridge ."
+        echo -e "  [${YELLOW}AVISO${NC}] Go no está instalado. Si vas a usar WhatsApp Bridge, instala Go y ejecuta: cd services/whatsapp-bridge && go build -o whatsapp-bridge ."
     fi
 fi
 
@@ -356,5 +357,5 @@ echo -e "Para iniciar el entorno:"
 echo -e "  ${CYAN}pnpm dev${NC}                   (Inicia Cliente Web + Servidor Express)"
 echo ""
 echo -e "Para iniciar WhatsApp Bridge (opcional):"
-echo -e "  ${CYAN}cd whatsapp-bridge-go && ./whatsapp-bridge${NC}"
+echo -e "  ${CYAN}cd services/whatsapp-bridge && ./whatsapp-bridge${NC}"
 echo -e "${CYAN}==================================================================${NC}"
