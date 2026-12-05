@@ -179,11 +179,10 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - **Acción:** `toLocalDateString()` formatea en zona local (`YYYY-MM-DD`) con getters locales, sin `.toISOString()`.
   - **Test:** `services/api/services/system/__tests__/userStatsService.test.js` — expectativas derivadas vía `Intl`; verificado en ART y `TZ=Europe/Madrid` (con el bug, fallan los 5).
 
-- [ ] **Seguridad: Restricción de orígenes CORS en Express**
-  - **Archivo:** `server/app.js`.
-  - **Problema:** `app.use(cors())` utiliza comodín `*` permitiendo peticiones desde cualquier origen arbitrario.
-  - **Acción:** Implementar whitelist de orígenes configurables vía variable de entorno `ALLOWED_ORIGINS` (con fallback a localhost/desarrollo y clientes internos).
-  - **Test:** Validar middleware con orígenes autorizados y no autorizados en `server/tests/security/cors.test.js`.
+- [x] **Seguridad: Restricción de orígenes CORS en Express** — resuelto en commit `0c050b71` (issue pendiente de crear por permisos de gh).
+  - **Archivo:** `services/api/app.js` + `services/api/utils/core/corsOptions.js` (nuevo).
+  - **Solución:** `app.use(cors(buildCorsOptions()))`: lista blanca vía `ALLOWED_ORIGINS` (separada por comas); fallback a orígenes de dev (localhost:5173/19000/19006) o de producción (`secretaria.cimasalud.duckdns.org`, `cimasalud.duckdns.org`, `capacitor://localhost`) según `NODE_ENV`. Orígenes desconocidos → `callback(null, false)` (sin headers CORS, sin bloquear); requests sin header `Origin` (same-origin, curl, healthchecks, Expo nativo) siempre permitidas.
+  - **Test:** `services/api/utils/core/__tests__/corsOptions.test.js` — 8 tests (parse, whitelist, unknown, sin Origin, defaults prod/dev, headers/métodos).
 
 ---
 
