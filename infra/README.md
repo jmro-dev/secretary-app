@@ -19,3 +19,22 @@ Motivo: moverlos a `infra/compose/` cambia el *project name* de Compose, la reso
 - `main` = producción.
 - `development` = stack de desarrollo en la RPi (auto-deploy en cada push).
 - El desacople del deploy (tags + aprobación) es el siguiente paso de esta fase.
+
+## Workspace pnpm
+
+`pnpm-workspace.yaml` agrupa solo los paquetes que comparten dependencias y lockfile raíz:
+
+| Paquete | Nombre | En workspace |
+|---|---|---|
+| `apps/web` | `client` | sí |
+| `services/api` | `server` | sí |
+| `packages/*` | `@secretary/contracts` | sí |
+| `apps/mobile` | `mobile` | **no** — Expo con `package-lock.json` propio |
+| `apps/desk` | `cimasalud-desk` | **no** — Tauri con `package-lock.json` propio |
+| `services/ai` | `edi3-ai-production` | **no** — se despliega aparte, `pnpm-lock.yaml` propio |
+| `services/whatsapp-bridge` | — | **no** — Go, sin `package.json` |
+
+Los Dockerfiles de `apps/web` y `services/api` instalan con `npm` dentro de la imagen
+(`COPY package*.json`), así que el workspace pnpm es solo para desarrollo local.
+Incluir los paquetes excluidos mezclaría lockfiles y cambiaría el hoisting de sus builds.
+

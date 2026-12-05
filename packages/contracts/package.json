@@ -1,0 +1,22 @@
+{
+  "name": "@secretary/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tipos generados desde los contratos OpenAPI de secretary-app",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "generate": "openapi-typescript ../../docs/specs/openapi.yaml -o src/api.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.9.1"
+  }
+}
