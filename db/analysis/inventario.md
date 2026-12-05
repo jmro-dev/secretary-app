@@ -2,12 +2,13 @@
 
 > Generado por `db/analysis/generate_inventory.py` a partir de `db/schema/01-schema.sql`. Solo lectura.
 
-- Tablas: **46**
-- Procedimientos: **13**
-- Funciones: **2**
-- Triggers: **0**
-- Vistas: **0** (no se detectaron `CREATE VIEW`)
-
+| Objeto | Cantidad |
+|---|---:|
+| Tablas | 46 |
+| Vistas | 9 |
+| Triggers | 4 |
+| Procedimientos | 13 |
+| Funciones | 2 |
 
 ## Tablas
 
@@ -115,9 +116,28 @@
 - `whatsapp_pending_bookings.doctor_id` → `doctors.id`
 - `whatsapp_pending_bookings.patient_id` → `patients.id`
 
-## Rutinas
+## Vistas
 
-### Procedures
+- `v_appointment_details`
+- `v_medical_request_details`
+- `view_daily_balances`
+- `view_daily_cash_reconciliation`
+- `view_daily_financial_summary`
+- `view_doctor_financial_health`
+- `view_patient_balances`
+- `view_patients_extended`
+- `view_recent_patients`
+
+
+## Triggers
+
+- `trg_audit_transaction_delete`
+- `trg_audit_transaction_insert`
+- `trg_audit_transaction_update`
+- `trg_office_rental_insert`
+
+
+## Procedimientos
 
 - `proc_apply_price_increase`
 - `proc_pay_doctor_debt`
@@ -133,7 +153,8 @@
 - `sp_sync_rental_payment_status`
 - `sp_sync_request_payment_status`
 
-### Functions
+
+## Funciones
 
 - `fn_calculate_service_price`
 - `fn_round_price`
@@ -144,9 +165,13 @@
 ### Tablas sin referencias en el backend
 
 - `deleted_appointments`
-- `transaction_audits`
+- `transaction_audits` (usada por vistas/triggers)
 
-### Tablas sin claves foráneas
+### Tablas posiblemente muertas
+
+- `deleted_appointments`: sin backend y sin uso en vistas/triggers.
+
+### Tablas sin FK salientes
 
 - `active_holidays`
 - `clinic_knowledge_documents`

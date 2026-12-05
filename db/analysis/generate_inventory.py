@@ -7,8 +7,9 @@ Uso:
         services/api \
         db/analysis/inventario.md
 
-No se conecta a ninguna base: parsea el dump SQL y cuenta referencias en el
-código del backend. El conteo de referencias es una señal, no una prueba.
+No se conecta a ninguna base: parsea el dump SQL (incluidos los comentarios
+versionados /*!50001 ... */ de MariaDB) y cuenta referencias en el backend.
+El conteo de referencias es una señal, no una prueba.
 """
 
 from __future__ import annotations
@@ -25,20 +26,31 @@ CREATE_RE = re.compile(
 COLUMN_RE = re.compile(r"^  `([^`]+)`\s+(.+?),?\s*$")
 PK_RE = re.compile(r"^\s*PRIMARY KEY \(([^)]*)\)", re.M)
 UNIQUE_RE = re.compile(r"^\s*UNIQUE KEY `([^`]+)` \(([^)]*)\)", re.M)
-KEY_RE = re.compile(r"^\s*KEY `([^`]+)` \(([^)]*)\)", re.M)
 FK_RE = re.compile(
     r"CONSTRAINT `([^`]+)` FOREIGN KEY \(([^)]*)\) "
     r"REFERENCES `([^`]+)` \(([^)]*)\)"
 )
-PROC_RE = re.compile(r"^CREATE (?:DEFINER=\S+ )?PROCEDURE `([^`]+)`", re.M)
-FUNC_RE = re.compile(r"^CREATE (?:DEFINER=\S+ )?FUNCTION `([^`]+)`", re.M)
-TRIGGER_RE = re.compile(r"^CREATE (?:DEFINER=\S+ )?TRIGGER `([^`]+)`", re.M)
+VIEW_RE = re.compile(
+    r"(?:/\*!50001 (?:CREATE )?VIEW|^CREATE(?: OR REPLACE)?"
+    r"(?: ALGORITHM=\S+)?(?: DEFINER=\S+)? VIEW) `([^`]+)`",
+    re.M,
+)
+TRIGGER_RE = re.compile(
+    r"(?:/\*!50003 TRIGGER|^CREATE(?:\s+DEFINER=\S+)?\s+TRIGGER) `?([^`\s]+)`?",
+    re.M,
+)
+PROC_RE = re.compile(r"PROCEDURE `([^`]+)`", re.M)
+FUNC_RE = re.compile(r"FUNCTION `([^`]+)`", re.M)
 
 SKIP_PREFIXES = ("PRIMARY ", "UNIQUE ", "KEY ", "CONSTRAINT ", "FULLTEXT ", "SPATIAL ")
 
 
 def clean_cols(raw: str) -> str:
     return ", ".join(part.strip().strip("`") for part in raw.split(",") if part.strip())
+
+
+def uniq(values: list[str]) -> list[str]:
+    return sorted({v for v in values if v})
 
 
 def parse_schema(path: Path):
@@ -77,9 +89,10 @@ def parse_schema(path: Path):
             }
         )
     routines = {
-        "procedures": PROC_RE.findall(text),
-        "functions": FUNC_RE.findall(text),
-        "triggers": TRIGGER_RE.findall(text),
+        "Vistas": uniq(VIEW_RE.findall(text)),
+        "Triggers": uniq(TRIGGER_RE.findall(text)),
+        "Procedimientos": uniq(PROC_RE.findall(text)),
+        "Funciones": uniq(FUNC_RE.findall(text)),
     }
     return tables, routines
 
@@ -115,13 +128,11 @@ def main() -> int:
         "> Generado por `db/analysis/generate_inventory.py` a partir de "
         f"`{schema}`. Solo lectura.\n"
     )
-    lines.append(
-        f"- Tablas: **{len(tables)}**\n"
-        f"- Procedimientos: **{len(routines['procedures'])}**\n"
-        f"- Funciones: **{len(routines['functions'])}**\n"
-        f"- Triggers: **{len(routines['triggers'])}**\n"
-        f"- Vistas: **0** (no se detectaron `CREATE VIEW`)\n"
-    )
+    lines.append("| Objeto | Cantidad |")
+    lines.append("|---|---:|")
+    lines.append(f"| Tablas | {len(tables)} |")
+    for kind, names in routines.items():
+        lines.append(f"| {kind} | {len(names)} |")
 
     lines.append("\n## Tablas\n")
     lines.append("| Tabla | Columnas | PK | FKs salientes | Únicos | Refs. backend |")
@@ -143,27 +154,39 @@ def main() -> int:
                 f"`{fk['target']}.{fk['target_cols']}`"
             )
 
-
-    lines.append("\n## Rutinas\n")
     for kind, names in routines.items():
+        lines.append(f"\n## {kind}\n")
         if not names:
+            lines.append("- No se detectaron.\n")
             continue
-        lines.append(f"### {kind.capitalize()}\n")
-        for name in sorted(names):
+        for name in names:
             lines.append(f"- `{name}`")
         lines.append("")
 
+    text = schema.read_text(encoding="utf-8", errors="replace")
+    schema_hits = {t["name"]: text.count(f"`{t['name']}`") for t in tables}
     orphan = sorted(t["name"] for t in tables if refs[t["name"]] == 0)
+    dead = sorted(
+        t["name"]
+        for t in tables
+        if refs[t["name"]] == 0 and schema_hits[t["name"]] <= 3
+    )
     lines.append("\n## Señales para revisar\n")
     lines.append("### Tablas sin referencias en el backend\n")
     if orphan:
         for name in orphan:
-            lines.append(f"- `{name}`")
+            extra = " (usada por vistas/triggers)" if schema_hits[name] > 3 else ""
+            lines.append(f"- `{name}`{extra}")
     else:
         lines.append("- Ninguna.\n")
-    lines.append("\n### Tablas sin claves foráneas\n")
-    no_fk = sorted(t["name"] for t in tables if not t["fks"])
-    for name in no_fk:
+    lines.append("\n### Tablas posiblemente muertas\n")
+    if dead:
+        for name in dead:
+            lines.append(f"- `{name}`: sin backend y sin uso en vistas/triggers.")
+    else:
+        lines.append("- Ninguna.\n")
+    lines.append("\n### Tablas sin FK salientes\n")
+    for name in sorted(t["name"] for t in tables if not t["fks"]):
         lines.append(f"- `{name}`")
     lines.append("\n### Tablas más referenciadas por el backend\n")
     for name, count in refs.most_common(15):

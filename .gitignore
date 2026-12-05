@@ -147,6 +147,9 @@ services/api/services/certs/
 sdd/
 
 # DB Schema and Seeds (Ignore live ones, keep templates)
+# Respaldos locales con datos de pacientes: nunca versionar
+db/backups/
+
 *.sql
 !01-schema.sql
 !schema_local.sql
