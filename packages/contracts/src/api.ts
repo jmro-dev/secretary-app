@@ -93,14 +93,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** @example {
+        /**
+         * @example {
          *       "period": "2026-Q1",
          *       "basePrice": 70000,
          *       "inflationFactor": 1.142857,
          *       "suggestedPrice": 80000,
          *       "effectiveFactor": 1.142857,
          *       "roundingStep": 500
-         *     } */
+         *     }
+         */
         AdjustmentSuggestion: {
             /** @example 2026-Q1 */
             period: string;
@@ -115,7 +117,8 @@ export interface components {
             /** @example 500 */
             roundingStep: number;
         };
-        /** @example {
+        /**
+         * @example {
          *       "period": "2026-Q1",
          *       "basePrice": 70000,
          *       "suggestedPrice": 80000,
@@ -123,7 +126,8 @@ export interface components {
          *       "roundingStep": 500,
          *       "adjustmentReason": "Alta demanda de especialista",
          *       "source": "manual"
-         *     } */
+         *     }
+         */
         ApplyAdjustmentRequest: {
             /** @example 2026-Q1 */
             period: string;
@@ -143,7 +147,8 @@ export interface components {
              */
             source: "auto" | "manual";
         };
-        /** @example {
+        /**
+         * @example {
          *       "status": "accepted_with_adjustment",
          *       "suggestedPrice": 80000,
          *       "appliedPrice": 90000,
@@ -151,7 +156,8 @@ export interface components {
          *       "deltaPct": 12.5,
          *       "adjustmentReason": "Alta demanda de especialista",
          *       "source": "manual"
-         *     } */
+         *     }
+         */
         AppliedAdjustment: {
             /**
              * @example accepted_with_adjustment
@@ -174,13 +180,15 @@ export interface components {
              */
             source: "auto" | "manual";
         };
-        /** @example {
+        /**
+         * @example {
          *       "year": 2026,
          *       "inflationYoY": 0.45,
          *       "appliedCumulative": 0.4,
          *       "margin": -0.05,
          *       "verdict": "cheaper"
-         *     } */
+         *     }
+         */
         ClosingSummary: {
             /** @example 2026 */
             year: number;
@@ -196,7 +204,8 @@ export interface components {
              */
             verdict: "cheaper" | "expensive" | "aligned";
         };
-        /** @example {
+        /**
+         * @example {
          *       "period": "2026-Q1",
          *       "inflationFactor": 1.142857,
          *       "appliedFactor": 1.285714,
@@ -206,7 +215,8 @@ export interface components {
          *       "deltaPct": 12.5,
          *       "adjustmentReason": "Alta demanda de especialista",
          *       "source": "manual"
-         *     } */
+         *     }
+         */
         LedgerEntry: {
             /** @example 2026-Q1 */
             period: string;
@@ -236,7 +246,8 @@ export interface components {
              */
             source: "auto" | "manual";
         };
-        /** @example {
+        /**
+         * @example {
          *       "bookingId": "bkg-711",
          *       "appointmentAt": "2026-12-15T10:30:00Z",
          *       "quotedPrice": 70000,
@@ -244,7 +255,8 @@ export interface components {
          *       "delta": 10000,
          *       "daysBefore": 7,
          *       "notifiedAt": null
-         *     } */
+         *     }
+         */
         PriceVariationNotice: {
             /** @example bkg-711 */
             bookingId: string;
@@ -291,14 +303,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /** @example {
+                    /**
+                     * @example {
                      *       "period": "2026-Q1",
                      *       "basePrice": 70000,
                      *       "inflationFactor": 1.142857,
                      *       "suggestedPrice": 80000,
                      *       "effectiveFactor": 1.142857,
                      *       "roundingStep": 500
-                     *     } */
+                     *     }
+                     */
                     "application/json": components["schemas"]["AdjustmentSuggestion"];
                 };
             };
@@ -313,7 +327,8 @@ export interface operations {
         };
         requestBody: {
             content: {
-                /** @example {
+                /**
+                 * @example {
                  *       "period": "2026-Q1",
                  *       "basePrice": 70000,
                  *       "suggestedPrice": 80000,
@@ -321,7 +336,8 @@ export interface operations {
                  *       "roundingStep": 500,
                  *       "adjustmentReason": "Alta demanda de especialista",
                  *       "source": "manual"
-                 *     } */
+                 *     }
+                 */
                 "application/json": components["schemas"]["ApplyAdjustmentRequest"];
             };
         };
@@ -332,7 +348,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /** @example {
+                    /**
+                     * @example {
                      *       "status": "accepted_with_adjustment",
                      *       "suggestedPrice": 80000,
                      *       "appliedPrice": 90000,
@@ -340,7 +357,8 @@ export interface operations {
                      *       "deltaPct": 12.5,
                      *       "adjustmentReason": "Alta demanda de especialista",
                      *       "source": "manual"
-                     *     } */
+                     *     }
+                     */
                     "application/json": components["schemas"]["AppliedAdjustment"];
                 };
             };
@@ -364,13 +382,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /** @example {
+                    /**
+                     * @example {
                      *       "year": 2026,
                      *       "inflationYoY": 0.45,
                      *       "appliedCumulative": 0.4,
                      *       "margin": -0.05,
                      *       "verdict": "cheaper"
-                     *     } */
+                     *     }
+                     */
                     "application/json": components["schemas"]["ClosingSummary"];
                 };
             };
@@ -394,7 +414,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /** @example [
+                    /**
+                     * @example [
                      *       {
                      *         "period": "2026-Q1",
                      *         "inflationFactor": 1.142857,
@@ -406,7 +427,8 @@ export interface operations {
                      *         "adjustmentReason": "Alta demanda de especialista",
                      *         "source": "manual"
                      *       }
-                     *     ] */
+                     *     ]
+                     */
                     "application/json": components["schemas"]["LedgerEntry"][];
                 };
             };
@@ -430,7 +452,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /** @example [
+                    /**
+                     * @example [
                      *       {
                      *         "bookingId": "bkg-711",
                      *         "appointmentAt": "2026-12-15T10:30:00Z",
@@ -440,7 +463,8 @@ export interface operations {
                      *         "daysBefore": 7,
                      *         "notifiedAt": null
                      *       }
-                     *     ] */
+                     *     ]
+                     */
                     "application/json": components["schemas"]["PriceVariationNotice"][];
                 };
             };
