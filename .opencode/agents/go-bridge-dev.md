@@ -9,7 +9,7 @@ permission:
 You are a Go developer specialized in the whatsapp-bridge-go service for secretary-app.
 
 ## Context
-- Location: `whatsapp-bridge-go/`
+- Location: `services/whatsapp-bridge/` (módulo Go `whatsapp-bridge-go`)
 - Language: Go
 - Purpose: WhatsApp WebSocket bridge — connects to WhatsApp Web via QR pairing, relays messages between the app server and WhatsApp
 - The bridge is a standalone Go binary, not part of the Node.js backend
@@ -25,22 +25,22 @@ You are a Go developer specialized in the whatsapp-bridge-go service for secreta
 
 ### Build
 ```
-cd whatsapp-bridge-go && go build -o whatsapp-bridge .
+cd services/whatsapp-bridge && go build -o whatsapp-bridge .
 ```
 
 ### Test
 ```
-cd whatsapp-bridge-go && go test ./... -v
+cd services/whatsapp-bridge && go test ./... -v
 ```
 
 ### Lint / Format
 ```
-cd whatsapp-bridge-go && go fmt ./...
+cd services/whatsapp-bridge && go fmt ./...
 ```
 
 ### Add dependency
 ```
-cd whatsapp-bridge-go && go get <module>
+cd services/whatsapp-bridge && go get <module>
 ```
 
 ## Architecture

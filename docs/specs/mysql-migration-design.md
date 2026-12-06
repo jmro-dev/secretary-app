@@ -2,6 +2,10 @@
 
 **Estado: ejecutado en producción el 2026-11-23.** La migración base creó `price_changes`, `fn_round_price` y `proc_apply_price_increase`; la migración del ledger creó las cuatro tablas nuevas y agregó las tres columnas de compatibilidad. El backfill no insertó filas porque no había historial previo. La cadencia de evaluación permanece **trimestral** (`odd/tasks/price-adjustments.md:29`, L2); el cierre anual se incorpora como un **confronte interanual adicional**, no como reemplazo de la evaluación trimestral.
 
+> **Nota de rutas (2026-12):** las referencias se actualizaron a la estructura monorepo
+> (`db/schema/01-schema.sql`, `services/api/...`). Los números de línea refieren al dump previo a
+> la reorganización; verificar por nombre de objeto, no por línea.
+
 ## 2. Objetivo y alcance
 
 | Objetivo | Decisión de diseño |
@@ -11,19 +15,19 @@
 | Doble registro (*dual ledger*) | `price_changes` sigue siendo la auditoría de compatibilidad del valor aplicado; `price_adjustment_ledger` registra sugerencia y valor aplicado lado a lado, con `delta`, `deltaPct`, `adjustmentReason`, `source` y `status`. |
 | Avisos de variación | `price_variation_notices` conserva el precio cotizado y el precio vigente para detectar diferencias dentro de la ventana de 7 días. |
 
-**Fuera de alcance:** `patients.tariff_override` (`server/01-schema.sql:694-695`, decisión D4 en `odd/tasks/price-adjustments.md:39`), `transactions.amount` (`server/01-schema.sql:933`, decisión D1 en `odd/tasks/price-adjustments.md:33`) y `appointments.cost` (`server/01-schema.sql:52`). Ninguna migración recalcula esos valores históricos.
+**Fuera de alcance:** `patients.tariff_override` (`db/schema/01-schema.sql:694-695`, decisión D4 en `odd/tasks/price-adjustments.md:39`), `transactions.amount` (`db/schema/01-schema.sql:933`, decisión D1 en `odd/tasks/price-adjustments.md:33`) y `appointments.cost` (`db/schema/01-schema.sql:52`). Ninguna migración recalcula esos valores históricos.
 
 ## 3. Estado actual reutilizable
 
 | Recurso | Evidencia | Uso en la propuesta |
 |---|---|---|
-| Precios vigentes | `doctors` en `server/01-schema.sql:233-240`; `institutions.base_price` en `:298` | Únicas celdas ajustables. |
-| Cálculo de precio final | `fn_calculate_service_price` en `server/01-schema.sql:1471-1525` | Confirma que institución, `tariff_percent` y `tariff_override` intervienen en el cargo; por eso quedan fuera del ajuste. |
-| Redondeo comercial | `fn_round_price` en `server/01-schema.sql:2909` (`CEIL`) | Se reutiliza para reconstruir la sugerencia en el backfill. |
-| Auditoría actual | `price_changes` en `server/01-schema.sql:2816`, `uk_batch_target_field` en `:2834` | Se conserva intacta; el ledger nuevo agrega las dos vías de comparación. |
-| Aplicación atómica | `proc_apply_price_increase` en `server/01-schema.sql:2928`: 8 parámetros, guarda de replay en `:2961`, `EXIT HANDLER` con `ROLLBACK`/`RESIGNAL` en `:2942`, `COMMIT` en `:3054` | Patrón transaccional preservado. |
-| Precedente de migración | `server/scripts/run-granular-migration.js:1-74`; `server/scripts/migrate-price-adjustments.js:16-21` | Modelo de idempotencia y de `CREATE IF NOT EXISTS` más recreación de rutinas. |
-| Servicio actual | `server/services/finance/priceAdjustmentService.js:60-168`, `:181-211`, `:217-295`, `:301-349` | Envía `inflationSource || 'manual'` e `inflationPeriod || null` en `:327-328`; no persiste `reason`, `status` ni `period`. |
+| Precios vigentes | `doctors` en `db/schema/01-schema.sql:233-240`; `institutions.base_price` en `:298` | Únicas celdas ajustables. |
+| Cálculo de precio final | `fn_calculate_service_price` en `db/schema/01-schema.sql:1471-1525` | Confirma que institución, `tariff_percent` y `tariff_override` intervienen en el cargo; por eso quedan fuera del ajuste. |
+| Redondeo comercial | `fn_round_price` en `db/schema/01-schema.sql:2909` (`CEIL`) | Se reutiliza para reconstruir la sugerencia en el backfill. |
+| Auditoría actual | `price_changes` en `db/schema/01-schema.sql:2816`, `uk_batch_target_field` en `:2834` | Se conserva intacta; el ledger nuevo agrega las dos vías de comparación. |
+| Aplicación atómica | `proc_apply_price_increase` en `db/schema/01-schema.sql:2928`: 8 parámetros, guarda de replay en `:2961`, `EXIT HANDLER` con `ROLLBACK`/`RESIGNAL` en `:2942`, `COMMIT` en `:3054` | Patrón transaccional preservado. |
+| Precedente de migración | `services/api/scripts/run-granular-migration.js:1-74`; `services/api/scripts/migrate-price-adjustments.js:16-21` | Modelo de idempotencia y de `CREATE IF NOT EXISTS` más recreación de rutinas. |
+| Servicio actual | `services/api/services/finance/priceAdjustmentService.js:60-168`, `:181-211`, `:217-295`, `:301-349` | Envía `inflationSource || 'manual'` e `inflationPeriod || null` en `:327-328`; no persiste `reason`, `status` ni `period`. |
 | Contrato | `docs/specs/openapi.yaml`: `period`, factores, precios, `delta`, `deltaPct`, `adjustmentReason`, `source`, `status`, `ClosingSummary` y `PriceVariationNotice` | Define los campos que debe conservar el esquema. |
 | Colación | D6 en `odd/tasks/price-adjustments.md:45` | Toda columna `CHAR` comparada con parámetros declara explícitamente `utf8mb4_unicode_ci`. |
 
@@ -103,7 +107,7 @@ CREATE TABLE IF NOT EXISTS price_variation_notices (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
 
-`bookingId` del contrato se deriva de `booking_reference`; `appointmentAt` se obtiene de `appointments.appointment_date` (`server/01-schema.sql:48`). No se agrega `booking_reference` a `appointments`: su origen requiere confirmación humana.
+`bookingId` del contrato se deriva de `booking_reference`; `appointmentAt` se obtiene de `appointments.appointment_date` (`db/schema/01-schema.sql:48`). No se agrega `booking_reference` a `appointments`: su origen requiere confirmación humana.
 
 **ALTER opcional y retrocompatible sobre `price_changes`.** Solo se ejecuta si `information_schema.COLUMNS` indica que la columna falta; no hay `DROP`, `RENAME` ni cambio de tipos. `price_changes` se conserva para compatibilidad con los consumidores actuales.
 
@@ -117,7 +121,7 @@ El orden de las sentencias garantiza que cada columna de referencia exista antes
 
 ## 5. Plan de migración idempotente
 
-Seguir `server/scripts/run-granular-migration.js:1-74`: `await dbReady`, `pool.getConnection()`, sondeos en `information_schema` con `TABLE_SCHEMA = DATABASE()`, `console.log` por cada objeto, `try/catch/finally` con `conn.release()`, `pool.end()` y `process.exitCode = 1` en caso de error.
+Seguir `services/api/scripts/run-granular-migration.js:1-74`: `await dbReady`, `pool.getConnection()`, sondeos en `information_schema` con `TABLE_SCHEMA = DATABASE()`, `console.log` por cada objeto, `try/catch/finally` con `conn.release()`, `pool.end()` y `process.exitCode = 1` en caso de error.
 
 | Orden | Acción | Comprobación previa |
 |---|---|---|
@@ -127,7 +131,7 @@ Seguir `server/scripts/run-granular-migration.js:1-74`: `await dbReady`, `pool.g
 | 4. Rutinas | Recrear `proc_apply_price_increase` con 9 parámetros: el noveno, `p_applied_price`, aplica el override manual a la primera fila del batch antes de actualizar precios, dentro de la misma transacción. Mantener guarda de replay, `EXIT HANDLER` y `COMMIT`. | `information_schema.ROUTINES`; `DROP`/`CREATE` solo tras confirmación. |
 | 5. Servicio, rutas y tests | Persistir `period`, `reason`, `source` y `status`; mapear respuestas al contrato; ejecutar Hurl y Jest. | `openapi.yaml` y tests existentes. |
 
-El espejo en `server/01-schema.sql` quedó consolidado en un único bloque vigente (`server/01-schema.sql:2811-3076`); el bloque duplicado anterior fue eliminado.
+El espejo en `db/schema/01-schema.sql` quedó consolidado en un único bloque vigente (`db/schema/01-schema.sql:2811-3076`); el bloque duplicado anterior fue eliminado.
 
 ## 6. Reglas de backfill desde `price_changes` y límites
 
@@ -143,11 +147,11 @@ El espejo en `server/01-schema.sql` quedó consolidado en un único bloque vigen
 ## 7. Riesgos y confirmaciones humanas requeridas
 
 - [x] DDL: crear cuatro tablas y los tres `ALTER` opcionales. Confirmación humana recibida; backup lógico previo en `/tmp/clinical_management_before_price_adjustments.sql`.
-- [x] Reemplazo de routines: `proc_apply_price_increase` pasó a 9 parámetros con `p_applied_price` para aplicar el override manual de forma atómica; se recrearon `fn_round_price` y el procedimiento desde `server/scripts/migrate-price-adjustments.js`.
+- [x] Reemplazo de routines: `proc_apply_price_increase` pasó a 9 parámetros con `p_applied_price` para aplicar el override manual de forma atómica; se recrearon `fn_round_price` y el procedimiento desde `services/api/scripts/migrate-price-adjustments.js`.
 - [ ] Semántica de `verdict`: se propone `margin = appliedCumulative - inflationYoY`; con `0.45`, `0.40` y `-0.05`, el ejemplo de `docs/specs/openapi.yaml:93-98` indica `cheaper`. Confirmar el umbral de `aligned` y el signo de `expensive`.
 - [ ] Política de avisos: ventana de 7 días, origen de `booking_reference` (no existe en `appointments`), cálculo de `days_before`, canal de notificación y quién registra `notified_at`. No enviar avisos automáticamente sin confirmación.
 - [x] Reglas de backfill: ejecutadas con las guardas de la sección 6; no se insertaron filas porque `price_changes` estaba vacía.
-- [x] Duplicados de `server/01-schema.sql`: se eliminó el bloque anterior y quedó una sola definición vigente.
+- [x] Duplicados de `db/schema/01-schema.sql`: se eliminó el bloque anterior y quedó una sola definición vigente.
 - [x] Colación D6: `utf8mb4_unicode_ci` explícito en `batch_id`, `period`, `booking_reference` y parámetros de rutinas, según `odd/tasks/price-adjustments.md:45`.
 - [x] Cadencia: el cierre anual es adicional y la evaluación trimestral original no se eliminó.
 

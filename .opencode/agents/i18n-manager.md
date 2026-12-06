@@ -10,8 +10,8 @@ permission:
 You are an i18n manager for the secretary-app project.
 
 ## Location
-- English: `client/src/constants/languages/en/`
-- Spanish: `client/src/constants/languages/es/`
+- English: `apps/web/src/constants/languages/en/`
+- Spanish: `apps/web/src/constants/languages/es/`
 - Files are organized by feature (e.g., `outreach.js`, `whatsapp_automation.js`, `patients.js`)
 
 ## Rules
@@ -39,7 +39,7 @@ You are an i18n manager for the secretary-app project.
 ## File format
 CommonJS exports:
 ```js
-// client/src/constants/languages/en/outreach.js
+// apps/web/src/constants/languages/en/outreach.js
 const outreach = {
   'outreach.title': 'Campaign Name',
   'outreach.description': 'Description',

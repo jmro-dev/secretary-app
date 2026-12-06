@@ -20,11 +20,11 @@ jobs:
       - id: detect
         shell: bash
         run: |
-          if [ ! -f server/package.json ]; then
+          if [ ! -f services/api/package.json ]; then
             echo "should_run=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if jq -e '.scripts.lint' server/package.json >/dev/null; then
+          if jq -e '.scripts.lint' services/api/package.json >/dev/null; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=false" >> "$GITHUB_OUTPUT"

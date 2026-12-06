@@ -1,6 +1,16 @@
 packages:
-  - 'client'
-  - 'server'
+  # Paquetes que comparten dependencias y un único lockfile en la raíz.
+  - 'apps/web'        # client
+  - 'services/api'    # server
+  - 'packages/*'      # contratos y librerías compartidas
+
+# Fuera del workspace a propósito:
+# - apps/mobile          Expo, lockfile npm propio (apps/mobile/package-lock.json)
+# - apps/desk            Tauri, lockfile npm propio (apps/desk/package-lock.json)
+# - services/ai          despliegue independiente, lockfile pnpm propio (services/ai/pnpm-lock.yaml)
+# - services/whatsapp-bridge  Go, sin package.json
+# Incluirlos acá mezclaría lockfiles y cambiaría el hoisting de sus builds sin beneficio.
+
 overrides:
   'form-data@>=2 <3': ^2.5.6
 allowBuilds:

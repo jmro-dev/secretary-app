@@ -143,16 +143,20 @@ lint_report.txt
 BACKUP_V1.0_CIMA.tar.gz.gpg
 examplestore.db
 scratch/
-server/services/certs/
+services/api/services/certs/
 sdd/
 
 # DB Schema and Seeds (Ignore live ones, keep templates)
+# Respaldos locales con datos de pacientes: nunca versionar
+db/backups/
+
 *.sql
 !01-schema.sql
 !schema_local.sql
 !schema_pi.sql
-!server/scripts/*.sql
-!server/scripts/migrations/*.sql
+!db/seeds/01-catalogos.sql
+!services/api/scripts/*.sql
+!services/api/scripts/migrations/*.sql
 
 
 data/
@@ -162,8 +166,8 @@ android_sdk/
 .atl/
 
 # Go bridge binary (built locally, never commit)
-whatsapp-bridge-go/whatsapp-bridge
-whatsapp-bridge-go/whatsapp-bridge-go
+services/whatsapp-bridge/whatsapp-bridge
+services/whatsapp-bridge/whatsapp-bridge-go
 
 # OpenSpec cache
 /openspec/.cache/

@@ -10,7 +10,7 @@ You are a code quality fixer for the secretary-app project.
 
 ## Coding Standards
 
-### React (client/)
+### React (apps/web)
 - Functional components + hooks only (NO class components)
 - Named exports preferred over default exports
 - Atomic Design: atoms → molecules → organisms → templates → pages
@@ -18,12 +18,12 @@ You are a code quality fixer for the secretary-app project.
 - No inline styles unless values depend on JS state
 - i18n: all user-facing text via `t('key')`, no raw text in JSX
 
-### Server (server/)
+### Server (services/api)
 - MVC + Repository pattern: Routes → Controllers → Services → Repositories
 - SQL queries must be parameterized
 - Error handling required: no empty catch blocks
 
-### Go (whatsapp-bridge-go/)
+### Go (services/whatsapp-bridge)
 - `go fmt` formatting required
 - Check `if err != nil` always
 - Safe goroutine lifecycle management
@@ -31,12 +31,12 @@ You are a code quality fixer for the secretary-app project.
 ## Common fix patterns
 
 ### ESLint
-Run: `npm run lint` from client/ or server/
+Run: `npm run lint` from `apps/web/` or `services/api/`
 Auto-fix: `npm run lint -- --fix`
 Common issues: unused imports, missing deps in hooks, react-refresh export rules
 
 ### Stylelint
-Run: `npx stylelint "client/src/**/*.css" --fix`
+Run: `npx stylelint "apps/web/src/**/*.css" --fix`
 Common issues: kebab-case keyframes, color notation, empty lines between rules
 
 ### CSS Modules / BEM

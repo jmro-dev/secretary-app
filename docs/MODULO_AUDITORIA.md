@@ -11,7 +11,7 @@ La trazabilidad del sistema opera en dos niveles complementarios:
 
 ### A. Auditoría de Aplicación (Application-level Auditing)
 *   **Destino**: Tabla `audit_logs`.
-*   **Responsable**: Helper `audit.js` (`server/utils/system/audit.js`) y `AuditRepository` (`server/repositories/system/auditRepository.js`).
+*   **Responsable**: Helper `audit.js` (`services/api/utils/system/audit.js`) y `AuditRepository` (`services/api/repositories/system/auditRepository.js`).
 *   **Propósito**: Registrar el comportamiento del usuario y operaciones críticas (inicios de sesión, cambios de configuraciones, exportaciones de historias clínicas, accesos no autorizados, etc.).
 *   **Estructura**: Almacena el `user_id`, `username`, la `action` (acción ejecutada), la `ip_address` (desde dónde se ejecutó) y un campo `details` en formato JSON con metadatos específicos.
 

@@ -1,0 +1,164 @@
+name: secretary-app
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db-prod:
+    image: mariadb:10.6
+    restart: always
+    container_name: secretary-db-prod
+    logging: *default-logging
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD_PROD:?DB_ROOT_PASSWORD_PROD no definida en .env}
+      MYSQL_DATABASE: ${DB_NAME_PROD:-clinical_management}
+      TZ: America/Argentina/Buenos_Aires
+    volumes:
+      - ./data/database/prod:/var/lib/mysql
+      - ./db/schema/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    networks:
+      - internal-network
+    healthcheck:
+      test: "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"
+      timeout: 20s
+      retries: 10
+
+  server-prod:
+    image: ${SERVER_IMAGE:-ghcr.io/jmro-dev/secretary-app-server:latest}
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile.prod
+    restart: always
+    container_name: secretary-server-prod
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    logging: *default-logging
+    ports:
+      - "5001:5000"
+    environment:
+      - DB_HOST=db-prod
+      - DB_USER=root
+      - DB_PASSWORD=${DB_ROOT_PASSWORD_PROD:?DB_ROOT_PASSWORD_PROD no definida en .env}
+      - DB_NAME=clinical_management
+      - PORT=5000
+      - TZ=America/Argentina/Buenos_Aires
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET no definida en .env}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - SENTRY_DSN=${SENTRY_DSN}
+      - WHATSAPP_AI_AUTO_BOOKING_ENABLED=${WHATSAPP_AI_AUTO_BOOKING_ENABLED:-false}
+      - WHATSAPP_BRIDGE_URL=http://whatsapp-bridge:8090/api/send
+      - WHATSAPP_BRIDGE_STATUS_URL=http://whatsapp-bridge:8090/api/status
+      - WHATSAPP_BRIDGE_SECRET=${WHATSAPP_BRIDGE_SECRET:?WHATSAPP_BRIDGE_SECRET no definida en .env}
+      - EDI3_AI_SERVICE_URL=http://ai-service-prod:8000
+    depends_on:
+      db-prod:
+        condition: service_healthy
+    networks:
+      - internal-network
+      - proxy-network
+    healthcheck:
+      test: [ "CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:5000/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  ai-service-prod:
+    image: ${AI_SERVICE_IMAGE:-ghcr.io/jmro-dev/secretary-app-ai-service:latest}
+    build:
+      context: ./services/ai
+      dockerfile: Dockerfile
+    restart: always
+    container_name: secretary-ai-service-prod
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    logging: *default-logging
+    networks:
+      - internal-network
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - OLLAMA_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:3b}
+    volumes:
+      - ./data/ai_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  whatsapp-bridge:
+    image: ${WHATSAPP_BRIDGE_IMAGE:-ghcr.io/jmro-dev/secretary-app-whatsapp-bridge:latest}
+    build: ./services/whatsapp-bridge
+    restart: always
+    container_name: secretary-whatsapp-bridge
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    logging: *default-logging
+    networks:
+      - internal-network
+    volumes:
+      - ./services/whatsapp-bridge/data:/app/data
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+      - WHATSAPP_WEBHOOK_URL=http://server-prod:5000/api/whatsapp/webhook
+      - WHATSAPP_BRIDGE_SECRET=${WHATSAPP_BRIDGE_SECRET:?WHATSAPP_BRIDGE_SECRET no definida en .env}
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  client-prod:
+    image: ${CLIENT_IMAGE:-ghcr.io/jmro-dev/secretary-app-client:latest}
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.prod
+    restart: always
+    container_name: secretary-client-prod
+    logging: *default-logging
+    ports:
+      - "8080:80"
+    depends_on:
+      - server-prod
+    networks:
+      - internal-network
+      - proxy-network
+
+  # [MONITORING] Real-time log viewer
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: secretary-logs
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8888:8080"
+    environment:
+      - DOZZLE_LEVEL=info
+    networks:
+      - internal-network
+      - proxy-network
+
+networks:
+  internal-network:
+    driver: bridge
+  proxy-network:
+    external: true
+    name: ${PROXY_NETWORK_NAME:-proxy-network}
+

@@ -6,6 +6,8 @@
   "scripts": {
     "setup": "bash scripts/setup.sh",
     "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter client dev",
+    "dev:api": "pnpm --filter server dev",
     "lint": "pnpm recursive run lint",
     "precommit": "pnpm run lint && echo '🚀 Linter passed! Safe to commit.'",
     "build": "pnpm --filter client build",
