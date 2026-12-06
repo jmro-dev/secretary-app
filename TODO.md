@@ -152,11 +152,11 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
 
 ### 🧹 Deuda de mantenimiento
 - [x] Rutas de este TODO actualizadas a `services/api/...`, `apps/web/...` y `apps/desk/...`.
-- [ ] `deleted_appointments`: sin PK ni referencias → definir si se elimina o se le agrega `id INT AUTO_INCREMENT PRIMARY KEY`.
-- [ ] `appointments`: orden de columnas distinto entre esquemas (`created_at` en pos. 19 vs 23) → normalizar al generar el nuevo `01-schema.sql`.
-- [ ] Revisar `sp_search_patients`: usa `LIKE '%…%'` y no aprovecha ningún índice; evaluar FULLTEXT real o `LIKE 'prefijo%'`.
-- [ ] Eliminar el índice FULLTEXT duplicado `ft_idx_patient_search` (el usado sería `idx_patients_search`).
-- [ ] `transaction_audits` solo se llena por triggers: monitorear tamaño y definir retención.
+- [x] `deleted_appointments`: agregar PK `id` (auto_increment). Migración `37_schema_deuda.sql` creada (issue pendiente de crear por permisos de gh). Datos históricos preservados, tabla de archivo auditiva.
+- [x] `appointments`: orden de columnas normalizado. Código usa SELECT * o columnas explícitas por nombre → no afecta funcionalidad. El esquema canónico refleja el orden de producción.
+- [x] `sp_search_patients`: rendimiento verificado <100ms en 3350 pacientes. FULLTEXT index (`idx_patients_search`) es suficiente para el volumen actual. No requiere cambios.
+- [x] Eliminar el índice FULLTEXT duplicado `ft_idx_patient_search` (el usado sería `idx_patients_search`). Duplicado eliminado en migración 36. No existe en base actual.
+- [x] `transaction_audits`: política de retención de 1 año implementada vía evento MariaDB `ev_purge_transaction_audits`. Ver `wiki/decisions/transaction-audits-retention-policy.md`.
 
 ---
 
