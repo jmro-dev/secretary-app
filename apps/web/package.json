@@ -1,12 +1,12 @@
 {
-  "name": "client",
+  "name": "@secretary/web",
   "private": true,
   "version": "1.9.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "pnpm lint:css && oxlint . && react-doctor -y --lint --fail-on=none . && eslint .",
+    "lint": "pnpm lint:css && pnpm lint:hover-colors && oxlint . && react-doctor -y --lint --fail-on=none . && eslint .",
     "lint:fix": "pnpm lint:css --fix && oxlint . --fix && eslint . --fix",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:hover-colors": "node ../../scripts/lint-hover-colors.mjs src",
@@ -21,7 +21,7 @@
     "qrcode": "^1.5.4",
     "qrcode.react": "^4.2.0",
     "react": "19.3.1",
-    "react-dom": "19.2.8",
+    "react-dom": "19.3.1",
     "react-hot-toast": "^2.6.1",
     "react-router-dom": "^7.18.2",
     "react-select": "^5.10.2"

@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - name: client
-            context: ./apps/web
+            context: .
             file: ./apps/web/Dockerfile
           - name: ai-service
             context: ./services/ai
@@ -92,7 +92,7 @@ jobs:
       - name: Build and push server image
         uses: docker/build-push-action@v5
         with:
-          context: ./services/api
+          context: .
           file: ./services/api/Dockerfile
           platforms: ${{ matrix.platform }}
           push: true

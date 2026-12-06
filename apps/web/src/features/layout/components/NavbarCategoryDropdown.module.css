@@ -24,7 +24,7 @@
 
 .NavbarCategoryDropdown__trigger:hover {
     color: var(--text-main);
-    background: var(--bg-hover, rgb(255 255 255 / 6%));
+    background: var(--bg-hover, rgb(var(--white-rgb) / 6%));
 }
 
 .NavbarCategoryDropdown__triggerActive {
@@ -88,7 +88,7 @@
 }
 
 .NavbarCategoryDropdown__link:hover {
-    background: var(--bg-hover, rgb(255 255 255 / 6%));
+    background: var(--bg-hover, rgb(var(--white-rgb) / 6%));
     color: var(--text-main);
     transform: translateX(2px);
 }

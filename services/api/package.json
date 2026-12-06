@@ -1,14 +1,12 @@
 {
-  "name": "server",
+  "name": "@secretary/api",
   "version": "1.9.3",
   "description": "",
   "main": "app.js",
   "scripts": {
     "test": "jest",
     "lint": "eslint .",
-    "dev": "node --watch app.js",
-    "tunnel": "node utils/tunnel-manager.js",
-    "tunnel:config": "./cloudflared tunnel --config config.yml run"
+    "dev": "node --watch app.js"
   },
   "keywords": [],
   "author": "",

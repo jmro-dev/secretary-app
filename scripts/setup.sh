@@ -323,11 +323,11 @@ echo ""
 echo -e "${BOLD}7. Modelo de Inteligencia Artificial (Ollama)...${NC}"
 if command -v ollama >/dev/null 2>&1; then
     if curl -s http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-        if ollama list | grep -q "qwen2.5-coder:3b"; then
-            echo -e "  [${GREEN}OK${NC}] Modelo qwen2.5-coder:3b ya está disponible en Ollama."
+        if ollama list | grep -q "qwen2.5:3b"; then
+            echo -e "  [${GREEN}OK${NC}] Modelo qwen2.5:3b ya está disponible en Ollama."
         else
-            echo -e "  Descargando modelo especializado ${CYAN}qwen2.5-coder:3b${NC}..."
-            ollama pull qwen2.5-coder:3b
+            echo -e "  Descargando modelo especializado ${CYAN}qwen2.5:3b${NC}..."
+            ollama pull qwen2.5:3b
             echo -e "  [${GREEN}OK${NC}] Modelo descargado exitosamente."
         fi
     else

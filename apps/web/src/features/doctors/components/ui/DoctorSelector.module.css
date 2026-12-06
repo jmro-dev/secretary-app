@@ -22,7 +22,7 @@
 }
 
 .DoctorSelector__trigger:hover {
-    background: rgb(128, 128, 128, 0.08);
+    background: rgb(var(--gray-neutral-rgb) / 8%);
     border-color: var(--primary-color);
 }
 
@@ -135,7 +135,7 @@
 }
 
 .DoctorSelector__option:hover {
-    background: rgb(128, 128, 128, 0.08);
+    background: rgb(var(--gray-neutral-rgb) / 8%);
     color: var(--text-main);
 }
 

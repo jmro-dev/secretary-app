@@ -34,15 +34,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.0.8
       - uses: actions/setup-node@v4
         with:
           node-version: 22.x
           cache: pnpm
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile --filter @secretary/web...
       - name: Run client lint
-        run: pnpm --filter client lint
+        run: pnpm --filter @secretary/web lint
 
   server-lint:
     runs-on: ubuntu-latest
@@ -50,12 +52,41 @@ jobs:
     if: needs.detect-server-lint.outputs.should_run == 'true'
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.0.8
       - uses: actions/setup-node@v4
         with:
           node-version: 22.x
           cache: pnpm
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile --filter @secretary/api...
       - name: Run server lint
-        run: pnpm --filter server lint
+        run: pnpm --filter @secretary/api lint
+
+  mobile-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - name: Install mobile dependencies
+        working-directory: apps/mobile
+        run: npm ci --legacy-peer-deps
+      - name: Typecheck mobile app
+        working-directory: apps/mobile
+        run: npx tsc --noEmit
+
+  whatsapp-bridge-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: services/whatsapp-bridge/go.mod
+      - name: Vet and test WhatsApp bridge
+        working-directory: services/whatsapp-bridge
+        run: go vet ./... && go test ./...

@@ -10,7 +10,7 @@
  * Requirements:
  * - CREATE TABLE / ALTER TABLE privileges on the target database.
  * - Routine replacement is intentionally NOT included and requires explicit
- *   approval per docs/specs/mysql-migration-design.md section 7.
+ *   approval per the approved SQL migration design section 7.
  *
  * This script does NOT modify doctors, institutions, patients, transactions,
  * appointments, or price_changes rows. It only adds schema objects and inserts

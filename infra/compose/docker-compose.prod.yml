@@ -29,8 +29,8 @@ services:
   server-prod:
     image: ${SERVER_IMAGE:-ghcr.io/jmro-dev/secretary-app-server:latest}
     build:
-      context: ./services/api
-      dockerfile: Dockerfile.prod
+      context: .
+      dockerfile: services/api/Dockerfile.prod
     restart: always
     container_name: secretary-server-prod
     dns:
@@ -127,8 +127,8 @@ services:
   client-prod:
     image: ${CLIENT_IMAGE:-ghcr.io/jmro-dev/secretary-app-client:latest}
     build:
-      context: ./apps/web
-      dockerfile: Dockerfile.prod
+      context: .
+      dockerfile: apps/web/Dockerfile.prod
     restart: always
     container_name: secretary-client-prod
     logging: *default-logging

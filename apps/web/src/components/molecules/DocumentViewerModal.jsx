@@ -7,7 +7,7 @@ import styles from './DocumentViewerModal.module.css';
 
 /**
  * DocumentViewerModal Molecule Component.
- * Follows AGENTS.md: Functional component, Named Export, BEM + CSS Modules.
+ * Follows project conventions: Functional component, Named Export, BEM + CSS Modules.
  * Renders an interactive modal for viewing documents and images with Zoom, Rotation, Download controls, and List Navigation.
  */
 export const DocumentViewerModal = ({

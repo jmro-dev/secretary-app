@@ -36,6 +36,18 @@
     --success-rgb: 16, 185, 129;
     --warning-rgb: 245, 158, 11;
     --info-rgb: 2, 132, 199;
+    --white-rgb: 255, 255, 255;
+    --black-rgb: 0, 0, 0;
+    --gray-neutral-rgb: 128, 128, 128;
+    --gray-900-rgb: 15, 23, 42;
+    --blue-500-rgb: 59, 130, 246;
+    --blue-soft-rgb: 72, 128, 255;
+    --green-bright-rgb: 34, 197, 94;
+    --purple-rgb: 168, 85, 247;
+    --sky-500-rgb: 14, 165, 233;
+    --indigo-500-rgb: 99, 102, 241;
+    --whatsapp-dark-rgb: 7, 94, 84;
+    --whatsapp-accent-rgb: 74, 0, 224;
 
     /* Gray Scale (Using Slate for a premium feel) */
     --white: #fff;
@@ -156,6 +168,12 @@
     --teal-200: #5eead4;
     --teal-600: #0d9488;
     --teal-700: #0f766e;
+    --teal-800: #115e59;
+    --sky-300: #7dd3fc;
+    --cyan-800: #155e75;
+    --whatsapp-dark: #075e54;
+    --whatsapp-teal: #128c7e;
+    --blue-tint: #e8f0fe;
 
     /* UI Tokens - Clinical Curator Strategy */
     --radius-lg: 0.5rem;   /* 8px - Cajas cuadradas elegantes */

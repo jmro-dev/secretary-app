@@ -37,7 +37,9 @@ services:
       retries: 5
 
   server:
-    build: ./services/api
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
     restart: always
     container_name: secretary-app-server-1
     command: pnpm run dev
@@ -75,8 +77,9 @@ services:
       - WHATSAPP_BRIDGE_SECRET=${WHATSAPP_BRIDGE_SECRET:-local-dev-bridge-secret}
       - EDI3_AI_SERVICE_URL=http://ai-service:8000
     volumes:
-      - ./services/api:/app
-      - /app/node_modules
+      - ./services/api:/repo/services/api
+      - /repo/node_modules
+      - /repo/services/api/node_modules
 
   ai-service:
     build: ./services/ai
@@ -103,10 +106,12 @@ services:
       retries: 3
 
   client:
-    build: ./apps/web
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
     restart: always
     container_name: secretary-app-client-1
-    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev -- --host"
+    command: pnpm run dev -- --host
     logging: *default-logging
     networks:
       - secretary_net
@@ -119,8 +124,9 @@ services:
       - npm_config_confirm_modules_purge=false
       - npm_config_verify_deps_before_run=false
     volumes:
-      - ./apps/web:/app
-      - /app/node_modules
+      - ./apps/web:/repo/apps/web
+      - /repo/node_modules
+      - /repo/apps/web/node_modules
 
   whatsapp-bridge:
     build: ./services/whatsapp-bridge

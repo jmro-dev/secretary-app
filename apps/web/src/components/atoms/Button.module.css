@@ -128,7 +128,7 @@
     --btn-border: #6366f1;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #4f46e5;
+    --btn-hover-bg: var(--indigo-600);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -139,7 +139,7 @@
     --btn-border: #15803d;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #166534;
+    --btn-hover-bg: var(--green-800);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -150,7 +150,7 @@
     --btn-border: #16a34a;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #15803d;
+    --btn-hover-bg: var(--green-700);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -160,7 +160,7 @@
     --btn-border: #1d4ed8;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #1e40af;
+    --btn-hover-bg: var(--blue-800);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -170,7 +170,7 @@
     --btn-border: #0e7490;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #155e75;
+    --btn-hover-bg: var(--cyan-800);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -191,7 +191,7 @@
     --btn-border: #d97706;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #b45309;
+    --btn-hover-bg: var(--amber-700);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -201,7 +201,7 @@
     --btn-border: #dc2626;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #b91c1c;
+    --btn-hover-bg: var(--red-700);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -212,7 +212,7 @@
     --btn-border: #b91c1c;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #991b1b;
+    --btn-hover-bg: var(--red-800);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -223,7 +223,7 @@
     --btn-border: #8b5cf6;
     --btn-text: #fff;
     --btn-shadow: 0 2px 4px rgb(0 0 0 / 12%);
-    --btn-hover-bg: #7c3aed;
+    --btn-hover-bg: var(--violet-600);
     --btn-hover-shadow: 0 4px 8px rgb(0 0 0 / 25%);
     --btn-hover-y: -2px;
 }
@@ -241,7 +241,7 @@
     --btn-border: rgb(239 68 68 / 30%);
     --btn-text: var(--red-400, #f87171);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(239 68 68 / 18%);
+    --btn-hover-bg: rgb(var(--danger-rgb) / 18%);
     --btn-hover-border: var(--red-500, #ef4444);
     --btn-hover-text: var(--red-300, #fca5a5);
 }
@@ -251,7 +251,7 @@
     --btn-border: rgb(34 197 94 / 30%);
     --btn-text: var(--green-400, #4ade80);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(34 197 94 / 18%);
+    --btn-hover-bg: rgb(var(--green-bright-rgb) / 18%);
     --btn-hover-border: var(--green-500, #22c55e);
     --btn-hover-text: var(--green-300, #86efac);
 }
@@ -261,7 +261,7 @@
     --btn-border: rgb(245 158 11 / 30%);
     --btn-text: var(--amber-400, #fbbf24);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(245 158 11 / 18%);
+    --btn-hover-bg: rgb(var(--warning-rgb) / 18%);
     --btn-hover-border: var(--amber-500, #f59e0b);
     --btn-hover-text: var(--amber-300, #fcd34d);
 }
@@ -272,9 +272,9 @@
     --btn-border: rgb(14 165 233 / 30%);
     --btn-text: var(--sky-400, #38bdf8);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(14 165 233 / 18%);
+    --btn-hover-bg: rgb(var(--sky-500-rgb) / 18%);
     --btn-hover-border: var(--sky-500, #0ea5e9);
-    --btn-hover-text: #7dd3fc;
+    --btn-hover-text: var(--sky-300);
 }
 
 .Button__outlinePurple {
@@ -282,9 +282,9 @@
     --btn-border: rgb(168 85 247 / 30%);
     --btn-text: var(--purple-400, #c084fc);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(168 85 247 / 18%);
+    --btn-hover-bg: rgb(var(--purple-rgb) / 18%);
     --btn-hover-border: var(--purple-500, #a855f7);
-    --btn-hover-text: #e9d5ff;
+    --btn-hover-text: var(--purple-200);
 }
 
 .Button__ghost {

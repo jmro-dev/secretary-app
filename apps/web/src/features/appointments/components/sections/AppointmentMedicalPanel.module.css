@@ -13,7 +13,7 @@
 }
 
 .AppointmentMedicalPanel__root:hover {
-    background-color: rgb(59 130 246 / 8%);
+    background-color: rgb(var(--blue-500-rgb) / 8%);
     box-shadow: var(--shadow-md);
 }
 

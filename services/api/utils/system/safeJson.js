@@ -3,7 +3,7 @@
  *
  * The mariadb driver returns BIGINT columns as BigInt. Express responses and
  * direct JSON.stringify calls need a serializer that never mutates the global
- * BigInt prototype (immutability rule in AGENTS.md).
+ * BigInt prototype (project-wide immutability rule).
  */
 
 const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);

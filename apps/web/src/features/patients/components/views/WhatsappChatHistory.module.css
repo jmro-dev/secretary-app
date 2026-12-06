@@ -265,7 +265,7 @@
 }
 
 .WhatsappChatHistory__suggestedSlotCalendarBtn:hover {
-    background: #0f766e;
+    background: var(--primary-hover);
     transform: translateY(-1px);
 }
 
@@ -283,8 +283,8 @@
 }
 
 .WhatsappChatHistory__suggestedSlotDismissBtn:hover {
-    color: var(--text-main, #e2e8f0);
-    background: rgb(255 255 255 / 10%);
+    color: var(--text-main, var(--gray-200));
+    background: rgb(var(--white-rgb) / 10%);
 }
 
 .WhatsappChatHistory__inputArea {
@@ -346,7 +346,7 @@
 
 .WhatsappChatHistory__aiBtn:hover:not(:disabled) {
     transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 6px 15px rgb(74 0 224 / 40%);
+    box-shadow: 0 6px 15px rgb(var(--whatsapp-accent-rgb) / 40%);
 }
 
 .WhatsappChatHistory__aiBtn:disabled {
@@ -381,7 +381,7 @@
 }
 
 .WhatsappChatHistory__sendBtn:hover:not(:disabled) {
-    background: #128c7e;
+    background: var(--whatsapp-teal);
     transform: translateY(-2px);
 }
 
@@ -406,7 +406,7 @@
 }
 
 .WhatsappChatHistory__attachBtn:hover:not(:disabled) {
-    background: var(--card-surface-bg, #1e293b);
+    background: var(--card-surface-bg, var(--secondary-color));
     color: var(--text-main);
 }
 
@@ -453,7 +453,7 @@
 
 .WhatsappChatHistory__bubbleActionBtn:hover {
     color: var(--text-main);
-    background: rgb(255 255 255 / 15%);
+    background: rgb(var(--white-rgb) / 15%);
 }
 
 .WhatsappChatHistory__link {

@@ -39,7 +39,7 @@
 
 .PatientDetailsView__tabLink:hover {
     color: var(--primary-color);
-    background-color: rgb(128, 128, 128, 0.08);
+    background-color: rgb(var(--gray-neutral-rgb) / 8%);
 }
 
 .PatientDetailsView__tabLinkActive {

@@ -137,7 +137,7 @@ label {
 }
 
 .table-base tbody tr:hover {
-    background-color: rgb(99 102 241 / 2%);
+    background-color: rgb(var(--indigo-500-rgb) / 2%);
 }
 
 /* User requested padding for all articles */

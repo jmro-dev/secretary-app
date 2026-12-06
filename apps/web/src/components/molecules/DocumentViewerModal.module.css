@@ -71,7 +71,7 @@
 }
 
 .DocumentViewerModal__navArrow:hover {
-    background: rgb(0, 0, 0, 0.8);
+    background: rgb(var(--black-rgb) / 80%);
     transform: translateY(-50%) scale(1.1);
 }
 
