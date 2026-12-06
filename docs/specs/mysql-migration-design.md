@@ -28,7 +28,7 @@
 | Aplicación atómica | `proc_apply_price_increase` en `db/schema/01-schema.sql:2928`: 8 parámetros, guarda de replay en `:2961`, `EXIT HANDLER` con `ROLLBACK`/`RESIGNAL` en `:2942`, `COMMIT` en `:3054` | Patrón transaccional preservado. |
 | Precedente de migración | `services/api/scripts/run-granular-migration.js:1-74`; `services/api/scripts/migrate-price-adjustments.js:16-21` | Modelo de idempotencia y de `CREATE IF NOT EXISTS` más recreación de rutinas. |
 | Servicio actual | `services/api/services/finance/priceAdjustmentService.js:60-168`, `:181-211`, `:217-295`, `:301-349` | Envía `inflationSource || 'manual'` e `inflationPeriod || null` en `:327-328`; no persiste `reason`, `status` ni `period`. |
-| Contrato | `docs/specs/openapi.yaml`: `period`, factores, precios, `delta`, `deltaPct`, `adjustmentReason`, `source`, `status`, `ClosingSummary` y `PriceVariationNotice` | Define los campos que debe conservar el esquema. |
+| Contrato | `packages/contracts/openapi/api.yaml`: `period`, factores, precios, `delta`, `deltaPct`, `adjustmentReason`, `source`, `status`, `ClosingSummary` y `PriceVariationNotice` | Define los campos que debe conservar el esquema. |
 | Colación | D6 en `odd/tasks/price-adjustments.md:45` | Toda columna `CHAR` comparada con parámetros declara explícitamente `utf8mb4_unicode_ci`. |
 
 ## 4. Cambios propuestos
@@ -148,7 +148,7 @@ El espejo en `db/schema/01-schema.sql` quedó consolidado en un único bloque vi
 
 - [x] DDL: crear cuatro tablas y los tres `ALTER` opcionales. Confirmación humana recibida; backup lógico previo en `/tmp/clinical_management_before_price_adjustments.sql`.
 - [x] Reemplazo de routines: `proc_apply_price_increase` pasó a 9 parámetros con `p_applied_price` para aplicar el override manual de forma atómica; se recrearon `fn_round_price` y el procedimiento desde `services/api/scripts/migrate-price-adjustments.js`.
-- [ ] Semántica de `verdict`: se propone `margin = appliedCumulative - inflationYoY`; con `0.45`, `0.40` y `-0.05`, el ejemplo de `docs/specs/openapi.yaml:93-98` indica `cheaper`. Confirmar el umbral de `aligned` y el signo de `expensive`.
+- [ ] Semántica de `verdict`: se propone `margin = appliedCumulative - inflationYoY`; con `0.45`, `0.40` y `-0.05`, el ejemplo de `packages/contracts/openapi/api.yaml:93-98` indica `cheaper`. Confirmar el umbral de `aligned` y el signo de `expensive`.
 - [ ] Política de avisos: ventana de 7 días, origen de `booking_reference` (no existe en `appointments`), cálculo de `days_before`, canal de notificación y quién registra `notified_at`. No enviar avisos automáticamente sin confirmación.
 - [x] Reglas de backfill: ejecutadas con las guardas de la sección 6; no se insertaron filas porque `price_changes` estaba vacía.
 - [x] Duplicados de `db/schema/01-schema.sql`: se eliminó el bloque anterior y quedó una sola definición vigente.
@@ -160,6 +160,6 @@ El espejo en `db/schema/01-schema.sql` quedó consolidado en un único bloque vi
 - [ ] Ejecutar el script dos veces: la segunda pasada informa que los objetos ya existen y no genera filas duplicadas.
 - [ ] Un `batch_id` repetido con la misma combinación `scope`, `target_id` y `field` es rechazado por `uk_ledger_batch_target_field`; un aviso repetido para el mismo `appointment_id` y `quoted_price` es rechazado por `uk_notice_appointment_quoted`.
 - [ ] Los factores se comprueban compuestos: `1.02 * 1.02 = 1.0404`, no `1.04`; el factor real respeta el redondeo, por ejemplo `70000 -> 72000` da `1.02857`, no `1.03`.
-- [ ] El caso de doble registro `80000 -> 90000` guarda `delta = 10000`, `deltaPct = 12.5`, `status = 'accepted_with_adjustment'` y `source = 'manual'`, coincidiendo con `docs/specs/openapi.yaml:282-289`.
+- [ ] El caso de doble registro `80000 -> 90000` guarda `delta = 10000`, `deltaPct = 12.5`, `status = 'accepted_with_adjustment'` y `source = 'manual'`, coincidiendo con `packages/contracts/openapi/api.yaml:282-289`.
 - [ ] Un turno dentro de los 7 días con `quotedPrice = 70000` y `currentPrice = 80000` expone `delta = 10000`, `daysBefore = 7` y `notifiedAt = null`, según `docs/specs/hurl/due-price-notices.hurl`.
 - [ ] Los tests Hurl de `docs/specs/hurl/` y la suite Jest relevante pasan; el backfill no altera `transactions.amount`, `appointments.cost` ni `patients.tariff_override`.

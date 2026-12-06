@@ -63,7 +63,7 @@ pnpm dev
 
 ### Ejecutar tests de Jest en el backend:
 ```bash
-pnpm --filter server test
+pnpm --filter @secretary/api test
 ```
 
 ### Ejecutar linting y formateo automático:

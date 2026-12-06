@@ -39,8 +39,8 @@ Se validó comparando `docker compose config` antes y después: la salida es id�
 
 | Paquete | Nombre | En workspace |
 |---|---|---|
-| `apps/web` | `client` | sí |
-| `services/api` | `server` | sí |
+| `apps/web` | `@secretary/web` | sí |
+| `services/api` | `@secretary/api` | sí |
 | `packages/*` | `@secretary/contracts` | sí |
 | `apps/mobile` | `mobile` | **no** — Expo con `package-lock.json` propio |
 | `apps/desk` | `cimasalud-desk` | **no** — Tauri con `package-lock.json` propio |

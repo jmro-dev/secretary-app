@@ -143,7 +143,10 @@ lint_report.txt
 BACKUP_V1.0_CIMA.tar.gz.gpg
 examplestore.db
 scratch/
-services/api/services/certs/
+services/api/certs/*
+!services/api/certs/.gitkeep
+services/api/uploads/*
+!services/api/uploads/.gitkeep
 sdd/
 
 # DB Schema and Seeds (Ignore live ones, keep templates)
@@ -155,8 +158,8 @@ db/backups/
 !schema_local.sql
 !schema_pi.sql
 !db/seeds/01-catalogos.sql
+!db/migrations/*.sql
 !services/api/scripts/*.sql
-!services/api/scripts/migrations/*.sql
 
 
 data/

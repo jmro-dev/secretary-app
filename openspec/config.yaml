@@ -23,9 +23,9 @@ rules:
     guidelines:
       - Follow existing code patterns
     tdd: true
-    test_command: "pnpm --filter server test && pnpm --filter client test"
+    test_command: "pnpm --filter @secretary/api test && pnpm --filter @secretary/web test"
   verify:
-    test_command: "pnpm --filter server test && pnpm --filter client test"
+    test_command: "pnpm --filter @secretary/api test && pnpm --filter @secretary/web test"
     build_command: "pnpm build"
     coverage_threshold: 80
   archive:
@@ -36,10 +36,10 @@ testing:
   detected_at: "2026-08-30"
   runners:
     client:
-      command: "pnpm --filter client test"
+      command: "pnpm --filter @secretary/web test"
       framework: "Vitest"
     server:
-      command: "pnpm --filter server test"
+      command: "pnpm --filter @secretary/api test"
       framework: "Jest"
   layers:
     unit:
@@ -54,13 +54,13 @@ testing:
   coverage:
     available: true
     commands:
-      client: "pnpm --filter client test -- --coverage"
-      server: "pnpm --filter server test -- --coverage"
+      client: "pnpm --filter @secretary/web test -- --coverage"
+      server: "pnpm --filter @secretary/api test -- --coverage"
   quality_tools:
     linter:
       available: true
       commands:
-        - "pnpm lint (root — delegates to client + server)"
+        - "pnpm lint (root — delegates to @secretary/web + @secretary/api)"
         - "oxlint (client fast lint)"
         - "stylelint (client CSS)"
     type_checker:
@@ -68,4 +68,4 @@ testing:
       command: "—"
     formatter:
       available: true
-      command: "pnpm --filter client lint:fix"
+      command: "pnpm --filter @secretary/web lint:fix"

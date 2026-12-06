@@ -15,7 +15,7 @@
     "openapi"
   ],
   "scripts": {
-    "generate": "openapi-typescript ../../docs/specs/openapi.yaml -o src/api.ts"
+    "generate": "openapi-typescript openapi/api.yaml -o src/api.ts"
   },
   "devDependencies": {
     "openapi-typescript": "^7.9.1",

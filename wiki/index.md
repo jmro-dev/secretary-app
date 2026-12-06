@@ -27,3 +27,4 @@ okf_version: "0.2"
 ## Decisions
 
 - [Database Stored Procedures for Financial and Booking Invariants](decisions/db-procedures-for-financial-invariants.md): Why critical financial calculations and slot reservations run in MySQL stored routines.
+- [Transaction Audits Retention Policy](decisions/transaction-audits-retention-policy.md): Why transaction_audits is purged after one year via a scheduled MariaDB event.

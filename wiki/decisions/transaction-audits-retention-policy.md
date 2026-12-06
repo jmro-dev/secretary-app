@@ -1,40 +1,29 @@
-# Política de Retención de transaction_audits
+---
+title: Transaction Audits Retention Policy
+type: decision
+responsibility: Why transaction_audits is purged after one year via a scheduled MariaDB event.
+sources:
+  - db/migrations/37_schema_deuda.sql
+synced: 9803cd0a
+sources_key: a8d65a31378a
+reversible: true
+related:
+  - ../architecture.md
+  - ./db-procedures-for-financial-invariants.md
+generated: { by: antigravity/gemini-4-hydrogen, at: 2026-12-06T05:59:00Z }
+---
 
-## Decisión
-Implementar un **evento MariaDB periódico** (ejecutado diariamente) que purgue automáticamente `transaction_audits` con más de 1 año de antigüedad.
+# Transaction Audits Retention Policy
 
-## Contexto
-- La tabla `transaction_audits` solo se llena mediante triggers (`trg_audit_transaction_insert/update/delete`).
-- Crecimiento exponencial: ~2 registros por transacción, sin límite automático.
-- 2026-12-05: 2 filas en dev; estimado 1-2k filas/ano en producción con CIMA Tandil activa.
-- Sin retención automática, la tabla crecerá indefinidamente y afectará rendimiento de consultas de auditoría y backups.
+## Context
 
-## Alternativas Consideradas
+`transaction_audits` is populated automatically by database triggers (`trg_audit_transaction_insert`, `trg_audit_transaction_update`, `trg_audit_transaction_delete`) on every financial mutation, producing roughly two audit rows per transaction with no upper bound. Without pruning, audit query performance and backup sizes grow indefinitely.
 
-| Opción | Pros | Contras |
-|--------|------|---------|
-| **Evento MariaDB (propuesta)** | No requiere código Node.js; ejecuta en el motor; bajo overhead | Ciertos entornos no permiten eventos |
-| Job Node.js en scheduler | Control total y logs detallados | Necesita desarrollo adicional |
-| Sin purga automática | Simplicidad | Riesgo de crecimiento ilimitado |
+## Decision
 
-## Decisión Tomada
-**Evento MariaDB con retención de 1 AÑO** (ajustable a 2 años por normativa médica local).
+Implement a daily scheduled MariaDB event (`ev_purge_transaction_audits`) that deletes `transaction_audits` rows older than one year ([db/migrations/37_schema_deuda.sql:29-34](../../db/migrations/37_schema_deuda.sql#L29-L34)). Retention can be extended to two years if local medical compliance requires it, and rollback is a single `DROP EVENT`.
 
-## Cómo Habilitar
-```sql
-SET GLOBAL event_scheduler = ON;
-CREATE EVENT ev_purge_transaction_audits
-ON SCHEDULE EVERY 1 DAY
-STARTS CURRENT_TIMESTAMP + INTERVAL 1 HOUR
-DO
-  DELETE FROM transaction_audits
-  WHERE changed_at < NOW() - INTERVAL 1 YEAR;
-```
+## Discarded Alternatives
 
-## Rollback
-```sql
-DROP EVENT ev_purge_transaction_audits;
-```
-
-## Fecha
-2026-12-06 — Decisión tomada en auditoría RPi.
+- **Node.js scheduler job**: Gives application-level logging, but adds code maintenance for a pure database housekeeping task.
+- **No automatic purge**: Simplest initially, but risks unbounded table growth impacting audit queries and backups.

@@ -2,20 +2,27 @@
 # Etapa 1: Build
 FROM node:22-alpine AS build
 
-WORKDIR /app
+RUN npm install -g pnpm@11.0.8
 
-# Ignorar node_modules locales (usar .dockerignore)
-COPY package*.json ./
-RUN npm install --legacy-peer-deps
+WORKDIR /repo
 
-COPY . .
-RUN npm run build
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/web/package.json ./apps/web/
+COPY services/api/package.json ./services/api/
+COPY packages/contracts/package.json ./packages/contracts/
+
+RUN pnpm install --frozen-lockfile --filter @secretary/web...
+
+COPY packages/contracts ./packages/contracts
+COPY apps/web ./apps/web
+
+RUN pnpm --filter @secretary/web build
 
 # Etapa 2: Serve con Nginx
 FROM nginx:alpine
 
 # Copiar los archivos construidos
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /repo/apps/web/dist /usr/share/nginx/html
 
 # Configuración de Nginx con Proxy para la API
 RUN echo 'server { \
@@ -44,7 +51,7 @@ RUN echo 'server { \
     \
     # Proxy para el Backend (API) \
     location /api { \
-    proxy_pass http://secretary-server-prod:5000; \
+    proxy_pass http://server-prod:5000; \
     proxy_http_version 1.1; \
     proxy_set_header Upgrade $http_upgrade; \
     proxy_set_header Connection "upgrade"; \
@@ -57,7 +64,7 @@ RUN echo 'server { \
     \
     # Proxy para la carpeta uploads (si las imágenes se guardan en el servidor) \
     location /uploads { \
-    proxy_pass http://secretary-server-prod:5000; \
+    proxy_pass http://server-prod:5000; \
     } \
     }' > /etc/nginx/conf.d/default.conf
 

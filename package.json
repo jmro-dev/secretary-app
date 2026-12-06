@@ -6,31 +6,14 @@
   "scripts": {
     "setup": "bash scripts/setup.sh",
     "dev": "pnpm -r --parallel dev",
-    "dev:web": "pnpm --filter client dev",
-    "dev:api": "pnpm --filter server dev",
+    "dev:web": "pnpm --filter @secretary/web dev",
+    "dev:api": "pnpm --filter @secretary/api dev",
     "lint": "pnpm recursive run lint",
     "precommit": "pnpm run lint && echo '🚀 Linter passed! Safe to commit.'",
-    "build": "pnpm --filter client build",
-    "docs:dev": ".venv/bin/mkdocs serve",
-    "docs:build": ".venv/bin/mkdocs build",
-    "test": "pnpm --filter server test"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.2.0"
+    "build": "pnpm --filter @secretary/web build",
+    "test": "pnpm --filter @secretary/api test"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.0",
-    "vite": "^8.3.8",
-    "wikipoke": "^0.4.1",
-    "wrangler": "^4.170.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "form-data": "^4.0.1",
-      "qs": "^6.11.0",
-      "follow-redirects": "^1.15.4",
-      "tough-cookie": "^4.1.3"
-    }
+    "wikipoke": "^0.4.1"
   }
 }

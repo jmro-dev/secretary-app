@@ -1,5 +1,14 @@
 # Wiki Log
 
+## 2026-12-06
+
+* **wikipoke-ingest (reconcile)**: reconciled all wiki pages against `9803cd0a` and the monorepo layout (`apps/`, `services/`, `db/`, `infra/`).
+  - Updated `components/client.md`, `components/server.md`, `components/whatsapp-bridge.md`, `concepts/debt-lifecycle.md`, `decisions/db-procedures-for-financial-invariants.md`, `flows/appointment-booking.md`, `flows/price-calculation.md`, and `flows/whatsapp-ai-assistance.md` to current paths and line anchors.
+  - Added frontmatter, source citations, and `index.md` / `architecture.md` links for `decisions/transaction-audits-retention-policy.md`.
+* **wikipoke-query**: updated [architecture.md](./architecture.md) to reflect the current layered monorepo separation (`apps/`, `services/`, `packages/contracts/`, `db/`, `infra/`) introduced across `bd21fa96`, `8eb392ac`, and `4cfb6482`.
+  - Documented root `pnpm-workspace.yaml` boundaries vs. independently locked/deployed packages (`apps/mobile`, `apps/desk`, `services/ai`, `services/whatsapp-bridge`).
+  - Noted the current migration split (`db/migrations/` empty while `services/api/scripts/migrations/` holds SQL migrations `26`–`37`) and `infra/compose/` root invocation requirement.
+
 ## 2026-11-20
 
 * **Manual edit (targeted)**: updated the action vocabulary in [flows/whatsapp-ai-assistance.md](./flows/whatsapp-ai-assistance.md) after `#710` — `EXECUTE_ACTION` is the generic action, `CREATE_PENDING_BOOKING` remains valid for compatibility. The broader 36-commit drift reported by the hook is still pending a full `wikipoke-ingest` reconcile.
