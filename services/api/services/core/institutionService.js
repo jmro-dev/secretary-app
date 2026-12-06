@@ -9,8 +9,13 @@ const { pool } = require('../../db');
 class InstitutionService {
     async getAllInstitutions() {
         const rows = await institutionRepository.findAll();
+        // Una sola consulta para todos los teléfonos en lugar de una por
+        // institución (N+1).
+        const phonesByEntity = await phoneRepository.findByEntities(
+            'institution', rows.map((row) => row.id)
+        );
         for (const row of rows) {
-            row.phoneNumbers = await phoneRepository.findByEntity('institution', row.id);
+            row.phoneNumbers = phonesByEntity[row.id] || [];
         }
         return { institutions: rows, totalCount: rows.length };
     }

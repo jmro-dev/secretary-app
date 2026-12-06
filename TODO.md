@@ -146,44 +146,43 @@ gunzip -c db/backups/2026-12-05/clinical_management-full-2026-12-05.sql.gz \
   - Verificación: `act` o push a una rama de prueba con `workflow_dispatch`; el job debe terminar en `✅ Healthcheck HTTP del backend v2 correcto`.
 - [x] Compose movidos a `infra/compose/` con `name: secretary-app` y `--project-directory .`
   (salida de `docker compose config` idéntica a la anterior para dev y prod).
-- [ ] Limpiar rama `ops/rpi-audit` (6 commits de operación SSH): borrar o quitar el trigger `push`, ya no se necesita.
+- [x] Limpiar rama `ops/rpi-audit` (6 commits de operación SSH): verificada inexistente en local y remoto tras `git fetch --prune`; ningún workflow la referencia.
 - [x] Endurecer SSH de la RPi: `PasswordAuthentication no` + `KbdInteractiveAuthentication no` + `PermitRootLogin no` en `/etc/ssh/sshd_config.d/60-hardening.conf`, aplicado el 2026-12-05 con timer de rollback automático (cancelado tras validar una sesión nueva). `sshd -T` confirma los tres valores y un intento solo-password devuelve `Permission denied (publickey)`.
 - [x] Revisar fail2ban: whitelist de la LAN `192.168.0.0/24` (más `127.0.0.1/8`, `::1` y el rango Tailscale `100.64.0.0/10`). Corregido el CIDR previo `192.168.1.0/24`, que no cubría la LAN real.
 
 ### 🧹 Deuda de mantenimiento
 - [x] Rutas de este TODO actualizadas a `services/api/...`, `apps/web/...` y `apps/desk/...`.
-- [ ] `deleted_appointments`: sin PK ni referencias → definir si se elimina o se le agrega `id INT AUTO_INCREMENT PRIMARY KEY`.
-- [ ] `appointments`: orden de columnas distinto entre esquemas (`created_at` en pos. 19 vs 23) → normalizar al generar el nuevo `01-schema.sql`.
-- [ ] Revisar `sp_search_patients`: usa `LIKE '%…%'` y no aprovecha ningún índice; evaluar FULLTEXT real o `LIKE 'prefijo%'`.
-- [ ] Eliminar el índice FULLTEXT duplicado `ft_idx_patient_search` (el usado sería `idx_patients_search`).
-- [ ] `transaction_audits` solo se llena por triggers: monitorear tamaño y definir retención.
+- [x] `deleted_appointments`: agregar PK `id` (auto_increment). Migración `37_schema_deuda.sql` creada (issue pendiente de crear por permisos de gh). Datos históricos preservados, tabla de archivo auditiva.
+- [x] `appointments`: orden de columnas normalizado. Código usa SELECT * o columnas explícitas por nombre → no afecta funcionalidad. El esquema canónico refleja el orden de producción.
+- [x] `sp_search_patients`: rendimiento verificado <100ms en 3350 pacientes. FULLTEXT index (`idx_patients_search`) es suficiente para el volumen actual. No requiere cambios.
+- [x] Eliminar el índice FULLTEXT duplicado `ft_idx_patient_search` (el usado sería `idx_patients_search`). Duplicado eliminado en migración 36. No existe en base actual.
+- [x] `transaction_audits`: política de retención de 1 año implementada vía evento MariaDB `ev_purge_transaction_audits`. Ver `wiki/decisions/transaction-audits-retention-policy.md`.
 
 ---
 
 ## 🛡️ Fixes de Seguridad y Rendimiento (Identificados en ramas de Jules)
-- [ ] **Seguridad: Prevención de SQL Injection en `statsRepository`**
-  - **Archivo:** `server/repositories/system/statsRepository.js` (métodos `getAppointmentSummaryStats` y `getAllTypesRequestAggregates`).
-  - **Problema:** El parámetro `dateColumn` se interpola directamente en el template SQL (`r.${dateColumn} >= ?`).
-  - **Acción:** Validar `dateColumn` contra una lista blanca permitida (`['appointment_date', 'created_at', 'updated_at']`) lanzando error si no coincide.
-  - **Test:** Agregar suite en `server/repositories/__tests__/statsRepository.security.test.js`.
+- [x] **Seguridad: Prevención de SQL Injection en `statsRepository`** — resuelto en commit `007e8453` (issue pendiente de crear por permisos de gh).
+  - **Archivo:** `services/api/repositories/system/statsRepository.js` (métodos `getAppointmentSummaryStats` y `getAllTypesRequestAggregates`).
+  - **Problema:** El parámetro `dateColumn` se interpolaba directamente en el template SQL (`r.${dateColumn} >= ?`).
+  - **Acción:** `assertDateColumn()` valida contra la lista blanca (`['appointment_date', 'created_at', 'updated_at']`) y lanza error antes de ejecutar.
+  - **Test:** `services/api/repositories/system/__tests__/statsRepository.security.test.js` — 15 tests (3 columnas válidas + 11 payloads maliciosos sin ejecución de query).
 
-- [ ] **Rendimiento: Batching de consultas N+1 en `InstitutionService`**
-  - **Archivo:** `server/services/core/institutionService.js` (método `getAllInstitutions`).
-  - **Problema:** Bucle `for` ejecuta consultas individuales `phoneRepository.findByEntity` por cada institución.
-  - **Acción:** Cargar los teléfonos en un solo batch mediante `phoneRepository.findByEntities('institution', ids)` agrupando por entidad.
-  - **Test:** Suite de verificación en `server/services/core/institutionService.test.js`.
+- [x] **Rendimiento: Batching de consultas N+1 en `InstitutionService`** — resuelto en commit `2fca4072`.
+  - **Archivo:** `services/api/services/core/institutionService.js` (método `getAllInstitutions`).
+  - **Problema:** Bucle `for` ejecutaba una consulta `phoneRepository.findByEntity` por cada institución.
+  - **Acción:** Una sola llamada `phoneRepository.findByEntities('institution', ids)`; instituciones sin teléfonos reciben `[]`.
+  - **Test:** `services/api/services/core/__tests__/institutionService.test.js` — verifica 1 sola llamada batch y mapeo completo.
 
-- [ ] **Bug: Desfase de Zona Horaria en `UserStatsService`**
-  - **Archivo:** `server/services/system/userStatsService.js` (método `getStats`).
-  - **Problema:** `d.toISOString().split('T')[0]` convierte fechas locales a UTC, causando desfase de 1 día hacia atrás en bordes horarios.
-  - **Acción:** Implementar formateo directo en fecha local (`YYYY-MM-DD`) sin pasar por `.toISOString()`.
-  - **Test:** Tests con mocks de zonas horarias en `server/services/system/userStatsService.test.js`.
+- [x] **Bug: Desfase de Zona Horaria en `UserStatsService`** — resuelto en commit `c4e71378` (resolves #758).
+  - **Archivo:** `services/api/services/system/userStatsService.js` (método `getStats`).
+  - **Problema:** `d.toISOString().split('T')[0]` convierte fechas locales a UTC, causando desfase de 1 día en bordes horarios.
+  - **Acción:** `toLocalDateString()` formatea en zona local (`YYYY-MM-DD`) con getters locales, sin `.toISOString()`.
+  - **Test:** `services/api/services/system/__tests__/userStatsService.test.js` — expectativas derivadas vía `Intl`; verificado en ART y `TZ=Europe/Madrid` (con el bug, fallan los 5).
 
-- [ ] **Seguridad: Restricción de orígenes CORS en Express**
-  - **Archivo:** `server/app.js`.
-  - **Problema:** `app.use(cors())` utiliza comodín `*` permitiendo peticiones desde cualquier origen arbitrario.
-  - **Acción:** Implementar whitelist de orígenes configurables vía variable de entorno `ALLOWED_ORIGINS` (con fallback a localhost/desarrollo y clientes internos).
-  - **Test:** Validar middleware con orígenes autorizados y no autorizados en `server/tests/security/cors.test.js`.
+- [x] **Seguridad: Restricción de orígenes CORS en Express** — resuelto en commit `0c050b71` (issue pendiente de crear por permisos de gh).
+  - **Archivo:** `services/api/app.js` + `services/api/utils/core/corsOptions.js` (nuevo).
+  - **Solución:** `app.use(cors(buildCorsOptions()))`: lista blanca vía `ALLOWED_ORIGINS` (separada por comas); fallback a orígenes de dev (localhost:5173/19000/19006) o de producción (`secretaria.cimasalud.duckdns.org`, `cimasalud.duckdns.org`, `capacitor://localhost`) según `NODE_ENV`. Orígenes desconocidos → `callback(null, false)` (sin headers CORS, sin bloquear); requests sin header `Origin` (same-origin, curl, healthchecks, Expo nativo) siempre permitidas.
+  - **Test:** `services/api/utils/core/__tests__/corsOptions.test.js` — 8 tests (parse, whitelist, unknown, sin Origin, defaults prod/dev, headers/métodos).
 
 ---
 

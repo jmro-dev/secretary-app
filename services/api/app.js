@@ -62,7 +62,8 @@ if (backgroundJobsEnabled) {
 
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+const { buildCorsOptions } = require('./utils/core/corsOptions');
+app.use(cors(buildCorsOptions()));
 app.use(express.json());
 
 // Health Check Endpoint for Monitoring/Docker

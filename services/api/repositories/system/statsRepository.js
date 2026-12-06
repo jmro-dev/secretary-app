@@ -4,6 +4,21 @@
  * StatsRepository
  * Handles aggregate queries for system statistics.
  */
+
+// Únicas columnas de fecha que pueden interpolarse en los templates SQL de
+// los agregados. `dateColumn` no es un parámetro preparable (`a.?` no existe),
+// así que se valida por lista blanca antes de interpolar.
+const ALLOWED_DATE_COLUMNS = ['appointment_date', 'created_at', 'updated_at'];
+
+function assertDateColumn(dateColumn) {
+    if (!ALLOWED_DATE_COLUMNS.includes(dateColumn)) {
+        throw new Error(
+            `dateColumn inválido: "${dateColumn}". Valores permitidos: ${ALLOWED_DATE_COLUMNS.join(', ')}`
+        );
+    }
+    return dateColumn;
+}
+
 class StatsRepository {
     constructor(pool) {
         this.pool = pool;
@@ -88,6 +103,7 @@ class StatsRepository {
     }
 
     async getAppointmentSummaryStats(dateColumn, dateValue, isExactDate, doctor_id, conn = this.pool) {
+        assertDateColumn(dateColumn);
         const doctorFilter = doctor_id ? " AND a.doctor_id = ?" : "";
         const dateFilter = isExactDate ? `DATE(a.${dateColumn}) = ?` : `a.${dateColumn} >= ?`;
         const query = `
@@ -160,6 +176,7 @@ class StatsRepository {
 
     async getAllTypesRequestAggregates(types, dateColumn, dateValue, isExactDate, doctor_id, conn = this.pool) {
         if (!types || types.length === 0) return [];
+        assertDateColumn(dateColumn);
         const doctorFilter = doctor_id ? " AND r.doctor_id = ?" : "";
         const dateFilter = isExactDate ? `DATE(r.${dateColumn}) = ?` : `r.${dateColumn} >= ?`;
         const typePlaceholders = types.map(() => '?').join(',');

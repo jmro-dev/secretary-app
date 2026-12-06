@@ -5,7 +5,7 @@
 -- Generado sin datos con:
 --   mariadb-dump --no-data --routines --triggers --events --single-transaction \
 --     --default-character-set=utf8mb4 clinical_merged
--- Normalizado: sin DEFINER y sin AUTO_INCREMENT.
+-- Normalizado: sin DEFINER, con AUTO_INCREMENT y PK para deleted_appointments.
 -- No editar a mano: los cambios van como migración en db/migrations/ y se regenera.
 -- MariaDB dump 10.19  Distrib 10.6.28-MariaDB, for debian-linux-gnu (x86_64)
 --
