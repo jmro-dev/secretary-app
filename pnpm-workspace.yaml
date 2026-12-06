@@ -2,7 +2,6 @@ packages:
   # Paquetes que comparten dependencias y un único lockfile en la raíz.
   - 'apps/web'        # @secretary/web
   - 'services/api'    # @secretary/api
-  - 'packages/*'      # contratos y librerías compartidas
 
 # Fuera del workspace a propósito:
 # - apps/mobile          Expo, lockfile npm propio (apps/mobile/package-lock.json)

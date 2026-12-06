@@ -2,7 +2,7 @@
 -- Fuente: base de producción `clinical_management` (2026-12-05).
 -- No incluye configuración de entorno: public_base_url, staff_base_url y
 -- finance_spreadsheet_id se definen por instalación (ver `.env` / system_settings).
--- Regenerable con el comando documentado en db/README.md.
+-- Regenerable con el comando documentado en el README de la base de datos.
 
 /*M!999999\- enable the sandbox mode */ 
 -- MariaDB dump 10.19  Distrib 10.6.28-MariaDB, for debian-linux-gnu (x86_64)

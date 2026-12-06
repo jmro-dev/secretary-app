@@ -88,6 +88,7 @@ typings/
 .env.production.local
 .env.*
 !.env.example
+!.env.production.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -137,7 +138,6 @@ Thumbs.db
 # Project Specific
 mysql_data/
 capturas/
-graphify-out/
 lint_results.json
 lint_report.txt
 BACKUP_V1.0_CIMA.tar.gz.gpg
@@ -171,11 +171,6 @@ android_sdk/
 # Go bridge binary (built locally, never commit)
 services/whatsapp-bridge/whatsapp-bridge
 services/whatsapp-bridge/whatsapp-bridge-go
-
-# OpenSpec cache
-/openspec/.cache/
-/openspec/cache/
-
 
 
 .engram/

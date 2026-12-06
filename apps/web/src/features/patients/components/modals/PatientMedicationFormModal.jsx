@@ -13,7 +13,7 @@ import styles from './PatientMedicationFormModal.module.css';
 
 /**
  * PatientMedicationFormModal Molecule Component.
- * Follows AGENTS.md: Functional Component, Named Export, BEM + CSS Modules, i18n.
+ * Follows project conventions: Functional Component, Named Export, BEM + CSS Modules, i18n.
  * Allows adding or editing chronic/habitual patient medications with live Vademecum search.
  */
 export const PatientMedicationFormModal = ({

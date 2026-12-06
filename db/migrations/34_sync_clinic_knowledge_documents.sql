@@ -1,6 +1,6 @@
 -- Migración 34: Sincronización canónica de clinic_knowledge_documents
 -- Corrige el seed de la migración 33 para que la BD coincida con los documentos
--- canónicos versionados en server/knowledge/*.md.
+-- canónicos versionados en services/api/knowledge/*.md.
 --
 -- Verdades de negocio confirmadas:
 --   1. Aranceles: el consultorio NO tiene convenio directo con obras sociales ni

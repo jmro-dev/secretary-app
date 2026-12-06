@@ -27,7 +27,7 @@
 
 /* Hover state */
 .DayCell:hover {
-  background: rgb(128, 128, 128, 0.08);
+  background: rgb(var(--gray-neutral-rgb) / 8%);
   border-color: var(--primary-color);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);

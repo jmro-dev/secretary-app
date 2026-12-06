@@ -126,7 +126,7 @@
 }
 
 .LoginForm__buttonSubmit:hover {
-    background-color: #115e59 !important; /* Teal 800 */
+    background-color: var(--teal-800) !important; /* Teal 800 */
 }
 
 .LoginForm__buttonSubmit:active {

@@ -427,7 +427,7 @@
 }
 
 .GlobalWhatsappMessenger__actionBtn:hover {
-    background: rgb(255 255 255 / 20%);
+    background: rgb(var(--white-rgb) / 20%);
 }
 
 .GlobalWhatsappMessenger__chatContent {
@@ -494,8 +494,8 @@
 }
 
 .GlobalWhatsappMessenger__tab:hover {
-    color: #075e54;
-    background: rgb(7 94 84 / 5%);
+    color: var(--whatsapp-dark);
+    background: rgb(var(--whatsapp-dark-rgb) / 5%);
 }
 
 .GlobalWhatsappMessenger__tabActive {
@@ -537,7 +537,7 @@
     --btn-bg: rgb(255 255 255 / 13%);
     --btn-border: rgb(255 255 255 / 27%);
     --btn-text: var(--white);
-    --btn-hover-bg: rgb(255 255 255 / 27%);
+    --btn-hover-bg: rgb(var(--white-rgb) / 27%);
 
     font-weight: 600;
     border-radius: 20px;

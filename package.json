@@ -13,7 +13,5 @@
     "build": "pnpm --filter @secretary/web build",
     "test": "pnpm --filter @secretary/api test"
   },
-  "devDependencies": {
-    "wikipoke": "^0.4.1"
-  }
+  "devDependencies": {}
 }

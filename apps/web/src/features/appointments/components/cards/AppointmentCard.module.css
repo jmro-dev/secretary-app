@@ -18,7 +18,7 @@
 }
 
 .AppointmentCard__root:hover {
-    background: rgb(128, 128, 128, 0.05);
+    background: rgb(var(--gray-neutral-rgb) / 5%);
 }
 
 

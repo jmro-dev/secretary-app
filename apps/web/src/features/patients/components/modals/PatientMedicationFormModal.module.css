@@ -57,7 +57,7 @@
 }
 
 .PatientMedicationFormModal__dropdownItem:hover {
-    background: var(--card-hover-bg, #e8f0fe);
+    background: var(--card-hover-bg, var(--blue-tint));
 }
 
 .PatientMedicationFormModal__itemTitle {

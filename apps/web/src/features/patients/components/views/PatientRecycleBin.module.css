@@ -166,7 +166,7 @@
 }
 
 .PatientRecycleBin__actionBtnRestore:hover {
-    background-color: rgb(16 185 129 / 12%);
+    background-color: rgb(var(--success-rgb) / 12%);
     border-color: var(--success);
 }
 

@@ -310,7 +310,7 @@
 
 .PatientList__sortableHeader:hover,
 .PatientList__sortableHeader:focus-visible {
-    background-color: var(--card-hover-bg, rgb(255 255 255 / 4%)) !important;
+    background-color: var(--card-hover-bg, rgb(var(--white-rgb) / 4%)) !important;
     color: var(--primary-color) !important;
     outline: none;
 }
