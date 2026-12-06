@@ -75,10 +75,10 @@ jobs:
           cache-dependency-path: apps/mobile/package-lock.json
       - name: Install mobile dependencies
         working-directory: apps/mobile
-        run: npm ci
-      - name: Run mobile lint
+        run: npm ci --legacy-peer-deps
+      - name: Typecheck mobile app
         working-directory: apps/mobile
-        run: npm run lint
+        run: npx tsc --noEmit
 
   whatsapp-bridge-test:
     runs-on: ubuntu-latest
