@@ -33,7 +33,7 @@ services:
       retries: 10
 
   legacy-server:
-    image: ghcr.io/jmrodev/secretary-legacy-server:${LEGACY_TAG:-latest}
+    image: ghcr.io/jmro-dev/secretary-legacy-server:${LEGACY_TAG:-latest}
     restart: always
     container_name: secretary-legacy-server
     logging: *default-logging
@@ -67,7 +67,7 @@ services:
       retries: 3
 
   legacy-client:
-    image: ghcr.io/jmrodev/secretary-legacy-client:${LEGACY_TAG:-latest}
+    image: ghcr.io/jmro-dev/secretary-legacy-client:${LEGACY_TAG:-latest}
     restart: always
     container_name: secretary-legacy-client
     logging: *default-logging

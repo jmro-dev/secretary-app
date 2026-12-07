@@ -25,7 +25,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/jmrodev/secretary-legacy
+  IMAGE_PREFIX: ghcr.io/jmro-dev/secretary-legacy
   REMOTE_DIR: /home/cima/server/secretary-legacy
 
 jobs:
