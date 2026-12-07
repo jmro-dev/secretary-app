@@ -195,3 +195,68 @@ exports.deleteTransaction = async (req, res) => {
         res.status(500).send("Server Error");
     }
 };
+
+// ---------------------------------------------------------------- caja (migraciones 46 y 47)
+// Los cálculos los hace la base; cashService solo lee vistas y llama procedimientos.
+const cashService = require('../services/finance/cashService');
+
+const sendCashError = (res, err, context, fallback) => {
+    const statusCode = err.statusCode || 500;
+    if (statusCode >= 500) console.error(`[FinanceController] Error in ${context}:`, err);
+    res.status(statusCode).json({ error: statusCode >= 500 ? fallback : err.message });
+};
+
+exports.getCashBox = async (req, res) => {
+    try {
+        res.json(await cashService.getCashBox(req.query.doctor_id));
+    } catch (err) {
+        sendCashError(res, err, 'getCashBox', 'No se pudo leer la caja.');
+    }
+};
+
+exports.getSummary = async (req, res) => {
+    try {
+        res.json(await cashService.getSummary(req.query.doctor_id));
+    } catch (err) {
+        sendCashError(res, err, 'getSummary', 'No se pudo leer el resumen.');
+    }
+};
+
+exports.getLedger = async (req, res) => {
+    try {
+        res.json(await cashService.getLedger(req.query));
+    } catch (err) {
+        sendCashError(res, err, 'getLedger', 'No se pudieron leer los movimientos.');
+    }
+};
+
+exports.closeCashUntil = async (req, res) => {
+    try {
+        const closures = await cashService.closeUntil(req.body || {}, req.user);
+        const total = closures.reduce((acc, c) => acc + c.amount, 0);
+        logAction(req, 'FINANCE_CASH_CLOSE', `Cierre de caja hasta ${closures[0] ? closures[0].until_day : '-'}: ${closures.length} entregas, $${total}`);
+        res.status(201).json({ closures, total });
+    } catch (err) {
+        sendCashError(res, err, 'closeCashUntil', 'No se pudo cerrar la caja.');
+    }
+};
+
+exports.deliverCash = async (req, res) => {
+    try {
+        const result = await cashService.deliver(req.body || {}, req.user);
+        logAction(req, 'FINANCE_WITHDRAWAL', `Entrega de caja médico ${req.body.doctor_id} (${req.body.channel}): $${result.amount}`);
+        res.status(201).json(result);
+    } catch (err) {
+        sendCashError(res, err, 'deliverCash', 'No se pudo registrar la entrega.');
+    }
+};
+
+exports.voidTransaction = async (req, res) => {
+    try {
+        const result = await cashService.voidTransaction(req.params.id, (req.body || {}).reason, req.user);
+        logAction(req, 'FINANCE_VOID', `Anulada transacción ${req.params.id}: ${(req.body || {}).reason}`);
+        res.json(result);
+    } catch (err) {
+        sendCashError(res, err, 'voidTransaction', 'No se pudo anular el movimiento.');
+    }
+};

@@ -1,12 +1,24 @@
-
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useModal } from '../context/ModalContext';
 import { useMessage } from '../context/MessageContext';
 import { useConfig } from '../context/ConfigContext';
-import { useFinanceHandlers } from '../hooks/useFinanceHandlers';
+import { financeService } from '../services/financeService';
+import { getApiErrorMessage } from '../utils/apiError';
+import { money, CHANNEL_LABELS, formatDay } from '../utils/financeLabels';
+
+/**
+ * Pantalla de Finanzas. Todo lo que es plata (caja, días sin cerrar, resumen, deuda, totales de la
+ * lista) lo calcula la base (migraciones 46 y 47); acá solo se piden los datos y se muestran.
+ */
+
+const localToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+const monthStart = () => `${localToday().slice(0, 8)}01`;
+
+const DEFAULT_FILTERS = () => ({ from: monthStart(), to: localToday(), channel: 'all', status: 'all', kind: 'all', q: '' });
+const PAGE_SIZE = 50;
 
 export const useFinancesPageController = () => {
     const { user } = useAuth();
@@ -15,351 +27,194 @@ export const useFinancesPageController = () => {
     const { alert, confirm } = useModal();
     const { settings } = useConfig();
 
-    const [transactions, setTransactions] = useState([]);
-    const [stats, setStats] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const canSee = user.role === 'admin' || user.role === 'secretary';
+    const canManage = user.role === 'admin' || settings?.enable_secretary_finance_crud === 'true';
 
-    const [editingTx, setEditingTx] = useState(null);
-
-    // Lists
-    const [patients, setPatients] = useState([]);
     const [doctors, setDoctors] = useState([]);
+    const [doctorId, setDoctorId] = useState(localStorage.getItem('last_selected_doctor_id') || '');
 
-    // Filters
-    const [selectedDoctorFilter, setSelectedDoctorFilter] = useState(localStorage.getItem('last_selected_doctor_id') || '');
-    const [searchQuery, setSearchQuery] = useState('');
-    const [statusFilter, setStatusFilter] = useState('all');
-    const [typeFilter, setTypeFilter] = useState('all');
-    const [monthFilter, setMonthFilter] = useState('all');
-    const [yearFilter, setYearFilter] = useState('all');
-    const [paymentMethodFilter, setPaymentMethodFilter] = useState('all');
+    const [cash, setCash] = useState({ boxes: [], pending_days: [], today: localToday() });
+    const [summary, setSummary] = useState(null);
+    const [cashLoading, setCashLoading] = useState(true);
+    const [cashError, setCashError] = useState('');
 
-    // New Transaction Form State
-    const [modalOpen, setModalOpen] = useState(false);
-    const [historicalWithdrawalOpen, setHistoricalWithdrawalOpen] = useState(false);
-    const [pendingClosuresOpen, setPendingClosuresOpen] = useState(false);
+    const [filters, setFilters] = useState(DEFAULT_FILTERS);
+    const [search, setSearch] = useState('');
+    const [page, setPage] = useState(1);
+    const [ledger, setLedger] = useState({ rows: [], total: 0, totals: { income: 0, expense: 0, delivered: 0 }, page: 1, page_size: PAGE_SIZE });
+    const [ledgerLoading, setLedgerLoading] = useState(true);
+    const [ledgerError, setLedgerError] = useState('');
 
-    // Cash Close State
-    const [closeBoxModal, setCloseBoxModal] = useState({ open: false, doctorId: '', doctorName: '', balance: 0 });
-    const [closeAmount, setCloseAmount] = useState('');
+    const [newTxOpen, setNewTxOpen] = useState(false);
+    const [editingTx, setEditingTx] = useState(null);
+    const [deliverTarget, setDeliverTarget] = useState(null); // { doctor_id, doctor_name, channel, balance }
+    const [voidTarget, setVoidTarget] = useState(null);       // fila de la lista
+    const [busy, setBusy] = useState(false);
 
-    const fetchData = useCallback(async () => {
-        setLoading(true);
+    // --- carga
+    const loadCash = useCallback(async () => {
+        if (!canSee) return;
+        setCashLoading(true);
+        setCashError('');
         try {
-            // Fetch Transactions (Corrected Endpoint)
-            const res = await api.get(`/finances/transactions?doctor_id=${selectedDoctorFilter}`);
-            setTransactions(res.data);
-
-            // Fetch Stats
-            // Only fetch stats if role allows
-            if (user.role === 'admin' || user.role === 'secretary') {
-                try {
-                    const statsRes = await api.get(`/finances/stats?doctor_id=${selectedDoctorFilter}`);
-                    setStats(statsRes.data);
-                } catch (statsErr) {
-                    console.error("Failed to fetch stats", statsErr);
-                }
-
-                // Fetch Lists if not already loaded (or should we reload always? safe to reload)
-                const pRes = await api.get('/users/patients');
-                setPatients(pRes.data);
-                const dRes = await api.get('/users/doctors');
-                setDoctors(dRes.data);
-            }
+            const [box, sum] = await Promise.all([financeService.getCashBox(doctorId), financeService.getSummary(doctorId)]);
+            setCash(box);
+            setSummary(sum);
         } catch (err) {
-            console.error(err);
+            setCashError(getApiErrorMessage(err, 'No se pudo leer la caja. Probá de nuevo.'));
         } finally {
-            setLoading(false);
+            setCashLoading(false);
         }
-    }, [user.role, selectedDoctorFilter]);
+    }, [canSee, doctorId]);
+
+    const requestId = useRef(0);
+    const loadLedger = useCallback(async () => {
+        if (!canSee) return;
+        const myRequest = ++requestId.current;
+        setLedgerLoading(true);
+        setLedgerError('');
+        try {
+            const params = { doctor_id: doctorId || undefined, page, page_size: PAGE_SIZE };
+            Object.entries(filters).forEach(([k, v]) => { if (v && v !== 'all') params[k] = v; });
+            const data = await financeService.getLedger(params);
+            if (myRequest === requestId.current) setLedger(data);
+        } catch (err) {
+            if (myRequest === requestId.current) setLedgerError(getApiErrorMessage(err, 'No se pudieron leer los movimientos.'));
+        } finally {
+            if (myRequest === requestId.current) setLedgerLoading(false);
+        }
+    }, [canSee, doctorId, filters, page]);
+
+    const reloadAll = useCallback(() => { loadCash(); loadLedger(); }, [loadCash, loadLedger]);
 
     useEffect(() => {
-        fetchData();
-        localStorage.setItem('last_selected_doctor_id', selectedDoctorFilter);
-    }, [fetchData, selectedDoctorFilter]);
+        if (!canSee) return;
+        api.get('/users/doctors').then(res => setDoctors(res.data || [])).catch(() => setDoctors([]));
+    }, [canSee]);
 
-    // Optimized Pre-calculations
-    const balancesByDoctor = useMemo(() => {
-        const results = {};
-        transactions.forEach(t => {
-            if (t.status !== 'paid') return;
-            const docId = t.doctor_id;
-            if (!results[docId]) {
-                results[docId] = { cash: 0, transfer: 0, total: 0 };
-            }
+    useEffect(() => {
+        localStorage.setItem('last_selected_doctor_id', doctorId);
+        loadCash();
+    }, [doctorId, loadCash]);
 
-            const amount = parseFloat(t.amount) || 0;
-            const isWithdrawal = t.is_withdrawal;
-            const isIncome = t.type.includes('income');
-            const isExpense = t.type.includes('expense');
+    useEffect(() => { loadLedger(); }, [loadLedger]);
 
-            let delta = 0;
-            if (isWithdrawal) delta = -amount;
-            else if (isIncome) delta = amount;
-            else if (isExpense) delta = -amount;
-
-            if (t.method === 'cash') {
-                results[docId].cash += delta;
-            } else {
-                results[docId].transfer += delta;
-            }
-            results[docId].total += delta;
-        });
-        return results;
-    }, [transactions]);
-
-    // Fast lookups
-    const calculateBalance = useCallback((docId) => {
-        return balancesByDoctor[docId]?.total || 0;
-    }, [balancesByDoctor]);
-
-    const calculateBalanceByMethod = useCallback((docId) => {
-        const b = balancesByDoctor[docId] || { cash: 0, transfer: 0, total: 0 };
-        return b;
-    }, [balancesByDoctor]);
-
-
-
-
-    // ... rest of the hook ... use handlers object to expose it
-
-    // Detect Pending Closures (Days with transactions but no closure record)
-    const pendingClosures = useMemo(() => {
-        const closuresByDay = new Set();
-        const transByDay = {}; // { "YYYY-MM-DD_docId": summary }
-
-        transactions.forEach(t => {
-            // Priority 1: Date in description "(YYYY-MM-DD)"
-            // Priority 2: transaction_date field
-            const desc = t.description || '';
-            const dateInDesc = desc.match(/\d{4}-\d{2}-\d{2}/);
-            const dateKey = dateInDesc ? dateInDesc[0] : (t.transaction_date ? String(t.transaction_date).split(' ')[0].split('T')[0] : '');
-
-            if (!dateKey) return;
-            const docId = t.doctor_id || 'null';
-            const key = `${dateKey}_${docId}`;
-
-            // Check if it's a closure withdrawal to avoid prompting again unless balance is > 0
-            if (t.is_withdrawal && t.type === 'withdrawal' && desc.includes('Cierre')) {
-                const method = t.method || 'cash';
-                closuresByDay.add(`${key}_${method}`);
-            }
-
-            // Consider all paid transactions to compute the remaining balance accurately
-            if (t.status === 'paid') {
-                if (!transByDay[key]) {
-                    const doc = doctors.find(d => String(d.id) === String(docId));
-                    transByDay[key] = {
-                        date: dateKey,
-                        doctor_id: docId,
-                        doctor_name: doc ? doc.full_name : (docId === 'null' ? 'Sin Doctor' : `Doc ${docId}`),
-                        balance: 0,
-                        transferBalance: 0,
-                        lastTime: '20:00' // Fallback
-                    };
-                }
-
-                const amount = parseFloat(t.amount) || 0;
-                const isIncome = t.type.includes('income');
-                const isExpense = t.type.includes('expense');
-                const isWithdrawal = t.is_withdrawal;
-
-                let delta = 0;
-                if (isWithdrawal) delta = -amount;
-                else if (isIncome) delta = amount;
-                else if (isExpense) delta = -amount;
-
-                if (t.method === 'cash') transByDay[key].balance += delta;
-                else if (t.method !== 'cash') transByDay[key].transferBalance += delta;
-
-                // Update last time if available (only if it matches the current date key, to avoid mixing times from different days)
-                if (!isWithdrawal && t.transaction_date && String(t.transaction_date).startsWith(dateKey)) {
-                    const time = String(t.transaction_date).includes('T') ? t.transaction_date.split('T')[1]?.slice(0, 5) : t.transaction_date.split(' ')[1]?.slice(0, 5);
-                    if (time && time > transByDay[key].lastTime) transByDay[key].lastTime = time;
-                }
-            }
-        });
-
-        // Map into a list and filter out already closed ones
-        const pending = [];
-        Object.entries(transByDay).forEach(([dayDocKey, summary]) => {
-            // Only suggest closure if there is more than 0.01 remaining
-            const needsCashClose = summary.balance > 0.01 && !closuresByDay.has(`${dayDocKey}_cash`);
-            const needsTransferClose = summary.transferBalance > 0.01 && !closuresByDay.has(`${dayDocKey}_transfer`);
-
-            if (needsCashClose || needsTransferClose) {
-                pending.push({
-                    ...summary,
-                    balance: needsCashClose ? summary.balance : 0,
-                    transferBalance: needsTransferClose ? summary.transferBalance : 0
-                });
-            }
-        });
-
-        return pending.sort((a, b) => b.date.localeCompare(a.date));
-    }, [transactions, doctors]);
-
-    // Detect Duplicate Automatic Closures
-    const duplicateClosures = useMemo(() => {
-        const closuresByDay = {}; // Key: "YYYY-MM-DD_method_doctor"
-        transactions.forEach(t => {
-            if (t.is_withdrawal && !t.appointment_id && !t.request_id && t.type === 'withdrawal') {
-                const desc = t.description || '';
-                if (desc.includes('Cierre')) {
-                    const dateMatch = desc.match(/\d{4}-\d{2}-\d{2}/);
-                    const dateKey = dateMatch ? dateMatch[0] : (t.transaction_date ? String(t.transaction_date).split(' ')[0].split('T')[0] : '');
-
-                    if (dateKey) {
-                        const method = t.method || 'cash';
-                        const docId = t.doctor_id || 'null';
-                        const key = `${dateKey}_${method}_${docId}`;
-                        if (!closuresByDay[key]) closuresByDay[key] = [];
-                        closuresByDay[key].push(t);
-                    }
-                }
-            }
-        });
-
-        return Object.entries(closuresByDay)
-            .filter(([_, list]) => list.length > 1)
-            .map(([key, list]) => {
-                const [date, method, docId] = key.split('_');
-                return { date, method, doctor_id: docId, count: list.length, ids: list.map(t => t.id) };
+    // La búsqueda por texto se aplica cuando se deja de escribir.
+    useEffect(() => {
+        const id = setTimeout(() => {
+            setFilters(prev => {
+                if (prev.q === search.trim()) return prev;
+                setPage(1);
+                return { ...prev, q: search.trim() };
             });
-    }, [transactions]);
+        }, 400);
+        return () => clearTimeout(id);
+    }, [search]);
 
-    /**
-     * Frontend Filtered Transactions
-     */
-    const filteredTransactions = useMemo(() => {
-        return transactions.filter(tx => {
-            // Search Query Filter
-            if (searchQuery) {
-                const query = searchQuery.toLowerCase();
-                const matchesPatient = tx.patient_full_name?.toLowerCase().includes(query);
-                const matchesDesc = tx.description?.toLowerCase().includes(query);
-                const matchesAmount = tx.amount?.toString().includes(query);
-                const matchesStatus = t(tx.status)?.toLowerCase().includes(query);
-                const matchesMethod = t(tx.method)?.toLowerCase().includes(query);
+    // --- acciones
+    const setFilter = (key, value) => { setFilters(prev => ({ ...prev, [key]: value })); setPage(1); };
+    const resetFilters = () => { setFilters(DEFAULT_FILTERS()); setSearch(''); setPage(1); };
+    const selectDoctor = (id) => { setDoctorId(id); setPage(1); };
 
-                if (!matchesPatient && !matchesDesc && !matchesAmount && !matchesStatus && !matchesMethod) return false;
-            }
+    // Cerrar = entregar todo lo pendiente hasta un día (incluido). channel null = todos los medios.
+    const closeUntil = async ({ doctorId: docId, doctorName, until, channel, amount }) => {
+        const what = channel ? CHANNEL_LABELS[channel] : 'todos los medios';
+        const dayText = until === cash.today ? 'hoy' : `el ${formatDay(until)}`;
+        const ok = await confirm(
+            `Se va a registrar como entregado ${money(amount)} de ${doctorName || 'todos los médicos'} (${what}): ` +
+            `todo lo pendiente hasta ${dayText} inclusive.`,
+            'Cerrar caja'
+        );
+        if (!ok) return;
+        setBusy(true);
+        try {
+            const res = await financeService.closeCashUntil({ doctorId: docId, until, channel });
+            showMessage(`Caja cerrada: ${money(res.total)} entregado.`, 'success');
+            reloadAll();
+        } catch (err) {
+            alert(getApiErrorMessage(err, 'No se pudo cerrar la caja. Probá de nuevo.'));
+        } finally {
+            setBusy(false);
+        }
+    };
 
-            // Status Filter
-            if (statusFilter !== 'all') {
-                if (statusFilter === 'bonified') {
-                    const isBonified = tx.bonified === 1 || tx.payment_status === 'bonified';
-                    if (!isBonified) return false;
-                } else if (tx.status !== statusFilter) {
-                    return false;
-                }
-            }
-
-            // Type Filter
-            if (typeFilter !== 'all') {
-                const txType = tx.appointment_id ? 'appointment' : tx.request_type ? 'request' : tx.type;
-                if (typeFilter === 'appointment' && !tx.appointment_id) return false;
-                if (typeFilter === 'request' && !tx.request_type) return false;
-                if (typeFilter !== 'appointment' && typeFilter !== 'request' && tx.type !== typeFilter) return false;
-            }
-
-            // Payment Method Filter
-            if (paymentMethodFilter !== 'all' && tx.method !== paymentMethodFilter) return false;
-
-            // Date Filters
-            if (monthFilter !== 'all' || yearFilter !== 'all') {
-                const date = new Date(tx.transaction_date);
-                if (monthFilter !== 'all' && (date.getMonth() + 1).toString() !== monthFilter) return false;
-                if (yearFilter !== 'all' && date.getFullYear().toString() !== yearFilter) return false;
-            }
-
-            return true;
+    // Los modales muestran el error si la llamada falla (lo lanzan de nuevo).
+    const deliver = async ({ amount, description }) => {
+        if (!deliverTarget) return;
+        await financeService.deliverCash({
+            doctorId: deliverTarget.doctor_id, channel: deliverTarget.channel, amount, description
         });
-    }, [transactions, searchQuery, statusFilter, typeFilter, monthFilter, yearFilter, paymentMethodFilter]);
+        showMessage(`Entrega registrada: ${money(amount)}.`, 'success');
+        setDeliverTarget(null);
+        reloadAll();
+    };
 
-    // Available filters generator
-    const filterOptions = useMemo(() => {
-        const years = new Set();
-        const types = new Set();
-        const paymentMethods = new Set();
-        transactions.forEach(tx => {
-            if (tx.transaction_date) {
-                years.add(new Date(tx.transaction_date).getFullYear().toString());
-            }
-            if (tx.appointment_id) types.add('appointment');
-            else if (tx.request_type) types.add('request');
-            else types.add(tx.type);
-            if (tx.method) paymentMethods.add(tx.method);
-        });
+    const voidTx = async (reason) => {
+        if (!voidTarget) return;
+        await financeService.voidTransaction(voidTarget.id, reason);
+        showMessage('Movimiento anulado.', 'success');
+        setVoidTarget(null);
+        reloadAll();
+    };
 
-        return {
-            years: Array.from(years).sort((a, b) => b - a),
-            types: Array.from(types),
-            paymentMethods: Array.from(paymentMethods)
-        };
-    }, [transactions]);
+    // Borrar solo se ofrece para lo que no está cobrado (lo cobrado se anula).
+    const deleteTx = async (row) => {
+        if (!await confirm(`¿Borrar "${row.description || 'este movimiento'}" (${money(row.amount)})?`, 'Borrar')) return;
+        try {
+            await api.delete(`/finances/transactions/${row.id}`);
+            showMessage('Movimiento borrado.', 'success');
+            reloadAll();
+        } catch (err) {
+            alert(getApiErrorMessage(err, 'No se pudo borrar el movimiento.'));
+        }
+    };
 
-    // Initialize Handlers
-    const financeHandlers = useFinanceHandlers({
-        user, t, showMessage, confirm, alert,
-        transactions, pendingClosures, duplicateClosures,
-        closeBoxModal, closeAmount, editingTx,
-        setLoading, fetchData, setEditingTx, setModalOpen,
-        setHistoricalWithdrawalOpen, setPendingClosuresOpen,
-        setCloseBoxModal, setCloseAmount, setSelectedDoctorFilter
-    });
+    const saveEdit = async () => {
+        if (!editingTx) return;
+        try {
+            await api.put(`/finances/transactions/${editingTx.id}`, editingTx);
+            showMessage('Movimiento actualizado.', 'success');
+            setEditingTx(null);
+            reloadAll();
+        } catch (err) {
+            alert(getApiErrorMessage(err, 'No se pudo guardar el cambio.'));
+        }
+    };
+
+    const generateInvoice = async (row) => {
+        if (!await confirm('¿Generar la factura electrónica de este cobro?', 'Facturar')) return;
+        try {
+            const res = await api.post('/billing/invoice', { transactionId: row.id, cbteTipo: 11 });
+            showMessage(`Factura ${res.data?.invoice?.number || ''} generada.`, 'success');
+            loadLedger();
+        } catch (err) {
+            showMessage(err.response?.data?.error || 'No se pudo generar la factura.', 'error');
+        }
+    };
+
+    const syncGoogle = async (row) => {
+        try {
+            await api.post(`/google/sync-transaction/${row.id}`);
+            showMessage('Sincronizado con Google.', 'success');
+        } catch (err) {
+            showMessage('No se pudo sincronizar con Google.', 'error');
+        }
+    };
 
     return {
-        // State
-        transactions,
-        stats,
-        loading,
-        doctors,
-        patients,
-        selectedDoctorFilter,
-        modalOpen,
-        historicalWithdrawalOpen,
-        pendingClosuresOpen,
-        closeBoxModal,
-        closeAmount,
-        editingTx,
-
-        // Derived
-        pendingClosures,
-        duplicateClosures,
-        calculateBalance,
-        calculateBalanceByMethod,
-
-        // Meta
-        user,
-        settings,
-        t,
-        alert,
-        confirm,
-
-        // Final Handlers
-        handlers: {
-            ...financeHandlers,
-            calculateBalance,
-            calculateBalanceByMethod,
-            setSearchQuery,
-            setStatusFilter,
-            setTypeFilter,
-            setMonthFilter,
-            setYearFilter,
-            setPaymentMethodFilter
-        },
-
-        // Filter State
-        filters: {
-            searchQuery,
-            statusFilter,
-            typeFilter,
-            monthFilter,
-            yearFilter,
-            paymentMethodFilter,
-            options: filterOptions
-        },
-        filteredTransactions
+        user, t, settings, canSee, canManage, busy,
+        doctors, doctorId, selectDoctor,
+        cash, summary, cashLoading, cashError,
+        ledger, ledgerLoading, ledgerError, filters, search, page, pageSize: PAGE_SIZE,
+        newTxOpen, editingTx, deliverTarget, voidTarget,
+        actions: {
+            setFilter, resetFilters, setSearch, setPage, reloadAll,
+            openNewTx: () => setNewTxOpen(true),
+            closeNewTx: () => setNewTxOpen(false),
+            setEditingTx, saveEdit,
+            openDeliver: setDeliverTarget, closeDeliver: () => setDeliverTarget(null), deliver,
+            openVoid: setVoidTarget, closeVoid: () => setVoidTarget(null), voidTx,
+            closeUntil, deleteTx, generateInvoice, syncGoogle
+        }
     };
 };

@@ -5,6 +5,7 @@ import Input from '../atoms/Input';
 import Select from '../atoms/Select';
 import CurrencyInput from '../atoms/CurrencyInput';
 import FormGroup from '../molecules/FormGroup';
+import { getPaymentMethods } from '../../constants/transactionOptions';
 import './EditTransactionModal.css';
 
 const EditTransactionModal = ({
@@ -23,10 +24,9 @@ const EditTransactionModal = ({
         setTransaction({ ...transaction, [field]: value });
     };
 
+    // Los mismos medios que reconoce la caja (fn_payment_channel); 'card' no existía como medio.
     const paymentMethods = [
-        { value: 'cash', label: t('cash') },
-        { value: 'transfer', label: t('transfer') },
-        { value: 'card', label: t('card') },
+        ...getPaymentMethods(t),
         { value: 'on_account', label: t('on_account') || 'Cuenta Corriente' }
     ];
 
