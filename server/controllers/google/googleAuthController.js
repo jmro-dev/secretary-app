@@ -45,10 +45,10 @@ exports.oauthCallback = async (req, res) => {
         }
 
         await googleAuthService.saveTokens(tokens, doctorId);
-        res.redirect('http://localhost:5173/config?status=success');
+        res.redirect('/doctors?status=success');
     } catch (err) {
         console.error("Callback Error:", err);
-        res.redirect('http://localhost:5173/config?status=error');
+        res.redirect('/doctors?status=error');
     }
 };
 
