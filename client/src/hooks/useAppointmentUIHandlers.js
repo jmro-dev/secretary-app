@@ -88,7 +88,8 @@ export const useAppointmentUIHandlers = ({
                 type: 'income_patient',
                 patientId: appt.patient_id,
                 patientName: appt.patient_name || appt.full_name,
-                amount: appt.tariff,
+                // Sin monto: el formulario pide el precio con la institución del turno.
+                institutionId: appt.institution_id ?? null,
                 description: `Turno - ${appt.patient_name || appt.full_name} - ${appt.appointment_date ? new Date(appt.appointment_date).toLocaleDateString() : 'Sin Fecha'}`,
                 doctorId: appt.doctor_id,
                 appointment_id: appt.id,

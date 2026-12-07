@@ -6,6 +6,25 @@ const prescriptionRepository = require('../../repositories/prescriptionRepositor
 const { pool } = require('../../db');
 const { formatLocalSQL, nowLocalSQL } = require('../../utils/dateUtils');
 const { calculatePrice } = require('../../utils/priceCalculator');
+const { ValidationError, NotFoundError } = require('../../utils/errors');
+
+// Los procedimientos de pago (migración 45) rechazan con SQLSTATE 45000 y un mensaje en español.
+function toValidationError(err) {
+    if (err && err.sqlState === '45000') return new ValidationError(err.text || err.sqlMessage || 'No se pudo registrar el pago.');
+    return err;
+}
+
+// Normaliza [{amount, method}] y rechaza montos o medios inválidos antes de ir a la base.
+function normalizePayments(payments) {
+    if (!Array.isArray(payments) || payments.length === 0) throw new ValidationError('Indicá al menos un pago.');
+    return payments.map(p => {
+        const amount = Math.round(Number(p && p.amount) * 100) / 100;
+        const method = String((p && p.method) || '').trim();
+        if (!Number.isFinite(amount) || amount <= 0) throw new ValidationError('Cada pago tiene que tener un monto mayor a cero.');
+        if (!method) throw new ValidationError('Cada pago tiene que tener un medio de pago.');
+        return { amount, method };
+    });
+}
 
 class FinanceService {
     async createTransaction(data, userId) {
@@ -18,10 +37,11 @@ class FinanceService {
 
             const finalDate = formatLocalSQL(data.transaction_date) || nowLocalSQL();
 
-            // 1. Cleanup pending
+            // 1. Cleanup pending: solo la parte del paciente. La parte de la institución se cobra
+            //    desde Instituciones y nunca se borra desde acá.
             if (data.appointment_id) {
-                console.log(`[FinanceService] Deleting pending for Appointment: ${data.appointment_id}`);
-                await transactionRepository.deletePendingByAppointment(data.appointment_id, conn);
+                console.log(`[FinanceService] Deleting patient pending for Appointment: ${data.appointment_id}`);
+                await transactionRepository.deletePatientPendingByAppointment(data.appointment_id, conn);
             }
             if (data.request_id) {
                 console.log(`[FinanceService] Deleting pending for Request: ${data.request_id}`);
@@ -172,87 +192,84 @@ class FinanceService {
         return rows;
     }
 
-    async payInstitutionDebt(data, currentUserId) {
+    // Cobro a una institución: la imputación la hace la base (sp_pay_institution_debt, migración 45).
+    async payInstitutionDebt(data) {
+        const { institution_id, amount, method, transaction_ids } = data;
+        const payAmount = Number(amount);
+        if (!Number.isFinite(payAmount) || payAmount <= 0) throw new ValidationError('El monto a pagar tiene que ser mayor a cero.');
+        const ids = Array.isArray(transaction_ids) && transaction_ids.length > 0
+            ? transaction_ids.map(Number).filter(Number.isInteger).join(',')
+            : null;
+
         const conn = await pool.getConnection();
         try {
-            const { institution_id, amount, method, transaction_ids } = data;
-            const payAmount = parseFloat(amount);
-            if (isNaN(payAmount) || payAmount <= 0) throw new Error("Invalid amount");
-
             await conn.beginTransaction();
-            let debts = await transactionRepository.findPendingByInstitutionId(institution_id, conn);
-
-            // Si se envían IDs específicos (desde checkboxes), pagar solo esos
-            if (Array.isArray(transaction_ids) && transaction_ids.length > 0) {
-                const idSet = new Set(transaction_ids.map(Number));
-                debts = debts.filter(debt => idSet.has(Number(debt.id)));
-            }
-
-            let remaining = payAmount;
-            let totalPaid = 0;
-
-            for (const debt of debts) {
-                if (remaining <= 0.01) break;
-                const debtAmount = Number(debt.amount);
-                if (remaining >= debtAmount) {
-                    await transactionRepository.update(debt.id, {
-                        status: 'paid',
-                        method,
-                        description: `${debt.description} - Paid by Inst`
-                    }, conn);
-
-                    if (debt.appointment_id) await this.syncAppointmentPaymentStatus(debt.appointment_id, currentUserId, conn);
-                    if (debt.request_id) await this.syncRequestPaymentStatus(debt.request_id, conn);
-
-                    remaining -= debtAmount;
-                    totalPaid += debtAmount;
-                } else {
-                    await transactionRepository.update(debt.id, {
-                        status: 'paid',
-                        amount: remaining,
-                        method,
-                        description: `${debt.description} - Paid Part by Inst`
-                    }, conn);
-
-                    const remainder = debtAmount - remaining;
-                    await transactionRepository.create({
-                        ...debt,
-                        amount: remainder,
-                        method: 'on_account',
-                        status: 'pending'
-                    }, conn);
-
-                    if (debt.appointment_id) await this.syncAppointmentPaymentStatus(debt.appointment_id, currentUserId, conn);
-                    if (debt.request_id) await this.syncRequestPaymentStatus(debt.request_id, conn);
-
-                    totalPaid += remaining;
-                    remaining = 0;
-                }
-            }
-
-            if (remaining > 0.01) {
-                const { nowLocalSQL } = require('../../utils/dateUtils');
-                await transactionRepository.create({
-                    type: 'income_institution',
-                    amount: remaining,
-                    description: 'Pago Adelantado / Crédito Institución',
-                    institution_id: institution_id,
-                    doctor_id: null,
-                    method: method,
-                    status: 'paid',
-                    transaction_date: nowLocalSQL()
-                }, conn);
-                totalPaid += remaining;
-            }
-
+            const result = await conn.query('CALL sp_pay_institution_debt(?, ?, ?, ?)',
+                [institution_id, payAmount, method || 'cash', ids]);
             await conn.commit();
-            return totalPaid;
+            const row = (result && result[0] && result[0][0]) || {};
+            return Number(row.paid || 0) + Number(row.advance || 0);
         } catch (err) {
             await conn.rollback();
-            throw err;
+            throw toValidationError(err);
         } finally {
             conn.release();
         }
+    }
+
+    // Saldo de un turno para el botón "Pagar": lo que pagó y debe el paciente y, aparte, la parte
+    // de la institución (que se cobra desde Instituciones). Sale de v_appointment_details.
+    async getAppointmentBalance(appointmentId, conn) {
+        const connection = conn || pool;
+        const rows = await connection.query(
+            `SELECT id, appointment_date, status, payment_status, bonified,
+                    patient_id, patient_name, doctor_id, doctor_name,
+                    institution_id, institution_name,
+                    paid_amount, pending_amount, institution_paid_amount, institution_pending_amount, total_cost
+               FROM v_appointment_details WHERE id = ?`,
+            [appointmentId]
+        );
+        const r = rows[0];
+        if (!r) throw new NotFoundError('El turno no existe.');
+        const num = v => Number(v || 0);
+        return {
+            ...r,
+            bonified: num(r.bonified),
+            paid_amount: num(r.paid_amount),
+            pending_amount: num(r.pending_amount),
+            institution_paid_amount: num(r.institution_paid_amount),
+            institution_pending_amount: num(r.institution_pending_amount),
+            total_cost: num(r.total_cost)
+        };
+    }
+
+    // Pago de lo que debe el paciente por un turno. La base imputa cada medio de pago a los
+    // pendientes del paciente (sp_pay_appointment_debt, migración 45); todo en una transacción.
+    async payAppointment(appointmentId, payments) {
+        const lines = normalizePayments(payments);
+        const conn = await pool.getConnection();
+        try {
+            await conn.beginTransaction();
+            // Con varios medios, el error tiene que hablar del total (cada CALL valida solo su parte).
+            const total = lines.reduce((acc, l) => acc + l.amount, 0);
+            const [due] = await conn.query('SELECT fn_appointment_patient_pending(?) AS pending', [appointmentId]);
+            const pending = Number(due && due.pending) || 0;
+            if (lines.length > 1 && pending > 0 && total > pending) {
+                const fmt = v => `$${v.toLocaleString('es-AR', { maximumFractionDigits: 2 })}`;
+                throw new ValidationError(`El total (${fmt(total)}) supera lo que debe el paciente (${fmt(pending)}).`);
+            }
+            for (const line of lines) {
+                await conn.query('CALL sp_pay_appointment_debt(?, ?, ?, ?)',
+                    [appointmentId, line.amount, line.method, lines.length > 1 ? `Pago del turno [${line.method.toUpperCase()}]` : 'Pago del turno']);
+            }
+            await conn.commit();
+        } catch (err) {
+            await conn.rollback();
+            throw toValidationError(err);
+        } finally {
+            conn.release();
+        }
+        return this.getAppointmentBalance(appointmentId);
     }
 
     // El estado de pago del turno lo calcula la base (migración 41: fn_appointment_payment_status).
@@ -303,8 +320,9 @@ class FinanceService {
         });
     }
 
-    async getPricing(doctorId, patientId, serviceType) {
-        return await calculatePrice(pool, doctorId, patientId, serviceType);
+    // institutionId: id = esa institución; null = sin institución; undefined = la del paciente.
+    async getPricing(doctorId, patientId, serviceType, institutionId) {
+        return await calculatePrice(pool, doctorId, patientId, serviceType, institutionId);
     }
 
     async markAsBonified(id, type, conn) {

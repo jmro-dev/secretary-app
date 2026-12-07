@@ -27,6 +27,9 @@ router.put('/transactions/:id', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINA
 router.delete('/transactions/:id', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE), financeController.deleteTransaction);
 router.post('/pay-debt', verifyToken, financeController.payDebt);
 router.post('/pay-institution-debt', verifyToken, financeController.payInstitutionDebt);
+// "Pagar" desde el turno: saldo del paciente y pago (migración 45)
+router.get('/appointments/:id/balance', verifyToken, financeController.getAppointmentBalance);
+router.post('/appointments/:id/pay', verifyToken, financeController.payAppointment);
 router.get('/stats', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE), financeController.getStats);
 
 module.exports = router;

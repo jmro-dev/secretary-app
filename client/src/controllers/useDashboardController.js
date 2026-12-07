@@ -155,7 +155,8 @@ export const useDashboardController = () => {
             open: true,
             initialData: {
                 type: 'income_patient',
-                amount: appt.cost || 0,
+                // Sin monto: el formulario pide el precio con la institución del turno.
+                institutionId: appt.institution_id ?? null,
                 patientId: appt.patient_id,
                 patientName: appt.patient_name,
                 patientDni: appt.patient_dni,

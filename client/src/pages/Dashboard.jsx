@@ -12,6 +12,7 @@ import PatientHistoryModal from '../components/molecules/PatientHistoryModal';
 import TransactionModal from '../components/molecules/TransactionModal';
 import MainLayout from '../components/templates/MainLayout';
 import Loading from '../components/atoms/Loading';
+import { useAppointmentPayment } from '../hooks/useAppointmentPayment';
 import './Dashboard.css';
 
 /**
@@ -47,6 +48,17 @@ const Dashboard = () => {
         handleMarkNotified,
         navigate
     } = controller;
+
+    // "Pagar": cobra lo que debe el paciente del turno; si no debe nada, el modal de cobro de siempre.
+    const appointmentPayment = useAppointmentPayment({
+        t,
+        fallback: handleOpenPayment,
+        onPaid: (after) => {
+            refreshDashboard();
+            setActionModal(prev => (prev.appt && after && prev.appt.id === after.id)
+                ? { ...prev, appt: { ...prev.appt, payment_status: after.payment_status } } : prev);
+        }
+    });
 
     if (!user) {
         return <Loading variant="full-page" />;
@@ -157,7 +169,7 @@ const Dashboard = () => {
                     onUpdateStatus={handleUpdateStatus}
                     onDelete={handleDelete}
                     onCancel={handleCancel}
-                    onPay={handleOpenPayment}
+                    onPay={appointmentPayment.openPayment}
                     onWhatsApp={handleWhatsApp}
                     onUpdateType={handleUpdateType}
                     onHardEdit={handleHardEdit}
@@ -184,6 +196,8 @@ const Dashboard = () => {
                     patientId={historyModal.patientId}
                     patientName={historyModal.patientName}
                 />
+
+                {appointmentPayment.paymentModal}
 
                 <TransactionModal
                     isOpen={paymentModal.open}
