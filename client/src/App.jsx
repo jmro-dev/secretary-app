@@ -18,6 +18,7 @@ import Institutions from './pages/Institutions'; // [NEW]
 import Reports from './pages/Reports'; // [NEW]
 import TempAccess from './pages/TempAccess'; // [NEW]
 import PublicPrescriptionRequest from './pages/PublicPrescriptionRequest'; // [NEW]
+import Reviews from './pages/Reviews';
 
 
 import FloatingChat from './components/organisms/FloatingChat';
@@ -159,6 +160,11 @@ function App() {
         <Route path="/reports" element={
           <ProtectedRoute>
             <Reports />
+          </ProtectedRoute>
+        } />
+        <Route path="/reviews" element={
+          <ProtectedRoute>
+            <Reviews />
           </ProtectedRoute>
         } />
         <Route path="/patient-access/:token" element={<TempAccess />} />

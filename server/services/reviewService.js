@@ -1,0 +1,125 @@
+// Cola de pendientes de revisión (migración 42, tabla pending_reviews).
+// La base detecta (sp_refresh_pending_reviews) y la secretaría resuelve desde acá.
+// No se corrige nada por programa: "aceptar" un aviso de pago aplica la regla de la base
+// (sp_sync_appointment_payment_status) solo cuando una persona lo decide.
+const { pool } = require('../db');
+const { ValidationError, NotFoundError, ConflictError } = require('../utils/errors');
+
+const KINDS = ['payment_status', 'past_appointment_open'];
+const REFRESH_EVERY_MS = 5 * 60 * 1000;
+let lastRefresh = 0;
+let refreshing = null;
+
+// Errores de "la migración 42 todavía no está": tabla o procedimiento inexistente.
+function isMissingSchema(err) {
+    return err && (err.errno === 1146 || err.errno === 1305);
+}
+
+// El evento horario de la base puede no correr (event_scheduler apagado): la app refresca la cola
+// al consultarla. El contador del menú, como mucho cada 5 minutos; la pantalla, siempre (si la
+// secretaría acaba de cambiar un turno, el aviso tiene que desaparecer enseguida).
+async function refresh(force = false) {
+    if (!force && Date.now() - lastRefresh < REFRESH_EVERY_MS) return;
+    if (!refreshing) {
+        refreshing = pool.query('CALL sp_refresh_pending_reviews()')
+            .then(() => { lastRefresh = Date.now(); })
+            .finally(() => { refreshing = null; });
+    }
+    await refreshing;
+}
+
+async function getSummary() {
+    try {
+        await refresh();
+        const rows = await pool.query(
+            `SELECT kind, COUNT(*) AS total FROM pending_reviews
+              WHERE resolved_at IS NULL GROUP BY kind`
+        );
+        const byKind = Object.fromEntries(KINDS.map(k => [k, 0]));
+        for (const r of rows) byKind[r.kind] = Number(r.total);
+        return { available: true, total: Object.values(byKind).reduce((a, b) => a + b, 0), by_kind: byKind };
+    } catch (err) {
+        if (isMissingSchema(err)) return { available: false, total: 0, by_kind: {} };
+        throw err;
+    }
+}
+
+async function listOpen({ kind } = {}) {
+    if (kind && !KINDS.includes(kind)) throw new ValidationError('Tipo de aviso desconocido.');
+    try {
+        await refresh(true);
+        const rows = await pool.query(
+            `SELECT r.id, r.kind, r.current_value, r.suggested_value, r.reason, r.detected_at,
+                    a.id AS appointment_id, a.appointment_date, a.status, a.payment_status, a.confirmed_at,
+                    a.patient_id, p.full_name AS patient_name, d.full_name AS doctor_name,
+                    COALESCE(SUM(CASE WHEN t.status = 'paid' THEN t.amount END), 0) AS paid_amount,
+                    COALESCE(SUM(CASE WHEN t.status = 'pending' THEN t.amount END), 0) AS pending_amount
+               FROM pending_reviews r
+               JOIN appointments a ON a.id = r.entity_id
+               LEFT JOIN patients p ON p.id = a.patient_id
+               LEFT JOIN doctors d ON d.id = a.doctor_id
+               LEFT JOIN transactions t ON t.appointment_id = a.id AND t.type = 'income_patient'
+              WHERE r.resolved_at IS NULL AND r.entity_type = 'appointment'
+                AND (? IS NULL OR r.kind = ?)
+              GROUP BY r.id
+              ORDER BY a.appointment_date DESC`,
+            [kind || null, kind || null]
+        );
+        return {
+            available: true,
+            items: rows.map(r => ({
+                ...r,
+                paid_amount: Number(r.paid_amount),
+                pending_amount: Number(r.pending_amount)
+            }))
+        };
+    } catch (err) {
+        if (isMissingSchema(err)) return { available: false, items: [] };
+        throw err;
+    }
+}
+
+// resolution:
+//   'accepted' (solo payment_status): la base recalcula el estado de pago con su regla.
+//   'kept': se deja el turno como está; requiere nota. No se vuelve a avisar mientras el turno siga igual.
+async function resolve(id, { resolution, note }, userId) {
+    if (!['accepted', 'kept'].includes(resolution)) throw new ValidationError('Resolución inválida.');
+    const cleanNote = (note || '').trim();
+    if (resolution === 'kept' && !cleanNote) {
+        throw new ValidationError('Escribí por qué el turno queda como está.');
+    }
+
+    const conn = await pool.getConnection();
+    try {
+        await conn.beginTransaction();
+        const [review] = await conn.query(
+            'SELECT id, kind, entity_type, entity_id, resolved_at FROM pending_reviews WHERE id = ? FOR UPDATE',
+            [id]
+        );
+        if (!review) throw new NotFoundError('El aviso no existe.');
+        if (review.resolved_at) throw new ConflictError('Este aviso ya fue resuelto.');
+
+        if (resolution === 'accepted') {
+            if (review.kind !== 'payment_status') {
+                throw new ValidationError('Este aviso se resuelve cambiando el estado del turno.');
+            }
+            await conn.query('CALL sp_sync_appointment_payment_status(?)', [review.entity_id]);
+        }
+
+        await conn.query(
+            `UPDATE pending_reviews
+                SET resolved_at = NOW(), resolved_by = ?, resolution = ?, resolution_note = ?
+              WHERE id = ?`,
+            [userId || null, resolution, cleanNote || null, id]
+        );
+        await conn.commit();
+        return { id: Number(id), resolution, appointment_id: review.entity_id, kind: review.kind };
+    } catch (err) {
+        await conn.rollback();
+        throw err;
+    } finally {
+        conn.release();
+    }
+}
+
+module.exports = { getSummary, listOpen, resolve, refresh, KINDS };
