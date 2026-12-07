@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import MainLayout from '../components/templates/MainLayout';
 import Button from '../components/atoms/Button';
 import Loading from '../components/atoms/Loading';
@@ -27,7 +28,11 @@ const Institutions = () => {
         handleInputChange,
     } = handlers;
 
-    const [selectedInstId, setSelectedInstId] = React.useState('');
+    // Desde la cola ("Cobrar a la institución") llega con la institución ya elegida.
+    const location = useLocation();
+    const [selectedInstId, setSelectedInstId] = React.useState(
+        location.state?.institutionId ? String(location.state.institutionId) : ''
+    );
     const [viewMode, setViewMode] = React.useState('transactions');
 
     return (

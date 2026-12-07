@@ -119,10 +119,12 @@ export const useTransactionForm = (isOpen, initialData, requestId, onSuccess, on
         }
     };
 
+    // Desde un turno, initialData.institutionId trae la institución del turno (null = sin institución);
+    // si no viene, el servidor usa la del paciente.
     const fetchPricing = async (docId, patId, serviceType = 'consultation') => {
         if (!docId || !patId) return;
         try {
-            const data = await financeService.getPricing(docId, patId, serviceType);
+            const data = await financeService.getPricing(docId, patId, serviceType, initialData?.institutionId);
             if (data) {
                 setFormData(prev => {
                     const newPayments = prev.payments.map((p, index) => 

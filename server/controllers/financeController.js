@@ -10,11 +10,24 @@ const transactionRepository = require('../repositories/transactionRepository');
  * All business logic is delegated to financeService.
  */
 
+// Errores con statusCode (ValidationError, NotFoundError) van con su mensaje; el resto, 500.
+const sendError = (res, err, context) => {
+    const statusCode = err.statusCode || 500;
+    if (statusCode >= 500) console.error(`[FinanceController] Error in ${context}:`, err);
+    res.status(statusCode).json({ error: statusCode >= 500 ? 'No se pudo registrar el pago.' : err.message });
+};
+
 exports.getPricing = async (req, res) => {
     try {
         const { doctor_id, patient_id, service_type } = req.query;
         if (!doctor_id) return res.status(400).send("Doctor ID required");
-        const result = await financeService.getPricing(doctor_id, patient_id, service_type);
+        // institution_id: sin el parámetro = la del paciente; 'none' o '' = sin institución.
+        let institutionId;
+        if (req.query.institution_id !== undefined) {
+            const raw = String(req.query.institution_id);
+            institutionId = (raw === '' || raw === 'none' || raw === 'null') ? null : Number(raw);
+        }
+        const result = await financeService.getPricing(doctor_id, patient_id, service_type, institutionId);
         res.json({ price: result.price.toFixed(2), explanation: result.explanation });
     } catch (err) {
         console.error(err);
@@ -118,11 +131,30 @@ exports.payDebt = async (req, res) => {
 
 exports.payInstitutionDebt = async (req, res) => {
     try {
-        const totalPaid = await financeService.payInstitutionDebt(req.body, req.user?.user_id);
+        const totalPaid = await financeService.payInstitutionDebt(req.body);
+        logAction(req, 'FINANCE_INSTITUTION_PAYMENT', `Pago de institución ${req.body.institution_id}: $${totalPaid}`);
         res.json({ message: "Institution payment processed", paid: totalPaid });
     } catch (err) {
-        console.error(err);
-        res.status(500).send("Server Error");
+        sendError(res, err, 'payInstitutionDebt');
+    }
+};
+
+exports.getAppointmentBalance = async (req, res) => {
+    try {
+        res.json(await financeService.getAppointmentBalance(req.params.id));
+    } catch (err) {
+        sendError(res, err, 'getAppointmentBalance');
+    }
+};
+
+exports.payAppointment = async (req, res) => {
+    try {
+        const balance = await financeService.payAppointment(req.params.id, (req.body || {}).payments);
+        const total = ((req.body || {}).payments || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
+        logAction(req, 'FINANCE_APPOINTMENT_PAYMENT', `Pago del turno ${req.params.id}: $${total}`);
+        res.json(balance);
+    } catch (err) {
+        sendError(res, err, 'payAppointment');
     }
 };
 

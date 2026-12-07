@@ -6,7 +6,9 @@ const { pool } = require('../db');
 const { ValidationError, NotFoundError, ConflictError } = require('../utils/errors');
 
 // 'debt' (deudores) llega con la migración 44: queda abierto hasta que se registre el pago o se bonifique.
-const KINDS = ['payment_status', 'past_appointment_open', 'debt'];
+// Montos solo del paciente (migración 45): la parte de la institución se sigue en Instituciones.
+// 'institution_debt' (deuda de institución) llega con la migración 45: se cierra cuando la institución paga.
+const KINDS = ['payment_status', 'past_appointment_open', 'debt', 'institution_debt'];
 const REFRESH_EVERY_MS = 5 * 60 * 1000;
 let lastRefresh = 0;
 let refreshing = null;
@@ -54,12 +56,26 @@ async function listOpen({ kind } = {}) {
                     a.id AS appointment_id, a.appointment_date, a.status, a.payment_status, a.confirmed_at,
                     a.patient_id, a.doctor_id, p.full_name AS patient_name, d.full_name AS doctor_name,
                     COALESCE(SUM(CASE WHEN t.status = 'paid' THEN t.amount END), 0) AS paid_amount,
-                    COALESCE(SUM(CASE WHEN t.status = 'pending' THEN t.amount END), 0) AS pending_amount
+                    COALESCE(SUM(CASE WHEN t.status = 'pending' THEN t.amount END), 0) AS pending_amount,
+                    COALESCE(MAX(vi.institution_id), a.institution_id) AS institution_id,
+                    MAX(vi.institution_name) AS institution_name,
+                    COALESCE(MAX(vi.institution_paid_amount), 0) AS institution_paid_amount,
+                    COALESCE(MAX(vi.institution_pending_amount), 0) AS institution_pending_amount
                FROM pending_reviews r
                JOIN appointments a ON a.id = r.entity_id
                LEFT JOIN patients p ON p.id = a.patient_id
                LEFT JOIN doctors d ON d.id = a.doctor_id
                LEFT JOIN transactions t ON t.appointment_id = a.id AND t.type = 'income_patient'
+                                     AND t.institution_id IS NULL
+               LEFT JOIN (SELECT ti.appointment_id,
+                                 MIN(ti.institution_id) AS institution_id,
+                                 MIN(i.name) AS institution_name,
+                                 SUM(CASE WHEN ti.status = 'paid' THEN ti.amount ELSE 0 END) AS institution_paid_amount,
+                                 SUM(CASE WHEN ti.status = 'pending' THEN ti.amount ELSE 0 END) AS institution_pending_amount
+                            FROM transactions ti
+                            LEFT JOIN institutions i ON i.id = ti.institution_id
+                           WHERE ti.institution_id IS NOT NULL AND COALESCE(ti.is_withdrawal, 0) = 0
+                           GROUP BY ti.appointment_id) vi ON vi.appointment_id = a.id
               WHERE r.resolved_at IS NULL AND r.entity_type = 'appointment'
                 AND (? IS NULL OR r.kind = ?)
               GROUP BY r.id
@@ -71,7 +87,9 @@ async function listOpen({ kind } = {}) {
             items: rows.map(r => ({
                 ...r,
                 paid_amount: Number(r.paid_amount),
-                pending_amount: Number(r.pending_amount)
+                pending_amount: Number(r.pending_amount),
+                institution_paid_amount: Number(r.institution_paid_amount),
+                institution_pending_amount: Number(r.institution_pending_amount)
             }))
         };
     } catch (err) {

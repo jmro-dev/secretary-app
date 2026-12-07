@@ -22,6 +22,7 @@ import './Reviews.css';
 const FILTERS = [
     { value: '', label: 'Todos' },
     { value: 'debt', label: 'Deudores' },
+    { value: 'institution_debt', label: 'Deudas de instituciones' },
     { value: 'payment_status', label: 'Estado de pago' },
     { value: 'past_appointment_open', label: 'Turnos pasados sin cerrar' }
 ];
@@ -115,6 +116,11 @@ const Reviews = () => {
                                                 Debe <strong>${item.pending_amount.toLocaleString()}</strong>
                                                 {item.paid_amount > 0 && <span className="reviews-item__muted"> (pagó ${item.paid_amount.toLocaleString()})</span>}
                                             </span>
+                                        ) : item.kind === 'institution_debt' ? (
+                                            <span className="reviews-item__change reviews-item__change--debt">
+                                                {item.institution_name || 'La institución'} debe <strong>${item.institution_pending_amount.toLocaleString()}</strong>
+                                                {item.institution_paid_amount > 0 && <span className="reviews-item__muted"> (pagó ${item.institution_paid_amount.toLocaleString()})</span>}
+                                            </span>
                                         ) : item.kind === 'payment_status' ? (
                                             <span className="reviews-item__change">
                                                 Pago: {label(item.current_value)}
@@ -135,6 +141,12 @@ const Reviews = () => {
                                 </div>
 
                                 <div className="reviews-item__actions">
+                                    {item.kind === 'institution_debt' && item.institution_id && (
+                                        <Button size="sm" variant="secondary"
+                                            onClick={() => navigate('/institutions', { state: { institutionId: item.institution_id } })}>
+                                            <Icon name="account_balance" size="1rem" /> Cobrar a la institución
+                                        </Button>
+                                    )}
                                     <Button size="sm" variant="primary" onClick={() => openAppointment(item)}>
                                         <Icon name="open_in_new" size="1rem" /> Ver turno
                                     </Button>

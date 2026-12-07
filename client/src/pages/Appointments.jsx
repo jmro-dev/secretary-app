@@ -29,6 +29,7 @@ import TransactionModal from '../components/molecules/TransactionModal';
 import './Appointments.css';
 
 import Loading from '../components/atoms/Loading';
+import { useAppointmentPayment } from '../hooks/useAppointmentPayment';
 
 const Appointments = () => {
     const navigate = useNavigate();
@@ -71,6 +72,17 @@ const Appointments = () => {
         rescheduleAppt,
         exitRescheduleMode,
     } = controller;
+
+    // "Pagar": cobra lo que debe el paciente del turno; si no debe nada, el modal de cobro de siempre.
+    const appointmentPayment = useAppointmentPayment({
+        t,
+        fallback: handlers.handleOpenPayment,
+        onPaid: (after) => {
+            handlers.fetchAppointments();
+            setActionModal(prev => (prev.appt && after && prev.appt.id === after.id)
+                ? { ...prev, appt: { ...prev.appt, payment_status: after.payment_status } } : prev);
+        }
+    });
 
     if (loading) return <Loading variant="full-page" />;
 
@@ -176,7 +188,7 @@ const Appointments = () => {
                 onCancel={handlers.handleCancel}
                 onDelete={handlers.handleDelete}
                 onSync={handlers.handleOpenSync}
-                onPay={handlers.handleOpenPayment}
+                onPay={appointmentPayment.openPayment}
                 onWhatsApp={handlers.handleWhatsAppUniversal}
                 onUpdateType={handlers.handleUpdateType}
                 onHardEdit={handlers.handleHardEdit}
@@ -263,6 +275,8 @@ const Appointments = () => {
                 onClose={() => setAuthModalOpen(false)}
                 onConfirm={handlers.handleAdminAuthConfirm}
             />
+
+            {appointmentPayment.paymentModal}
 
             <TransactionModal
                 isOpen={paymentModal.open}
