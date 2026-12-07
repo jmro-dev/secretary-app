@@ -1,0 +1,52 @@
+# CI de la app legacy (rama release-v1.0-cima): construye las imágenes ARM64 de servidor y cliente
+# igual que el deploy, pero sin publicarlas. Los nombres de los jobs (server-build, client-build) son
+# los chequeos obligatorios del ruleset de release-v1.0-cima: no renombrarlos sin actualizarlo.
+name: CI legacy
+
+on:
+  pull_request:
+    branches: [release-v1.0-cima]
+  push:
+    branches: [release-v1.0-cima]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-legacy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./server
+          file: ./server/Dockerfile.prod
+          platforms: linux/arm64
+          push: false
+          load: false
+          cache-from: type=gha,scope=legacy-server
+
+  client-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./client
+          file: ./client/Dockerfile.prod
+          platforms: linux/arm64
+          push: false
+          load: false
+          cache-from: type=gha,scope=legacy-client
