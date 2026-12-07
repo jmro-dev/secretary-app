@@ -14,8 +14,8 @@ export const getPaymentMethods = (t) => [
 ];
 
 export const getStatusOptions = (t) => [
+    // La base solo admite paid / pending / void (migración 48): 'partial' no es un estado de un movimiento.
     { value: 'paid', label: t('paid') || 'Pagado' },
-    { value: 'partial', label: t('partial') || 'Parcial' },
     { value: 'pending', label: t('pending_payment') || 'Pendiente' }
 ];
 
