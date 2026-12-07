@@ -1,0 +1,50 @@
+erDiagram
+    appointments {
+        INT id PK "PRIMARY KEY"
+        INT patient_id FK "FK → patients.id (actual: permite NULL)"
+        INT doctor_id FK "FK → doctors.id"
+        INT consultorio_id FK "FK → consultorios.id"
+        DATE date
+        TIME time
+        ENUM status "pending, confirmed, completed, cancelled, suspended, absent, rescheduled, arrived, reserved"
+        ENUM payment_status "pending, paid, debt, partial"
+        DECIMAL(10,2) cost "DEFAULT 0.00"
+        TINYINT(1) is_paid "DEFAULT 0"
+        TINYINT(1) bonified "DEFAULT 0"
+        INT created_by FK "FK → users.id"
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    patients {
+        INT id PK
+        VARCHAR dni "ÚNICO"
+        VARCHAR full_name
+        INT institution_id FK
+    }
+
+    doctors {
+        INT id PK
+        INT user_id FK
+        VARCHAR afip_cuit
+    }
+
+    consultorios {
+        INT id PK
+        VARCHAR name
+        VARCHAR location
+    }
+
+    users {
+        INT id PK
+        VARCHAR username
+        VARCHAR email
+    }
+
+    appointments }|..|| patients : "patient_id"
+    appointments }|..|| doctors : "doctor_id"
+    appointments }|..|| consultorios : "consultorio_id"
+    appointments }|..|| users : "created_by"
+
+    %% Hallazgo: 67 citas huérfanas - FK no protege contra borrados
+    %% Solución: NOT NULL + ON DELETE RESTRICT
