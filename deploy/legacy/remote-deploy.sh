@@ -6,7 +6,7 @@
 set -euo pipefail
 
 : "${GHCR_TOKEN:?}" "${GHCR_USER:?}" "${TAG:?}" "${REMOTE_DIR:?}"
-PREFIX="ghcr.io/jmrodev/secretary-legacy"
+PREFIX="ghcr.io/jmro-dev/secretary-legacy"
 SERVICES=(legacy-server legacy-client)
 
 cd "$REMOTE_DIR"
