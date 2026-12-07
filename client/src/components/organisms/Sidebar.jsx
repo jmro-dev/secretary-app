@@ -41,6 +41,23 @@ const Sidebar = () => {
         return () => window.removeEventListener('doctors-updated', fetchSidebarDoctors);
     }, [user?.role]);
 
+    // Contador de la cola "Para revisar" (migración 42). Se actualiza al resolver un aviso.
+    const [reviewCount, setReviewCount] = useState(null);
+    const userRole = user?.role;
+    useEffect(() => {
+        if (!['admin', 'secretary'].includes(userRole)) return;
+        const fetchReviews = () => api.get('/reviews/summary')
+            .then(res => setReviewCount(res.data.available ? res.data.total : null))
+            .catch(() => setReviewCount(null));
+        fetchReviews();
+        const timer = setInterval(fetchReviews, 5 * 60 * 1000);
+        window.addEventListener('reviews-updated', fetchReviews);
+        return () => {
+            clearInterval(timer);
+            window.removeEventListener('reviews-updated', fetchReviews);
+        };
+    }, [userRole]);
+
     const getLinkClass = (path) => `sidebar__link ${location.pathname === path ? 'sidebar__link--active' : ''}`;
 
     if (!user) return null;
@@ -102,6 +119,14 @@ const Sidebar = () => {
                 )}
 
 
+
+                {(user.role === 'secretary' || user.role === 'admin') && reviewCount !== null && (
+                    <Link to="/reviews" className={getLinkClass('/reviews')}>
+                        <Icon name="fact_check" className="sidebar__link-icon" />
+                        Para revisar
+                        {reviewCount > 0 && <span className="sidebar__count">{reviewCount}</span>}
+                    </Link>
+                )}
 
                 {/* Configuration / Administration Section */}
                 {(user.role === 'admin' || user.role === 'secretary') && (
