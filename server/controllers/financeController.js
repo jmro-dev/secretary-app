@@ -17,6 +17,26 @@ const sendError = (res, err, context) => {
     res.status(statusCode).json({ error: statusCode >= 500 ? 'No se pudo registrar el pago.' : err.message });
 };
 
+// Reglas de la base para transactions (migración 48): CHECK (errno 4025) y trigger que no deja
+// borrar lo registrado (SQLSTATE 45000). Se devuelven como 400 con un mensaje para la secretaría.
+const RULE_MESSAGES = {
+    chk_transactions_amount: 'El monto no puede ser negativo.',
+    chk_transactions_status: 'El estado del movimiento no es válido.',
+    chk_transactions_method: 'El medio de pago no es válido.',
+    chk_transactions_type: 'El tipo de movimiento no es válido.',
+    chk_transactions_withdrawal: 'Una entrega tiene que registrarse como entrega.'
+};
+const dbRuleMessage = (err) => {
+    if (!err) return null;
+    if (err.sqlState === '45000') return err.text || err.sqlMessage || null;
+    if (err.errno === 4025) {
+        const text = String(err.sqlMessage || err.text || '');
+        const name = Object.keys(RULE_MESSAGES).find(k => text.includes(k));
+        return name ? RULE_MESSAGES[name] : 'El dato no cumple las reglas de la base.';
+    }
+    return null;
+};
+
 exports.getPricing = async (req, res) => {
     try {
         const { doctor_id, patient_id, service_type } = req.query;
@@ -49,6 +69,8 @@ exports.createTransaction = async (req, res) => {
         if (err.message.includes("Doctor ID is required")) {
             return res.status(400).send(err.message);
         }
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).json({ error: ruleMsg });
         console.error(err);
         res.status(500).send("Server Error");
     }
@@ -173,6 +195,8 @@ exports.updateTransaction = async (req, res) => {
         logAction(req, 'FINANCE_UPDATE', `Updated transaction ${id}`);
         res.json({ message: 'Transaction updated successfully' });
     } catch (err) {
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).json({ error: ruleMsg });
         console.error(err);
         res.status(500).send("Server Error");
     }
@@ -191,6 +215,8 @@ exports.deleteTransaction = async (req, res) => {
         logAction(req, 'FINANCE_DELETE', `Deleted transaction ${id}`);
         res.json({ message: "Transaction deleted" });
     } catch (err) {
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).json({ error: ruleMsg });
         console.error(err);
         res.status(500).send("Server Error");
     }
