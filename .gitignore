@@ -147,8 +147,6 @@ services/api/certs/*
 !services/api/certs/.gitkeep
 services/api/uploads/*
 !services/api/uploads/.gitkeep
-sdd/
-
 # DB Schema and Seeds (Ignore live ones, keep templates)
 # Respaldos locales con datos de pacientes: nunca versionar
 db/backups/
@@ -159,6 +157,7 @@ db/backups/
 !schema_pi.sql
 !db/seeds/01-catalogos.sql
 !db/migrations/*.sql
+!db/analysis/queries/*.sql
 !services/api/scripts/*.sql
 
 

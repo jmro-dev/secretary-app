@@ -1,0 +1,11 @@
+SELECT 'tablas utf8mb4_unicode_ci' AS chequeo, table_name AS detalle FROM information_schema.tables WHERE table_schema='clinical_management' AND table_type='BASE TABLE' AND table_collation='utf8mb4_unicode_ci' ORDER BY table_name;
+SELECT 'grupos slot duplicado' AS chequeo, COUNT(*) AS grupos, SUM(n) AS filas FROM (SELECT doctor_id, appointment_date, COUNT(*) n FROM appointments GROUP BY doctor_id, appointment_date HAVING COUNT(*)>1) x;
+SELECT 'grupos slot duplicado con pacientes distintos' AS chequeo, COUNT(*) AS grupos FROM (SELECT doctor_id, appointment_date FROM appointments GROUP BY doctor_id, appointment_date HAVING COUNT(DISTINCT patient_id)>1) x;
+SELECT 'grupos slot duplicado mismo paciente' AS chequeo, COUNT(*) AS grupos FROM (SELECT doctor_id, appointment_date FROM appointments GROUP BY doctor_id, appointment_date HAVING COUNT(DISTINCT patient_id)=1 AND COUNT(*)>1) x;
+SELECT 'appointments huerfanos con paciente en recycle_bin' AS chequeo, COUNT(*) AS filas FROM appointments a LEFT JOIN patients p ON p.id=a.patient_id JOIN recycle_bin rb ON rb.entity_type='patient' AND rb.entity_id=a.patient_id WHERE p.id IS NULL;
+SELECT 'tokens huerfanos y expirados' AS chequeo, COUNT(*) AS filas FROM patient_access_tokens t LEFT JOIN patients p ON p.id=t.patient_id WHERE p.id IS NULL AND t.expires_at < NOW();
+SELECT 'tokens huerfanos y vigentes' AS chequeo, COUNT(*) AS filas FROM patient_access_tokens t LEFT JOIN patients p ON p.id=t.patient_id WHERE p.id IS NULL AND (t.expires_at IS NULL OR t.expires_at >= NOW());
+SELECT 'transacciones sin vinculo por anio' AS chequeo, YEAR(transaction_date) AS detalle, COUNT(*) AS filas FROM transactions WHERE appointment_id IS NULL AND request_id IS NULL AND rental_id IS NULL GROUP BY YEAR(transaction_date) ORDER BY detalle;
+SELECT 'invoices huerfanas' AS chequeo, id, transaction_id, cbte_tipo, punto_vta, cbte_nro, imp_total FROM invoices i WHERE NOT EXISTS (SELECT 1 FROM transactions t WHERE t.id=i.transaction_id);
+SELECT 'google queue pendiente por antiguedad(dias)' AS chequeo, DATEDIFF(NOW(), created_at) AS dias, COUNT(*) AS filas FROM google_sync_queue WHERE status='pending' GROUP BY dias ORDER BY dias;
+SELECT 'recycle_bin expirado por entidad' AS chequeo, entity_type AS detalle, COUNT(*) AS filas FROM recycle_bin WHERE expires_at < NOW() GROUP BY entity_type;
