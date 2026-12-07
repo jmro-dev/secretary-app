@@ -71,3 +71,18 @@
     gap: 0.5rem;
     flex-wrap: wrap;
 }
+
+.reviews-item__link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    color: var(--blue-600, #2563eb);
+    cursor: pointer;
+}
+
+.reviews-item__link:hover {
+    text-decoration: underline;
+}
