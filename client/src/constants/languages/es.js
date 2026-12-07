@@ -110,6 +110,8 @@ export const es = {
     external: "Google Calendar (Sincronizar)",
     paid: "Pagado",
     debt: "Deuda",
+    partial: "Parcial",
+    no_charge: "Sin cargo",
     cancellation_reason_prompt: "Por favor, ingrese el motivo de la cancelación:",
     change_status: "Cambiar Estado",
     reschedule: "Reprogramar",

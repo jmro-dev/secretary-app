@@ -114,6 +114,7 @@ export const en = {
     external: "Google Calendar (Sync Needed)",
     paid: "Paid",
     debt: "Debt",
+    no_charge: "No charge",
     cancellation_reason_prompt: "Please enter a reason for cancellation:",
     change_status: "Change Status",
     reschedule: "Reschedule",
