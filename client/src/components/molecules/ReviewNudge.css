@@ -1,0 +1,63 @@
+.review-nudge {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 5.5rem;
+    z-index: 900;
+    width: min(340px, calc(100vw - 2rem));
+    padding: 0.85rem 1rem;
+    background: var(--white, #fff);
+    border: 1px solid var(--gray-200, #e5e7eb);
+    border-left: 4px solid var(--blue-500, #3b82f6);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    animation: review-nudge-in 0.3s ease-out;
+}
+
+.review-nudge__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.review-nudge__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--blue-700, #1d4ed8);
+}
+
+.review-nudge__close {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--gray-500);
+}
+
+.review-nudge__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.review-nudge__muted {
+    color: var(--gray-500);
+    font-size: 0.8rem;
+}
+
+.review-nudge__actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+@keyframes review-nudge-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}

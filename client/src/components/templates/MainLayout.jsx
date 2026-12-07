@@ -1,5 +1,6 @@
 import React from 'react';
 import Sidebar from '../organisms/Sidebar';
+import ReviewNudge from '../molecules/ReviewNudge';
 import './MainLayout.css';
 
 const MainLayout = ({ children, wide = false }) => {
@@ -9,6 +10,7 @@ const MainLayout = ({ children, wide = false }) => {
             <main className={`main-content ${wide ? 'dashboard-wide' : ''}`}>
                 {children}
             </main>
+            <ReviewNudge />
         </div>
     );
 };
