@@ -68,10 +68,8 @@ class ModificationService {
                 }
             }
 
+            // El estado de pago lo recalcula la base al cambiar el estado (trigger de la migración 41).
             const updates = { status, cancellation_reason: reason || null };
-            if (['cancelled', 'absent', 'suspended'].includes(status) && ['pending', 'debt'].includes(appt.payment_status)) {
-                updates.payment_status = null;
-            }
 
             await appointmentRepository.update(id, updates, conn);
 

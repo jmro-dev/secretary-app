@@ -137,10 +137,7 @@ class BookingService {
             }, conn);
         }
 
-        if (patientShare > 0 || institutionDebt > 0) {
-            await appointmentRepository.update(appointmentId, { payment_status: 'pending' }, conn);
-            return 'pending';
-        }
+        // El estado de pago lo fija la base al registrar los cobros (triggers de transactions).
         return 'pending';
     }
 }

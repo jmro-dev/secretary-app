@@ -255,13 +255,13 @@ class FinanceService {
         }
     }
 
+    // El estado de pago del turno lo calcula la base (migración 41: fn_appointment_payment_status).
+    // Pedir un turno no genera deuda: 'debt' solo si se atendió o confirmó y no vino; cancelado,
+    // suspendido o ausente sin confirmar queda 'no_charge'; lo que figura 'paid' no baja solo.
+    // Los triggers de transactions ya lo recalculan; esta llamada lo asegura dentro de la transacción.
     async syncAppointmentPaymentStatus(appointmentId, userId, conn) {
-        const { totalPaid, totalPending, hasPaid, hasPending } = await transactionRepository.getPaymentSummary(appointmentId, conn);
-        let finalStatus = (hasPaid && hasPending) ? 'partial' : (hasPaid ? 'paid' : (hasPending ? 'debt' : 'pending'));
-        await appointmentRepository.update(appointmentId, {
-            payment_status: finalStatus,
-            is_paid: finalStatus === 'paid' ? 1 : 0
-        }, conn);
+        const connection = conn || pool;
+        await connection.query('CALL sp_sync_appointment_payment_status(?)', [appointmentId]);
     }
 
     async syncRequestPaymentStatus(requestId, conn) {
