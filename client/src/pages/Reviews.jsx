@@ -12,6 +12,7 @@ import { useModal } from '../context/ModalContext';
 import { useAppointments } from '../hooks/useAppointments';
 import { formatDate } from '../utils/format';
 import { getApiErrorMessage } from '../utils/apiError';
+import { appointmentLinkState } from '../utils/reviewLinks';
 import './Reviews.css';
 
 /**
@@ -99,13 +100,7 @@ const Reviews = () => {
     };
 
     // Lleva a Turnos, en el día y el médico del turno, y abre su detalle.
-    const openAppointment = (item) => navigate('/appointments', {
-        state: {
-            viewDoctorId: String(item.doctor_id),
-            selectedDate: item.appointment_date,
-            openApptId: item.appointment_id
-        }
-    });
+    const openAppointment = (item) => navigate('/appointments', { state: appointmentLinkState(item) });
 
     const label = (value) => {
         if (value === null || value === undefined || value === 'NULL') return 'Sin estado';
