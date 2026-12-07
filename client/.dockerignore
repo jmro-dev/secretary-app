@@ -5,3 +5,7 @@ dist
 npm-debug.log
 docker-compose*
 README.md
+cloudflared
+*.key
+*.crt
+*.pem

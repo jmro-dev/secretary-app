@@ -1,7 +1,34 @@
 node_modules
 .git
-.env
 npm-debug.log
 docker-compose*
 README.md
 mysql_data*
+
+# La imagen se publica en GHCR: nada de claves, certificados ni datos.
+# Los certificados ARCA y los adjuntos se montan como volumen en la RPi (data/certs, data/uploads).
+.env
+.env.*
+certs
+uploads
+*.key
+*.csr
+*.crt
+*.pem
+*.token
+cloudflared
+config.yml
+
+# Volcados, semillas y archivos de depuración con posibles datos de pacientes
+*.sql
+*.sql.gz
+requests_today.json
+patient_error_audit_rel.json
+debug_error.txt
+error_log.txt
+describe_patients.js
+inspect_requests.js
+test_*.js
+nodemon.json
+Dockerfile
+Dockerfile.*
