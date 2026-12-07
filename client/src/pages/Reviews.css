@@ -86,3 +86,7 @@
 .reviews-item__link:hover {
     text-decoration: underline;
 }
+
+.reviews-item__change--debt strong {
+    color: var(--red-600, #dc2626);
+}

@@ -21,6 +21,7 @@ import './Reviews.css';
  */
 const FILTERS = [
     { value: '', label: 'Todos' },
+    { value: 'debt', label: 'Deudores' },
     { value: 'payment_status', label: 'Estado de pago' },
     { value: 'past_appointment_open', label: 'Turnos pasados sin cerrar' }
 ];
@@ -109,7 +110,12 @@ const Reviews = () => {
                                     </div>
                                     <div className="reviews-item__badges">
                                         <Badge variant={item.status}>{t(item.status) || item.status}</Badge>
-                                        {item.kind === 'payment_status' ? (
+                                        {item.kind === 'debt' ? (
+                                            <span className="reviews-item__change reviews-item__change--debt">
+                                                Debe <strong>${item.pending_amount.toLocaleString()}</strong>
+                                                {item.paid_amount > 0 && <span className="reviews-item__muted"> (pagó ${item.paid_amount.toLocaleString()})</span>}
+                                            </span>
+                                        ) : item.kind === 'payment_status' ? (
                                             <span className="reviews-item__change">
                                                 Pago: {label(item.current_value)}
                                                 <Icon name="arrow_forward" size="1rem" />
