@@ -1,4 +1,5 @@
 const scheduleService = require('../services/scheduleService');
+const { dbRuleMessage } = require('../utils/dbRuleMessage');
 
 exports.getSchedule = async (req, res) => {
     try {
@@ -19,6 +20,8 @@ exports.updateSchedule = async (req, res) => {
         res.json({ message: "Schedule updated successfully" });
     } catch (err) {
         if (err.message.includes("Unauthorized")) return res.status(403).send(err.message);
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).json({ error: ruleMsg });
         console.error(err);
         res.status(500).send("Server Error");
     }
