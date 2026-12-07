@@ -32,6 +32,7 @@ const readSeen = () => {
 
 const describe = (item, t) => {
     if (item.kind === 'past_appointment_open') return 'El turno ya pasó y no se marcó qué pasó';
+    if (item.kind === 'debt') return 'Debe $' + Number(item.pending_amount || 0).toLocaleString() + ': registrá el pago desde el turno';
     const label = (v) => (!v || v === 'NULL') ? 'sin estado' : (t(v) || v);
     return `Estado de pago: ${label(item.current_value)} → ${label(item.suggested_value)}`;
 };

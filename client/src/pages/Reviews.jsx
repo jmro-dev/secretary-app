@@ -8,8 +8,6 @@ import Loading from '../components/atoms/Loading';
 import api from '../api/axios';
 import { useLanguage } from '../context/LanguageContext';
 import { useMessage } from '../context/MessageContext';
-import { useModal } from '../context/ModalContext';
-import { useAppointments } from '../hooks/useAppointments';
 import { formatDate } from '../utils/format';
 import { getApiErrorMessage } from '../utils/apiError';
 import { appointmentLinkState } from '../utils/reviewLinks';
@@ -17,11 +15,13 @@ import './Reviews.css';
 
 /**
  * Cola de pendientes de revisión (migración 42).
- * La base detecta turnos que no cumplen las reglas; acá la secretaría decide.
- * Nada se corrige solo: cada acción es una decisión de la persona.
+ * La base detecta turnos que no cumplen las reglas. Desde acá solo se abre el turno ("Ver turno"):
+ * se corrige en su ventana de siempre (cobrar, bonificar, marcar atendido/ausente, cancelar...),
+ * que ya tiene la lógica de negocio. Al corregirlo, la base cierra el aviso sola.
  */
 const FILTERS = [
     { value: '', label: 'Todos' },
+    { value: 'debt', label: 'Deudores' },
     { value: 'payment_status', label: 'Estado de pago' },
     { value: 'past_appointment_open', label: 'Turnos pasados sin cerrar' }
 ];
@@ -31,20 +31,18 @@ const notifyChange = () => window.dispatchEvent(new Event('reviews-updated'));
 const Reviews = () => {
     const { t } = useLanguage();
     const { showMessage } = useMessage();
-    const { confirm } = useModal();
-    const { updateStatus } = useAppointments();
     const navigate = useNavigate();
     const [kind, setKind] = useState('');
     const [items, setItems] = useState([]);
     const [available, setAvailable] = useState(true);
     const [loading, setLoading] = useState(true);
-    const [busyId, setBusyId] = useState(null);
 
     const load = useCallback(async () => {
         try {
             const res = await api.get('/reviews', { params: kind ? { kind } : {} });
             setAvailable(res.data.available);
             setItems(res.data.items || []);
+            notifyChange(); // el contador del menú se actualiza con lo que se corrigió
         } catch (err) {
             showMessage(getApiErrorMessage(err, 'No se pudo cargar la cola de revisión'), 'error');
         } finally {
@@ -53,41 +51,6 @@ const Reviews = () => {
     }, [kind, showMessage]);
 
     useEffect(() => { setLoading(true); load(); }, [load]);
-
-    const afterChange = async () => { await load(); notifyChange(); };
-
-    const resolve = async (item, resolution) => {
-        setBusyId(item.id);
-        try {
-            await api.put(`/reviews/${item.id}/resolve`, { resolution });
-            showMessage('Estado de pago actualizado', 'success');
-            await afterChange();
-        } catch (err) {
-            showMessage(getApiErrorMessage(err, 'No se pudo resolver el aviso'), 'error');
-        } finally {
-            setBusyId(null);
-        }
-    };
-
-    const handleAccept = async (item) => {
-        const ok = await confirm(
-            `El turno pasa de "${label(item.current_value)}" a "${label(item.suggested_value)}". ¿Confirmás?`,
-            'Aplicar sugerencia'
-        );
-        if (ok) resolve(item, 'accepted');
-    };
-
-    // Turno pasado sin cerrar: se resuelve cambiando el estado del turno por el flujo normal.
-    // Al cambiarlo, la base cierra el aviso sola.
-    const handleStatus = async (item, status) => {
-        setBusyId(item.id);
-        try {
-            const result = await updateStatus(item.appointment_id, status);
-            if (result?.success) await afterChange();
-        } finally {
-            setBusyId(null);
-        }
-    };
 
     // Lleva a Turnos, en el día y el médico del turno, y abre su detalle.
     const openAppointment = (item) => navigate('/appointments', { state: appointmentLinkState(item) });
@@ -103,7 +66,7 @@ const Reviews = () => {
                 <header className="dashboard-header animate-fadeIn">
                     <h1 className="dashboard-header__title">Para revisar</h1>
                     <p className="dashboard-header__subtitle">
-                        Turnos de los últimos 90 días que no cumplen las reglas. Cada aviso se cierra corrigiendo el turno: aplicando la sugerencia o desde "Ver turno".
+                        Turnos de los últimos 90 días que no cumplen las reglas. Abrí cada turno con "Ver turno" y corregilo ahí: el aviso se cierra solo.
                     </p>
                 </header>
 
@@ -147,7 +110,12 @@ const Reviews = () => {
                                     </div>
                                     <div className="reviews-item__badges">
                                         <Badge variant={item.status}>{t(item.status) || item.status}</Badge>
-                                        {item.kind === 'payment_status' ? (
+                                        {item.kind === 'debt' ? (
+                                            <span className="reviews-item__change reviews-item__change--debt">
+                                                Debe <strong>${item.pending_amount.toLocaleString()}</strong>
+                                                {item.paid_amount > 0 && <span className="reviews-item__muted"> (pagó ${item.paid_amount.toLocaleString()})</span>}
+                                            </span>
+                                        ) : item.kind === 'payment_status' ? (
                                             <span className="reviews-item__change">
                                                 Pago: {label(item.current_value)}
                                                 <Icon name="arrow_forward" size="1rem" />
@@ -167,26 +135,9 @@ const Reviews = () => {
                                 </div>
 
                                 <div className="reviews-item__actions">
-                                    <Button size="sm" variant="outline-info" onClick={() => openAppointment(item)}>
+                                    <Button size="sm" variant="primary" onClick={() => openAppointment(item)}>
                                         <Icon name="open_in_new" size="1rem" /> Ver turno
                                     </Button>
-                                    {item.kind === 'payment_status' ? (
-                                        <Button size="sm" variant="success" disabled={busyId === item.id} onClick={() => handleAccept(item)}>
-                                            Aplicar sugerencia
-                                        </Button>
-                                    ) : (
-                                        <>
-                                            <Button size="sm" variant="success" disabled={busyId === item.id} onClick={() => handleStatus(item, 'completed')}>
-                                                {t('completed') || 'Atendido'}
-                                            </Button>
-                                            <Button size="sm" variant="warning" disabled={busyId === item.id} onClick={() => handleStatus(item, 'absent')}>
-                                                {t('absent') || 'Ausente'}
-                                            </Button>
-                                            <Button size="sm" variant="outline-danger" disabled={busyId === item.id} onClick={() => handleStatus(item, 'cancelled')}>
-                                                {t('cancelled') || 'Cancelado'}
-                                            </Button>
-                                        </>
-                                    )}
                                 </div>
                             </li>
                         ))}

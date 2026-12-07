@@ -5,7 +5,8 @@
 const { pool } = require('../db');
 const { ValidationError, NotFoundError, ConflictError } = require('../utils/errors');
 
-const KINDS = ['payment_status', 'past_appointment_open'];
+// 'debt' (deudores) llega con la migración 44: queda abierto hasta que se registre el pago o se bonifique.
+const KINDS = ['payment_status', 'past_appointment_open', 'debt'];
 const REFRESH_EVERY_MS = 5 * 60 * 1000;
 let lastRefresh = 0;
 let refreshing = null;
