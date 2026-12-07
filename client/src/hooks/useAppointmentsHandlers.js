@@ -4,6 +4,7 @@ import { useAppointmentActions } from './useAppointmentActions';
 import { useAppointmentUIHandlers } from './useAppointmentUIHandlers';
 import { useHolidayHandlers } from './useHolidayHandlers';
 import api from '../api/axios';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export const useAppointmentsHandlers = ({
     // Contexts/External
@@ -206,7 +207,7 @@ export const useAppointmentsHandlers = ({
             fetchAppointments();
         } catch (e) {
             console.error(e);
-            showMessage('Error al guardar nota', 'error');
+            showMessage(getApiErrorMessage(e, 'Error al guardar nota'), 'error');
         }
     };
 

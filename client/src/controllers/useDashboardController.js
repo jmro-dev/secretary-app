@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useConfig } from '../context/ConfigContext';
 import { useAppointments } from '../hooks/useAppointments';
 import api from '../api/axios';
+import { getApiErrorMessage } from '../utils/apiError';
 import { copyToClipboard } from '../utils/clipboardUtils';
 import { useNavigate } from 'react-router-dom';
 
@@ -127,7 +128,7 @@ export const useDashboardController = () => {
             refreshDashboard();
         } catch (e) {
             console.error(e);
-            showMessage('Error al guardar nota', 'error');
+            showMessage(getApiErrorMessage(e, 'Error al guardar nota'), 'error');
         }
     };
 
@@ -209,7 +210,7 @@ export const useDashboardController = () => {
                 setActionModal(prev => ({ ...prev, appt: { ...prev.appt, type } }));
             }
         } catch (err) {
-            showMessage(t('failed_update'), 'error');
+            showMessage(getApiErrorMessage(err, t('failed_update')), 'error');
         }
     };
 

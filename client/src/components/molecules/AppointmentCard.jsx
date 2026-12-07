@@ -75,6 +75,17 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction 
                         );
                     }
 
+                    // Turno que no se cobra (cancelado, suspendido o ausente sin confirmar): lo calcula la base.
+                    if (appt.payment_status === 'no_charge' && paid === 0) {
+                        return (
+                            <div className="appt-status__col">
+                                <div className="appt-status__text">
+                                    <span style={{ color: 'var(--gray-500)', textTransform: 'uppercase', fontSize: '10px' }}>{t('no_charge') || 'Sin cargo'}</span>
+                                </div>
+                            </div>
+                        );
+                    }
+
                     if (effectiveTotal === 0 && !isAttended) return null;
 
                     let colorModifier = '';

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import api from '../api/axios';
+import { getApiErrorMessage } from '../utils/apiError';
 import { useMessage } from '../context/MessageContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useModal } from '../context/ModalContext';
@@ -29,7 +30,7 @@ export const useAppointments = () => {
             return { success: true };
         } catch (err) {
             console.error(err);
-            showMessage(t('failed_update'), 'error');
+            showMessage(getApiErrorMessage(err, t('failed_update')), 'error');
             return { success: false };
         } finally {
             setIsSubmitting(false);
@@ -118,7 +119,7 @@ export const useAppointments = () => {
             if (err.response?.data?.type === 'AUTH_REQUIRED') {
                 return { type: 'AUTH_REQUIRED' };
             }
-            showMessage(t('failed_reschedule'), 'error');
+            showMessage(getApiErrorMessage(err, t('failed_reschedule')), 'error');
             return { success: false };
         } finally {
             setIsSubmitting(false);
@@ -178,7 +179,7 @@ export const useAppointments = () => {
             if (err.response?.data?.type === 'AUTH_REQUIRED') {
                 return { type: 'AUTH_REQUIRED' };
             }
-            showMessage(t('failed_update'), 'error');
+            showMessage(getApiErrorMessage(err, t('failed_update')), 'error');
             return { success: false };
         } finally {
             setIsSubmitting(false);

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import api from '../api/axios';
+import { getApiErrorMessage } from '../utils/apiError';
 import { useMessage } from '../context/MessageContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useConfig } from '../context/ConfigContext';
@@ -232,9 +233,7 @@ export const useAppointmentBooking = (doctors) => {
             if (onSuccess) onSuccess();
         } catch (err) {
             console.error(err);
-            const errorMsg = err.response?.data?.error ||
-                (typeof err.response?.data === 'string' ? err.response.data : t('failed_book'));
-            showMessage(errorMsg, 'error');
+            showMessage(getApiErrorMessage(err, t('failed_book')), 'error');
         } finally {
             setIsSubmitting(false);
         }
