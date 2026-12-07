@@ -79,15 +79,16 @@ async function listOpen({ kind } = {}) {
     }
 }
 
-// resolution:
+// Un aviso no se puede "dejar como está": eso deja una inconsistencia de negocio abierta.
+// Se cierra corrigiendo el turno:
 //   'accepted' (solo payment_status): la base recalcula el estado de pago con su regla.
-//   'kept': se deja el turno como está; requiere nota. No se vuelve a avisar mientras el turno siga igual.
+//   O cambiando el turno por el flujo normal (registrar el cobro, marcar atendido/ausente/cancelado):
+//   la base cierra el aviso sola (auto_closed) en el próximo refresco.
 async function resolve(id, { resolution, note }, userId) {
-    if (!['accepted', 'kept'].includes(resolution)) throw new ValidationError('Resolución inválida.');
-    const cleanNote = (note || '').trim();
-    if (resolution === 'kept' && !cleanNote) {
-        throw new ValidationError('Escribí por qué el turno queda como está.');
+    if (resolution !== 'accepted') {
+        throw new ValidationError('El aviso se resuelve corrigiendo el turno: aplicando la sugerencia o cambiándolo desde "Ver turno".');
     }
+    const cleanNote = (note || '').trim();
 
     const conn = await pool.getConnection();
     try {
