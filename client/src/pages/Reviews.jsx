@@ -31,7 +31,7 @@ const notifyChange = () => window.dispatchEvent(new Event('reviews-updated'));
 const Reviews = () => {
     const { t } = useLanguage();
     const { showMessage } = useMessage();
-    const { prompt, confirm } = useModal();
+    const { confirm } = useModal();
     const { updateStatus } = useAppointments();
     const navigate = useNavigate();
     const [kind, setKind] = useState('');
@@ -56,11 +56,11 @@ const Reviews = () => {
 
     const afterChange = async () => { await load(); notifyChange(); };
 
-    const resolve = async (item, resolution, note) => {
+    const resolve = async (item, resolution) => {
         setBusyId(item.id);
         try {
-            await api.put(`/reviews/${item.id}/resolve`, { resolution, note });
-            showMessage(resolution === 'accepted' ? 'Estado de pago actualizado' : 'Aviso resuelto', 'success');
+            await api.put(`/reviews/${item.id}/resolve`, { resolution });
+            showMessage('Estado de pago actualizado', 'success');
             await afterChange();
         } catch (err) {
             showMessage(getApiErrorMessage(err, 'No se pudo resolver el aviso'), 'error');
@@ -75,16 +75,6 @@ const Reviews = () => {
             'Aplicar sugerencia'
         );
         if (ok) resolve(item, 'accepted');
-    };
-
-    const handleKeep = async (item) => {
-        const note = await prompt('¿Por qué queda como está? (queda registrado)', '', 'Dejar como está');
-        if (note === null) return;
-        if (!note.trim()) {
-            showMessage('Hace falta una nota para dejarlo como está', 'warning');
-            return;
-        }
-        resolve(item, 'kept', note.trim());
     };
 
     // Turno pasado sin cerrar: se resuelve cambiando el estado del turno por el flujo normal.
@@ -113,7 +103,7 @@ const Reviews = () => {
                 <header className="dashboard-header animate-fadeIn">
                     <h1 className="dashboard-header__title">Para revisar</h1>
                     <p className="dashboard-header__subtitle">
-                        Turnos de los últimos 90 días que no cumplen las reglas. Nada se corrige solo: decidí en cada caso.
+                        Turnos de los últimos 90 días que no cumplen las reglas. Cada aviso se cierra corrigiendo el turno: aplicando la sugerencia o desde "Ver turno".
                     </p>
                 </header>
 
@@ -197,9 +187,6 @@ const Reviews = () => {
                                             </Button>
                                         </>
                                     )}
-                                    <Button size="sm" variant="ghost" disabled={busyId === item.id} onClick={() => handleKeep(item)}>
-                                        Dejar como está
-                                    </Button>
                                 </div>
                             </li>
                         ))}
