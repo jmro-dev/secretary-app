@@ -51,7 +51,7 @@ async function listOpen({ kind } = {}) {
         const rows = await pool.query(
             `SELECT r.id, r.kind, r.current_value, r.suggested_value, r.reason, r.detected_at,
                     a.id AS appointment_id, a.appointment_date, a.status, a.payment_status, a.confirmed_at,
-                    a.patient_id, p.full_name AS patient_name, d.full_name AS doctor_name,
+                    a.patient_id, a.doctor_id, p.full_name AS patient_name, d.full_name AS doctor_name,
                     COALESCE(SUM(CASE WHEN t.status = 'paid' THEN t.amount END), 0) AS paid_amount,
                     COALESCE(SUM(CASE WHEN t.status = 'pending' THEN t.amount END), 0) AS pending_amount
                FROM pending_reviews r

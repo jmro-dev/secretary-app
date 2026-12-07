@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import MainLayout from '../components/templates/MainLayout';
 import Button from '../components/atoms/Button';
 import Badge from '../components/atoms/Badge';
@@ -31,6 +32,7 @@ const Reviews = () => {
     const { showMessage } = useMessage();
     const { prompt, confirm } = useModal();
     const { updateStatus } = useAppointments();
+    const navigate = useNavigate();
     const [kind, setKind] = useState('');
     const [items, setItems] = useState([]);
     const [available, setAvailable] = useState(true);
@@ -96,6 +98,15 @@ const Reviews = () => {
         }
     };
 
+    // Lleva a Turnos, en el día y el médico del turno, y abre su detalle.
+    const openAppointment = (item) => navigate('/appointments', {
+        state: {
+            viewDoctorId: String(item.doctor_id),
+            selectedDate: item.appointment_date,
+            openApptId: item.appointment_id
+        }
+    });
+
     const label = (value) => {
         if (value === null || value === undefined || value === 'NULL') return 'Sin estado';
         return t(value) || value;
@@ -142,7 +153,9 @@ const Reviews = () => {
                             <li key={item.id} className="reviews-item">
                                 <div className="reviews-item__main">
                                     <div className="reviews-item__title">
-                                        <strong>{item.patient_name || 'Sin paciente'}</strong>
+                                        <button type="button" className="reviews-item__link" onClick={() => openAppointment(item)}>
+                                            {item.patient_name || 'Sin paciente'}
+                                        </button>
                                         <span className="reviews-item__muted">
                                             {formatDate(item.appointment_date, true)} · {item.doctor_name}
                                         </span>
@@ -169,6 +182,9 @@ const Reviews = () => {
                                 </div>
 
                                 <div className="reviews-item__actions">
+                                    <Button size="sm" variant="outline-info" onClick={() => openAppointment(item)}>
+                                        <Icon name="open_in_new" size="1rem" /> Ver turno
+                                    </Button>
                                     {item.kind === 'payment_status' ? (
                                         <Button size="sm" variant="success" disabled={busyId === item.id} onClick={() => handleAccept(item)}>
                                             Aplicar sugerencia

@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
@@ -159,6 +159,19 @@ export const useAppointmentsPageController = () => {
         }
     }, [user, doctors, rescheduleAppt, syncAppt]);
 
+
+    // Abrir un turno puntual al llegar desde otra pantalla (p. ej. "Para revisar"):
+    // state = { viewDoctorId, selectedDate, openApptId }. Se abre una sola vez, cuando ya cargaron los turnos.
+    const openApptId = location.state?.openApptId;
+    const openedApptRef = useRef(null);
+    useEffect(() => {
+        if (!openApptId || loading || openedApptRef.current === openApptId) return;
+        openedApptRef.current = openApptId;
+        const appt = appointments.find(a => a.id === Number(openApptId));
+        if (appt) setActionModal({ open: true, appt });
+        else showMessage('No se encontró el turno (puede haberse borrado).', 'warning');
+        navigate(location.pathname, { replace: true, state: {} });
+    }, [openApptId, loading, appointments, navigate, location.pathname, showMessage]);
 
     // --- Derived Data ---
     const currentDoctor = viewDoctorId ? doctors.find(d => d.id === Number(viewDoctorId)) : null;
