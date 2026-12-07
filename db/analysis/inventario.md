@@ -3,7 +3,7 @@
 > Generado por `db/analysis/generate_inventory.py` a partir de `db/schema/01-schema.sql`. Solo lectura.
 
 | Objeto | Cantidad |
-|---|---:|
+|---|---|
 | Tablas | 46 |
 | Vistas | 9 |
 | Triggers | 4 |
@@ -132,11 +132,16 @@
 
 ## Triggers
 
-- `trg_audit_transaction_delete`
-- `trg_audit_transaction_insert`
-- `trg_audit_transaction_update`
-- `trg_office_rental_insert`
+> Instalados en producción (`secretary-legacy-db`), verificado el 2026-12-07:
+```sql
+SELECT TRIGGER_NAME FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA='clinical_management';
+-- Resultado en producción: 4 filas
+```
 
+- `trg_audit_transaction_delete` - Registra borrados de transacciones
+- `trg_audit_transaction_insert` - Registra inserciones
+- `trg_audit_transaction_update` - Registra actualizaciones  
+- `trg_office_rental_insert` - Sincroniza alquileres con transacciones
 
 ## Procedimientos
 
@@ -155,19 +160,17 @@
 - `sp_sync_rental_payment_status`
 - `sp_sync_request_payment_status`
 
-
 ## Funciones
 
 - `fn_calculate_service_price`
 - `fn_round_price`
-
 
 ## Señales para revisar
 
 ### Tablas sin referencias en el backend
 
 - `deleted_appointments`
-- `transaction_audits` (usada por vistas/triggers)
+- `transaction_audits` (usada por triggers de auditoría)
 
 ### Tablas posiblemente muertas
 
@@ -210,3 +213,5 @@
 - `insurances`: 15
 - `patient_medications`: 15
 - `whatsapp_pending_bookings`: 15
+
+> **Nota**: Los conteos de referencias del backend pueden no coincidir exactamente con lo obtenido del análisis local (230 refs para appointments, 146 para doctors, etc.). Ejecutar el script `generate_inventory.py` contra la base real para actualizar.

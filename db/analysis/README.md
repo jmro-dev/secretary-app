@@ -33,17 +33,25 @@ python3 db/analysis/generate_inventory.py \
 
 ### Ejecutar queries de análisis
 
-```bash
-# Conectar a la base de datos de auditoría
-mariadb -u root -p clinical_management
+#### Local (contenedor audit)
 
-# Ejecutar todos los scripts
-\i db/analysis/queries/01-conteos.sql
-\i db/analysis/queries/02-integridad.sql
-\i db/analysis/queries/03-integridad-resto.sql
-\i db/analysis/queries/04-estructura.sql
-\i db/analysis/queries/05-detalles.sql
-\i db/analysis/queries/06-detalles-slots.sql
+```bash
+docker exec cimadb-audit mariadb -u root -p clinical_management < db/analysis/queries/01-conteos.sql
+docker exec cimadb-audit mariadb -u root -p clinical_management < db/analysis/queries/02-integridad.sql
+docker exec cimadb-audit mariadb -u root -p clinical_management < db/analysis/queries/03-integridad-resto.sql
+docker exec cimadb-audit mariadb -u root -p clinical_management < db/analysis/queries/04-estructura.sql
+docker exec cimadb-audit mariadb -u root -p clinical_management < db/analysis/queries/05-detalles.sql
+docker exec cimadb-audit mariadb -u root -p clinical_management < db/analysis/queries/06-detalles-slots.sql
+```
+
+#### Producción (RPi, contenedor `secretary-legacy-db`)
+
+```bash
+# Desde el repo, en tu máquina. Pide la contraseña root de MariaDB.
+bash "Claude outputs/run_audit_queries.sh"
+
+# O una query suelta (interactiva):
+ssh -t cima-rpi-public 'docker exec -it secretary-legacy-db mariadb -u root -p clinical_management'
 ```
 
 ### Ver drift

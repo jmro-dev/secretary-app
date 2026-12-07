@@ -23,7 +23,8 @@ SELECT 'patient_medications->patients' AS chequeo, COUNT(*) AS filas FROM patien
 SELECT 'prescriptions->appointments' AS chequeo, COUNT(*) AS filas FROM prescriptions pr LEFT JOIN appointments a ON a.id=pr.appointment_id WHERE pr.appointment_id IS NOT NULL AND a.id IS NULL;
 SELECT 'prescription_items->prescriptions' AS chequeo, COUNT(*) AS filas FROM prescription_items pi LEFT JOIN prescriptions pr ON pr.id=pi.prescription_id WHERE pr.id IS NULL;
 SELECT 'doctor_schedules->doctors' AS chequeo, COUNT(*) AS filas FROM doctor_schedules ds LEFT JOIN doctors d ON d.id=ds.doctor_id WHERE d.id IS NULL;
-SELECT 'messages->users' AS chequeo, COUNT(*) AS filas FROM messages m LEFT JOIN users u ON u.id=m.user_id WHERE m.user_id IS NOT NULL AND u.id IS NULL;
+SELECT 'messages->users(sender)' AS chequeo, COUNT(*) AS filas FROM messages m LEFT JOIN users u ON u.id=m.sender_id WHERE u.id IS NULL;
+SELECT 'messages->users(recipient)' AS chequeo, COUNT(*) AS filas FROM messages m LEFT JOIN users u ON u.id=m.recipient_id WHERE m.recipient_id IS NOT NULL AND u.id IS NULL;
 SELECT 'whatsapp_messages->patients' AS chequeo, COUNT(*) AS filas FROM whatsapp_messages wm LEFT JOIN patients p ON p.id=wm.patient_id WHERE wm.patient_id IS NOT NULL AND p.id IS NULL;
 SELECT 'recycle_bin->users' AS chequeo, COUNT(*) AS filas FROM recycle_bin rb LEFT JOIN users u ON u.id=rb.deleted_by_id WHERE rb.deleted_by_id IS NOT NULL AND u.id IS NULL;
 SELECT 'phone_numbers->patients' AS chequeo, COUNT(*) AS filas FROM phone_numbers pn LEFT JOIN patients p ON p.id=pn.entity_id WHERE pn.entity_type='patient' AND p.id IS NULL;
