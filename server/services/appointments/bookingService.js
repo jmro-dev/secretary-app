@@ -4,7 +4,7 @@ const transactionRepository = require('../../repositories/transactionRepository'
 const appointmentEvents = require('../../events/appointmentEvents');
 const { calculatePrice } = require('../../utils/priceCalculator');
 const { pool } = require('../../db');
-const { ConflictError, NotFoundError } = require('../../utils/errors');
+const { ConflictError, NotFoundError, ValidationError } = require('../../utils/errors');
 
 class BookingService {
     async createAppointment(userId, role, data) {
@@ -18,6 +18,7 @@ class BookingService {
                 if (!patient) throw new NotFoundError("Patient profile not found");
                 patient_id = patient.id;
             }
+            if (!patient_id) throw new ValidationError('El turno necesita un paciente.');
 
             const formattedDate = new Date(data.appointment_date).toLocaleString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' }).replace('T', ' ');
 
@@ -40,6 +41,7 @@ class BookingService {
             }
 
             const patientData = await patientRepository.findById(patient_id, conn);
+            if (!patientData) throw new ValidationError('El paciente no existe.');
             let finalInstitutionId = data.institution_id === 'none' ? null : (data.institution_id || (patientData ? patientData.institution_id : null));
 
             const appointmentId = await appointmentRepository.create({
