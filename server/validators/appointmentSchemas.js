@@ -1,7 +1,7 @@
 const schemas = {
     createAppointment: {
         doctor_id: { required: true, type: 'number' },
-        patient_id: { required: false, type: 'number' }, // Optional if role is patient
+        patient_id: { required: false, type: 'number' }, // Opcional solo si el rol es paciente; si no, lo exige bookingService
         appointment_date: { required: true, type: 'date' },
         type: { required: false, enum: ['consultation', 'virtual'] },
         institution_id: { required: false }
@@ -11,7 +11,7 @@ const schemas = {
         reason: { required: false }
     },
     updatePayment: {
-        status: { required: true, enum: ['pending', 'debt', 'paid', 'partially_paid'] }
+        status: { required: true, enum: ['pending', 'debt', 'paid', 'partial', 'no_charge'] }
     }
 };
 

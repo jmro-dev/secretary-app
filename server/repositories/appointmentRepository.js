@@ -1,4 +1,14 @@
 const { pool } = require('../db');
+const { ConflictError, ValidationError } = require('../utils/errors');
+
+// Migración 38: índice único (doctor_id, active_slot). Un segundo turno activo del mismo doctor en el
+// mismo horario lo rechaza la base con ER_DUP_ENTRY; acá se traduce a 409 para la API.
+function mapWriteError(err) {
+    if (err && err.errno === 1062 && /uq_appointments_doctor_active_slot/.test(err.message || '')) {
+        return new ConflictError('Ya hay un turno activo de ese doctor en ese horario.');
+    }
+    return err;
+}
 
 class AppointmentRepository {
     async findById(id, conn) {
@@ -30,6 +40,8 @@ class AppointmentRepository {
     }
 
     async create(data, conn) {
+        // Un turno siempre tiene paciente (migración 39 lo exige también en sp_book_appointment).
+        if (!data.patient_id) throw new ValidationError('El turno necesita un paciente.');
         const connection = conn || await pool.getConnection();
         try {
             const result = await connection.query(
@@ -37,6 +49,8 @@ class AppointmentRepository {
                 [data.patient_id, data.doctor_id, data.appointment_date, data.reason, data.is_out_of_hours || false, data.type || 'consultation', data.status || 'pending', data.institution_id, data.bonified || false]
             );
             return result.insertId;
+        } catch (err) {
+            throw mapWriteError(err);
         } finally {
             if (!conn) connection.release();
         }
@@ -50,6 +64,8 @@ class AppointmentRepository {
             const values = [...Object.values(updates), id];
             const result = await connection.query(`UPDATE appointments SET ${setClauses} WHERE id = ?`, values);
             return result.affectedRows;
+        } catch (err) {
+            throw mapWriteError(err);
         } finally {
             if (!conn) connection.release();
         }

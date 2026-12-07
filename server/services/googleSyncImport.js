@@ -145,6 +145,12 @@ async function importEvent(conn, event, doctorId) {
         return false;
     }
 
+    // Sin paciente identificado no se crea el turno (un turno siempre tiene paciente).
+    if (!patientId) {
+        console.log(`[GoogleImport] Omitido (sin paciente identificado): ${summary}`);
+        return false;
+    }
+
     // Insert appointment via repository
     const result = await appointmentRepository.create({
         patient_id: patientId,
