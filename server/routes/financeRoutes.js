@@ -31,5 +31,13 @@ router.post('/pay-institution-debt', verifyToken, financeController.payInstituti
 router.get('/appointments/:id/balance', verifyToken, financeController.getAppointmentBalance);
 router.post('/appointments/:id/pay', verifyToken, financeController.payAppointment);
 router.get('/stats', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE), financeController.getStats);
+// Caja, cierres, resumen y movimientos: cálculos en la base (migraciones 46 y 47)
+const manageFinance = [verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE)];
+router.get('/cash', ...manageFinance, financeController.getCashBox);
+router.get('/summary', ...manageFinance, financeController.getSummary);
+router.get('/ledger', ...manageFinance, financeController.getLedger);
+router.post('/cash/close', ...manageFinance, financeController.closeCashUntil);
+router.post('/cash/deliver', ...manageFinance, financeController.deliverCash);
+router.post('/transactions/:id/void', ...manageFinance, financeController.voidTransaction);
 
 module.exports = router;

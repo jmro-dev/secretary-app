@@ -1,146 +1,112 @@
 import React from 'react';
 import { useFinancesPageController } from '../controllers/useFinancesPageController';
 
-// Atomic Design Components
 import MainLayout from '../components/templates/MainLayout';
 import Button from '../components/atoms/Button';
-import Loading from '../components/atoms/Loading';
-import Card from '../components/atoms/Card';
 import Icon from '../components/atoms/Icon';
+import Select from '../components/atoms/Select';
 
-// Molecules/Organisms
-import FinanceStatsCards from '../components/molecules/FinanceStatsCards';
-import CashBoxDeliveryModal from '../components/molecules/CashBoxDeliveryModal';
-import TransactionsTable from '../components/organisms/TransactionsTable';
-import EditTransactionModal from '../components/organisms/EditTransactionModal';
+import FinanceCashPanel from '../components/organisms/FinanceCashPanel';
+import FinanceSummary from '../components/molecules/FinanceSummary';
+import FinanceLedger from '../components/organisms/FinanceLedger';
 import TransactionModal from '../components/molecules/TransactionModal';
-import PendingClosuresModal from '../components/molecules/PendingClosuresModal';
-import FinanceSidebar from '../components/organisms/FinanceSidebar';
+import EditTransactionModal from '../components/organisms/EditTransactionModal';
+import CashDeliverModal from '../components/molecules/CashDeliverModal';
+import VoidTransactionModal from '../components/molecules/VoidTransactionModal';
 
 import './Finances.css';
 
+/**
+ * Finanzas: caja por médico y medio, días sin entregar, resumen y movimientos.
+ * Los números salen de la base (migraciones 46 y 47); la pantalla no calcula plata.
+ */
 const Finances = () => {
-    const controller = useFinancesPageController();
-    const {
-        transactions,
-        stats,
-        loading,
-        doctors,
-        selectedDoctorFilter,
-        modalOpen,
-        closeBoxModal,
-        closeAmount,
-        editingTx,
-        filters,
-        filteredTransactions,
-        user,
-        settings,
-        t,
-        handlers
-    } = controller;
+    const c = useFinancesPageController();
+    const { actions } = c;
 
-    const isAdminOrSecretary = user.role === 'admin' || user.role === 'secretary';
+    if (!c.canSee) {
+        return (
+            <MainLayout>
+                <div className="finances-page">
+                    <header className="dashboard-header">
+                        <h1 className="dashboard-header__title">Finanzas</h1>
+                    </header>
+                    <p className="finances-page__muted">Finanzas está disponible para secretaría y administración.</p>
+                </div>
+            </MainLayout>
+        );
+    }
+
+    const doctorOptions = [
+        { value: '', label: 'Todos los médicos' },
+        ...c.doctors.map(d => ({ value: String(d.id), label: d.full_name }))
+    ];
 
     return (
         <MainLayout wide>
             <div className="finances-page">
-                <header className="dashboard-header animate-fadeIn">
-                    <h1 className="dashboard-header__title">{t('finances')}</h1>
-                    <p className="dashboard-header__subtitle">{t('finances_subtitle') || 'Control de caja y transacciones médicas.'}</p>
+                <header className="finances-page__header">
+                    <div>
+                        <h1 className="dashboard-header__title">Finanzas</h1>
+                        <p className="dashboard-header__subtitle">Caja, entregas y movimientos.</p>
+                    </div>
+                    <div className="finances-page__toolbar">
+                        <Select value={c.doctorId} options={doctorOptions} onChange={e => c.selectDoctor(e.target.value)} />
+                        <Button variant="secondary" icon={<Icon name="SYNC" size="1.1rem" />} onClick={actions.reloadAll} title="Actualizar" />
+                        <Button variant="primary" icon={<Icon name="ADD" size="1.1rem" />} onClick={actions.openNewTx}>
+                            Nuevo movimiento
+                        </Button>
+                    </div>
                 </header>
 
-                {loading ? (
-                    <Loading variant="centered" text={t('loading') || "Cargando..."} />
-                ) : (
-                    <div className="dashboard-grid animate-fadeIn">
-                        <FinanceSidebar
-                            isAdminOrSecretary={isAdminOrSecretary}
-                            user={user}
-                            doctors={doctors}
-                            selectedDoctorFilter={selectedDoctorFilter}
-                            pendingClosuresCount={controller.pendingClosures.length}
-                            onOpenNewTransaction={handlers.onOpenNewTransaction}
-                            onOpenPendingClosures={() => handlers.setPendingClosuresOpen(true)}
-                            onSelectDoctor={handlers.onSelectDoctor}
-                            onOpenCloseBox={handlers.onOpenCloseBox}
-                            calculateBalance={handlers.calculateBalance}
-                            calculateBalanceByMethod={handlers.calculateBalanceByMethod}
-                            filters={filters}
-                            handlers={handlers}
-                            t={t}
-                        />
+                <FinanceCashPanel
+                    cash={c.cash}
+                    loading={c.cashLoading}
+                    error={c.cashError}
+                    busy={c.busy}
+                    onDeliver={actions.openDeliver}
+                    onCloseUntil={actions.closeUntil}
+                    onRetry={actions.reloadAll}
+                />
 
-                        <main className="dashboard-main">
-                            {isAdminOrSecretary && stats.length > 0 && (
-                                <FinanceStatsCards stats={stats} t={t} />
-                            )}
+                <FinanceSummary summary={c.summary} />
 
-                            <div className="dashboard-card no-padding">
-                                <TransactionsTable
-                                    transactions={filteredTransactions}
-                                    user={user}
-                                    settings={settings}
-                                    t={t}
-                                    onEdit={handlers.onEditTransaction}
-                                    onDelete={handlers.onDeleteTransaction}
-                                    onGenerateInvoice={handlers.onGenerateInvoice}
-                                    onSync={handlers.onSyncTransaction}
-                                    alert={controller.alert}
-                                />
-                            </div>
-                        </main>
-                    </div>
+                <FinanceLedger
+                    ledger={c.ledger}
+                    loading={c.ledgerLoading}
+                    error={c.ledgerError}
+                    filters={c.filters}
+                    search={c.search}
+                    page={c.page}
+                    pageSize={c.pageSize}
+                    canManage={c.canManage}
+                    actions={actions}
+                />
+
+                <TransactionModal
+                    isOpen={c.newTxOpen}
+                    initialData={c.doctorId ? { doctorId: parseInt(c.doctorId, 10) } : null}
+                    onClose={actions.closeNewTx}
+                    onSuccess={actions.reloadAll}
+                />
+
+                {c.editingTx && (
+                    <EditTransactionModal
+                        isOpen={!!c.editingTx}
+                        onClose={() => actions.setEditingTx(null)}
+                        onSave={actions.saveEdit}
+                        transaction={c.editingTx}
+                        setTransaction={actions.setEditingTx}
+                        settings={c.settings}
+                        user={c.user}
+                        t={c.t}
+                    />
                 )}
 
-                {/* --- Modals --- */}
-                <TransactionModal
-                    isOpen={modalOpen}
-                    initialData={selectedDoctorFilter && selectedDoctorFilter !== 'all' ? { doctorId: parseInt(selectedDoctorFilter) } : null}
-                    onClose={handlers.onCloseNewTransaction}
-                    onSuccess={handlers.onRefresh}
-                />
-
-                <CashBoxDeliveryModal
-                    isOpen={closeBoxModal.open}
-                    onClose={handlers.onCloseCloseBox}
-                    onConfirm={handlers.onCloseBox}
-                    doctorName={closeBoxModal.doctorName}
-                    balance={closeBoxModal.balance}
-                    amount={closeAmount}
-                    setAmount={handlers.setCloseAmount}
-                    t={t}
-                />
-
-                {
-                    editingTx && (
-                        <EditTransactionModal
-                            isOpen={!!editingTx}
-                            onClose={() => handlers.setEditingTx(null)}
-                            onSave={handlers.onUpdateTransaction}
-                            transaction={editingTx}
-                            setTransaction={handlers.setEditingTx}
-                            settings={settings}
-                            user={user}
-                            t={t}
-                        />
-                    )
-                }
-
-
-
-                <PendingClosuresModal
-                    isOpen={controller.pendingClosuresOpen}
-                    onClose={() => handlers.setPendingClosuresOpen(false)}
-                    pendingClosures={controller.pendingClosures}
-                    duplicateClosures={controller.duplicateClosures}
-                    onAutoClosure={handlers.handleAutoClosure}
-                    onCloseAll={handlers.handleCloseAllPending}
-                    onFixDuplicates={handlers.handleFixDuplicates}
-                    onResetDay={handlers.handleResetDay}
-                    t={t}
-                />
-            </div >
-        </MainLayout >
+                <CashDeliverModal target={c.deliverTarget} onClose={actions.closeDeliver} onConfirm={actions.deliver} />
+                <VoidTransactionModal row={c.voidTarget} onClose={actions.closeVoid} onConfirm={actions.voidTx} />
+            </div>
+        </MainLayout>
     );
 };
 

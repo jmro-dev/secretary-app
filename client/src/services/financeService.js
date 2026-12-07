@@ -21,6 +21,17 @@ export const financeService = {
         return response.data;
     },
 
+    // Finanzas: caja, días sin cerrar, resumen y movimientos (calculados en la base).
+    getCashBox: async (doctorId) => (await api.get('/finances/cash', { params: { doctor_id: doctorId || undefined } })).data,
+    getSummary: async (doctorId) => (await api.get('/finances/summary', { params: { doctor_id: doctorId || undefined } })).data,
+    getLedger: async (params) => (await api.get('/finances/ledger', { params })).data,
+    // Entrega todo lo pendiente hasta un día. doctorId / channel null = todos.
+    closeCashUntil: async ({ doctorId, until, channel }) =>
+        (await api.post('/finances/cash/close', { doctor_id: doctorId || null, until, channel: channel || null })).data,
+    deliverCash: async ({ doctorId, channel, amount, description }) =>
+        (await api.post('/finances/cash/deliver', { doctor_id: doctorId, channel, amount, description })).data,
+    voidTransaction: async (id, reason) => (await api.post(`/finances/transactions/${id}/void`, { reason })).data,
+
     createTransaction: async (data) => {
         const response = await api.post('/finances/transactions', data);
         return response.data;
