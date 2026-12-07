@@ -17,6 +17,9 @@ services:
     image: mariadb:10.6
     restart: always
     container_name: secretary-legacy-db
+    # El programador de eventos tiene que quedar encendido siempre: los eventos de la base
+    # (migración 42 en adelante) no corren si está apagado, y SET GLOBAL se pierde al reiniciar.
+    command: ["mariadbd", "--event-scheduler=ON"]
     logging: *default-logging
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?falta DB_ROOT_PASSWORD en .env}
