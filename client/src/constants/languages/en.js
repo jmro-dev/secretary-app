@@ -950,5 +950,7 @@ export const en = {
     cancellation: "Cancellation",
     dose: "Dose",
     obs: "Obs",
-    derived_institution: "Derived from Institution"
+    derived_institution: "Derived from Institution",
+    open_menu: "Open menu",
+    close_menu: "Close menu"
 };
