@@ -1,13 +1,7 @@
 #!/bin/bash
-# Script para actualizar el archivo server/01-schema.sql desde la base de datos en ejecución (Docker)
-
-echo "📦 Exportando el esquema actualizado de la base de datos..."
-
-# Ejecutar mysqldump sin datos (--no-data), con procedimientos (--routines) y disparadores (--triggers)
-docker exec secretary-db-dev mysqldump -u root -pcima1255 --no-data --routines --triggers clinical_management > server/01-schema.sql
-
-if [ $? -eq 0 ]; then
-  echo "✅ Archivo server/01-schema.sql actualizado con éxito!"
-else
-  echo "❌ Error al exportar el esquema de la base de datos."
-fi
+# server/01-schema.sql es el esquema base de producción (antes de la migración 38).
+# Ya no se regenera desde la base de desarrollo: esa base tiene aplicadas las migraciones
+# y volcarla haría que se apliquen dos veces al crear una base nueva.
+# Los cambios de esquema van como migración nueva: ver db/migrations/README.md.
+echo "server/01-schema.sql no se regenera. Agregá una migración en db/migrations/ (ver README.md)." >&2
+exit 1
