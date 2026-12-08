@@ -1,15 +1,22 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
+import { useLanguage } from '../../context/LanguageContext';
 import './Modal.css';
 
+// Cantidad de modales abiertos: el scroll de la página se libera recién al cerrar el último
+// (antes, cerrar una confirmación encima de otro modal liberaba el scroll de fondo).
+let openModals = 0;
+
 const Modal = ({ isOpen, onClose, title, children, footer, size = 'md' }) => {
-    // Prevent scrolling on body when modal is open
+    const { t } = useLanguage();
+
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        }
+        if (!isOpen) return undefined;
+        openModals += 1;
+        document.body.style.overflow = 'hidden';
         return () => {
-            document.body.style.overflow = 'unset';
+            openModals = Math.max(0, openModals - 1);
+            if (openModals === 0) document.body.style.overflow = '';
         };
     }, [isOpen]);
 
@@ -23,7 +30,7 @@ const Modal = ({ isOpen, onClose, title, children, footer, size = 'md' }) => {
             >
                 <header className="modal-header">
                     <h3 className="modal-header__title">{title}</h3>
-                    <button className="modal-close" onClick={onClose} aria-label="Close">
+                    <button className="modal-close" onClick={onClose} aria-label={t('close')}>
                         &times;
                     </button>
                 </header>

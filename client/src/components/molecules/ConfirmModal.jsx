@@ -1,8 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import ReactDOM from 'react-dom';
+import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
+import Modal from './Modal';
+import Button from '../atoms/Button';
 import './ConfirmModal.css';
 
+/**
+ * Confirmación / aviso / pregunta con texto (lo abre ModalContext).
+ * Usa el Modal común: mismo fondo, bordes, animación y botones que el resto.
+ */
 const ConfirmModal = ({
     isOpen,
     title,
@@ -14,71 +19,46 @@ const ConfirmModal = ({
 }) => {
     const { t } = useLanguage();
     const [inputValue, setInputValue] = useState(initialValue);
-
-    useEffect(() => {
-        if (isOpen) {
-            setInputValue(initialValue);
-        }
-    }, [isOpen, initialValue]);
-
-    if (!isOpen) return null;
+    // Al abrirse con otro valor inicial, se reinicia el campo (sin efecto aparte).
+    const [lastInitial, setLastInitial] = useState(initialValue);
+    if (isOpen && initialValue !== lastInitial) {
+        setLastInitial(initialValue);
+        setInputValue(initialValue);
+    }
 
     const handleConfirm = (e) => {
         if (e) e.preventDefault();
         onConfirm(type === 'prompt' ? inputValue : true);
     };
 
-    const handleCancelClick = () => {
-        onCancel();
-    };
-
-    return ReactDOM.createPortal(
-        <div className="modal-overlay-bem">
-            <div className="modal-content-bem animate-fadeIn">
-                <div className="modal-header-bem">
-                    <h3 className="modal-header-bem__title">
-                        {title || (type === 'alert' ? t('alert') : t('confirm'))}
-                    </h3>
-                    <button
-                        className="modal-header-bem__close"
-                        onClick={handleCancelClick}
-                    >&times;</button>
-                </div>
-                <div className="modal-body-bem">
-                    <div className={`modal-body-bem__text ${type === 'prompt' ? 'modal-body-bem__text--prompt' : ''}`}>
-                        {message}
-                    </div>
-                    {type === 'prompt' && (
-                        <form onSubmit={handleConfirm} className="modal-form-bem">
-                            <input
-                                autoFocus
-                                type="text"
-                                className="input-field"
-                                value={inputValue}
-                                onChange={(e) => setInputValue(e.target.value)}
-                            />
-                        </form>
-                    )}
-                </div>
-                <div className="modal-footer-bem">
+    return (
+        <Modal
+            isOpen={isOpen}
+            onClose={onCancel}
+            size="sm"
+            title={title || (type === 'alert' ? t('alert') : t('confirm'))}
+            footer={(
+                <>
                     {type !== 'alert' && (
-                        <button
-                            className="btn-text btn-text--secondary"
-                            onClick={handleCancelClick}
-                        >
-                            {t('cancel')}
-                        </button>
+                        <Button variant="secondary" onClick={onCancel}>{t('cancel')}</Button>
                     )}
-                    <button
-                        className="btn-base btn-base--primary"
-                        onClick={handleConfirm}
-                    >
-                        {t('accept')}
-                    </button>
-                </div>
-            </div>
-        </div>,
-        document.body
+                    <Button variant="primary" onClick={handleConfirm}>{t('accept')}</Button>
+                </>
+            )}
+        >
+            <p className="confirm-modal__text">{message}</p>
+            {type === 'prompt' && (
+                <form onSubmit={handleConfirm} className="confirm-modal__form">
+                    <input
+                        autoFocus
+                        type="text"
+                        className="input-field"
+                        value={inputValue}
+                        onChange={(e) => setInputValue(e.target.value)}
+                    />
+                </form>
+            )}
+        </Modal>
     );
 };
 

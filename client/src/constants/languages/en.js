@@ -952,5 +952,6 @@ export const en = {
     obs: "Obs",
     derived_institution: "Derived from Institution",
     open_menu: "Open menu",
-    close_menu: "Close menu"
+    close_menu: "Close menu",
+    optional: "Optional"
 };

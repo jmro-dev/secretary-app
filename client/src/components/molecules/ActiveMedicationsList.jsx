@@ -2,6 +2,7 @@ import React from 'react';
 import Icon from '../atoms/Icon';
 import Button from '../atoms/Button';
 import { formatDate } from '../../utils/dateUtils';
+import Badge from '../atoms/Badge';
 
 const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemindRefill, settings, user, patientName }) => {
     if (loading) {
@@ -34,9 +35,9 @@ const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemin
                                 <div className="patient-medications__medication-name-box">
                                     {med.medication_name}
                                     {med.is_chronic && (
-                                        <span className="patient-medications__status-badge patient-medications__status-badge--chronic">
+                                        <Badge variant="indigo" size="sm">
                                             {t('chronic') || 'CRÓNICO'}
-                                        </span>
+                                        </Badge>
                                     )}
                                 </div>
                                 <div className="patient-medications__medication-subtext">

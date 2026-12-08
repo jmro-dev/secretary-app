@@ -16,6 +16,7 @@ import Icon from '../components/atoms/Icon';
 import { formatDate } from '../utils/dateUtils';
 
 // Styles
+import Badge from '../components/atoms/Badge';
 import './MedicalDocuments.css';
 
 const MedicalDocuments = () => {
@@ -310,12 +311,12 @@ const MedicalDocuments = () => {
                                 </td>
                                 <td>
                                     {item.source_type === 'request' ? (
-                                        <span className={`status-chip status-${item.payment_status}`}>
+                                        <Badge variant={item.payment_status}>
                                             {item.payment_status === 'paid' ? 'PAGADO' :
                                                 item.payment_status === 'debt' ? 'DEUDA' :
                                                     item.payment_status === 'bonified' ? 'BONIF.' : item.payment_status}
                                             {item.amount > 0 && ` $${item.amount}`}
-                                        </span>
+                                        </Badge>
                                     ) : '-'}
                                 </td>
                                 <td>

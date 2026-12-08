@@ -176,89 +176,15 @@
 }
 
 /* Status Chips */
-.status-chip {
-    padding: 0.35rem 0.875rem;
-    border-radius: 2rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.025em;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    box-shadow: var(--shadow-sm);
-    background-color: var(--gray-100);
-    color: var(--gray-600);
-}
 
-.status-chip.status-completed,
-.status-chip.status-confirmed,
-.status-chip.status-paid,
-.status-chip.chip-green,
-.status-chip.status-arrived {
-    background-color: var(--green-100);
-    color: var(--green-700);
-    border: 1px solid var(--green-200);
-}
 
-.status-chip.status-pending,
-.status-chip.status-consult,
-.status-chip.chip-yellow,
-.status-chip.status-rescheduled {
-    background-color: var(--yellow-soft);
-    color: var(--yellow-700);
-    border: 1px solid var(--yellow-300);
-}
 
-.status-chip.status-cancelled,
-.status-chip.status-rejected,
-.status-chip.status-debt,
-.status-chip.chip-red {
-    background-color: var(--red-100);
-    color: var(--red-700);
-    border: 1px solid var(--red-200);
-}
 
-.status-chip.chip-blue,
-.status-chip.status-virtual {
-    background-color: var(--sky-100);
-    color: var(--sky-700);
-    border: 1px solid var(--sky-200);
-}
 
-.status-chip-mini {
-    padding: 0.15rem 0.5rem;
-    border-radius: 1rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    line-height: 1;
-}
 
-.status-chip-mini.status-confirmed,
-.status-chip-mini.status-completed,
-.status-chip-mini.status-arrived {
-    background-color: var(--green-100);
-    color: var(--green-700);
-}
 
-.status-chip-mini.status-pending,
-.status-chip-mini.status-rescheduled {
-    background-color: var(--yellow-soft);
-    color: var(--yellow-700);
-}
 
-.status-chip-mini.status-cancelled {
-    background-color: var(--red-100);
-    color: var(--red-700);
-}
 
-.status-chip-mini.status-consult {
-    background-color: var(--indigo-100);
-    color: var(--indigo-700);
-}
 
 @keyframes fadeIn {
     from {

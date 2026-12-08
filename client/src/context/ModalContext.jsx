@@ -35,7 +35,7 @@ export const ModalProvider = ({ children }) => {
     const doubleConfirm = async (message1, message2, title1 = '', title2 = '') => {
         const first = await confirm(message1, title1);
         if (!first) return false;
-        return await confirm(message2 || "Are you absolutely sure? This action is irreversible.", title2 || "Final Confirmation");
+        return await confirm(message2 || "¿Está seguro? Esta acción no se puede deshacer.", title2 || "Confirmación final");
     };
 
     const handleConfirm = (value) => {

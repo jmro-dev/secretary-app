@@ -1,5 +1,6 @@
 import React from 'react';
 import Icon from '../atoms/Icon';
+import Badge from '../atoms/Badge';
 
 /**
  * InstitutionPatientsTable Molecule.
@@ -15,7 +16,7 @@ const InstitutionPatientsTable = ({
             <div className="inst-table-header">
                 <h3 className="inst-table-title">
                     <Icon name="groups" /> {t('patient_list_padron')}
-                    <span className="inst-table-badge">{patients.length}</span>
+                    <Badge size="sm">{patients.length}</Badge>
                 </h3>
             </div>
 

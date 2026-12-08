@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
+import Badge from '../atoms/Badge';
 
 const ChatSidebar = ({
     conversations,
@@ -44,7 +45,7 @@ const ChatSidebar = ({
         <div className="chat-sidebar">
             <div className="sidebar-header flex flex-col gap-4 p-4 border-b border-slate-100 bg-white">
                 <div className="flex justify-between items-center w-full">
-                    <h2 className="text-xl font-bold text-slate-800">Chat {unreadCount > 0 && <span className="convo-badge ml-2">{unreadCount}</span>}</h2>
+                    <h2 className="text-xl font-bold text-slate-800">Chat {unreadCount > 0 && <Badge variant="count" size="sm" className="ml-2">{unreadCount}</Badge>}</h2>
                 </div>
                 <div className="w-full relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
@@ -81,7 +82,7 @@ const ChatSidebar = ({
                             </div>
                             <div className="convo-last-msg">
                                 <span className="last-text">{convo.message}</span>
-                                {convo.unread_count > 0 && <span className="convo-badge">{convo.unread_count}</span>}
+                                {convo.unread_count > 0 && <Badge variant="count" size="sm">{convo.unread_count}</Badge>}
                             </div>
                         </div>
                     </div>

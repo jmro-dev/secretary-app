@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import MedicationAutocomplete from './MedicationAutocomplete';
 import MedicationList from './MedicationList';
+import { useLanguage } from '../../context/LanguageContext';
+import Badge from '../atoms/Badge';
 import './MedicationInput.css';
 
 /**
@@ -23,6 +25,7 @@ const MedicationInput = ({
     optional = false,
     className = ''
 }) => {
+    const { t } = useLanguage();
     const [searchValue, setSearchValue] = useState('');
 
     const handleSelectMedication = (med) => {
@@ -36,7 +39,7 @@ const MedicationInput = ({
                 <label className="medication-input__label">
                     {label}
                     {optional && (
-                        <span className="medication-input__optional-badge">Optional</span>
+                        <Badge size="sm">{t('optional')}</Badge>
                     )}
                 </label>
             </div>

@@ -1,21 +1,34 @@
 import React from 'react';
 import './Badge.css';
 
+// Nombres de variante que se usan en las pantallas (estados de turnos, pagos, solicitudes,
+// auditoría) -> los colores que define Badge.css. Un solo lugar para los colores de estados.
+const VARIANT_ALIAS = {
+    gray: 'default', secondary: 'default', suspended: 'default', reserved: 'default', no_charge: 'default',
+    red: 'danger', rejected: 'danger', cancelled: 'danger', debt: 'danger', unpaid: 'danger',
+    yellow: 'warning', pending: 'warning', rescheduled: 'warning', absent: 'warning', partial: 'warning',
+    success: 'green', confirmed: 'green', completed: 'green', arrived: 'green', paid: 'green', active: 'green',
+    inactive: 'default', virtual: 'sky',
+};
+
 /**
  * Badge Atom Component.
- * Displays a badge or notification counter.
- * 
- * @param {React.ReactNode} children - Content to display in the badge
- * @param {string} variant - Color variant: 'default', 'danger', 'success', 'warning', 'blue', 'accent', etc.
- * @param {string} className - Additional CSS classes
- * @param {function} onClick - Optional click handler
- * @param {string} title - Optional tooltip text
- * @param {number} count - For notification mode: the count to display
- * @param {string} position - For notification mode: 'top-right', 'top-left', 'bottom-right', 'bottom-left'
+ * Etiqueta o contador.
+ *
+ * @param {React.ReactNode} children - Contenido
+ * @param {string} variant - default, blue, green, danger, warning, consult, accent, sky, indigo, count,
+ *                           o un estado (confirmed, cancelled, paid, pending…; ver VARIANT_ALIAS)
+ * @param {string} size - 'md' (por defecto) o 'sm'
+ * @param {string} className - Clases adicionales
+ * @param {function} onClick - Opcional
+ * @param {string} title - Tooltip opcional
+ * @param {number} count - Modo notificación: número a mostrar
+ * @param {string} position - Modo notificación: 'top-right', 'top-left', 'bottom-right', 'bottom-left'
  */
 const Badge = ({
     children,
     variant = 'default',
+    size = 'md',
     className = '',
     onClick = null,
     title = '',
@@ -36,15 +49,15 @@ const Badge = ({
         );
     }
 
-    // Standard badge mode
     const baseClass = 'badge';
-    const normalizedVariant = variant.replace('status-', '').replace('chip-', '');
-    const variantClass = `${baseClass}--${normalizedVariant}`;
+    const raw = String(variant || 'default').replace('status-', '').replace('chip-', '');
+    const variantClass = `${baseClass}--${VARIANT_ALIAS[raw] || raw}`;
+    const sizeClass = size === 'sm' ? `${baseClass}--sm` : '';
     const interactiveClass = onClick ? `${baseClass}--interactive` : '';
 
     return (
         <span
-            className={`${baseClass} ${variantClass} ${interactiveClass} ${className}`}
+            className={`${baseClass} ${variantClass} ${sizeClass} ${interactiveClass} ${className}`}
             onClick={onClick}
             title={title}
         >
@@ -54,4 +67,3 @@ const Badge = ({
 };
 
 export default Badge;
-

@@ -115,7 +115,7 @@ const MedicationAutocomplete = ({
                             </div>
                             <div className={`${baseClass}__item-subtitle`}>
                                 {med.presentation && (
-                                    <Badge variant="gray" className="badge--sm">
+                                    <Badge variant="gray" size="sm">
                                         {med.presentation}
                                     </Badge>
                                 )}

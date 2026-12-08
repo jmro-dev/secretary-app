@@ -5,6 +5,7 @@ import TabButton from '../atoms/TabButton';
 import api from '../../api/axios';
 import { useLanguage } from '../../context/LanguageContext';
 import Icon from '../atoms/Icon';
+import Badge from '../atoms/Badge';
 import './PatientHistoryModal.css';
 
 const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
@@ -96,7 +97,7 @@ const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
                                         <div key={appt.id} className={`${baseClass}__item ${appt.status === 'cancelled' ? baseClass + '__item--cancelled' : ''}`}>
                                             <div className={`${baseClass}__item-header`}>
                                                 <span className={`${baseClass}__date`}>{formatDate(appt.appointment_date)}</span>
-                                                <span className={`status-chip status-${appt.status}`}>{t(appt.status) || appt.status}</span>
+                                                <Badge variant={appt.status}>{t(appt.status) || appt.status}</Badge>
                                             </div>
                                             <div className={`${baseClass}__doctor`}>
                                                 Dr. {appt.doctor_name}

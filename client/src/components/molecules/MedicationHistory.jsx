@@ -2,6 +2,7 @@ import React from 'react';
 import Icon from '../atoms/Icon';
 import { useLanguage } from '../../context/LanguageContext';
 import { formatDate } from '../../utils/dateUtils';
+import Badge from '../atoms/Badge';
 
 const MedicationHistory = ({ recentRequests, t, onRepeat }) => {
     return (
@@ -34,9 +35,9 @@ const MedicationHistory = ({ recentRequests, t, onRepeat }) => {
                                 {recentRequests.map(req => (
                                     <tr key={req.id} className="patient-medications__table-row">
                                         <td className="patient-medications__table-cell">
-                                            <span className="patient-medications__date-badge">
+                                            <Badge variant="blue" size="sm">
                                                 {formatDate(req.created_at)}
-                                            </span>
+                                            </Badge>
                                             <div className="patient-medications__doctor-name">
                                                 Dr/a. {req.doctor_name}
                                             </div>

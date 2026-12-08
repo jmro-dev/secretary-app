@@ -21,6 +21,7 @@ import PatientList from '../components/organisms/PatientList';
 import PatientDetailsView from '../components/organisms/PatientDetailsView';
 import PatientRecycleBin from '../components/organisms/PatientRecycleBin';
 import PatientMedications from '../components/organisms/PatientMedications';
+import Badge from '../components/atoms/Badge';
 import './Patients.css';
 
 const Patients = () => {
@@ -110,7 +111,7 @@ const Patients = () => {
                                             icon={<Icon name="delete" size="1.1rem" />}
                                         >
                                             {t('recycle_bin')}
-                                            {recycleItems.length > 0 && <span className="patients__dot-badge">{recycleItems.length}</span>}
+                                            {recycleItems.length > 0 && <Badge variant="count" size="sm">{recycleItems.length}</Badge>}
                                         </TabButton>
                                     )}
                                 </TabNav>
