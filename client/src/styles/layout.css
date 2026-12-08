@@ -10,11 +10,12 @@
 }
 */
 
-/* Ultra-Compact Mode for small screens */
+/* Compact mode for notebooks (<= 1400px de ancho o <= 800px de alto).
+   14px: 12.5px resultaba chico para leer la agenda todo el día. */
 @media screen and (max-width: 1400px),
 screen and (max-height: 800px) {
     :root {
-        font-size: 12.5px;
+        font-size: 14px;
         --sidebar-width: 210px;
     }
 

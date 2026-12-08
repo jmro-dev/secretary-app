@@ -15,15 +15,15 @@
     font-size: clamp(1.5rem, 3vw, 2rem);
     /* Slightly smaller/more refined */
     font-weight: 800;
-    color: white;
-    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* Oscuro: el fondo de la app es gris claro (el blanco no se leía) */
+    color: var(--text-main);
     margin: 0;
     line-height: 1.1;
 }
 
 .dashboard-header__subtitle {
     font-size: 1rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--text-secondary);
     margin: 0;
     max-width: 800px;
     /* Prevent long descriptors from stretching full width */
