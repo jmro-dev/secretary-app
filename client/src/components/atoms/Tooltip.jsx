@@ -11,7 +11,7 @@ const Tooltip = ({ text, position = 'top' }) => {
 
     return (
         <div className={`tooltip tooltip--${position}`}>
-            <Icon name="INFO" size="1.1rem" className="tooltip__icon" />
+            <Icon name="INFO" size="md" className="tooltip__icon" />
             <div className="tooltip__content">
                 {text}
             </div>

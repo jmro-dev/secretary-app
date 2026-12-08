@@ -142,7 +142,7 @@ const MedicationInputSection = ({
 
                 {daysSupply !== null && (
                     <div className={`${baseClass}__supply-preview animate-fadeIn`}>
-                        <Icon name="notifications" size="1.1rem" />
+                        <Icon name="NOTIFICATIONS" size="md" />
                         <div className={`${baseClass}__supply-text`}>
                             {t('supply_prefix') || 'Abastece'} <strong>~{daysSupply} {t('days') || 'días'}</strong>
                             {refillDateStr && (
@@ -158,7 +158,7 @@ const MedicationInputSection = ({
                 type="button"
                 variant="primary"
                 onClick={onAddItem}
-                icon={<Icon name="add" />}
+                icon={<Icon size="sm" name="ADD" />}
             />
         </div>
     );

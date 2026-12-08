@@ -39,7 +39,7 @@ const HolidayForm = ({ onAdd }) => {
                 />
             </FormGroup>
 
-            <Button type="submit" variant="primary" className="w-full mt-2" icon={<Icon name="auto_awesome" size="1.1rem" />}>
+            <Button type="submit" variant="primary" className="w-full mt-2" icon={<Icon name="NEW" size="md" />}>
                 Agregar Feriado
             </Button>
         </form>

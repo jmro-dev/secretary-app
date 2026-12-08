@@ -71,14 +71,14 @@ const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
                     isActive={activeTab === 'appointments'}
                     onClick={() => setActiveTab('appointments')}
                 >
-                    <Icon name="APPOINTMENTS" size="1.1rem" className="mr-1" />
+                    <Icon name="APPOINTMENTS" size="md" className="mr-1" />
                     {t('appointments') || 'Turnos'}
                 </TabButton>
                 <TabButton
                     isActive={activeTab === 'medical'}
                     onClick={() => setActiveTab('medical')}
                 >
-                    <Icon name="PRESCRIPTION" size="1.1rem" className="mr-1" />
+                    <Icon name="PRESCRIPTION" size="md" className="mr-1" />
                     {t('medical_records') || 'Registros Médicos'}
                 </TabButton>
             </div>
@@ -109,13 +109,13 @@ const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
                                             )}
                                             {appt.cancellation_reason && (
                                                 <div className={`${baseClass}__cancellation`}>
-                                                    <Icon name="REJECT" size="0.9rem" className="mr-1" />
+                                                    <Icon name="REJECT" size="xs" className="mr-1" />
                                                     {t('reason')}: {appt.cancellation_reason}
                                                 </div>
                                             )}
                                             {appt.behavior_rating && (
                                                 <div className="text-xs mt-2 text-blue-600 font-bold">
-                                                    <Icon name="NEW" size="0.9rem" className="mr-1" />
+                                                    <Icon name="NEW" size="xs" className="mr-1" />
                                                     {t('rating')}: {appt.behavior_rating}/5
                                                 </div>
                                             )}

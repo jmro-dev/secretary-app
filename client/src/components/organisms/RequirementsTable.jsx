@@ -42,13 +42,13 @@ const RequirementsTable = ({
 
             {requests.length === 0 ? (
                 <div className="requirements-list__empty">
-                    <Icon name="inbox" size="3rem" />
+                    <Icon name="INBOX" size="hero" />
                     <p>{t('no_requests') || (filter === 'active' ? 'No hay requerimientos pendientes.' : 'No hay historial.')}</p>
                     {filter === 'active' && (
                         <Button
                             variant="primary"
                             onClick={handleNewTab}
-                            icon={<Icon name="add_circle" />}
+                            icon={<Icon size="sm" name="ADD_CIRCLE" />}
                         >
                             {t('create_first_request') || 'Crear primera solicitud'}
                         </Button>

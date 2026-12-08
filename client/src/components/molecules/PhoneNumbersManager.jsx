@@ -35,7 +35,7 @@ const PhoneNumbersManager = ({ phoneNumbers, onChange }) => {
     return (
         <div className="phone-manager">
             <label className="phone-manager__label">
-                <Icon name="smartphone" size="1.2rem" />
+                <Icon name="SMARTPHONE" size="lg" />
                 {t('phone_numbers')}
             </label>
             {displayPhoneNumbers.map((pn, index) => (
@@ -61,7 +61,7 @@ const PhoneNumbersManager = ({ phoneNumbers, onChange }) => {
                                     variant="link"
                                     size="sm"
                                     title="Llamar"
-                                    icon={<Icon name="call" size="1.1rem" />}
+                                    icon={<Icon name="PHONE" size="md" />}
                                 />
                                 <Button
                                     to={`https://wa.me/${pn.phone_number.replace(/[^0-9]/g, '')}`}
@@ -69,7 +69,7 @@ const PhoneNumbersManager = ({ phoneNumbers, onChange }) => {
                                     variant="link"
                                     size="sm"
                                     title="WhatsApp"
-                                    icon={<Icon name="chat" size="1.1rem" />}
+                                    icon={<Icon name="CHAT" size="md" />}
                                 />
                             </div>
                         )}
@@ -92,7 +92,7 @@ const PhoneNumbersManager = ({ phoneNumbers, onChange }) => {
                         className="phone-manager__delete-btn"
                         onClick={() => handleRemove(index)}
                         title={t('delete')}
-                        icon={<Icon name="delete" size="1.1rem" />}
+                        icon={<Icon name="DELETE" size="md" />}
                     />
                 </div>
             ))}
@@ -101,7 +101,7 @@ const PhoneNumbersManager = ({ phoneNumbers, onChange }) => {
                 size="sm"
                 className="phone-manager__add-btn"
                 onClick={handleAdd}
-                icon={<Icon name="add" />}
+                icon={<Icon size="sm" name="ADD" />}
             >
                 {t('add_phone')}
             </Button>

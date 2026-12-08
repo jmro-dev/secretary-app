@@ -98,10 +98,10 @@ const ReviewNudge = () => {
         <aside className="review-nudge" role="status" aria-live="polite">
             <div className="review-nudge__header">
                 <span className="review-nudge__title">
-                    <Icon name="fact_check" size="1.1rem" /> ¿Un momento? Hay un turno para revisar
+                    <Icon name="FACT_CHECK" size="md" /> ¿Un momento? Hay un turno para revisar
                 </span>
                 <button type="button" className="review-nudge__close" aria-label="Cerrar" onClick={() => close(false)}>
-                    <Icon name="close" size="1rem" />
+                    <Icon name="CLOSE" size="sm" />
                 </button>
             </div>
             <div className="review-nudge__body">

@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../atoms/Button';
 import { printInvoice } from '../../utils/printInvoice';
+import Icon from '../atoms/Icon';
 import { formatMoney } from '../../utils/format';
 
 /**
@@ -38,7 +39,7 @@ const InvoiceDetailContent = ({ tx, formatDate }) => {
                         doctorCuit: tx.doctor_cuit,
                         amount: tx.amount
                     })}
-                    icon="🖨️"
+                    icon={<Icon name="PRINT" size="sm" />}
                 >
                     Imprimir Factura
                 </Button>

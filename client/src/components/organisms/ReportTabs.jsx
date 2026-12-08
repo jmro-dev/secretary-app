@@ -9,35 +9,35 @@ const ReportTabs = ({ activeTab, onTabChange, t }) => {
             <TabButton
                 isActive={activeTab === 'appointments'}
                 onClick={() => onTabChange('appointments')}
-                icon={<Icon name="calendar_month" size="1.1rem" />}
+                icon={<Icon name="APPOINTMENTS" size="md" />}
             >
                 {t('appointment_reports') || 'Reporte de Turnos'}
             </TabButton>
             <TabButton
                 isActive={activeTab === 'prescriptions'}
                 onClick={() => onTabChange('prescriptions')}
-                icon={<Icon name="medication" size="1.1rem" />}
+                icon={<Icon name="PRESCRIPTION" size="md" />}
             >
                 {t('prescription_reports') || 'Reporte de Recetas'}
             </TabButton>
             <TabButton
                 isActive={activeTab === 'licenses'}
                 onClick={() => onTabChange('licenses')}
-                icon={<Icon name="badge" size="1.1rem" />}
+                icon={<Icon name="LICENSE" size="md" />}
             >
                 {t('license_reports') || 'Reporte de Licencias'}
             </TabButton>
             <TabButton
                 isActive={activeTab === 'certificates'}
                 onClick={() => onTabChange('certificates')}
-                icon={<Icon name="verified" size="1.1rem" />}
+                icon={<Icon name="CERTIFICATE" size="md" />}
             >
                 {t('certificate_reports') || 'Reporte de Certificados'}
             </TabButton>
             <TabButton
                 isActive={activeTab === 'balance'}
                 onClick={() => onTabChange('balance')}
-                icon={<Icon name="analytics" size="1.1rem" />}
+                icon={<Icon name="STATS" size="md" />}
             >
                 {t('balance_report') || 'Balance General'}
             </TabButton>

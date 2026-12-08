@@ -129,7 +129,7 @@ const SlotExplorerDropdown = ({
                     checked={includeOutOfHours}
                     onChange={(e) => onToggleOutOfHours(e.target.checked)}
                 />
-                <Icon name="lock_open" size="1rem" />
+                <Icon name="LOCK_OPEN" size="sm" />
                 {t('include_overtime')}
             </label>
 
@@ -192,7 +192,7 @@ const SlotExplorerDropdown = ({
                                                 title={t('send_whatsapp_slot')}
                                                 aria-label={t('send_whatsapp_slot')}
                                             >
-                                                <Icon name="chat" size="1.1rem" />
+                                                <Icon name="CHAT" size="md" />
                                             </button>
                                         </div>
                                     ))}

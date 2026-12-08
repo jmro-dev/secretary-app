@@ -62,7 +62,6 @@
 }
 
 .sidebar__link-icon {
-    font-size: 1.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -160,7 +159,6 @@
 }
 
 .sidebar__section-chevron {
-    font-size: 1.1rem;
     color: var(--text-muted);
     transition: transform 0.3s ease;
 }

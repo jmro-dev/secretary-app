@@ -73,7 +73,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
             footer={
                 <div className="transaction-modal-footer">
                     <Button variant="secondary" onClick={onClose}>{t('cancel')}</Button>
-                    <Button onClick={handleSubmit} disabled={loading} variant="primary" icon={<Icon name="check" size="1.2rem" />}>
+                    <Button onClick={handleSubmit} disabled={loading} variant="primary" icon={<Icon name="CHECK" size="lg" />}>
                         {loading ? t('processing') : t('confirm_payment')}
                     </Button>
                 </div>
@@ -119,7 +119,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
                                 onFocus={() => !initialData?.patientId && setShowPatientList(true)}
                                 placeholder={t('search_name_dni')}
                                 disabled={!!initialData?.patientId}
-                                icon={<Icon name="search" size="1.1rem" />}
+                                icon={<Icon name="SEARCH" size="md" />}
                             />
                             {showPatientList && patientSearch && !formData.related_user_id && (
                                 <ul className="transaction-modal__results">
@@ -189,7 +189,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
                     <div className="payment-summary__totals payment-summary__totals--main">
                         {pricingInfo && (
                             <p className="payment-summary__pricing-info">
-                                <Icon name="info" size="1.1rem" />
+                                <Icon name="INFO" size="md" />
                                 {pricingInfo}
                             </p>
                         )}
@@ -213,7 +213,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
 
                     <div className="payment-methods-card__header">
                         <label className="payment-methods-card__title">{t('payment_methods')}</label>
-                        <Button variant="ghost" size="sm-compact" onClick={addPaymentMethod} icon={<Icon name="add" size="1.1rem" />}>
+                        <Button variant="ghost" size="sm-compact" onClick={addPaymentMethod} icon={<Icon name="ADD" size="md" />}>
                             {t('add_payment_method')}
                         </Button>
                     </div>
@@ -240,7 +240,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
                                         variant="ghost"
                                         size="sm-icon"
                                         onClick={() => removePaymentMethod(index)}
-                                        icon={<Icon name="close" size="1rem" />}
+                                        icon={<Icon name="CLOSE" size="sm" />}
                                     />
                                 )}
                             </div>
@@ -262,7 +262,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
                                         </div>
                                     ) : (
                                         <div className="payment-summary__status">
-                                            <Icon name="check" size="1.2rem" />
+                                            <Icon name="CHECK" size="lg" />
                                             {t('completed_payment')}
                                         </div>
                                     )}
@@ -293,7 +293,7 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
                             onChange={e => updateField('transaction_date', e.target.value)}
                         />
                         <p className="edit-transaction-form__warning">
-                            <Icon name="warning" size="1.1rem" />
+                            <Icon name="WARNING" size="md" />
                             {t('edit_date_warning')}
                         </p>
                     </FormGroup>

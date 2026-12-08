@@ -10,7 +10,7 @@ const InstitutionList = ({ institutions, onEdit, onDelete, t }) => {
     if (institutions.length === 0) {
         return (
             <div className="card p-12 text-center text-main-500 bg-gray-50 flex flex-col items-center gap-4">
-                <Icon name="business" size="3rem" className="opacity-20" />
+                <Icon name="BUSINESS" size="hero" className="opacity-20" />
                 <p className="text-lg font-medium opacity-50">{t('no_institutions') || 'No hay instituciones registradas'}</p>
             </div>
         );
@@ -51,7 +51,7 @@ const InstitutionList = ({ institutions, onEdit, onDelete, t }) => {
                                         variant="ghost"
                                         size="sm-compact"
                                         onClick={() => onEdit(inst)}
-                                        icon={<Icon name="edit" size="1.1rem" color="var(--blue-600)" />}
+                                        icon={<Icon name="EDIT" size="md" tone="accent" />}
                                         title={t('edit')}
                                     />
                                     <Button
@@ -59,7 +59,7 @@ const InstitutionList = ({ institutions, onEdit, onDelete, t }) => {
                                         size="sm-compact"
                                         className="btn--danger-ghost"
                                         onClick={() => onDelete(inst.id)}
-                                        icon={<Icon name="delete" size="1.1rem" color="var(--red-500)" />}
+                                        icon={<Icon name="DELETE" size="md" tone="danger" />}
                                         title={t('delete')}
                                     />
                                 </div>

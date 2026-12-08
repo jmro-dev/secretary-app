@@ -35,14 +35,14 @@ const InstitutionSelector = ({
                         className={`inst-finances__toggle-btn ${viewMode === 'transactions' ? 'inst-finances__toggle-btn--active' : ''}`}
                         onClick={() => setViewMode('transactions')}
                     >
-                        <Icon name="analytics" size="1.1rem" />
+                        <Icon name="STATS" size="md" />
                         {t('finances')}
                     </button>
                     <button
                         className={`inst-finances__toggle-btn ${viewMode === 'patients' ? 'inst-finances__toggle-btn--active' : ''}`}
                         onClick={() => setViewMode('patients')}
                     >
-                        <Icon name="groups" size="1.1rem" />
+                        <Icon name="PATIENTS" size="md" />
                         {t('patients')}
                     </button>
                 </div>

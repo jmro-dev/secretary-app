@@ -15,14 +15,14 @@ const UserManager = ({ t }) => {
                 <Button
                     variant="primary"
                     onClick={() => window.dispatchEvent(new CustomEvent('OPEN_USER_MODAL', { detail: 'CREATE' }))}
-                    icon={<Icon name="add" size="1.1rem" />}
+                    icon={<Icon name="ADD" size="md" />}
                 >
                     {t('add_user') || 'Agregar Usuario'}
                 </Button>
                 <Button
                     variant="outline"
                     onClick={() => window.location.reload()}
-                    icon={<Icon name="sync" size="1.1rem" />}
+                    icon={<Icon name="SYNC" size="md" />}
                 >
                     {t('refresh') || 'Actualizar'}
                 </Button>

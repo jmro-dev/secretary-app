@@ -22,8 +22,8 @@ const PatientList = ({
                 {[1, 2, 3, 4, 5].map(s => (
                     <Icon
                         key={s}
-                        name={s <= (rating || 5) ? 'star' : 'star_outline'}
-                        size="14px"
+                        name={s <= (rating || 5) ? 'STAR' : 'STAR_OUTLINE'}
+                        size="xs"
                     />
                 ))}
             </div>
@@ -56,7 +56,7 @@ const PatientList = ({
                         <tr key={`inst-${inst.id}`} className="patient-table__row patient-table__row--institution cursor-default hover:bg-transparent">
                             <td>
                                 <div className="patient-table__name-cell flex items-center gap-2">
-                                    <Icon name="account_balance" size="1.1rem" className="text-amber-600" />
+                                    <Icon name="INSTITUTIONS" size="md" className="text-amber-600" />
                                     <span className="font-semibold text-amber-700">
                                         [INSTITUCIÓN] {inst.name}
                                     </span>
@@ -76,7 +76,7 @@ const PatientList = ({
                                     variant="link"
                                     to={`/institutions`}
                                     onClick={(e) => e.stopPropagation()}
-                                    icon={<Icon name="arrow_forward" size="1rem" />}
+                                    icon={<Icon name="ARROW_FORWARD" size="sm" />}
                                 >
                                     {t('go') || 'Ir'}
                                 </Button>
@@ -122,7 +122,7 @@ const PatientList = ({
                                                 className="patient-table__whatsapp-btn"
                                                 onClick={(e) => e.stopPropagation()}
                                                 title="WhatsApp"
-                                                icon={<Icon name="send" size="1.1rem" />}
+                                                icon={<Icon name="SEND" size="md" />}
                                             />
                                             <Button
                                                 to={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}
@@ -131,7 +131,7 @@ const PatientList = ({
                                                 className="patient-table__contact-link"
                                                 onClick={(e) => e.stopPropagation()}
                                                 title="Llamar"
-                                                icon={<Icon name="call" size="0.9rem" />}
+                                                icon={<Icon name="PHONE" size="xs" />}
                                             >
                                                 {p.phone}
                                             </Button>
@@ -145,7 +145,7 @@ const PatientList = ({
                                             size="sm"
                                             className="patient-table__contact-link--email"
                                             onClick={(e) => e.stopPropagation()}
-                                            icon={<Icon name="mail" size="0.9rem" />}
+                                            icon={<Icon name="MAIL" size="xs" />}
                                         >
                                             {p.email}
                                         </Button>
@@ -179,7 +179,7 @@ const PatientList = ({
                                         variant="warning"
                                         onClick={(e) => onOpenDebt(e, p.id, p.total_debt)}
                                         className="patient-table__debt-badge"
-                                        icon={<Icon name="payments" size="1rem" />}
+                                        icon={<Icon name="FINANCES" size="sm" />}
                                     >
                                         {formatMoney(p.total_debt)}
                                     </Button>
@@ -192,7 +192,7 @@ const PatientList = ({
                                     variant="info"
                                     size="sm-compact"
                                     className="patient-table__view-btn"
-                                    icon={<Icon name="badge" />}
+                                    icon={<Icon size="sm" name="LICENSE" />}
                                 >
                                     {t('view_details') || 'Ficha'}
                                 </Button>

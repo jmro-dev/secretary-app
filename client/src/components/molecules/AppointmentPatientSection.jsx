@@ -1,6 +1,7 @@
 import React from 'react';
 import PatientSearchSelect from './PatientSearchSelect';
 import { capitalizeWords } from '../../utils/stringUtils';
+import Icon from '../atoms/Icon';
 
 /**
  * AppointmentPatientSection Molecule.
@@ -34,7 +35,7 @@ const AppointmentPatientSection = ({
             {missingData.length > 0 && (
                 <div className="missing-data-alert">
                     <span className="missing-data-alert__text">
-                        ⚠️ <strong>Datos incompletos:</strong> {missingData.join(', ')}.
+                        <Icon name="WARNING" size="sm" tone="warning" /> <strong>Datos incompletos:</strong> {missingData.join(', ')}.
                     </span>
                     <button
                         type="button"
@@ -49,7 +50,7 @@ const AppointmentPatientSection = ({
             {selectedPatient && (
                 <div className="patient-quick-info">
                     <div className="patient-quick-info__field">
-                        <span className="patient-quick-info__label">📱 Teléfono</span>
+                        <span className="patient-quick-info__label"><Icon name="SMARTPHONE" size="sm" /> Teléfono</span>
                         <input
                             type="text"
                             className="patient-quick-info__input"

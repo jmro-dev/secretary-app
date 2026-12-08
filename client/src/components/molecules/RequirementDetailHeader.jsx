@@ -13,7 +13,7 @@ const RequirementDetailHeader = ({ selectedRequest }) => {
                 <small className="requirements-detail__patient-dni">DNI: {selectedRequest.patient_dni}</small>
             </div>
             <div className="requirements-detail__doctor">
-                <Icon name="medical_services" size="1rem" />
+                <Icon name="DOCTORS" size="sm" />
                 <span>Dr. {selectedRequest.doctor_name}</span>
             </div>
         </header>

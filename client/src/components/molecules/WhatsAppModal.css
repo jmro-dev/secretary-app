@@ -16,17 +16,6 @@
     gap: 1rem;
 }
 
-.whatsapp-modal__icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    background: var(--green-100);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-}
-
 .whatsapp-modal__recipient {
     font-size: 0.875rem;
     color: var(--green-900);

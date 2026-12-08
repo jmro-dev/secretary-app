@@ -84,7 +84,7 @@ const DoctorFiscalSettings = ({
                 </p>
 
                 <div className="doctor-fiscal-settings__actions">
-                    <Button size="sm" variant="secondary" onClick={onGenerateCsr} loading={generatingCsr} icon={<Icon name="settings" size="1.1rem" />}>
+                    <Button size="sm" variant="secondary" onClick={onGenerateCsr} loading={generatingCsr} icon={<Icon name="CONFIG" size="md" />}>
                         {t('generate_csr')}
                     </Button>
                     <input
@@ -94,7 +94,7 @@ const DoctorFiscalSettings = ({
                         accept=".crt,.key"
                         style={{ display: 'none' }}
                     />
-                    <Button size="sm" variant="ghost" onClick={handleUploadClick} loading={uploading} icon={<Icon name="upload" size="1.1rem" />}>
+                    <Button size="sm" variant="ghost" onClick={handleUploadClick} loading={uploading} icon={<Icon name="UPLOAD" size="md" />}>
                         {t('upload_certificate')}
                     </Button>
                 </div>
@@ -113,7 +113,7 @@ const DoctorFiscalSettings = ({
                         />
                         <div className="doctor-fiscal-settings__csr-footer">
                             <span className="doctor-fiscal-settings__hint">{t('copy_to_wsass')}</span>
-                            <Button size="sm" variant="primary" onClick={handleCopyCsr} icon={<Icon name="content_copy" size="1.1rem" />}>
+                            <Button size="sm" variant="primary" onClick={handleCopyCsr} icon={<Icon name="COPY" size="md" />}>
                                 {t('copy_text')}
                             </Button>
                         </div>
@@ -128,7 +128,7 @@ const DoctorFiscalSettings = ({
                             variant="secondary"
                             onClick={onTestConnection}
                             loading={connectionStatus === 'checking'}
-                            icon={<Icon name="power" size="1.1rem" />}
+                            icon={<Icon name="POWER" size="md" />}
                         >
                             {t('test_connection')}
                         </Button>
@@ -137,7 +137,7 @@ const DoctorFiscalSettings = ({
                     {connectionStatus === 'ok' && (
                         <div className="doctor-fiscal-settings__status-box doctor-fiscal-settings__status-box--success animate-fadeIn">
                             <div className="doctor-fiscal-settings__status-icon">
-                                <Icon name="check_circle" size="1.5rem" />
+                                <Icon name="CONFIRMED" size="xl" />
                             </div>
                             <div className="doctor-fiscal-settings__status-content">
                                 <strong>{t('afip_connection_success')}</strong>
@@ -151,7 +151,7 @@ const DoctorFiscalSettings = ({
                     {connectionStatus === 'error' && (
                         <div className="doctor-fiscal-settings__status-box doctor-fiscal-settings__status-box--error animate-fadeIn">
                             <div className="doctor-fiscal-settings__status-icon">
-                                <Icon name="error" size="1.5rem" />
+                                <Icon name="ERROR" size="xl" />
                             </div>
                             <div className="doctor-fiscal-settings__status-content">
                                 <strong>{t('afip_connection_error')}</strong>
@@ -162,7 +162,7 @@ const DoctorFiscalSettings = ({
 
                     <details className="doctor-fiscal-settings__guide">
                         <summary className="doctor-fiscal-settings__guide-summary">
-                            <Icon name="history_edu" size="1.2rem" />
+                            <Icon name="LOGS" size="lg" />
                             {t('afip_setup_guide')}
                         </summary>
                         <ol className="doctor-fiscal-settings__guide-list">

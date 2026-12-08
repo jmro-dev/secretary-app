@@ -60,7 +60,7 @@ const FinanceCashPanel = ({ cash, loading, error, busy, onDeliver, onCloseUntil,
                                     size="sm"
                                     variant="primary"
                                     disabled={busy}
-                                    icon={<Icon name="payments" size="1rem" />}
+                                    icon={<Icon name="FINANCES" size="sm" />}
                                     onClick={() => onCloseUntil({ doctorId: doc.id, doctorName: doc.name, until: today, channel: null, amount: toDeliver })}
                                 >
                                     Cerrar todo hasta hoy
@@ -146,7 +146,7 @@ const FinanceCashPanel = ({ cash, loading, error, busy, onDeliver, onCloseUntil,
 
             {totalDays > 0 && (
                 <button type="button" className="finance-cash__toggle" onClick={() => setShowDays(v => !v)}>
-                    <Icon name={showDays ? 'expand_less' : 'expand_more'} size="1.1rem" />
+                    <Icon name={showDays ? 'EXPAND_LESS' : 'EXPAND_MORE'} size="md" />
                     {showDays ? 'Ocultar días sin entregar' : `Ver días sin entregar (${totalDays})`}
                 </button>
             )}

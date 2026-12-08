@@ -26,7 +26,7 @@ const MedicalRequestList = ({
     if (filteredRequests.length === 0) {
         return (
             <div className="medical-requests__empty">
-                <Icon name="description" size="3rem" className="medical-requests__empty-icon" />
+                <Icon name="DESCRIPTION" size="hero" className="medical-requests__empty-icon" />
                 {t('no_requests')}
             </div>
         );
@@ -70,7 +70,7 @@ const MedicalRequestList = ({
                                             </span>
                                             {!!r.is_patient_submitted && (
                                                 <span className="medical-requests__source-tag">
-                                                    <Icon name="smartphone" size="1rem" /> App
+                                                    <Icon name="SMARTPHONE" size="sm" /> App
                                                 </span>
                                             )}
                                         </div>
@@ -112,8 +112,8 @@ const MedicalRequestList = ({
                                             {r.payment_method && (
                                                 <div className="medical-requests__payment-method">
                                                     <Icon
-                                                        name={r.payment_method === 'cash' ? 'payments' : r.payment_method === 'transfer' ? 'account_balance' : 'credit_card'}
-                                                        size="1rem"
+                                                        name={r.payment_method === 'CASH' ? 'FINANCES' : r.payment_method === 'TRANSFER' ? 'INSTITUTIONS' : 'CREDIT_CARD'}
+                                                        size="sm"
                                                         className="medical-requests__payment-method-icon"
                                                     />
                                                     {t(r.payment_method) || r.payment_method}
@@ -144,14 +144,14 @@ const MedicalRequestList = ({
                                                             reqId: r.id
                                                         })}
                                                         title="Cobrar"
-                                                        icon={<Icon name="payments" size="1rem" />}
+                                                        icon={<Icon name="FINANCES" size="sm" />}
                                                     />
                                                     <Button
                                                         variant="ghost"
                                                         size="sm-compact"
                                                         onClick={() => onBonify(r.id)}
                                                         title={t('bonify') || 'Bonificar'}
-                                                        icon={<Icon name="card_giftcard" size="1rem" />}
+                                                        icon={<Icon name="CARD_GIFTCARD" size="sm" />}
                                                     />
                                                 </>
                                             )}
@@ -162,7 +162,7 @@ const MedicalRequestList = ({
                                                     size="sm-compact"
                                                     onClick={() => openActionModal('completed', r.id)}
                                                     title={t('mark_as_done')}
-                                                    icon={<Icon name="task_alt" size="1rem" />}
+                                                    icon={<Icon name="COMPLETED" size="sm" />}
                                                 />
                                             )}
 
@@ -172,7 +172,7 @@ const MedicalRequestList = ({
                                                     size="sm-compact"
                                                     onClick={() => openActionModal('rejected', r.id)}
                                                     title={t('reject')}
-                                                    icon={<Icon name="block" size="1rem" />}
+                                                    icon={<Icon name="REJECT" size="sm" />}
                                                 />
                                             )}
 
@@ -181,7 +181,7 @@ const MedicalRequestList = ({
                                                 size="sm-compact"
                                                 onClick={() => handleEditRequest({ ...r, _origin: 'request', _readOnly: true })}
                                                 title={t('view') || 'Ver'}
-                                                icon={<Icon name="visibility" size="1rem" />}
+                                                icon={<Icon name="VIEW" size="sm" />}
                                             />
 
                                             {(user.role === 'admin' || canDelete) && (
@@ -190,7 +190,7 @@ const MedicalRequestList = ({
                                                     size="sm-compact"
                                                     onClick={() => handleEditRequest({ ...r, _origin: 'request' })}
                                                     title={t('edit') || 'Editar'}
-                                                    icon={<Icon name="edit" size="1rem" />}
+                                                    icon={<Icon name="EDIT" size="sm" />}
                                                 />
                                             )}
 
@@ -200,7 +200,7 @@ const MedicalRequestList = ({
                                                     size="sm-compact"
                                                     onClick={() => handleDeleteRequest(r.id, r)}
                                                     title="Eliminar"
-                                                    icon={<Icon name="delete" size="1rem" />}
+                                                    icon={<Icon name="DELETE" size="sm" />}
                                                 />
                                             )}
                                         </div>

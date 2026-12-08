@@ -5,6 +5,8 @@ import FormGroup from './FormGroup';
 import { useLanguage } from '../../context/LanguageContext';
 import { useMessage } from '../../context/MessageContext';
 import './WhatsAppModal.css';
+import Icon from '../atoms/Icon';
+import IconBadge from './IconBadge';
 
 const WhatsAppModal = ({ isOpen, onClose, phone, message, onMessageChange }) => {
     const { t } = useLanguage();
@@ -56,15 +58,16 @@ const WhatsAppModal = ({ isOpen, onClose, phone, message, onMessageChange }) => 
                         className="text-white"
                         style={{ backgroundColor: '#10b981' }}
                         onClick={handleSend}
+                        icon={<Icon name="SEND_TO_MOBILE" size="sm" />}
                     >
-                        📲 {t('send_via_whatsapp') || 'Enviar por WhatsApp'}
+                        {t('send_via_whatsapp') || 'Enviar por WhatsApp'}
                     </Button>
                 </>
             }
         >
             <div className={baseClass}>
                 <div className={`${baseClass}__info`}>
-                    <div className={`${baseClass}__icon`}>📱</div>
+                    <IconBadge icon="SMARTPHONE" size="md" tone="success" />
                     <div>
                         <p className={`${baseClass}__recipient`}>{t('sending_to') || 'Enviar a'}: {phone}</p>
                         <p className={`${baseClass}__help`}>{t('wa_help_text') || 'El mensaje se abrirá en WhatsApp Desktop/Web.'}</p>

@@ -5,6 +5,7 @@ import api from '../../api/axios';
 import { components } from 'react-select';
 
 import { useLanguage } from '../../context/LanguageContext';
+import Icon from '../atoms/Icon';
 
 const PatientSearchSelect = ({ value, onChange, placeholder, onCreatePatient, autoFocus = false, selectedData }) => {
     const { t } = useLanguage();
@@ -70,6 +71,7 @@ const PatientSearchSelect = ({ value, onChange, placeholder, onCreatePatient, au
                                 onCreatePatient(inputValue);
                             }}
                         >
+                            <Icon name="ADD" size="sm" />
                             {t('create_new_patient')}
                         </button>
                     )}

@@ -63,7 +63,7 @@ const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
             <header className="doctor-messages-form__header">
                 <div className="config-flex config-flex--between config-flex--center w-100">
                     <div className="config-flex config-flex--gap-2 config-flex--center">
-                        <Icon name="CHAT" size="1.2rem" />
+                        <Icon name="CHAT" size="lg" />
                         <h3 className="doctor-messages-form__title">{t('doctor_messages_config') || 'Configuración de Mensajes Personalizados'}</h3>
                     </div>
                     <Button
@@ -72,7 +72,7 @@ const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
                         onClick={handleAutoFill}
                         title="Completar vacíos con plantilla por defecto"
                     >
-                        <Icon name="AUTO" size="1rem" className="mr-1" />
+                        <Icon name="NEW" size="sm" className="mr-1" />
                         {t('autofill_defaults') || 'Autocompletar Vacíos'}
                     </Button>
                 </div>
@@ -81,7 +81,7 @@ const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
             <div className="doctor-messages-form__grid">
                 <section className="doctor-messages-form__section">
                     <h4 className="doctor-messages-form__section-title">
-                        <Icon name="APPOINTMENTS" size="1rem" /> {t('appointment_reminders_title')}
+                        <Icon name="APPOINTMENTS" size="sm" /> {t('appointment_reminders_title')}
                     </h4>
 
                     <MessageTemplateEditor
@@ -109,7 +109,7 @@ const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
 
                 <section className="doctor-messages-form__section">
                     <h4 className="doctor-messages-form__section-title">
-                        <Icon name="CHECK" size="1rem" /> {t('appointment_confirmation_title')}
+                        <Icon name="CHECK" size="sm" /> {t('appointment_confirmation_title')}
                     </h4>
 
                     <MessageTemplateEditor
@@ -138,7 +138,7 @@ const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
 
             <footer className="doctor-messages-form__footer">
                 <p className="doctor-messages-form__hint">
-                    <Icon name="INFO" size="0.8rem" />
+                    <Icon name="INFO" size="xs" />
                     {t('doctor_messages_hint') || 'Si dejas un mensaje en blanco, se utilizará el mensaje general configurado en el sistema.'}
                 </p>
             </footer>

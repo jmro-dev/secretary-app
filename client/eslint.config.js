@@ -3,6 +3,7 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import { iconRecipe } from './eslint-rules/icon-recipe.js'
 import { moneyFormat } from './eslint-rules/money-format.js'
 
 export default defineConfig([
@@ -24,9 +25,11 @@ export default defineConfig([
       },
     },
     plugins: {
-      local: { rules: { 'money-format': moneyFormat } },
+      local: { rules: { 'icon-recipe': iconRecipe, 'money-format': moneyFormat } },
     },
     rules: {
+      // Receta única de íconos (eslint-rules/icon-recipe.js).
+      'local/icon-recipe': 'error',
       // Plata y números en un solo formateador (eslint-rules/money-format.js).
       'local/money-format': 'error',
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],

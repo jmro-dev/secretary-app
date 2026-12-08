@@ -1,0 +1,56 @@
+/* IconButton: botón de solo ícono */
+
+.icon-button {
+    --icon-button-color: currentColor;
+    --icon-button-size: var(--icon-box-md);
+    --icon-button-bg: transparent;
+    --icon-button-hover-bg: color-mix(in srgb, var(--icon-button-color) var(--icon-tint), transparent);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--icon-button-bg);
+    color: var(--icon-button-color);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-button:hover:not(:disabled) {
+    background-color: var(--icon-button-hover-bg);
+}
+
+.icon-button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.icon-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Variantes */
+.icon-button--soft {
+    --icon-button-bg: color-mix(in srgb, var(--icon-button-color) var(--icon-tint), transparent);
+    --icon-button-hover-bg: color-mix(in srgb, var(--icon-button-color) 22%, transparent);
+}
+
+/* Tamaños */
+.icon-button--sm { --icon-button-size: var(--icon-box-sm); }
+.icon-button--md { --icon-button-size: var(--icon-box-md); }
+.icon-button--lg { --icon-button-size: var(--icon-box-lg); }
+
+/* Tonos */
+.icon-button--tone-muted { --icon-button-color: var(--icon-tone-muted); }
+.icon-button--tone-primary { --icon-button-color: var(--icon-tone-primary); }
+.icon-button--tone-accent { --icon-button-color: var(--icon-tone-accent); }
+.icon-button--tone-success { --icon-button-color: var(--icon-tone-success); }
+.icon-button--tone-warning { --icon-button-color: var(--icon-tone-warning); }
+.icon-button--tone-danger { --icon-button-color: var(--icon-tone-danger); }
+.icon-button--tone-info { --icon-button-color: var(--icon-tone-info); }

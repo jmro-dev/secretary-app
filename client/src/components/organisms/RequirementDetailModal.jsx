@@ -57,7 +57,7 @@ const RequirementDetailModal = ({
                         {typeLabels[selectedRequest.type] || selectedRequest.type}
                     </Badge>
                     {canEdit && !isEditing && (
-                        <Button size="sm-compact" variant="secondary" onClick={handleOpenEdit} icon={<Icon name="edit" size="0.9rem" />}>
+                        <Button size="sm-compact" variant="secondary" onClick={handleOpenEdit} icon={<Icon name="EDIT" size="xs" />}>
                             {t('edit_list') || 'Editar Lista'}
                         </Button>
                     )}
@@ -67,7 +67,7 @@ const RequirementDetailModal = ({
                     {isEditing ? (
                         <div className="requirements-edit">
                             <h4 className="requirements-detail__section-title">
-                                <Icon name="edit_note" />
+                                <Icon size="xl" name="EDIT_NOTE" />
                                 {t('editing_medication') || 'Editando Medicación'}
                             </h4>
                             <MedicationEditor
@@ -103,7 +103,7 @@ const RequirementDetailModal = ({
                                 <Button variant="ghost" onClick={handleCancelEdit}>
                                     {t('cancel')}
                                 </Button>
-                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon name="save" />}>
+                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon size="sm" name="SAVE" />}>
                                     {t('save_changes')}
                                 </Button>
                             </div>

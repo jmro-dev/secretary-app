@@ -31,7 +31,7 @@ const PatientFinancialSidebar = ({
                                 variant="primary"
                                 className="patient-details__pay-debt-btn"
                                 onClick={(e) => onPayDebt(e, details.id, details.total_debt)}
-                                icon={<Icon name="payments" size="1rem" />}
+                                icon={<Icon name="FINANCES" size="sm" />}
                             >
                                 {t('pay_debt')}
                             </Button>
@@ -39,7 +39,7 @@ const PatientFinancialSidebar = ({
                                 variant="whatsapp"
                                 size="sm"
                                 className="patient-details__remind-debt-btn"
-                                icon={<Icon name="chat" size="1rem" />}
+                                icon={<Icon name="CHAT" size="sm" />}
                                 onClick={() => {
                                     const phone = details.phoneNumbers?.find(p => p.is_primary)?.phone_number || details.phone;
                                     if (!phone) return alert(t('no_phone_available'));
@@ -58,7 +58,7 @@ const PatientFinancialSidebar = ({
             <div className="details-block details-block--sidebar details-block--tools">
                 <header className="details-block__header">
                     <h3 className="details-block__title">
-                        <Icon name="settings" size="1rem" />
+                        <Icon name="CONFIG" size="sm" />
                         {t('tools')}
                     </h3>
                 </header>
@@ -67,7 +67,7 @@ const PatientFinancialSidebar = ({
                         variant="secondary"
                         className="patient-details__tool-btn"
                         onClick={() => onGenerateQR(details.id)}
-                        icon={<Icon name="qr_code" size="1.1rem" />}
+                        icon={<Icon name="QR_CODE" size="md" />}
                     >
                         {t('generate_qr_access')}
                     </Button>
@@ -75,7 +75,7 @@ const PatientFinancialSidebar = ({
                         variant="secondary"
                         className="patient-details__tool-btn"
                         onClick={() => onGeneratePrescriptionLink(details.id)}
-                        icon={<Icon name="description" size="1.1rem" />}
+                        icon={<Icon name="DESCRIPTION" size="md" />}
                     >
                         {t('request_prescription_link')}
                     </Button>
@@ -84,7 +84,7 @@ const PatientFinancialSidebar = ({
                         variant="accent"
                         className="patient-details__tool-btn"
                         onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
-                        icon={<Icon name="DOWNLOAD" size="1.1rem" />}
+                        icon={<Icon name="DOWNLOAD" size="md" />}
                     >
                         {t('download_apk')}
                     </Button>
@@ -94,7 +94,7 @@ const PatientFinancialSidebar = ({
                             variant="ghost"
                             className="patient-details__delete-btn"
                             onClick={() => onDelete(details)}
-                            icon={<Icon name="delete" size="1rem" />}
+                            icon={<Icon name="DELETE" size="sm" />}
                         >
                             {t('delete_patient')}
                         </Button>

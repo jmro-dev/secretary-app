@@ -50,7 +50,7 @@ const Institutions = () => {
                         <aside className="dashboard-sidebar">
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="build" size="1.2rem" />
+                                    <Icon name="BUILD" size="lg" />
                                     {t('actions') || 'Acciones'}
                                 </h3>
                                 <div className="flex flex-col gap-3">
@@ -59,7 +59,7 @@ const Institutions = () => {
                                         variant="primary"
                                         className="justify-start w-full"
                                         onClick={() => handleOpenFormModal()}
-                                        icon={<Icon name="add" size="1.1rem" />}
+                                        icon={<Icon name="ADD" size="md" />}
                                     >
                                         {t('new_institution') || 'Nueva Institución'}
                                     </Button>
@@ -124,14 +124,14 @@ const Institutions = () => {
                                                             title={t('edit')}
                                                             style={{ padding: '0.4rem 0.45rem', cursor: 'pointer', background: 'none', border: 'none', color: 'var(--blue-500)', display: 'flex', alignItems: 'center' }}
                                                         >
-                                                            <Icon name="edit" size="0.9rem" />
+                                                            <Icon name="EDIT" size="xs" />
                                                         </button>
                                                         <button
                                                             onClick={() => handleDelete(inst.id)}
                                                             title={t('delete')}
                                                             style={{ padding: '0.4rem 0.45rem', cursor: 'pointer', background: 'none', border: 'none', color: 'var(--red-500)', display: 'flex', alignItems: 'center' }}
                                                         >
-                                                            <Icon name="delete" size="0.9rem" />
+                                                            <Icon name="DELETE" size="xs" />
                                                         </button>
                                                     </div>
                                                 </div>

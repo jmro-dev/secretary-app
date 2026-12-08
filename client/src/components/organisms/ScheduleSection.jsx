@@ -4,6 +4,7 @@ import DaySchedule from './DaySchedule';
 import HolidayList from '../molecules/HolidayList';
 import PatientSearchSelect from '../molecules/PatientSearchSelect';
 import './ScheduleSection.css';
+import Icon from '../atoms/Icon';
 
 const ScheduleSection = ({
     activeTab,
@@ -46,7 +47,7 @@ const ScheduleSection = ({
                     />
                 ) : (
                     <>
-                        <h3 className="schedule-section__title">📋 Lista de Días Cerrados</h3>
+                        <h3 className="schedule-section__title"><Icon name="COPY" size="sm" /> Lista de Días Cerrados</h3>
                         <div className="schedule-section__content">
                             <HolidayList holidays={holidays} onDelete={onDeleteHoliday} />
                         </div>

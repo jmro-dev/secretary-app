@@ -178,6 +178,28 @@
     /* Radios, sombra, tipografía y espacios que se usaban sin estar definidos (2026-12-08) */
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
+
+    /* Escala única de íconos (Icon, IconBadge, IconButton) */
+    --icon-size-xs: 0.875rem;  /* 14px - texto chico, chips */
+    --icon-size-sm: 1rem;      /* 16px - junto a texto normal, inputs */
+    --icon-size-md: 1.125rem;  /* 18px - botones, acciones de fila */
+    --icon-size-lg: 1.25rem;   /* 20px - títulos de sección, navegación */
+    --icon-size-xl: 1.5rem;    /* 24px - cabeceras, tarjetas destacadas */
+    --icon-size-hero: 3rem;    /* 48px - estados vacíos, confirmaciones */
+    --icon-box-sm: 1.5rem;     /* 24px */
+    --icon-box-md: 2.25rem;    /* 36px */
+    --icon-box-lg: 3rem;       /* 48px */
+    --icon-box-xl: 5rem;       /* 80px */
+    --icon-tint: 12%;          /* intensidad del fondo tintado */
+
+    /* Tonos de ícono (esta rama no define --danger ni --info) */
+    --icon-tone-muted: var(--text-muted);
+    --icon-tone-primary: var(--primary-color);
+    --icon-tone-accent: var(--accent-color);
+    --icon-tone-success: var(--success);
+    --icon-tone-warning: var(--warning);
+    --icon-tone-danger: var(--error);
+    --icon-tone-info: var(--accent-color);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --font-size-sm: 0.875rem;

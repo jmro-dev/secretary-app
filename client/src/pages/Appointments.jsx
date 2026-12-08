@@ -109,7 +109,7 @@ const Appointments = () => {
                         variant="accent"
                         size="sm"
                         onClick={() => (showNextSlotModal ? setShowNextSlotModal(false) : handlers.openNextSlot())}
-                        icon={<Icon name={showNextSlotModal ? 'close' : 'bolt'} size="1rem" />}
+                        icon={<Icon name={showNextSlotModal ? 'CLOSE' : 'BOLT'} size="sm" />}
                         active={showNextSlotModal}
                         disabled={nextSlot.loading && !showNextSlotModal}
                     >

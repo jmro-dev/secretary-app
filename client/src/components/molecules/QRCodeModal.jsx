@@ -49,11 +49,11 @@ const QRCodeModal = ({ isOpen, onClose, url, expiresAt, patientName, patientPhon
                             rel="noopener noreferrer"
                             className="qr-modal-footer__whatsapp"
                         >
-                            <Icon name="smartphone" size="1.1rem" />
+                            <Icon name="SMARTPHONE" size="md" />
                             WhatsApp
                         </a>
                     )}
-                    <Button variant="accent" onClick={handleCopy} icon={<Icon name="content_copy" size="1.1rem" />}>{t('copy_link') || 'Copiar Enlace'}</Button>
+                    <Button variant="accent" onClick={handleCopy} icon={<Icon name="COPY" size="md" />}>{t('copy_link') || 'Copiar Enlace'}</Button>
                 </div>
             }
         >

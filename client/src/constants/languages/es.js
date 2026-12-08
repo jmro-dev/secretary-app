@@ -452,7 +452,7 @@ export const es = {
     // Admin Users
     admin_console: "Consola de Admin",
     manage_users_subtitle: "Administrar acceso al sistema y recuperar cuentas.",
-    add_user: "+ Agregar Usuario",
+    add_user: "Agregar Usuario",
     search_users_placeholder: "Buscar por usuario, nombre o rol...",
     user_header: "Usuario",
     role_header: "Rol",
@@ -872,7 +872,7 @@ export const es = {
     force_hour_alignment_help: "Si un turno arranca 8:15, el siguiente será clavado a las 9:00, luego 10:00, etc.",
 
     // New Features i18n
-    create_new_patient: "+ Crear nuevo paciente",
+    create_new_patient: "Crear nuevo paciente",
     no_results_for: "No se encontraron resultados para",
     no_patient_history: "El paciente no tiene turnos agendados.",
     upcoming_appointments: "Próximos Turnos",

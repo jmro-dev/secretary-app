@@ -37,7 +37,7 @@ const ChatList = ({
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     size="sm"
-                    icon={<Icon name="search" size="1rem" />}
+                    icon={<Icon name="SEARCH" size="sm" />}
                 />
             </div>
 

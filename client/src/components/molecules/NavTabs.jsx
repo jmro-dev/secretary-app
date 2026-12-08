@@ -10,7 +10,7 @@ const NavTabs = ({ activeTab, setActiveTab, userRole }) => {
                 isActive={activeTab === 'calendar'}
                 onClick={() => setActiveTab('calendar')}
                 variant="pill"
-                icon={<Icon name="calendar_month" size="1.1rem" />}
+                icon={<Icon name="APPOINTMENTS" size="md" />}
             >
                 Agenda
             </TabButton>
@@ -19,7 +19,7 @@ const NavTabs = ({ activeTab, setActiveTab, userRole }) => {
                     isActive={activeTab === 'holidays'}
                     onClick={() => setActiveTab('holidays')}
                     variant="pill"
-                    icon={<Icon name="beach_access" size="1.1rem" />}
+                    icon={<Icon name="BEACH_ACCESS" size="md" />}
                 >
                     Feriados
                 </TabButton>

@@ -28,7 +28,7 @@ const MedicationPendingList = ({ pendingMedications, onRemovePending, t }) => {
                         size="sm-compact"
                         onClick={() => onRemovePending(idx)}
                         className="patient-medications__remove-pending"
-                        icon={<Icon name="close" size="1rem" />}
+                        icon={<Icon name="CLOSE" size="sm" />}
                     />
                 </div>
             ))}

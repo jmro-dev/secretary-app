@@ -22,7 +22,7 @@ const InstitutionSummary = ({
             <div className="inst-stats">
                 <div className="inst-stat-item">
                     <div className="inst-stat-icon inst-stat-icon--blue">
-                        <Icon name="history" size="1.2rem" />
+                        <Icon name="HISTORY" size="lg" />
                     </div>
                     <div>
                         <p className="inst-stat-label">{t('historical_total')}</p>
@@ -31,7 +31,7 @@ const InstitutionSummary = ({
                 </div>
                 <div className="inst-stat-item">
                     <div className="inst-stat-icon inst-stat-icon--red">
-                        <Icon name="timer" size="1.2rem" />
+                        <Icon name="PENDING" size="lg" />
                     </div>
                     <div>
                         <p className="inst-stat-label">{t('pending')}</p>
@@ -40,7 +40,7 @@ const InstitutionSummary = ({
                 </div>
                 <div className="inst-stat-item">
                     <div className="inst-stat-icon inst-stat-icon--orange">
-                        <Icon name="pending_actions" size="1.2rem" />
+                        <Icon name="PENDING_ACTIONS" size="lg" />
                     </div>
                     <div>
                         <p className="inst-stat-label">{t('unpaid_count')}</p>
@@ -57,7 +57,7 @@ const InstitutionSummary = ({
                 {selectedAmount > 0 && (
                     <div className="inst-stat-item" style={{ border: '2px solid #38bdf8' }}>
                         <div className="inst-stat-icon inst-stat-icon--green">
-                            <Icon name="check_circle" size="1.2rem" />
+                            <Icon name="CONFIRMED" size="lg" />
                         </div>
                         <div>
                             <p className="inst-stat-label">A Cobrar</p>

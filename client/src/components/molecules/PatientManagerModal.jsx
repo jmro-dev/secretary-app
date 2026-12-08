@@ -45,7 +45,7 @@ const PatientManagerModal = ({
                 {referenceInfo && !isEdit && (
                     <div className={`${baseClass}__reference`}>
                         <span className={`${baseClass}__reference-label`}>
-                            <Icon name="description" size="1.2rem" />
+                            <Icon name="DESCRIPTION" size="lg" />
                             {t('appointment_info_reference') || 'Info de Turno (Referencia)'}
                         </span>
                         <div className={`${baseClass}__reference-content`}>

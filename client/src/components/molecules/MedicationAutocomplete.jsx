@@ -4,6 +4,7 @@ import { useMedicationAutocomplete } from '../../hooks/useMedicationAutocomplete
 import Input from '../atoms/Input';
 import Badge from '../atoms/Badge';
 import './MedicationAutocomplete.css';
+import Icon from '../atoms/Icon';
 
 /**
  * MedicationAutocomplete component follows Atomic Design (Molecule).
@@ -93,10 +94,10 @@ const MedicationAutocomplete = ({
                             aria-label={t('clear') || "Limpiar"}
                             tabIndex="-1"
                         >
-                            ✕
+                            <Icon name="CLOSE" size="sm" /> 
                         </button>
                     ) : (
-                        <span className="medication-autocomplete__icon">🔍</span>
+                        <span className="medication-autocomplete__icon"><Icon name="SEARCH" size="sm" /></span>
                     )}
                 </div>
             </div>

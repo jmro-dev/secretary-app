@@ -153,7 +153,7 @@ const MedicationConfigFields = ({
                     />
                     <label htmlFor="is_chronic" className="patient-medications__checkbox-label">{t('chronic')}</label>
                 </div>
-                <Button size="sm" type="button" variant="accent" onClick={handleAddToPending} icon={<Icon name="add" size="1.2rem" />}>
+                <Button size="sm" type="button" variant="accent" onClick={handleAddToPending} icon={<Icon name="ADD" size="lg" />}>
                     {t('add_to_list') || 'Agregar'}
                 </Button>
             </div>

@@ -17,7 +17,7 @@ const AdminAuthModal = ({ isOpen, onClose, onConfirm }) => {
             onClose={onClose}
             title={
                 <div className="flex items-center gap-2">
-                    <Icon name="lock" size="1.2rem" />
+                    <Icon name="LOCK" size="lg" />
                     Autorización de Administrador
                 </div>
             }

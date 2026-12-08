@@ -14,6 +14,7 @@ import DoctorMessagesForm from '../molecules/DoctorMessagesForm';
 import UserForm from './UserForm';
 import { useDoctorFiscalController } from '../../controllers/useDoctorFiscalController';
 import './DoctorEditModal.css';
+import Icon from '../atoms/Icon';
 
 const DoctorEditModal = ({
     isOpen,
@@ -73,17 +74,18 @@ const DoctorEditModal = ({
             {type === 'EDIT' && (
                 <TabNav className="doctor-edit-modal__tabs">
                     {[
-                        { id: 'tariffs', label: '💰 Tarifas' },
-                        { id: 'schedule', label: '📅 Horarios' },
-                        { id: 'messages', label: '💬 Mensajes' },
-                        { id: 'google', label: '🌐 Google' },
-                        { id: 'fiscal', label: '🧾 Fiscal' }
+                        { id: 'tariffs', icon: 'FINANCES', label: 'Tarifas' },
+                        { id: 'schedule', icon: 'APPOINTMENTS', label: 'Horarios' },
+                        { id: 'messages', icon: 'CHAT', label: 'Mensajes' },
+                        { id: 'google', icon: 'LANGUAGE', label: 'Google' },
+                        { id: 'fiscal', icon: 'RECEIPT_LONG', label: 'Fiscal' }
                     ].map(tab => (
                         <TabButton
                             key={tab.id}
                             isActive={activeTab === tab.id}
                             onClick={() => onTabChange(tab.id)}
                         >
+                            <Icon name={tab.icon} size="sm" />
                             {tab.label}
                         </TabButton>
                     ))}
@@ -131,7 +133,7 @@ const DoctorEditModal = ({
 
                             <div className="doctor-edit-modal__overturn-section">
                                 <h4 className="doctor-edit-modal__overturn-title">
-                                    <span>🕒</span> {t('overturn_range_title') || 'Horario Sobreturnos (Fuera de Horario)'}
+                                    <Icon name="SCHEDULE" size="sm" /> {t('overturn_range_title') || 'Horario Sobreturnos (Fuera de Horario)'}
                                 </h4>
                                 <div className="doctor-edit-modal__overturn-grid">
                                     <FormGroup label={t('overturn_start_label') || 'Inicio Sobreturnos'}>

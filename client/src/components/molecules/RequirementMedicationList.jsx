@@ -23,14 +23,14 @@ const RequirementMedicationList = ({
             {meds.length > 0 && (
                 <div className="medication-list">
                     <h4 className="requirements-detail__section-title">
-                        <Icon name="medication" />
+                        <Icon size="xl" name="PRESCRIPTION" />
                         {t('requested_medication') || 'Medicación Solicitada'}
                     </h4>
 
                     {unknownMeds.length > 0 && (
                         <section className="requirements-detail__group">
                             <h5 className="requirements-detail__group-title requirements-detail__group-title--unknown">
-                                <Icon name="warning" size="1rem" />
+                                <Icon name="WARNING" size="sm" />
                                 {t('new_meds_warning') || 'Nuevos / No Habituales'}
                             </h5>
                             <div className="requirements-detail__grid">
@@ -52,7 +52,7 @@ const RequirementMedicationList = ({
                     {knownMeds.length > 0 && (
                         <section className="requirements-detail__group">
                             <h5 className="requirements-detail__group-title requirements-detail__group-title--known">
-                                <Icon name="verified" size="1rem" />
+                                <Icon name="CERTIFICATE" size="sm" />
                                 {t('habitual_meds') || 'Habituales (Validado)'}
                             </h5>
                             <div className="requirements-detail__grid">
@@ -74,7 +74,7 @@ const RequirementMedicationList = ({
             {notes && (
                 <div className="requirements-detail__notes">
                     <strong className="requirements-detail__label">
-                        <Icon name="notes" size="1rem" />
+                        <Icon name="NOTES" size="sm" />
                         {meds.length > 0 ? t('additional_notes') : t('detail_reason')}:
                     </strong>
                     <div className="requirements-detail__notes-content">

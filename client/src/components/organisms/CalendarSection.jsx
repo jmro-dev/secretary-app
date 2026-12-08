@@ -41,7 +41,7 @@ const CalendarSection = ({
                         <div className="flex flex-col gap-5 mt-5">
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="history" size="1rem" />
+                                    <Icon name="HISTORY" size="sm" />
                                     Buscar Historial
                                 </h3>
                                 <div className="calendar-section__filter-group">
@@ -56,7 +56,7 @@ const CalendarSection = ({
 
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="build" size="1rem" />
+                                    <Icon name="BUILD" size="sm" />
                                     Herramientas
                                 </h3>
                                 <div className="flex gap-2">
@@ -64,7 +64,7 @@ const CalendarSection = ({
                                         variant="outline"
                                         onClick={() => onSyncDayToGoogle && onSyncDayToGoogle()}
                                         className="flex-1 justify-center"
-                                        icon={<Icon name="sync" size="1.1rem" />}
+                                        icon={<Icon name="SYNC" size="md" />}
                                     >
                                         Sincronizar Google Calendar
                                     </Button>
@@ -76,7 +76,7 @@ const CalendarSection = ({
             ) : (
                 <div className="dashboard-card holiday-card">
                     <h3 className="dashboard-card__title">
-                        <Icon name="event_busy" size="1rem" />
+                        <Icon name="EVENT_BUSY" size="sm" />
                         Bloquear Agenda
                     </h3>
                     <p className="text-xs text-slate-500 mb-4 leading-relaxed">

@@ -21,7 +21,7 @@ const DoctorFilter = ({ activeTab, userRole, viewDoctorId, setViewDoctorId, doct
                     onClick={() => setViewDoctorId('')}
                     size="sm"
                     className="doctor-filter__tab"
-                    icon={<Icon name="groups" size="1.1rem" />}
+                    icon={<Icon name="PATIENTS" size="md" />}
                 >
                     Todos
                 </TabButton>
@@ -33,7 +33,7 @@ const DoctorFilter = ({ activeTab, userRole, viewDoctorId, setViewDoctorId, doct
                         size="sm"
                         className="doctor-filter__tab"
                         title={d.specialty}
-                        icon={<Icon name="medical_services" size="1.1rem" />}
+                        icon={<Icon name="DOCTORS" size="md" />}
                     >
                         {d.full_name.split(' ').slice(0, 2).join(' ')}
                     </TabButton>

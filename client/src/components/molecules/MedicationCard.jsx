@@ -26,7 +26,7 @@ const MedicationCard = ({
             <div className={`${baseClass}__header`}>
                 <span className={`${baseClass}__name`}>{name}</span>
                 {isKnown ? (
-                    <Icon name="check_circle" size="1.1rem" color="var(--success)" className={`${baseClass}__status-icon`} />
+                    <Icon name="CONFIRMED" size="md" tone="success" className={`${baseClass}__status-icon`} />
                 ) : (
                     canEdit && onSave && (
                         <Button
@@ -34,7 +34,7 @@ const MedicationCard = ({
                             variant="secondary"
                             onClick={() => onSave(name)}
                             title={t('save_to_patient_file') || "Guardar en ficha"}
-                            icon={<Icon name="save" size="0.9rem" />}
+                            icon={<Icon name="SAVE" size="xs" />}
                         >
                             {t('save') || 'Guardar'}
                         </Button>
@@ -51,7 +51,7 @@ const MedicationCard = ({
                 )}
                 {duration && (
                     <span className={`${baseClass}__duration`}>
-                        <Icon name="timer" size="0.9rem" />
+                        <Icon name="PENDING" size="xs" />
                         ~{duration} {t('days') || 'días'}
                     </span>
                 )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../atoms/Icon';
 
 /**
  * AppointmentTypeSelector Molecule.
@@ -14,14 +15,14 @@ const AppointmentTypeSelector = ({ type, onChange, t }) => {
                     className={`btn btn-sm ${type === 'consultation' ? 'btn-primary' : 'btn-secondary'}`}
                     onClick={() => onChange('consultation')}
                 >
-                    🏢 Presencial
+                    <Icon name="RENTALS" size="sm" /> Presencial
                 </button>
                 <button
                     type="button"
                     className={`btn btn-sm ${type === 'virtual' ? 'btn-primary' : 'btn-secondary'}`}
                     onClick={() => onChange('virtual')}
                 >
-                    📹 Videollamada
+                    <Icon name="VIRTUAL" size="sm" /> Videollamada
                 </button>
             </div>
         </div>

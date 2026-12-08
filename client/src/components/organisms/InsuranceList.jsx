@@ -3,6 +3,7 @@ import Button from '../atoms/Button';
 import Badge from '../atoms/Badge';
 import { useLanguage } from '../../context/LanguageContext';
 import './InsuranceList.css';
+import Icon from '../atoms/Icon';
 
 const InsuranceList = ({ insurances, onEdit, onDelete, hasFilter }) => {
     const { t } = useLanguage();
@@ -47,7 +48,7 @@ const InsuranceList = ({ insurances, onEdit, onDelete, hasFilter }) => {
                         <div className="insurance-card__body">
                             <div className="insurance-card__data-list">
                                 <div className="insurance-card__data-row">
-                                    <span className="insurance-card__data-icon">📍</span>
+                                    <span className="insurance-card__data-icon"><Icon name="LOCATION_ON" size="sm" /></span>
                                     <a
                                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ins.address || `${ins.name} Tandil`)}`}
                                         target="_blank"
@@ -58,7 +59,7 @@ const InsuranceList = ({ insurances, onEdit, onDelete, hasFilter }) => {
                                     </a>
                                 </div>
                                 <div className="insurance-card__data-row">
-                                    <span className="insurance-card__data-icon">📞</span>
+                                    <span className="insurance-card__data-icon"><Icon name="PHONE" size="sm" /></span>
                                     <div className="insurance-card__data-value">
                                         {ins.phoneNumbers && ins.phoneNumbers.length > 0 ? (
                                             <div className="insurance-card__phones">
@@ -77,7 +78,7 @@ const InsuranceList = ({ insurances, onEdit, onDelete, hasFilter }) => {
                                     </div>
                                 </div>
                                 <div className="insurance-card__data-row">
-                                    <span className="insurance-card__data-icon">✉️</span>
+                                    <span className="insurance-card__data-icon"><Icon name="MAIL" size="sm" /></span>
                                     <div className="insurance-card__data-value">
                                         {ins.email ? (
                                             <a href={`mailto:${ins.email}`} className="insurance-card__link">
@@ -88,7 +89,7 @@ const InsuranceList = ({ insurances, onEdit, onDelete, hasFilter }) => {
                                 </div>
                                 {ins.website && (
                                     <div className="insurance-card__data-row">
-                                        <span className="insurance-card__data-icon">🌐</span>
+                                        <span className="insurance-card__data-icon"><Icon name="LANGUAGE" size="sm" /></span>
                                         <a href={ins.website.startsWith('http') ? ins.website : `https://${ins.website}`} target="_blank" rel="noreferrer" className="insurance-card__data-value insurance-card__link" title={ins.website}>
                                             {ins.website}
                                         </a>

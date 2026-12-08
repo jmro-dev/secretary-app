@@ -9,6 +9,7 @@ import AppointmentTypeSelector from '../molecules/AppointmentTypeSelector';
 import AppointmentPatientSection from '../molecules/AppointmentPatientSection';
 
 import './AppointmentFormModal.css';
+import Icon from '../atoms/Icon';
 
 /**
  * AppointmentFormModal Organism.
@@ -105,7 +106,7 @@ const AppointmentFormModal = ({
                     <input type="datetime-local" className="form-control" value={date} onChange={e => handleDateChange(e.target.value)} required />
                     {isOutOfHours && (
                         <div className="appointment-form-modal__extra-badge appointment-form-modal__extra-badge--pulse">
-                            ⚠️ Turno Fuera de Horario (Extra)
+                            <Icon name="WARNING" size="sm" tone="warning" /> Turno Fuera de Horario (Extra)
                         </div>
                     )}
                 </div>

@@ -104,7 +104,7 @@ const AppointmentActionModal = ({
                         variant="accent"
                         className="appointment-modal__sync-btn"
                         onClick={() => onSync(appt)}
-                        icon={<Icon name="auto_awesome" size="1.1rem" />}
+                        icon={<Icon name="NEW" size="md" />}
                     >
                         {t('sync_db') || 'Ingresar Ajuste (Sincronizar BBDD)'}
                     </Button>

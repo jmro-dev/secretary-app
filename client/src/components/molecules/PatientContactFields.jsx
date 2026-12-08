@@ -26,7 +26,7 @@ const PatientContactFields = ({ formData, handleChange, handlePhoneChange, t }) 
                             variant="link"
                             size="sm"
                             className="patient-form__email-link"
-                            icon={<Icon name="mail" size="1rem" />}
+                            icon={<Icon name="MAIL" size="sm" />}
                         >
                             {t('send_email')}
                         </Button>

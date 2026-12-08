@@ -95,7 +95,7 @@ const renderUrlConfiguration = (settings, updateSetting, isAdmin, onShowQr) => {
                         variant="secondary"
                         onClick={onShowQr}
                         title="Ver QR Staff"
-                        icon={<Icon name="smartphone" size="1.2rem" />}
+                        icon={<Icon name="SMARTPHONE" size="lg" />}
                     >
                         QR
                     </Button>
@@ -116,7 +116,7 @@ const GeneralSettings = ({ user, settings, updateSetting, onShowQr }) => {
             {/* Functionalities and Permissions */}
             <div className="config-section">
                 <div className="config-section__header">
-                    <Icon name="settings" size="1.5rem" className="config-section__icon" />
+                    <Icon name="CONFIG" size="xl" className="config-section__icon" />
                     <h3 className="config-section__title">Funcionalidades y Permisos</h3>
                 </div>
 
@@ -160,7 +160,7 @@ const GeneralSettings = ({ user, settings, updateSetting, onShowQr }) => {
             {/* System URLs */}
             <div className="config-section">
                 <div className="config-section__header">
-                    <Icon name="link" size="1.5rem" className="config-section__icon" />
+                    <Icon name="LINK" size="xl" className="config-section__icon" />
                     <h3 className="config-section__title">Direcciones del Sistema</h3>
                 </div>
 
@@ -172,7 +172,7 @@ const GeneralSettings = ({ user, settings, updateSetting, onShowQr }) => {
             {/* Mobile App Download */}
             <div className="config-section">
                 <div className="config-section__header">
-                    <Icon name="smartphone" size="1.5rem" className="config-section__icon" />
+                    <Icon name="SMARTPHONE" size="xl" className="config-section__icon" />
                     <h3 className="config-section__title">Aplicación Móvil</h3>
                 </div>
 
@@ -185,7 +185,7 @@ const GeneralSettings = ({ user, settings, updateSetting, onShowQr }) => {
                             </div>
                             <Button
                                 variant="primary"
-                                icon={<Icon name="DOWNLOAD" size="1.1rem" />}
+                                icon={<Icon name="DOWNLOAD" size="md" />}
                                 onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
                             >
                                 Descargar APK

@@ -96,7 +96,7 @@ const PatientAddressFields = ({ formData, handleChange, t }) => {
                     variant="link"
                     size="sm"
                     className="mt-1"
-                    icon={<Icon name="map" size="1rem" />}
+                    icon={<Icon name="MAP" size="sm" />}
                 >
                     {t('view_on_map')}
                 </Button>

@@ -19,7 +19,7 @@ const HolidayList = ({ holidays, onDelete }) => {
     if (!holidays || holidays.length === 0) {
         return (
             <div className={`${baseClass}__empty`}>
-                <Icon name="beach_access" size="3rem" className="mb-2 text-slate-300" />
+                <Icon name="BEACH_ACCESS" size="hero" className="mb-2 text-slate-300" />
                 No hay feriados configurados.
             </div>
         );
@@ -41,7 +41,7 @@ const HolidayList = ({ holidays, onDelete }) => {
                             className="text-red-500 hover:bg-red-50"
                             onClick={() => onDelete(h.id)}
                             title="Eliminar Feriado"
-                            icon={<Icon name="DELETE" size="1rem" />}
+                            icon={<Icon name="DELETE" size="sm" />}
                         />
                     </div>
                 ))}

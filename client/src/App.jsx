@@ -40,7 +40,7 @@ const ProtectedRoute = ({ children }) => {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 text-center">
         <div className="card max-w-md p-8 shadow-lg">
           <div className="flex justify-center mb-4">
-            <Icon name="check_circle" size="4rem" className="text-green-500" />
+            <Icon name="CONFIRMED" size="hero" className="text-green-500" />
           </div>
           <h2 className="title text-xl mb-4">Registro Completado</h2>
           <p className="text-main-600 mb-6">

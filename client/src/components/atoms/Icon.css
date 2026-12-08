@@ -6,9 +6,28 @@
     vertical-align: middle;
     transition: all 0.2s ease;
     text-transform: none !important;
+    /* Sin `size`, hereda el tamaño del texto (Google Fonts fija 24px por defecto) */
+    font-size: inherit;
     /* Force ligatures to work regardless of parents */
     font-family: 'Material Symbols Outlined' !important;
 }
+
+/* Escala (tokens --icon-size-*) */
+.icon--xs { font-size: var(--icon-size-xs); }
+.icon--sm { font-size: var(--icon-size-sm); }
+.icon--md { font-size: var(--icon-size-md); }
+.icon--lg { font-size: var(--icon-size-lg); }
+.icon--xl { font-size: var(--icon-size-xl); }
+.icon--hero { font-size: var(--icon-size-hero); }
+
+/* Tonos semánticos (tokens --icon-tone-*) */
+.icon--tone-muted { color: var(--icon-tone-muted); }
+.icon--tone-primary { color: var(--icon-tone-primary); }
+.icon--tone-accent { color: var(--icon-tone-accent); }
+.icon--tone-success { color: var(--icon-tone-success); }
+.icon--tone-warning { color: var(--icon-tone-warning); }
+.icon--tone-danger { color: var(--icon-tone-danger); }
+.icon--tone-info { color: var(--icon-tone-info); }
 
 .icon--button {
     cursor: pointer;

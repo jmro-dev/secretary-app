@@ -23,7 +23,7 @@ const DoctorCard = ({ doctor, currentUser, onEdit, t }) => {
 
             <div className="doctor-card__details">
                 <div className="doctor-card__detail-item">
-                    <Icon name="phone" size="1rem" className="doctor-card__detail-icon" />
+                    <Icon name="PHONE" size="sm" className="doctor-card__detail-icon" />
                     {doctor.phone ? (
                         <a
                             href={`tel:${doctor.phone.replace(/[^0-9+]/g, '')}`}
@@ -39,7 +39,7 @@ const DoctorCard = ({ doctor, currentUser, onEdit, t }) => {
                     )}
                 </div>
                 <div className="doctor-card__detail-item">
-                    <Icon name="location_on" size="1rem" className="doctor-card__detail-icon" />
+                    <Icon name="LOCATION_ON" size="sm" className="doctor-card__detail-icon" />
                     <span className="doctor-card__office-label">
                         {t('office') || 'Consultorio'}: <span className="doctor-card__office-value">{doctor.office_number || 'N/A'}</span>
                     </span>
@@ -68,7 +68,7 @@ const DoctorCard = ({ doctor, currentUser, onEdit, t }) => {
                         size="sm"
                         className="doctor-card__config-btn"
                         onClick={() => onEdit(doctor)}
-                        icon={<Icon name="settings" size="1rem" />}
+                        icon={<Icon name="CONFIG" size="sm" />}
                     >
                         {t('configure_doctor') || 'Configurar Médico'}
                     </Button>
