@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { setClause } = require('../utils/sqlColumns');
 
 /**
  * SecretaryRepository
@@ -25,13 +26,13 @@ class SecretaryRepository {
     }
 
     async update(id, updates, conn = pool) {
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        const fields = setClause(updates);
         const values = [...Object.values(updates), id];
         return await conn.query(`UPDATE secretaries SET ${fields} WHERE id = ?`, values);
     }
 
     async updateByUserId(userId, updates, conn = pool) {
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        const fields = setClause(updates);
         const values = [...Object.values(updates), userId];
         return await conn.query(`UPDATE secretaries SET ${fields} WHERE user_id = ?`, values);
     }

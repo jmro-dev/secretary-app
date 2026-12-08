@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { assertColumn } = require('../utils/sqlColumns');
 
 class MedicationRepository {
     async findById(id, conn = pool) {
@@ -47,7 +48,7 @@ class MedicationRepository {
             if (key === 'next_refill_date' && value !== undefined) {
                 resetNotified = ", is_notified = 0";
             }
-            setClauses.push(`${key} = ?`);
+            setClauses.push(`${assertColumn(key)} = ?`);
             params.push(value);
         }
 

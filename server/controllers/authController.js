@@ -15,6 +15,7 @@ exports.register = async (req, res) => {
         res.status(201).json(result);
     } catch (err) {
         console.error("Register Error:", err);
+        if (err.message === 'Invalid role') return res.status(403).send('Solo se pueden registrar pacientes');
         res.status(err.message === 'User already exists' ? 409 : 400).send(err.message);
     }
 };

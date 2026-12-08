@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { assertColumn } = require('../utils/sqlColumns');
 
 /**
  * ReminderRepository
@@ -33,7 +34,7 @@ class ReminderRepository {
     }
 
     async updatePatientReminder(patientId, field, value, conn = pool) {
-        return await conn.query(`UPDATE patients SET ${field} = ? WHERE id = ?`, [value, patientId]);
+        return await conn.query(`UPDATE patients SET ${assertColumn(field)} = ? WHERE id = ?`, [value, patientId]);
     }
 
     async clearPatientReminder(patientId, dateField, notifiedField, conn = pool) {
