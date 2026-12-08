@@ -42,8 +42,6 @@ const Register = () => {
                             disabled={loading}
                         >
                             <option value="patient">{t('patient')}</option>
-                            <option value="doctor">{t('doctor')}</option>
-                            <option value="secretary">{t('secretary')}</option>
                         </select>
                     </FormGroup>
 

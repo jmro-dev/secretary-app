@@ -19,8 +19,10 @@ class AuthService {
             const { username, password, role, fullName } = registrationData;
             if (!(username && password && role && fullName)) throw new Error('All input is required');
 
-            const validRoles = ['admin', 'secretary', 'doctor', 'patient'];
-            if (!validRoles.includes(role)) throw new Error('Invalid role');
+            // El registro es público (sin sesión): solo crea pacientes. Las cuentas de staff
+            // (admin, secretaría, médico) se crean desde Usuarios (POST /api/users/admin/users),
+            // que pide permisos. Antes se aceptaba cualquier rol y cualquiera podía crearse un admin.
+            if (role !== 'patient') throw new Error('Invalid role');
 
             await conn.beginTransaction();
 

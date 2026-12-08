@@ -1,4 +1,30 @@
 const { pool } = require('../db');
+const { setClause } = require('../utils/sqlColumns');
+
+// Columnas de doctors que se pueden cambiar con updateById / updateByUserId.
+// Quedan afuera id, user_id (dueño de la cuenta) y las rutas de los certificados de AFIP,
+// que solo cambia billingService con updateAfipSettings.
+const UPDATABLE_COLUMNS = new Set([
+    'full_name', 'first_name', 'last_name', 'specialty', 'phone', 'email', 'address', 'dni', 'bio',
+    'cbu', 'alias', 'office_number', 'rental_type', 'rental_cost',
+    'consultation_price', 'prescription_price', 'medical_license_price', 'certificate_price',
+    'virtual_consultation_price',
+    'default_visit_interval_days', 'default_prescription_interval_days',
+    'appointment_duration', 'break_duration', 'overturn_start_time', 'overturn_end_time',
+    'force_hour_alignment',
+    'afip_cuit', 'afip_pto_vta', 'afip_enabled',
+    'reminder_template', 'confirmation_template', 'reminder_virtual_template',
+    'confirmation_virtual_template', 'pending_response_template'
+]);
+
+function assertUpdatable(updates) {
+    const rejected = Object.keys(updates).filter(k => !UPDATABLE_COLUMNS.has(k));
+    if (rejected.length > 0) {
+        const err = new Error(`Campos del médico que no se pueden cambiar: ${rejected.join(', ')}`);
+        err.status = 400;
+        throw err;
+    }
+}
 
 /**
  * DoctorRepository
@@ -39,13 +65,15 @@ class DoctorRepository {
     }
 
     async updateById(id, updates, conn = pool) {
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        assertUpdatable(updates);
+        const fields = setClause(updates);
         const values = [...Object.values(updates), id];
         return await conn.query(`UPDATE doctors SET ${fields} WHERE id = ?`, values);
     }
 
     async updateByUserId(userId, updates, conn = pool) {
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        assertUpdatable(updates);
+        const fields = setClause(updates);
         const values = [...Object.values(updates), userId];
         return await conn.query(`UPDATE doctors SET ${fields} WHERE user_id = ?`, values);
     }
@@ -115,10 +143,11 @@ class DoctorRepository {
     }
 
     async updateAfipSettings(doctorId, updates, conn = pool) {
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        const fields = setClause(updates);
         const values = [...Object.values(updates), doctorId];
         return await conn.query(`UPDATE doctors SET ${fields} WHERE id = ?`, values);
     }
 }
 
 module.exports = new DoctorRepository();
+module.exports.UPDATABLE_COLUMNS = UPDATABLE_COLUMNS;

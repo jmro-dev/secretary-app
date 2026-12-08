@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { setClause } = require('../utils/sqlColumns');
 
 /**
  * MedicalRequestRepository
@@ -55,7 +56,7 @@ class MedicalRequestRepository {
 
     async update(id, updates, conn = pool) {
         if (!updates || Object.keys(updates).length === 0) return 0;
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        const fields = setClause(updates);
         const values = [...Object.values(updates), id];
         return await conn.query(`UPDATE medical_requests SET ${fields} WHERE id = ?`, values);
     }

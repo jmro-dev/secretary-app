@@ -19,9 +19,10 @@ exports.getAllDoctors = async (req, res) => {
 exports.updateDoctor = async (req, res) => {
     try {
         const { id } = req.params;
-        await doctorService.updateDoctor(id, req.body);
+        await doctorService.updateDoctor(req.user, id, req.body);
         res.json({ message: "Doctor updated successfully" });
     } catch (err) {
+        if (err.status === 403 || err.status === 400) return res.status(err.status).json({ error: err.message });
         const ruleMsg = dbRuleMessage(err);
         if (ruleMsg) return res.status(400).json({ error: ruleMsg });
         console.error("Update Doctor Error:", err);

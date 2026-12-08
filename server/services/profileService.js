@@ -3,6 +3,14 @@ const patientRepository = require('../repositories/patientRepository');
 const secretaryRepository = require('../repositories/secretaryRepository');
 const phoneRepository = require('../repositories/phoneRepository');
 
+
+// Campos que cada rol puede cambiar de su propio perfil.
+const PROFILE_FIELDS = {
+    patient: ['full_name', 'dni', 'medical_history'],
+    doctor: ['full_name', 'dni'],
+    secretary: ['full_name', 'dni']
+};
+
 /**
  * ProfileService
  * Business logic for user profiles across different roles.
@@ -33,7 +41,14 @@ class ProfileService {
 
     async updateProfile(user, updates) {
         const { role, user_id } = user;
-        const { phoneNumbers, ...profileUpdates } = updates;
+        const { phoneNumbers } = updates || {};
+        // Solo lo que se edita desde Perfil (useProfileController). Lo demás se ignora: sin esto,
+        // un paciente podía cambiarse su tarifa (tariff_override / tariff_percent) o cualquier columna.
+        const allowed = PROFILE_FIELDS[role] || [];
+        const profileUpdates = {};
+        for (const key of allowed) {
+            if (updates && updates[key] !== undefined) profileUpdates[key] = updates[key];
+        }
 
         let profile;
         let repository;

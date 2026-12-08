@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { setClause } = require('../utils/sqlColumns');
 const { ConflictError, ValidationError } = require('../utils/errors');
 
 // Migración 38: índice único (doctor_id, active_slot). Un segundo turno activo del mismo doctor en el
@@ -60,7 +61,7 @@ class AppointmentRepository {
         if (!updates || Object.keys(updates).length === 0) return 0;
         const connection = conn || await pool.getConnection();
         try {
-            const setClauses = Object.keys(updates).map(key => `${key} = ?`).join(', ');
+            const setClauses = setClause(updates);
             const values = [...Object.values(updates), id];
             const result = await connection.query(`UPDATE appointments SET ${setClauses} WHERE id = ?`, values);
             return result.affectedRows;

@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { setClause } = require('../utils/sqlColumns');
 
 class TransactionRepository {
     async findById(id, conn) {
@@ -35,7 +36,7 @@ class TransactionRepository {
         if (!updates || Object.keys(updates).length === 0) return 0;
         const connection = conn || await pool.getConnection();
         try {
-            const setClauses = Object.keys(updates).map(key => `${key} = ?`).join(', ');
+            const setClauses = setClause(updates);
             const values = [...Object.values(updates), id];
             const result = await connection.query(`UPDATE transactions SET ${setClauses} WHERE id = ?`, values);
             return result.affectedRows;
@@ -246,7 +247,7 @@ class TransactionRepository {
     }
 
     async updateByRequestId(requestId, updates, conn = pool) {
-        const fields = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+        const fields = setClause(updates);
         const values = [...Object.values(updates), requestId];
         return await conn.query(`UPDATE transactions SET ${fields} WHERE request_id = ? AND status = 'pending'`, values);
     }
