@@ -49,7 +49,7 @@ class BookingService {
                 doctor_id: data.doctor_id,
                 appointment_date: formattedDate,
                 reason: data.reason,
-                is_out_of_hours: data.is_out_of_hours === true || data.is_out_of_hours === 1 || data.is_out_of_hours === 'true',
+                // is_out_of_hours (sobreturno) lo calcula la base con los horarios del médico (migración 49).
                 type: data.type,
                 status: 'pending',
                 institution_id: finalInstitutionId,

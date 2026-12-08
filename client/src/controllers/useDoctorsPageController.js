@@ -6,6 +6,7 @@ import { useModal } from '../context/ModalContext';
 import { useMessage } from '../context/MessageContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useUsers } from '../hooks/useUsers';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export const useDoctorsPageController = () => {
     const { t } = useLanguage();
@@ -170,7 +171,7 @@ export const useDoctorsPageController = () => {
             loadData();
         } catch (err) {
             console.error("Failed to update doctor", err);
-            showMessage(err.response?.data?.message || t('error_update'), "error");
+            showMessage(getApiErrorMessage(err, t('error_update')), "error");
         }
     };
 
