@@ -9,39 +9,68 @@
 .day-schedule__header {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    align-items: center;
-    padding-bottom: 0.75rem;
-    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.6rem;
     border-bottom: 1px solid var(--border-color);
 }
 
-.day-schedule__title-group {
+/* Navegación del día + resumen en una franja */
+.day-schedule__bar {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0;
-    /* Reduced to use container for spacing */
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
-.day-schedule__holiday-container {
-    height: 1.75rem;
-    /* Reserves space to prevent jumps */
+.day-schedule__nav {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
 }
 
 .day-schedule__title {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: 800;
-    margin: 0;
+    margin: 0 0.25rem;
     color: var(--blue-700);
-    text-align: center;
-    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.day-schedule__today-btn {
+    margin-left: 0.25rem;
+}
+
+.day-schedule__summary {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.day-schedule__count {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.day-schedule__count--booked {
+    background: var(--blue-50);
+    color: var(--blue-700);
+}
+
+.day-schedule__count--free {
+    background: var(--green-50);
+    color: var(--green-700);
 }
 
 .day-schedule__holiday-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     background: var(--red-100);
     color: var(--rose-700);
     padding: 0.25rem 0.75rem;
@@ -49,58 +78,34 @@
     font-size: 0.875rem;
     font-weight: 700;
     border: 1px solid var(--rose-200);
-    animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes bounce-in {
-    0% {
-        transform: scale(0.5);
-        opacity: 0;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-.day-schedule__nav {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    justify-content: center;
 }
 
 .day-schedule__toolbar {
     display: flex;
     width: 100%;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 0.5rem;
     flex-wrap: wrap;
 }
 
 .day-schedule__controls {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    align-items: flex-start;
-}
-
-.day-schedule__print-btn {
-    align-self: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    align-items: center;
 }
 
 .day-schedule__print-btn {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
     font-weight: 700;
     color: var(--blue-600);
     background: var(--blue-50);
     border: 1px solid var(--blue-100);
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-md);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -114,13 +119,14 @@
 .schedule-timeline {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 4px;
     flex: 1;
     overflow-y: auto;
-    padding-right: 0.75rem;
-    padding-bottom: 2rem;
-    max-height: calc(100vh - 420px);
-    min-height: 300px;
+    padding-right: 0.5rem;
+    padding-bottom: 0.5rem;
+    /* Usa el alto que queda en la pantalla: encabezado de página + del día */
+    max-height: calc(100vh - 15rem);
+    min-height: 16rem;
     scrollbar-width: thin;
     scrollbar-color: var(--gray-200) transparent;
 }
@@ -143,8 +149,8 @@
 }
 
 .time-slot {
-    border-radius: 1rem;
-    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    padding: 0;
     transition: background 0.2s ease;
     border: 1px solid transparent;
 }
@@ -168,17 +174,17 @@
 .slot-content {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 2px;
 }
 
 /* Available Slot */
 .available-slot {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    border: 2px dashed var(--border-color);
-    border-radius: 0.75rem;
+    gap: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
     cursor: pointer;
     transition: all 0.2s ease;
     opacity: 0.6;
@@ -194,16 +200,22 @@
     cursor: help;
 }
 
-/* Otro turno en un horario que ya tiene turno: más discreto que un horario libre */
+/* Otro turno en un horario que ya tiene turno: una línea fina, más discreta que un horario libre */
 .available-slot--extra {
-    padding: 0.35rem 1rem;
-    border-width: 1px;
+    padding: 0.1rem 0.75rem 0.1rem 3.75rem;
+    gap: 0.35rem;
+    border-color: transparent;
     opacity: 0.45;
 }
 
+.available-slot--extra .available-slot__label {
+    font-size: 0.6875rem;
+}
+
 .available-slot__icon {
-    font-size: 1rem;
+    font-size: 0.875rem;
     font-weight: 700;
+    color: var(--text-muted);
 }
 
 .available-slot__info {
@@ -214,9 +226,9 @@
 }
 
 .available-slot__time {
-    font-family: var(--font-mono);
     font-weight: 700;
     font-size: 0.875rem;
+    min-width: 3rem;
     color: var(--text-main);
 }
 
@@ -227,24 +239,12 @@
 }
 
 @media (max-width: 640px) {
-    .day-schedule__header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .day-schedule__nav {
-        justify-content: space-between;
-        width: 100%;
-    }
-
     .day-schedule__title {
-        white-space: normal;
-        text-align: center;
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
-    .day-schedule__controls {
-        width: 100%;
-        justify-content: space-between;
+    .schedule-timeline {
+        max-height: none;
+        min-height: 0;
     }
 }

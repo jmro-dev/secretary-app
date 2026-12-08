@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDayScheduleHandlers } from '../../hooks/useDayScheduleHandlers';
 import { useConfig } from '../../context/ConfigContext';
-import { isSameDay } from '../../utils/dateUtils';
+import { isSameDay, isPast } from '../../utils/dateUtils';
 
 // Molecules
 import DayScheduleHeader from '../molecules/DayScheduleHeader';
@@ -184,11 +184,24 @@ const DaySchedule = ({
         });
     };
 
+    // Resumen para leer el día de un vistazo
+    const INACTIVE = ['cancelled', 'suspended', 'absent'];
+    const activeApps = dayApps.filter(a => !INACTIVE.includes(a.status));
+    const summary = {
+        booked: activeApps.length,
+        free: timeSlots.filter(slot =>
+            slot.type !== 'closed' &&
+            !isPast(slot.time) &&
+            !getAppointmentsForSlot(slot.time, slot.duration).some(a => !INACTIVE.includes(a.status))
+        ).length
+    };
+
     return (
         <div className="day-schedule">
             <DayScheduleHeader
                 date={date}
                 holiday={holiday}
+                summary={summary}
                 showOutOfHours={showOutOfHours}
                 setShowOutOfHours={setShowOutOfHours}
                 showCancelled={showCancelled}
@@ -207,6 +220,7 @@ const DaySchedule = ({
                 onSlotClick={onSlotClick}
                 onSlotAction={handleSlotAction}
                 getAppointmentsForSlot={getAppointmentsForSlot}
+                hideDoctor={!!doctor}
                 t={t}
             />
         </div>

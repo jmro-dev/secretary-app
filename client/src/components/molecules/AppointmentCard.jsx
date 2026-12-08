@@ -5,15 +5,20 @@ import Icon from '../atoms/Icon';
 import Badge from '../atoms/Badge';
 import './AppointmentCard.css';
 
-const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction }) => {
+/**
+ * compact: una fila baja para la lista del día (teléfono junto a los detalles,
+ * importe y estado lado a lado). hideDoctor: no repetir el médico que ya está elegido.
+ */
+const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction, compact = false, hideDoctor = false }) => {
     const { t } = useLanguage();
 
     const isExternal = appt.source === 'google' || appt.source === 'google-incomplete' || appt.status === 'external';
     const isAnonymous = !appt.patient_id;
+    const phoneHref = appt.patient_phone ? `tel:${String(appt.patient_phone).replace(/[^0-9+]/g, '')}` : null;
 
     return (
         <div
-            className={`appointment-card appointment-card--${appt.status} ${appt.type === 'virtual' ? 'appointment-card--virtual' : ''} ${isExternal ? 'appointment-card--external' : ''} ${isAnonymous ? 'appointment-card--anonymous' : ''}`}
+            className={`appointment-card ${compact ? 'appointment-card--compact' : ''} appointment-card--${appt.status} ${appt.type === 'virtual' ? 'appointment-card--virtual' : ''} ${isExternal ? 'appointment-card--external' : ''} ${isAnonymous ? 'appointment-card--anonymous' : ''}`}
             onClick={onClick}
         >
             {/* Col 1: Time */}
@@ -29,9 +34,9 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction 
                     {appt.type === 'virtual' && <Icon name="videocam" size="1.1rem" className="mr-1" />}
                     {appt.patient_name || 'S/N'}
                 </div>
-                {appt.patient_phone && (
+                {appt.patient_phone && !compact && (
                     <Button
-                        to={`tel:${String(appt.patient_phone).replace(/[^0-9+]/g, '')}`}
+                        to={phoneHref}
                         variant="phone"
                         size="sm"
                         className="appointment-card__phone"
@@ -42,11 +47,23 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction 
                     </Button>
                 )}
                 <div className="appointment-card__details">
-                    <span className="appointment-card__doctor">
-                        <Icon name="person" size="1rem" className="mr-1" />
-                        {appt.doctor_name}
-                    </span>
-                    {appt.reason && <span className="appointment-card__reason">• {appt.reason}</span>}
+                    {compact && appt.patient_phone && (
+                        <a
+                            href={phoneHref}
+                            className="appointment-card__phone-link"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <Icon name="call" size="0.85rem" />
+                            {appt.patient_phone}
+                        </a>
+                    )}
+                    {!hideDoctor && (
+                        <span className="appointment-card__doctor">
+                            <Icon name="person" size="1rem" className="mr-1" />
+                            {appt.doctor_name}
+                        </span>
+                    )}
+                    {appt.reason && <span className="appointment-card__reason">{compact ? '' : '• '}{appt.reason}</span>}
                 </div>
             </div>
 

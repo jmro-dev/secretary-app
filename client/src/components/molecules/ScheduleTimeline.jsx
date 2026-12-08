@@ -1,6 +1,6 @@
 import React from 'react';
 import AppointmentCard from '../molecules/AppointmentCard';
-import { formatTime, isPast as checkIsPast } from '../../utils/dateUtils';
+import { isPast as checkIsPast } from '../../utils/dateUtils';
 
 /**
  * ScheduleTimeline Molecule.
@@ -13,6 +13,7 @@ const ScheduleTimeline = ({
     onSlotClick,
     onSlotAction,
     getAppointmentsForSlot,
+    hideDoctor = false,
     t
 }) => {
     return (
@@ -45,6 +46,8 @@ const ScheduleTimeline = ({
                                         <AppointmentCard
                                             key={appt.id}
                                             appt={appt}
+                                            compact
+                                            hideDoctor={hideDoctor}
                                             onClick={() => onSlotClick(slot.time.getHours(), appt)}
                                         />
                                     ))}
@@ -53,12 +56,10 @@ const ScheduleTimeline = ({
                                     <div
                                         className="available-slot available-slot--extra"
                                         onClick={() => onSlotAction(slot, { extra: true })}
-                                        title="Dar otro turno dentro de este horario (la hora se puede cambiar en el formulario)"
+                                        title={t('another_in_slot_tooltip')}
                                     >
                                         <span className="available-slot__icon">+</span>
-                                        <div className="available-slot__info">
-                                            <span className="available-slot__label">Otro turno en este horario</span>
-                                        </div>
+                                        <span className="available-slot__label">{t('another_in_slot')}</span>
                                     </div>
                                 )}
 
@@ -67,13 +68,13 @@ const ScheduleTimeline = ({
                                         className={`available-slot ${isSlotClosed ? 'available-slot--closed' : ''}`}
                                         onClick={() => onSlotAction(slot)}
                                     >
-                                        <span className="available-slot__icon">{isSlotClosed ? '🚫' : '+'}</span>
+                                        <span className="available-slot__icon">{isSlotClosed ? '–' : '+'}</span>
                                         <div className="available-slot__info">
                                             <span className="available-slot__time">
-                                                {formatTime(slot.time)}
+                                                {slot.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
                                             </span>
                                             <span className="available-slot__label">
-                                                {isSlotClosed ? (t('closed_hours') || 'Fuera de Horario') : (t('available') || 'Disponible')}
+                                                {isSlotClosed ? t('closed_hours') : t('available')}
                                             </span>
                                         </div>
                                     </div>
