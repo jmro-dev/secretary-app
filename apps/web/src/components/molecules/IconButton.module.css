@@ -1,0 +1,59 @@
+/* IconButton Molecule Styles (BEM) */
+
+.IconButton__root {
+    /* --- Local Component Tokens --- */
+    --icon-button-color: currentcolor;
+    --icon-button-size: var(--icon-box-md);
+    --icon-button-bg: transparent;
+    --icon-button-hover-bg: color-mix(in srgb, var(--icon-button-color) var(--icon-tint), transparent);
+
+    /* ------------------------------ */
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--icon-button-bg);
+    color: var(--icon-button-color);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.IconButton__root:hover:not(:disabled) {
+    background-color: var(--icon-button-hover-bg);
+}
+
+.IconButton__root:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.IconButton__root:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Variantes */
+.IconButton__root--soft {
+    --icon-button-bg: color-mix(in srgb, var(--icon-button-color) var(--icon-tint), transparent);
+    --icon-button-hover-bg: color-mix(in srgb, var(--icon-button-color) 22%, transparent);
+}
+
+/* Tamaños */
+.IconButton__root--sm { --icon-button-size: var(--icon-box-sm); }
+.IconButton__root--md { --icon-button-size: var(--icon-box-md); }
+.IconButton__root--lg { --icon-button-size: var(--icon-box-lg); }
+
+/* Tonos */
+.IconButton__root--muted { --icon-button-color: var(--text-muted); }
+.IconButton__root--primary { --icon-button-color: var(--primary-color); }
+.IconButton__root--accent { --icon-button-color: var(--accent-color); }
+.IconButton__root--success { --icon-button-color: var(--success); }
+.IconButton__root--warning { --icon-button-color: var(--warning); }
+.IconButton__root--danger { --icon-button-color: var(--danger); }
+.IconButton__root--info { --icon-button-color: var(--info); }

@@ -1,0 +1,41 @@
+/* IconBadge Molecule Styles (BEM) */
+
+.IconBadge__root {
+    /* --- Local Component Tokens --- */
+    --icon-badge-color: currentcolor;
+    --icon-badge-size: var(--icon-box-md);
+    --icon-badge-square-radius: var(--radius-lg);
+
+    /* ------------------------------ */
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-badge-size);
+    height: var(--icon-badge-size);
+    background-color: color-mix(in srgb, var(--icon-badge-color) var(--icon-tint), transparent);
+    color: var(--icon-badge-color);
+}
+
+/* Formas */
+.IconBadge__root--circle { border-radius: 50%; }
+.IconBadge__root--square { border-radius: var(--icon-badge-square-radius); }
+
+/* Tamaños */
+.IconBadge__root--sm {
+    --icon-badge-size: var(--icon-box-sm);
+    --icon-badge-square-radius: var(--radius-sm);
+}
+.IconBadge__root--md { --icon-badge-size: var(--icon-box-md); }
+.IconBadge__root--lg { --icon-badge-size: var(--icon-box-lg); }
+.IconBadge__root--xl { --icon-badge-size: var(--icon-box-xl); }
+
+/* Tonos */
+.IconBadge__root--muted { --icon-badge-color: var(--text-muted); }
+.IconBadge__root--primary { --icon-badge-color: var(--primary-color); }
+.IconBadge__root--accent { --icon-badge-color: var(--accent-color); }
+.IconBadge__root--success { --icon-badge-color: var(--success); }
+.IconBadge__root--warning { --icon-badge-color: var(--warning); }
+.IconBadge__root--danger { --icon-badge-color: var(--danger); }
+.IconBadge__root--info { --icon-badge-color: var(--info); }
