@@ -132,8 +132,8 @@
 }
 
 .inst-stat-icon--green {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--green-100);
+    color: var(--green-600);
 }
 
 .inst-stat-label {
@@ -234,8 +234,8 @@
 }
 
 .inst-data-table__tr--selected {
-    background-color: #e0f2fe !important;
-    outline: 1px solid #38bdf8;
+    background-color: var(--sky-100) !important;
+    outline: 1px solid var(--sky-400);
 }
 
 .inst-data-table tbody tr:hover {

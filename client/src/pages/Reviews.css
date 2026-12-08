@@ -30,8 +30,8 @@
     gap: 1rem;
     flex-wrap: wrap;
     padding: 1rem;
-    background: var(--white, #fff);
-    border: 1px solid var(--gray-200, #e5e7eb);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
     border-radius: 12px;
 }
 
@@ -79,7 +79,7 @@
     font: inherit;
     font-weight: 700;
     text-align: left;
-    color: var(--blue-600, #2563eb);
+    color: var(--blue-600);
     cursor: pointer;
 }
 
@@ -88,5 +88,5 @@
 }
 
 .reviews-item__change--debt strong {
-    color: var(--red-600, #dc2626);
+    color: var(--red-600);
 }

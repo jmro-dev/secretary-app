@@ -19,10 +19,10 @@
 }
 
 .medication-editor__add-form {
-    background-color: var(--bg-secondary, #f8fafc);
+    background-color: var(--gray-50);
     padding: 16px;
     border-radius: 8px;
-    border: 1px dashed var(--border-color, #e2e8f0);
+    border: 1px dashed var(--border-color);
     display: flex;
     flex-direction: column;
     gap: 12px;

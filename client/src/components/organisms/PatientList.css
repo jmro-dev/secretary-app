@@ -4,7 +4,7 @@
     border-radius: 1rem;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border-color, #e2e8f0);
+    border: 1px solid var(--border-color);
 }
 
 .patient-table {
@@ -156,15 +156,15 @@
 }
 
 .rating-item__stars--gold {
-    color: #f59e0b;
+    color: var(--amber-500);
 }
 
 .rating-item__stars--blue {
-    color: #3b82f6;
+    color: var(--blue-500);
 }
 
 .rating-item__stars--pink {
-    color: #ec4899;
+    color: var(--pink-500);
 }
 
 .patient-table td .patient-table__debt-badge {

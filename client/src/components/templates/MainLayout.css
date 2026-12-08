@@ -94,7 +94,7 @@ screen and (max-height: 800px) {
     .mobile-topbar__title {
         font-size: 1.15rem;
         font-weight: 800;
-        color: var(--blue-700, #1d4ed8);
+        color: var(--blue-700);
     }
 
     .app-layout__backdrop {

@@ -60,7 +60,7 @@
 .switch__label {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--text-main, #1e293b);
+    color: var(--text-main);
     user-select: none;
     white-space: nowrap;
 }

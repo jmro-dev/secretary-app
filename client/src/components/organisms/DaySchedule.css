@@ -13,7 +13,7 @@
     align-items: center;
     padding-bottom: 0.75rem;
     margin-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .day-schedule__title-group {
@@ -42,13 +42,13 @@
 }
 
 .day-schedule__holiday-badge {
-    background: var(--rose-100, #ffe4e6);
-    color: var(--rose-700, #be123c);
+    background: var(--red-100);
+    color: var(--rose-700);
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.875rem;
     font-weight: 700;
-    border: 1px solid var(--rose-200, #fecdd3);
+    border: 1px solid var(--rose-200);
     animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -177,7 +177,7 @@
     align-items: center;
     gap: 1rem;
     padding: 0.75rem 1rem;
-    border: 2px dashed var(--border-color, #e2e8f0);
+    border: 2px dashed var(--border-color);
     border-radius: 0.75rem;
     cursor: pointer;
     transition: all 0.2s ease;

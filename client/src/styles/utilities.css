@@ -196,34 +196,34 @@
 .status-chip.status-paid,
 .status-chip.chip-green,
 .status-chip.status-arrived {
-    background-color: #dcfce7;
-    color: #15803d;
-    border: 1px solid #bbf7d0;
+    background-color: var(--green-100);
+    color: var(--green-700);
+    border: 1px solid var(--green-200);
 }
 
 .status-chip.status-pending,
 .status-chip.status-consult,
 .status-chip.chip-yellow,
 .status-chip.status-rescheduled {
-    background-color: #fef9c3;
-    color: #a16207;
-    border: 1px solid #fde047;
+    background-color: var(--yellow-soft);
+    color: var(--yellow-700);
+    border: 1px solid var(--yellow-300);
 }
 
 .status-chip.status-cancelled,
 .status-chip.status-rejected,
 .status-chip.status-debt,
 .status-chip.chip-red {
-    background-color: #fee2e2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
+    background-color: var(--red-100);
+    color: var(--red-700);
+    border: 1px solid var(--red-200);
 }
 
 .status-chip.chip-blue,
 .status-chip.status-virtual {
-    background-color: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
+    background-color: var(--sky-100);
+    color: var(--sky-700);
+    border: 1px solid var(--sky-200);
 }
 
 .status-chip-mini {
@@ -240,24 +240,24 @@
 .status-chip-mini.status-confirmed,
 .status-chip-mini.status-completed,
 .status-chip-mini.status-arrived {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: var(--green-100);
+    color: var(--green-700);
 }
 
 .status-chip-mini.status-pending,
 .status-chip-mini.status-rescheduled {
-    background-color: #fef9c3;
-    color: #a16207;
+    background-color: var(--yellow-soft);
+    color: var(--yellow-700);
 }
 
 .status-chip-mini.status-cancelled {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: var(--red-100);
+    color: var(--red-700);
 }
 
 .status-chip-mini.status-consult {
-    background-color: #e0e7ff;
-    color: #4338ca;
+    background-color: var(--indigo-100);
+    color: var(--indigo-700);
 }
 
 @keyframes fadeIn {

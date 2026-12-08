@@ -86,7 +86,7 @@
     text-decoration: underline;
     font-weight: 700;
     border: none;
-    background: #fffafa;
+    background: var(--white);
     cursor: pointer;
     font-size: 0.875rem;
 }
@@ -94,10 +94,10 @@
 .appointment-form-modal__extra-badge {
     margin-top: 8px;
     padding: 8px 12px;
-    background-color: #fffbeb;
-    border: 1px solid #fcd34d;
+    background-color: var(--amber-50);
+    border: 1px solid var(--amber-300);
     border-radius: 8px;
-    color: #92400e;
+    color: var(--amber-800);
     font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;

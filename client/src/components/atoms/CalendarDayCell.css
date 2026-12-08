@@ -62,8 +62,8 @@
 }
 
 .calendar-day-cell--holiday {
-    background: #fff5f5;
-    border-color: #feb2b2;
+    background: var(--red-50);
+    border-color: var(--red-300);
     z-index: 1;
 }
 

@@ -22,7 +22,7 @@
 }
 
 .patients__dot-badge {
-    background: var(--rose-500, #f43f5e);
+    background: var(--rose-500);
     color: white;
     padding: 2px 6px;
     border-radius: 999px;
@@ -36,7 +36,7 @@
 
 .patients__rating-guide-text {
     white-space: pre-line;
-    color: var(--main-600, #4b5563);
+    color: var(--text-secondary);
 }
 
 .patients__modal-actions {
