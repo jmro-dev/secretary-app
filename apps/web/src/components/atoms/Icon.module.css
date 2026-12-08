@@ -22,6 +22,30 @@
     -webkit-font-smoothing: antialiased;
 }
 
+/* --- Escala (tokens --icon-size-*) --- */
+.Icon__root--xs { font-size: var(--icon-size-xs); }
+.Icon__root--sm { font-size: var(--icon-size-sm); }
+.Icon__root--md { font-size: var(--icon-size-md); }
+.Icon__root--lg { font-size: var(--icon-size-lg); }
+.Icon__root--xl { font-size: var(--icon-size-xl); }
+.Icon__root--hero { font-size: var(--icon-size-hero); }
+
+/* --- Tonos semánticos --- */
+.Icon__root--muted { color: var(--text-muted); }
+.Icon__root--primary { color: var(--primary-color); }
+.Icon__root--accent { color: var(--accent-color); }
+.Icon__root--success { color: var(--success); }
+.Icon__root--warning { color: var(--warning); }
+.Icon__root--danger { color: var(--danger); }
+.Icon__root--info { color: var(--info); }
+
+/* Legado (onIconClick): usar IconButton */
+.Icon__button {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
 .Icon__clickable {
     cursor: pointer;
 }

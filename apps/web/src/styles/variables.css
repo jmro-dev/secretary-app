@@ -181,6 +181,21 @@
     --radius-md: 0.375rem; /* 6px */
     --radius-sm: 0.25rem;  /* 4px */
 
+    /* Icon Scale - única escala de íconos (Icon, IconBadge, IconButton) */
+    --icon-size-xs: 0.875rem;  /* 14px - dentro de texto chico, chips */
+    --icon-size-sm: 1rem;      /* 16px - junto a texto normal, inputs */
+    --icon-size-md: 1.125rem;  /* 18px - botones, acciones de fila */
+    --icon-size-lg: 1.25rem;   /* 20px - títulos de sección, navegación */
+    --icon-size-xl: 1.5rem;    /* 24px - cabeceras, tarjetas destacadas */
+    --icon-size-hero: 3rem;    /* 48px - estados vacíos, confirmaciones */
+
+    /* Icon containers (IconBadge / IconButton) */
+    --icon-box-sm: 1.5rem;     /* 24px */
+    --icon-box-md: 2.25rem;    /* 36px */
+    --icon-box-lg: 3rem;       /* 48px */
+    --icon-box-xl: 5rem;       /* 80px */
+    --icon-tint: 12%;          /* intensidad del fondo tintado */
+
     /* Spacing Scale - 4px base system */
     --spacing-xs: 4px;
     --spacing-sm: 8px;

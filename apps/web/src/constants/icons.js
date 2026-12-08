@@ -89,3 +89,14 @@ export const ICONS = {
     CHEVRON_RIGHT: 'chevron_right',
     DOWNLOAD: 'file_download',
 };
+
+/**
+ * Escala única de tamaños de ícono. Cada valor mapea a un token CSS
+ * `--icon-size-<size>` en styles/variables.css.
+ */
+export const ICON_SIZES = ['xs', 'sm', 'md', 'lg', 'xl', 'hero'];
+
+/**
+ * Tonos semánticos de ícono. `inherit` toma el color del texto que lo rodea.
+ */
+export const ICON_TONES = ['inherit', 'muted', 'primary', 'accent', 'success', 'warning', 'danger', 'info'];

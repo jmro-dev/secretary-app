@@ -4,6 +4,7 @@ import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import { iconRecipe } from './eslint-rules/icon-recipe.js'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -29,6 +30,7 @@ export default defineConfig([
     },
     plugins: {
       react,
+      local: { rules: { 'icon-recipe': iconRecipe } },
     },
     rules: {
       'max-lines': ['warn', { max: 350, skipBlankLines: true, skipComments: true }],
@@ -47,6 +49,8 @@ export default defineConfig([
           message: 'Use named exports (export const / export function) instead of export default.',
         },
       ],
+      // Receta única de íconos. En 'warn' hasta migrar las llamadas viejas; después pasa a 'error'.
+      'local/icon-recipe': 'warn',
       'react/jsx-uses-vars': 'error',
       'no-unused-vars': ['warn', {
         vars: 'all',
