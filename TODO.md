@@ -88,8 +88,9 @@ Los triggers críticos definidos:
   - [x] API legacy: turno sin paciente → 400 y horario ocupado → 409 en vez de 500 (PR #770). Front: "Sin cargo" y mensajes del servidor al guardar turnos (PR #771). Desplegado 2026-12-07
   - [x] **Revisar horarios del médico** (2026-12-07): revisado en producción y reglas acordadas (ver bitácora, sección 3b). La duración es orientativa y las superposiciones se permiten; la migración 38 no choca (3 casos en 90 días)
   - [x] Migración 49 (sobreturno calculado en la base + reglas de horarios) aplicada en producción el 2026-12-07 (respaldo `pre_49_2026-12-07_162344.sql.gz`): 362 marcas corregidas
-  - [ ] Mergear el PR #783 (la API deja de mandar la marca y muestra los rechazos de la base al guardar médicos)
-  - [ ] Pantalla de turnos: poder elegir un horario libre fuera de la grilla (dos o tres turnos en una hora)
+  - [x] PR #783 mergeado y desplegado (2026-12-07)
+  - [x] Migración 50 aplicada en producción (2026-12-07, respaldo `pre_50_2026-12-07_213131.sql.gz`)
+  - [x] Dos o tres turnos en una hora: PR #785 mergeado (botón "Otro turno en este horario" + contador del calendario desde la base) (botón "Otro turno en este horario" + contador del calendario desde la base)
   - [x] Migración 40 (estado `no_charge`) aplicada y 422 turnos de más de 90 días cerrados (2026-12-07). Ver bitácora.
   - [x] Migración 41 aplicada (2026-12-07) y API legacy usando `sp_sync_appointment_payment_status` (PR #769)
   - [x] Migración 42 (cola `pending_reviews`, ventana 90 días) aplicada en producción el 2026-12-07: 25 avisos abiertos (13 de pago, 12 turnos pasados sin cerrar). `event_scheduler` encendido a mano: se apaga si se reinicia la base
