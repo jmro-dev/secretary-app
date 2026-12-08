@@ -69,7 +69,7 @@ export const MedicalRequirementDetailModal = ({
                     {isEditing ? (
                         <div className={`${styles.MedicalRequirementDetailModal__requirementsEdit}`}>
                             <h4 className={`${styles.MedicalRequirementDetailModal__sectionTitle}`}>
-                                <Icon name="EDIT_NOTE" />
+                                <Icon size="md" name="EDIT_NOTE" />
                                 {t('editing_medication')}
                             </h4>
                             <MedicationEditor
@@ -105,7 +105,7 @@ export const MedicalRequirementDetailModal = ({
                                 <Button variant="ghost" onClick={handleCancelEdit}>
                                     {t('cancel')}
                                 </Button>
-                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon name="SAVE" />}>
+                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon size="sm" name="SAVE" />}>
                                     {t('save_changes')}
                                 </Button>
                             </div>

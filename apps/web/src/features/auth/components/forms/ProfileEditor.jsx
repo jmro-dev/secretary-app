@@ -106,7 +106,7 @@ export const ProfileEditor = ({
                 </div>
 
                 <div className={`${styles.ProfileEditor__actions}`}>
-                    <Button type="submit" variant="primary" size="lg" icon={<Icon name="SAVE" />}>
+                    <Button type="submit" variant="primary" size="lg" icon={<Icon size="sm" name="SAVE" />}>
                         {t('save_changes')}
                     </Button>
                 </div>

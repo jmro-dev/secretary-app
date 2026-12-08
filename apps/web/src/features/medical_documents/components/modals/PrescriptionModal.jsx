@@ -47,7 +47,7 @@ export const PrescriptionModal = ({ isOpen, onClose, patientName, patientId, onS
                     <Button
                         onClick={handleSubmit}
                         disabled={isSubmitting || (items.length === 0 && !tempMed.trim())}
-                        icon={<Icon name="SAVE" />}
+                        icon={<Icon size="sm" name="SAVE" />}
                     >
                         {isSubmitting ? t('sending') : t('create')}
                     </Button>

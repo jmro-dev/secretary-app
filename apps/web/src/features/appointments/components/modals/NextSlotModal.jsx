@@ -60,7 +60,7 @@ export const NextSlotModal = ({
                         variant="secondary" 
                         onClick={() => setSlotsPage(p => Math.max(0, p - 1))}
                         disabled={slotsPage === 0 || loading}
-                        icon={<Icon name="CHEVRON_LEFT" />}
+                        icon={<Icon size="sm" name="CHEVRON_LEFT" />}
                     >
                         {t('prev')}
                     </Button>
@@ -73,7 +73,7 @@ export const NextSlotModal = ({
                         variant="primary" 
                         onClick={handleNext}
                         disabled={loading || (slotsPage >= slotPages.length - 1 && !hasNextGroup)}
-                        iconRight={<Icon name="CHEVRON_RIGHT" />}
+                        iconRight={<Icon size="sm" name="CHEVRON_RIGHT" />}
                     >
                         {t('next')}
                     </Button>

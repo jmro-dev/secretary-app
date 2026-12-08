@@ -170,18 +170,18 @@ export const BillingSettings = ({ user, settings = EMPTY_SETTINGS, updateSetting
                                 {status ? (
                                     <div className={`${styles.BillingSettings__status} ${status.error ? styles.BillingSettings__statusError : styles.BillingSettings__statusSuccess}`}>
                                         {status.error ? (
-                                            <p><Icon name="CLOSE" className="mr-1" />{t('afip_status_error')}: {status.error}</p>
+                                            <p><Icon size="sm" name="CLOSE" className="mr-1" />{t('afip_status_error')}: {status.error}</p>
                                         ) : (
                                             <>
-                                                <p><Icon name="CHECK" className="mr-1" />{t('afip_status_connected')} ({status.environment})</p>
+                                                <p><Icon size="sm" name="CHECK" className="mr-1" />{t('afip_status_connected')} ({status.environment})</p>
                                                 <p className={styles.BillingSettings__hint}>App: {status.afip_status?.AppServer}, DB: {status.afip_status?.DbServer}, Auth: {status.afip_status?.AuthServer}</p>
                                             </>
                                         )}
                                         <div className={styles.BillingSettings__statusHeader}>
                                             {status.error ? (
-                                                <Icon name="CLOSE" />
+                                                <Icon size="lg" name="CLOSE" />
                                             ) : (
-                                                <Icon name="CHECK" />
+                                                <Icon size="lg" name="CHECK" />
                                             )}
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@ export const BillingSettings = ({ user, settings = EMPTY_SETTINGS, updateSetting
                                     variant="secondary"
                                     onClick={checkStatus}
                                     loading={checking}
-                                    icon={<Icon name="SYNC" />}
+                                    icon={<Icon size="sm" name="SYNC" />}
                                 >
                                     {t('verify_afip_connection')}
                                 </Button>
@@ -208,7 +208,7 @@ export const BillingSettings = ({ user, settings = EMPTY_SETTINGS, updateSetting
             {/* Doctor Fiscal Status Matrix */}
             <div className={sharedStyles.ConfigSection}>
                 <div className={sharedStyles.ConfigSection__header}>
-                    <span className={sharedStyles.ConfigSection__icon}><Icon name="LICENSE" /></span>
+                    <span className={sharedStyles.ConfigSection__icon}><Icon size="lg" name="LICENSE" /></span>
                     <div className={sharedStyles.ConfigSection__text}>
                         <h4 className={sharedStyles.ConfigSection__title}>{t('doctor_fiscal_status_title')}</h4>
                         <p className={styles.BillingSettings__hint}>{t('doctor_fiscal_status_desc')}</p>

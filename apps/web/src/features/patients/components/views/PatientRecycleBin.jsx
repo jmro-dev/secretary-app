@@ -105,7 +105,7 @@ const PatientRecycleBinBase = ({
                                             className={`${styles.PatientRecycleBin__actionBtnRestore}`}
                                             onClick={() => onRestore && onRestore(item.id)}
                                             title={t('restore')}
-                                            icon={<Icon name="RESTORE" />}
+                                            icon={<Icon size="sm" name="RESTORE" />}
                                         >
                                             {t('restore')}
                                         </Button>

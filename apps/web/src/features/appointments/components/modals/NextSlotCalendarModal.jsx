@@ -181,14 +181,14 @@ export const NextSlotCalendarModal = ({
                                     onClick={handleBack}
                                     variant="ghost"
                                     size="sm-compact"
-                                    icon={<Icon name="ARROW_BACK" />}
+                                    icon={<Icon size="sm" name="ARROW_BACK" />}
                                 >
                                     {t('back')}
                                 </Button>
                             </div>
                             <div className={`${styles.NextSlotCalendarModal__body}`}>
                                 <SlotSection
-                                    title={<><Icon name="LOCK_OPEN" /> {t('before_hours_extra')}</>}
+                                    title={<><Icon size="sm" name="LOCK_OPEN" /> {t('before_hours_extra')}</>}
                                     slots={beforeSlots}
                                     type="before"
                                     onWhatsApp={onWhatsApp}
@@ -196,7 +196,7 @@ export const NextSlotCalendarModal = ({
                                     t={t}
                                 />
                                 <SlotSection
-                                    title={<><Icon name="CONFIRMED" /> {t('attention_hours')}</>}
+                                    title={<><Icon size="sm" name="CONFIRMED" /> {t('attention_hours')}</>}
                                     slots={normalSlots}
                                     type="normal"
                                     onWhatsApp={onWhatsApp}
@@ -204,7 +204,7 @@ export const NextSlotCalendarModal = ({
                                     t={t}
                                 />
                                 <SlotSection
-                                    title={<><Icon name="COFFEE" /> {t('breaks_special_slots')}</>}
+                                    title={<><Icon size="sm" name="COFFEE" /> {t('breaks_special_slots')}</>}
                                     slots={breakSlots}
                                     type="break"
                                     onWhatsApp={onWhatsApp}
@@ -212,7 +212,7 @@ export const NextSlotCalendarModal = ({
                                     t={t}
                                 />
                                 <SlotSection
-                                    title={<><Icon name="LOCK_OPEN" /> {t('after_hours_extra')}</>}
+                                    title={<><Icon size="sm" name="LOCK_OPEN" /> {t('after_hours_extra')}</>}
                                     slots={afterSlots}
                                     type="after"
                                     onWhatsApp={onWhatsApp}
@@ -227,7 +227,7 @@ export const NextSlotCalendarModal = ({
                 {/* ── Footer ── */}
                 <div className={`${styles.NextSlotCalendarModal__footer}`}>
                     {step === 'slots' && (
-                        <Button variant="ghost" size="sm" onClick={handleBack} icon={<Icon name="ARROW_BACK" />}>
+                        <Button variant="ghost" size="sm" onClick={handleBack} icon={<Icon size="sm" name="ARROW_BACK" />}>
                             {t('back')}
                         </Button>
                     )}

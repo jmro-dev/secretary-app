@@ -55,7 +55,7 @@ export const PublicRequestPage = () => {
                 {error && patientInfo && (
                     <div className={`${styles.PublicRequestPage__errorBanner} `}>
                         <p className={`${styles.PublicRequestPage__errorText}`}>
-                            <Icon name="WARNING" className="mr-1" /> {error}
+                            <Icon size="sm" name="WARNING" className="mr-1" /> {error}
                         </p>
                     </div>
                 )}
@@ -97,7 +97,7 @@ export const PublicRequestPage = () => {
                                         className={`${styles.PublicRequestPage__remove}`}
                                         title={t('remove')}
                                         unstyled
-                                        icon={<Icon name="CLOSE" />}
+                                        icon={<Icon size="sm" name="CLOSE" />}
                                         aria-label={t('remove')}
                                     >
                                     </Button>

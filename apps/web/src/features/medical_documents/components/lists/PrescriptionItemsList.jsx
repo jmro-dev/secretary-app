@@ -137,7 +137,7 @@ export const PrescriptionItemsList = ({
                                         onClick={handleAddItem}
                                         disabled={!canAdd}
                                         size="sm"
-                                        icon={<Icon name="ADD" />}
+                                        icon={<Icon size="sm" name="ADD" />}
                                         className={styles.PrescriptionItemsList__controlSm}
                                     >
                                         {t('add')}

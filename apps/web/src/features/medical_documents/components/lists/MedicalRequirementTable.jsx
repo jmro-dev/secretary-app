@@ -54,7 +54,7 @@ export const MedicalRequirementTable = ({
                         <Button
                             variant="primary"
                             onClick={handleNewTab}
-                            icon={<Icon name="ADD_CIRCLE" />}
+                            icon={<Icon size="sm" name="ADD_CIRCLE" />}
                         >
                             {t('create_first_request')}
                         </Button>

@@ -179,7 +179,7 @@ export const PatientForm = ({
                                 variant="secondary"
                                 type="button"
                                 onClick={prevStep}
-                                icon={<Icon name="ARROW_BACK" />}
+                                icon={<Icon size="sm" name="ARROW_BACK" />}
                             >
                                 {t('back')}
                             </Button>
@@ -201,7 +201,7 @@ export const PatientForm = ({
                                 variant="primary"
                                 type="button"
                                 onClick={nextStep}
-                                icon={<Icon name="ARROW_FORWARD" />}
+                                icon={<Icon size="sm" name="ARROW_FORWARD" />}
                                 iconPosition="right"
                             >
                                 {t('next')}
@@ -212,7 +212,7 @@ export const PatientForm = ({
                                 variant="success"
                                 className={styles.PatientForm__submitBtn}
                                 disabled={isSubmitting}
-                                icon={<Icon name="SAVE" />}
+                                icon={<Icon size="sm" name="SAVE" />}
                             >
                                 {isEdit ? t('save_changes') : t('create_account')}
                             </Button>

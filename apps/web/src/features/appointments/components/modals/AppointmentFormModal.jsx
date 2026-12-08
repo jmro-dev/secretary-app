@@ -45,7 +45,7 @@ export const AppointmentFormModal = ({
                         form="new-appointment-form"
                         variant="accent" 
                         className={styles.AppointmentFormModal__submit} 
-                        icon={<Icon name="CHECK" />}
+                        icon={<Icon size="sm" name="CHECK" />}
                     >
                         {editModeId ? (t('save_changes')) : t('confirm_booking')}
                     </Button>

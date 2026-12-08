@@ -20,6 +20,9 @@
     direction: ltr;
     font-feature-settings: 'liga';
     -webkit-font-smoothing: antialiased;
+
+    /* Sin `size`, toma el tamaño del texto (si no, gana el 24px de Google Fonts). */
+    font-size: inherit;
 }
 
 /* --- Escala (tokens --icon-size-*) --- */

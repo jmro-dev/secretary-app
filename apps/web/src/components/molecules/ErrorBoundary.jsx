@@ -57,7 +57,7 @@ export class ErrorBoundary extends React.Component {
                         <Button
                             variant="primary"
                             onClick={this.handleReload}
-                            icon={<Icon name="REFRESH" />}
+                            icon={<Icon size="sm" name="REFRESH" />}
                             className={`${styles.ErrorBoundary__errorReloadBtn}`}
                         >
                             {t('reload_page')}
@@ -66,7 +66,7 @@ export class ErrorBoundary extends React.Component {
                             variant="secondary"
                             outline
                             onClick={this.handleCopy}
-                            icon={<Icon name={this.state.copied ? 'CHECK' : 'COPY'} />}
+                            icon={<Icon size="sm" name={this.state.copied ? 'CHECK' : 'COPY'} />}
                             className={`${styles.ErrorBoundary__errorCopyBtn}`}
                         >
                             {this.state.copied ? t('copied') : t('copy_error')}

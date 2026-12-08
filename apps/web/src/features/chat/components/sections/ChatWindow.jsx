@@ -47,7 +47,7 @@ export const ChatWindow = ({
             <header className={`${styles.ChatWindow__header}`}>
                 {/* Back button for mobile navigation */}
                 <button type="button" className={`${styles.ChatWindow__backButton}`} onClick={onBack} title={t('back_to_list')}>
-                    <Icon name="ARROW_BACK" />
+                    <Icon size="md" name="ARROW_BACK" />
                 </button>
 
                 <div className={`${styles.ChatWindow__convoAvatar}`}>

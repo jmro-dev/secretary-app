@@ -48,7 +48,7 @@ export const DoctorGoogleHandoverModal = ({ isOpen, onClose, authUrl, doctorPhon
                     <Button 
                         variant="success" 
                         size="md" 
-                        icon={<Icon name="MESSAGES" />}
+                        icon={<Icon size="sm" name="MESSAGES" />}
                         onClick={handleWhatsApp}
                     >
                         {t('send_whatsapp')}

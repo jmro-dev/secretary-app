@@ -71,7 +71,7 @@ export const ScheduleTimeBlock = ({
                     onClick={onRemove}
                     className={`${styles.ScheduleTimeBlock__remove}`}
                     title={t('remove_time_slot')}
-                    icon={<Icon name="DELETE" />}
+                    icon={<Icon size="sm" name="DELETE" />}
                 />
             </div>
         </div>

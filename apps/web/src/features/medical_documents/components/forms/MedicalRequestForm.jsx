@@ -148,7 +148,7 @@ export const MedicalRequestForm = ({ doctors, onRequestCreated, initialType, loc
                     type="submit"
                     disabled={isSubmitting}
                     variant="primary"
-                    icon={<Icon name="SEND" />}
+                    icon={<Icon size="sm" name="SEND" />}
                 >
                     {isSubmitting ? (t('sending')) : t('send_request')}
                 </Button>

@@ -118,7 +118,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                                 variant="secondary"
                                 onClick={onRefreshTunnel}
                                 disabled={loading || !settings.duckdns_domain || !settings.duckdns_token}
-                                icon={<Icon name="SYNC" />}
+                                icon={<Icon size="sm" name="SYNC" />}
                             >
                                 {t('remote_access_renew_ip')}
                             </Button>
@@ -127,7 +127,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                         <div className={shared.ConfigSection__divider}></div>
 
                         <div className={styles.IntegrationRemoteAccess__guide}>
-                            <h4 className={styles.IntegrationRemoteAccess__guideTitle}><Icon name="BOOK" className="mr-1" />{t('duckdns_guide_title')}</h4>
+                            <h4 className={styles.IntegrationRemoteAccess__guideTitle}><Icon size="sm" name="BOOK" className="mr-1" />{t('duckdns_guide_title')}</h4>
                             <ol className={styles.IntegrationRemoteAccess__guideList}>
                                 <li>{t('duckdns_guide_step1')} <a href="https://www.duckdns.org" target="_blank" rel="noreferrer" className={styles.IntegrationRemoteAccess__link}>duckdns.org</a>.</li>
                                 <li>{t('duckdns_guide_step2_p1')} <b>Token</b> {t('duckdns_guide_step2_p2')} <b>{t('subdomain')}</b> {t('duckdns_guide_step2_p3')}</li>

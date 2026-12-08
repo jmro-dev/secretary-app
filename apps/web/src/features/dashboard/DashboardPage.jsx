@@ -46,7 +46,7 @@ export const DashboardPage = () => {
                                 <p className={styles.DashboardPage__errorText}>{t('dashboard_error_message')}</p>
                             </div>
                         </div>
-                        <Button variant="premium" size="sm" onClick={refreshDashboard} icon={<Icon name="REFRESH" />}>{t('retry')}</Button>
+                        <Button variant="premium" size="sm" onClick={refreshDashboard} icon={<Icon size="sm" name="REFRESH" />}>{t('retry')}</Button>
                     </div>
                 ) : (
                     <>

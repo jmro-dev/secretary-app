@@ -85,7 +85,7 @@ export const TempAccessPage = () => {
                 <aside className={`${styles.TempAccessPage__downloadCard} `}>
                     <div className={`${styles.TempAccessPage__downloadInfo}`}>
                         <h4 className={`${styles.TempAccessPage__downloadTitle}`}>
-                            <Icon name="SMARTPHONE" className="mr-2" />
+                            <Icon size="sm" name="SMARTPHONE" className="mr-2" />
                             {t('mobile_app')}
                         </h4>
                         <p className={`${styles.TempAccessPage__downloadText}`}>

@@ -86,7 +86,7 @@ export const PendingClosuresModal = ({
                                                     size="sm-compact"
                                                     variant="primary"
                                                     onClick={() => handleOpenBalancing(day)}
-                                                    icon={<Icon name="ACCOUNT_BALANCE_WALLET" />}
+                                                    icon={<Icon size="sm" name="ACCOUNT_BALANCE_WALLET" />}
                                                 >
                                                     {t('deliver_action')}
                                                 </Button>

@@ -90,7 +90,7 @@ export const UserManagement = ({ excludeRoles = EMPTY_EXCLUDE, role = null, defa
             <section className={sharedStyles.ActionBar}>
                 <div className={sharedStyles.ActionBar__search}>
                     <div className={sharedStyles.SearchBox__wrapper}>
-                        <span className={sharedStyles.SearchBox__icon}><Icon name="SEARCH" /></span>
+                        <span className={sharedStyles.SearchBox__icon}><Icon size="lg" name="SEARCH" /></span>
                         <input
                             type="text"
                             placeholder={t('search_users_placeholder')}
