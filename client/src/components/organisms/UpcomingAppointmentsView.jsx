@@ -31,7 +31,7 @@ const UpcomingAppointmentsView = ({
                         {upcoming.map((a, index, arr) => {
                             const dateObj = new Date(a.appointment_date);
                             const dateStr = dateObj.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
-                            const isToday = dateObj.toLocaleDateString() === new Date().toLocaleDateString();
+                            const isToday = dateObj.toLocaleDateString('es-AR') === new Date().toLocaleDateString('es-AR');
                             const headerDate = isToday ? `Hoy, ${dateStr}` : dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
 
                             const prevDateObj = index > 0 ? new Date(arr[index - 1].appointment_date) : null;

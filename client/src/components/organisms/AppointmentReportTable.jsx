@@ -2,6 +2,7 @@
 import React from 'react';
 import { parseDate } from '../../utils/dateUtils';
 import Badge from '../atoms/Badge';
+import { formatMoney } from '../../utils/format';
 import './AppointmentReportTable.css';
 
 const AppointmentReportTable = ({ data, t }) => {
@@ -80,10 +81,10 @@ const AppointmentReportTable = ({ data, t }) => {
                                     {day.is_weekend && !day.is_holiday && <span className="appointment-report__tag-small">📅</span>}
                                     <span className="appointment-report__day-name"> {getDayOfWeek(day.date)}</span>
                                 </td>
-                                <td className="text-right">$ {day.cash.toLocaleString()}</td>
-                                <td className="text-right">$ {day.others.toLocaleString()}</td>
+                                <td className="text-right">{formatMoney(day.cash)}</td>
+                                <td className="text-right">{formatMoney(day.others)}</td>
                                 <td className="text-right" style={{ fontWeight: 'bold' }}>
-                                    $ {day.total.toLocaleString()}
+                                    {formatMoney(day.total)}
                                 </td>
                             </tr>
                         ))}
@@ -92,19 +93,19 @@ const AppointmentReportTable = ({ data, t }) => {
                         <tr className="appointment-report__footer-subtotal">
                             <td>{t('monthly_cash_total')}</td>
                             <td colSpan="3" className="text-right">
-                                $ {monthlyTotalCash.toLocaleString()}
+                                {formatMoney(monthlyTotalCash)}
                             </td>
                         </tr>
                         <tr className="appointment-report__footer-subtotal">
                             <td>{t('monthly_others_total')}</td>
                             <td colSpan="3" className="text-right">
-                                $ {monthlyTotalOthers.toLocaleString()}
+                                {formatMoney(monthlyTotalOthers)}
                             </td>
                         </tr>
                         <tr className="appointment-report__footer">
                             <td>{t('monthly_accumulated_total')}</td>
                             <td colSpan="3" className="text-right">
-                                $ {monthlyTotal.toLocaleString()}
+                                {formatMoney(monthlyTotal)}
                             </td>
                         </tr>
                     </tfoot>
@@ -162,7 +163,7 @@ const AppointmentReportTable = ({ data, t }) => {
                                             </div>
                                         </td>
                                         <td className="appointment-report__cell-amount">
-                                            {Number(appt.monto_pagado) > 0 ? `$${appt.monto_pagado}` : '-'}
+                                            {Number(appt.monto_pagado) > 0 ? formatMoney(appt.monto_pagado) : '-'}
                                         </td>
                                     </tr>
                                 ))}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 import './PatientPrintableView.css';
 
 /**
@@ -154,7 +155,7 @@ const PatientPrintableView = ({
                 <>
                     <h3 className="printable-subtitle">{t('financial_status_title')}</h3>
                     <ul className="printable-list">
-                        <li><strong>{t('current_debt')}:</strong> ${details.total_debt || '0'}</li>
+                        <li><strong>{t('current_debt')}:</strong> {formatMoney(details.total_debt || '0')}</li>
                         {details.institution_name && (
                             <li><em>* {t('derived_institution')}: {details.institution_name}</em></li>
                         )}

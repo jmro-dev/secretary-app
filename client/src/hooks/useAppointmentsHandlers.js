@@ -4,7 +4,9 @@ import { useAppointmentActions } from './useAppointmentActions';
 import { useAppointmentUIHandlers } from './useAppointmentUIHandlers';
 import { useHolidayHandlers } from './useHolidayHandlers';
 import api from '../api/axios';
+import { formatDateTimeLong } from '../utils/dateUtils';
 import { getApiErrorMessage } from '../utils/apiError';
+import { formatMoney } from '../utils/format';
 
 export const useAppointmentsHandlers = ({
     // Contexts/External
@@ -144,7 +146,7 @@ export const useAppointmentsHandlers = ({
             const offset = newDate.getTimezoneOffset() * 60000;
             const localISOTime = (new Date(newDate - offset)).toISOString().slice(0, 16);
 
-            if (await confirm(t('confirm_reschedule_to').replace('{date}', new Date(localISOTime).toLocaleString()))) {
+            if (await confirm(t('confirm_reschedule_to').replace('{date}', formatDateTimeLong(localISOTime)))) {
                 const result = await appointmentActions.handleReschedule(rescheduleAppt.id, localISOTime);
                 if (result?.success) {
                     exitRescheduleMode();
@@ -329,7 +331,6 @@ export const useAppointmentsHandlers = ({
         if (messageTemplate) {
             const slotPrice = isVirtualSlot ? (doctor?.virtual_consultation_price || 0) : (doctor?.consultation_price || 0);
             const address = isVirtualSlot ? 'Virtual (Cima Salud)' : (settings.clinic_address || 'Montiel 1255');
-            const formatPrice = (p) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(p);
 
             message = messageTemplate
                 .replace(/{[\s]*doctor_name[\s]*}/gi, doctorName)
@@ -337,7 +338,7 @@ export const useAppointmentsHandlers = ({
                 .replace(/{[\s]*time[\s]*}/gi, timeStr)
                 .replace(/{[\s]*appointment_type[\s]*}/gi, isVirtualSlot ? 'VIRTUAL' : 'PRESENCIAL')
                 .replace(/{[\s]*appointment_location[\s]*}/gi, address)
-                .replace(/{[\s]*price[\s]*}/gi, formatPrice(slotPrice))
+                .replace(/{[\s]*price[\s]*}/gi, formatMoney(slotPrice))
                 .replace(/{[\s]*secretary_name[\s]*}/gi, user.name || 'Secretaría');
         } else {
             const typeText = isVirtualSlot ? 'VIRTUAL' : 'PRESENCIAL';

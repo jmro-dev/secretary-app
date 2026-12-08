@@ -1,6 +1,7 @@
 import React from 'react';
 import Icon from '../atoms/Icon';
 import Button from '../atoms/Button';
+import { formatMoney } from '../../utils/format';
 
 const PatientFinancialSidebar = ({
     details,
@@ -22,7 +23,7 @@ const PatientFinancialSidebar = ({
                 </header>
                 <div className="patient-details__financial-content" style={{ padding: '2rem' }}>
                     <span className={`patient-details__financial-amount ${Number(details.total_debt) > 0 ? 'patient-details__financial-amount--debt' : 'patient-details__financial-amount--clear'}`}>
-                        ${Number(details.total_debt).toFixed(2)}
+                        {formatMoney(details.total_debt)}
                     </span>
                     {Number(details.total_debt) > 0 && (
                         <div className="config-flex config-flex--column config-flex--gap-1">
@@ -42,7 +43,7 @@ const PatientFinancialSidebar = ({
                                 onClick={() => {
                                     const phone = details.phoneNumbers?.find(p => p.is_primary)?.phone_number || details.phone;
                                     if (!phone) return alert(t('no_phone_available'));
-                                    const msg = `Hola ${details.full_name}, te escribimos de Cima Salud para informarte que figura un saldo pendiente de $${details.total_debt} en tu cuenta. ¿Podrías confirmarnos cuándo podrías regularizarlo? ¡Gracias!`;
+                                    const msg = `Hola ${details.full_name}, te escribimos de Cima Salud para informarte que figura un saldo pendiente de ${formatMoney(details.total_debt)} en tu cuenta. ¿Podrías confirmarnos cuándo podrías regularizarlo? ¡Gracias!`;
                                     window.open(`https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
                                 }}
                             >

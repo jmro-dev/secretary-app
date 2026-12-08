@@ -3,9 +3,8 @@ import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import Input from '../atoms/Input';
 import Select from '../atoms/Select';
-import {
-    money, CHANNEL_OPTIONS, KIND_LABELS, methodLabel, statusLabel, statusTone, describe, splitDateTime
-} from '../../utils/financeLabels';
+import { CHANNEL_OPTIONS, KIND_LABELS, methodLabel, statusLabel, statusTone, describe, splitDateTime } from '../../utils/financeLabels';
+import { formatMoney } from '../../utils/format';
 import './FinanceLedger.css';
 
 /**
@@ -72,9 +71,9 @@ const FinanceLedger = ({
 
             <div className="finance-ledger__totals">
                 <span>{ledger.total} {ledger.total === 1 ? 'movimiento' : 'movimientos'}</span>
-                <span>Cobrado <strong>{money(ledger.totals.income)}</strong></span>
-                <span>Gastos <strong>{money(ledger.totals.expense)}</strong></span>
-                <span>Entregado <strong>{money(ledger.totals.delivered)}</strong></span>
+                <span>Cobrado <strong>{formatMoney(ledger.totals.income)}</strong></span>
+                <span>Gastos <strong>{formatMoney(ledger.totals.expense)}</strong></span>
+                <span>Entregado <strong>{formatMoney(ledger.totals.delivered)}</strong></span>
             </div>
 
             {error && <div className="finance-ledger__error">{error}</div>}
@@ -130,7 +129,7 @@ const FinanceLedger = ({
                                         </span>
                                     </td>
                                     <td className={`finance-ledger__num finance-ledger__amount finance-ledger__amount--${row.kind}`}>
-                                        {sign}{money(row.amount)}
+                                        {sign}{formatMoney(row.amount)}
                                     </td>
                                     {canManage && (
                                         <td className="finance-ledger__num">

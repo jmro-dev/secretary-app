@@ -4,7 +4,8 @@ import Button from '../atoms/Button';
 import CurrencyInput from '../atoms/CurrencyInput';
 import Input from '../atoms/Input';
 import { getApiErrorMessage } from '../../utils/apiError';
-import { money, CHANNEL_LABELS } from '../../utils/financeLabels';
+import { CHANNEL_LABELS } from '../../utils/financeLabels';
+import { formatMoney } from '../../utils/format';
 import './FinanceModals.css';
 
 /**
@@ -30,7 +31,7 @@ const CashDeliverModal = ({ target, onClose, onConfirm }) => {
 
     const value = Number(amount) || 0;
     const validation = value <= 0 ? 'El monto tiene que ser mayor a cero.'
-        : value > target.balance + 0.01 ? `El monto supera lo que hay en la caja (${money(target.balance)}).` : '';
+        : value > target.balance + 0.01 ? `El monto supera lo que hay en la caja (${formatMoney(target.balance)}).` : '';
 
     const handleConfirm = async () => {
         if (validation || saving) return;
@@ -53,7 +54,7 @@ const CashDeliverModal = ({ target, onClose, onConfirm }) => {
                 <>
                     <Button variant="secondary" onClick={onClose} disabled={saving}>Cancelar</Button>
                     <Button variant="primary" onClick={handleConfirm} disabled={!!validation || saving}>
-                        {saving ? 'Registrando…' : `Entregar ${money(value)}`}
+                        {saving ? 'Registrando…' : `Entregar ${formatMoney(value)}`}
                     </Button>
                 </>
             }
@@ -62,7 +63,7 @@ const CashDeliverModal = ({ target, onClose, onConfirm }) => {
                 <dl className="finance-modal__summary">
                     <div><dt>Médico</dt><dd>{target.doctor_name}</dd></div>
                     <div><dt>Medio</dt><dd>{CHANNEL_LABELS[target.channel] || target.channel}</dd></div>
-                    <div><dt>En caja</dt><dd>{money(target.balance)}</dd></div>
+                    <div><dt>En caja</dt><dd>{formatMoney(target.balance)}</dd></div>
                 </dl>
                 <label className="finance-modal__field">
                     <span>Monto a entregar</span>

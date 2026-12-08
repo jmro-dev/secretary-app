@@ -1,6 +1,7 @@
 import React from 'react';
 import Icon from '../atoms/Icon';
 import Badge from '../atoms/Badge';
+import { formatMoney } from '../../utils/format';
 
 /**
  * InstitutionPatientsTable Molecule.
@@ -42,7 +43,7 @@ const InstitutionPatientsTable = ({
                                 <td className="text-center">{formatDate(p.last_visit_date)}</td>
                                 <td className="text-right">
                                     {p.tariff_override ? (
-                                        <span className="font-bold text-blue-600">${p.tariff_override}</span>
+                                        <span className="font-bold text-blue-600">{formatMoney(p.tariff_override)}</span>
                                     ) : (
                                         <span className="text-slate-500">{p.tariff_percent || 0}%</span>
                                     )}

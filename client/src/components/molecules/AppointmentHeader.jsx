@@ -5,7 +5,7 @@ import Icon from '../atoms/Icon';
 import { copyToClipboard } from '../../utils/clipboardUtils';
 import { useMessage } from '../../context/MessageContext';
 import { useModal } from '../../context/ModalContext';
-import { formatDate } from '../../utils/format';
+import { formatDate, formatMoney } from '../../utils/format';
 import { printInvoice } from '../../utils/printInvoice';
 import './AppointmentHeader.css';
 
@@ -85,11 +85,11 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                                                 <p className="invoice-detail__row"><strong>{t('invoice_type')}:</strong> Factura {appt.invoice_cbte_tipo === 11 ? 'C' : appt.invoice_cbte_tipo}</p>
                                                 <p className="invoice-detail__row"><strong>{t('invoice_number')}:</strong> {String(appt.invoice_punto_vta).padStart(4, '0')}-{String(appt.invoice_number).padStart(8, '0')}</p>
                                                 <p className="invoice-detail__row"><strong>{t('invoice_cae') || 'CAE'}:</strong> {appt.invoice_cae}</p>
-                                                <p className="invoice-detail__row"><strong>{t('invoice_cae_vto')}:</strong> {appt.invoice_cae_vto ? new Date(appt.invoice_cae_vto).toLocaleDateString() : '-'}</p>
+                                                <p className="invoice-detail__row"><strong>{t('invoice_cae_vto')}:</strong> {appt.invoice_cae_vto ? new Date(appt.invoice_cae_vto).toLocaleDateString('es-AR') : '-'}</p>
                                                 <hr className="invoice-detail__divider" />
                                                 <p className="invoice-detail__row"><strong>{t('patient_label')}:</strong> {appt.patient_name}</p>
                                                 <p className="invoice-detail__row"><strong>{t('doctor_label')}:</strong> {appt.doctor_name}</p>
-                                                <p className="invoice-detail__row"><strong>{t('amount_paid')}:</strong> ${appt.paid_amount}</p>
+                                                <p className="invoice-detail__row"><strong>{t('amount_paid')}:</strong> {formatMoney(appt.paid_amount)}</p>
                                             </div>
                                             <div className="invoice-detail__actions">
                                                 <Button

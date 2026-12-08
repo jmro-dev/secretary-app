@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 
 /**
  * InstitutionSummary Molecule.
@@ -25,7 +26,7 @@ const InstitutionSummary = ({
                     </div>
                     <div>
                         <p className="inst-stat-label">{t('historical_total')}</p>
-                        <p className="inst-stat-value">${Number(report.total_amount || 0).toLocaleString()}</p>
+                        <p className="inst-stat-value">{formatMoney(report.total_amount || 0)}</p>
                     </div>
                 </div>
                 <div className="inst-stat-item">
@@ -34,7 +35,7 @@ const InstitutionSummary = ({
                     </div>
                     <div>
                         <p className="inst-stat-label">{t('pending')}</p>
-                        <p className="inst-stat-value inst-stat-value--red">${Number(report.total_pending || 0).toLocaleString()}</p>
+                        <p className="inst-stat-value inst-stat-value--red">{formatMoney(report.total_pending || 0)}</p>
                     </div>
                 </div>
                 <div className="inst-stat-item">
@@ -60,7 +61,7 @@ const InstitutionSummary = ({
                         </div>
                         <div>
                             <p className="inst-stat-label">A Cobrar</p>
-                            <p className="inst-stat-value" style={{ color: '#16a34a' }}>${Number(selectedAmount).toLocaleString()}</p>
+                            <p className="inst-stat-value" style={{ color: '#16a34a' }}>{formatMoney(selectedAmount)}</p>
                         </div>
                     </div>
                 )}

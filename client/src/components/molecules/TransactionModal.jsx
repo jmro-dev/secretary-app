@@ -3,7 +3,7 @@ import Modal from './Modal';
 import { useLanguage } from '../../context/LanguageContext';
 import { useConfig } from '../../context/ConfigContext';
 import { useTransactionForm } from '../../hooks/useTransactionForm';
-import { formatPrice } from '../../utils/format';
+import { formatMoney } from '../../utils/format';
 import {
     getTransactionTypes,
     getPaymentMethods,
@@ -253,12 +253,12 @@ const TransactionModal = ({ isOpen, onClose, onSuccess, initialData = null, requ
                                 <>
                                     <div className="payment-summary__row">
                                         <span className="payment-summary__label">{t('paid')}:</span>
-                                        <span className="payment-summary__value payment-summary__value--paid">{formatPrice(currentPaidTotal)}</span>
+                                        <span className="payment-summary__value payment-summary__value--paid">{formatMoney(currentPaidTotal)}</span>
                                     </div>
                                     {debtAmount > 0 ? (
                                         <div className="payment-summary__row">
                                             <span className="payment-summary__label">{t('debt')}:</span>
-                                            <span className="payment-summary__value payment-summary__value--debt">{formatPrice(debtAmount)}</span>
+                                            <span className="payment-summary__value payment-summary__value--debt">{formatMoney(debtAmount)}</span>
                                         </div>
                                     ) : (
                                         <div className="payment-summary__status">

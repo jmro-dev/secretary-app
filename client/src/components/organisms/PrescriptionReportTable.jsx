@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { formatDate, parseDate } from '../../utils/dateUtils';
+import { formatMoney } from '../../utils/format';
 import './PrescriptionReportTable.css';
 
 const PrescriptionReportTable = ({ data, t }) => {
@@ -74,10 +75,10 @@ const PrescriptionReportTable = ({ data, t }) => {
                                     {day.date}
                                     <span className="prescription-report__day-name"> {getDayOfWeek(day.date)}</span>
                                 </td>
-                                <td className="text-right">$ {day.cash.toLocaleString()}</td>
-                                <td className="text-right">$ {day.others.toLocaleString()}</td>
+                                <td className="text-right">{formatMoney(day.cash)}</td>
+                                <td className="text-right">{formatMoney(day.others)}</td>
                                 <td className="text-right" style={{ fontWeight: 'bold' }}>
-                                    $ {day.total.toLocaleString()}
+                                    {formatMoney(day.total)}
                                 </td>
                             </tr>
                         ))}
@@ -86,19 +87,19 @@ const PrescriptionReportTable = ({ data, t }) => {
                         <tr className="prescription-report__footer-subtotal">
                             <td>{t('monthly_cash_total')}</td>
                             <td colSpan="3" className="text-right">
-                                $ {dailySummary.reduce((acc, day) => acc + day.cash, 0).toLocaleString()}
+                                {formatMoney(dailySummary.reduce((acc, day) => acc + day.cash, 0))}
                             </td>
                         </tr>
                         <tr className="prescription-report__footer-subtotal">
                             <td>{t('monthly_others_total')}</td>
                             <td colSpan="3" className="text-right">
-                                $ {dailySummary.reduce((acc, day) => acc + day.others, 0).toLocaleString()}
+                                {formatMoney(dailySummary.reduce((acc, day) => acc + day.others, 0))}
                             </td>
                         </tr>
                         <tr className="prescription-report__footer">
                             <td>{t('monthly_accumulated_total')}</td>
                             <td colSpan="3" className="text-right">
-                                $ {monthlyTotal.toLocaleString()}
+                                {formatMoney(monthlyTotal)}
                             </td>
                         </tr>
                     </tfoot>
@@ -109,7 +110,7 @@ const PrescriptionReportTable = ({ data, t }) => {
             {dailySummary.map((day, groupIdx) => (
                 <div key={groupIdx} className="prescription-report__group">
                     <h3 className="prescription-report__date-header">
-                        {day.date} - {t('total_day')}: ${day.total.toLocaleString()}
+                        {day.date} - {t('total_day')}: {formatMoney(day.total)}
                     </h3>
                     <div className="table-responsive">
                         <table className="prescription-report__table">
@@ -148,13 +149,13 @@ const PrescriptionReportTable = ({ data, t }) => {
                                         <td>
                                             <span className={`prescription-report__badge prescription-report__badge--${item.payment_status}`}>
                                                 {item.payment_status === 'paid' ? t('paid') :
-                                                    item.payment_status === 'debt' ? `${t('debt')} ($${item.debt_amount || 0})` :
-                                                        item.payment_status === 'partial' ? `${t('partial')} ($${item.debt_amount || 0})` :
+                                                    item.payment_status === 'debt' ? `${t('debt')} (${formatMoney(item.debt_amount || 0)})` :
+                                                        item.payment_status === 'partial' ? `${t('partial')} (${formatMoney(item.debt_amount || 0)})` :
                                                             item.payment_status === 'bonified' ? t('bonified') : item.payment_status}
                                             </span>
                                         </td>
                                         <td className="prescription-report__cell-amount text-right">
-                                            {Number(item.amount) > 0 ? `$${item.amount.toLocaleString()}` : '-'}
+                                            {Number(item.amount) > 0 ? formatMoney(item.amount) : '-'}
                                         </td>
                                     </tr>
                                 ))}

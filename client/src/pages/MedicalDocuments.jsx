@@ -17,6 +17,7 @@ import { formatDate } from '../utils/dateUtils';
 
 // Styles
 import Badge from '../components/atoms/Badge';
+import { formatMoney } from '../utils/format';
 import './MedicalDocuments.css';
 
 const MedicalDocuments = () => {
@@ -315,7 +316,7 @@ const MedicalDocuments = () => {
                                             {item.payment_status === 'paid' ? 'PAGADO' :
                                                 item.payment_status === 'debt' ? 'DEUDA' :
                                                     item.payment_status === 'bonified' ? 'BONIF.' : item.payment_status}
-                                            {item.amount > 0 && ` $${item.amount}`}
+                                            {item.amount > 0 && ` ${formatMoney(item.amount)}`}
                                         </Badge>
                                     ) : '-'}
                                 </td>
