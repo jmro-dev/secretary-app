@@ -11,6 +11,30 @@
     overflow-y: auto;
 }
 
+/* Two classes: must win over .dashboard-header (column) from layout-dashboard.css */
+.dashboard-header.appointments-header {
+    position: relative;
+    /* The fade-in animation makes the header its own layer: lift it so the
+       "Próximo Libre" panel opens above the calendar and the schedule */
+    z-index: var(--z-dropdown);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Anchor for the "Próximo Libre" panel */
+.appointments-header__actions {
+    position: relative;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .dashboard-header.appointments-header {
+        flex-direction: column;
+    }
+}
+
 .appointments-grid--monthly {
     grid-template-columns: 1fr;
     display: grid;

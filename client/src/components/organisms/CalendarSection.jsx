@@ -21,7 +21,6 @@ const CalendarSection = ({
     onSearchPatientId,
     searchPatientId,
     onCreatePatient,
-    onNextFreeSlot,
     onSyncDayToGoogle,
     className = ""
 }) => {
@@ -63,19 +62,12 @@ const CalendarSection = ({
                                 <div className="flex gap-2">
                                     <Button
                                         variant="outline"
-                                        className="flex-1 justify-center"
-                                        onClick={onNextFreeSlot}
-                                        icon={<Icon name="search" size="1.1rem" />}
-                                    >
-                                        Próximo Libre
-                                    </Button>
-                                    <Button
-                                        variant="outline"
                                         onClick={() => onSyncDayToGoogle && onSyncDayToGoogle()}
-                                        title="Sincronizar Google Calendar"
-                                        className="px-3"
+                                        className="flex-1 justify-center"
                                         icon={<Icon name="sync" size="1.1rem" />}
-                                    />
+                                    >
+                                        Sincronizar Google Calendar
+                                    </Button>
                                 </div>
                             </div>
                         </div>

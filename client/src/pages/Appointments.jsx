@@ -1,8 +1,9 @@
 
-import React from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppointmentsPageController } from '../controllers/useAppointmentsPageController';
 import Button from '../components/atoms/Button';
+import Icon from '../components/atoms/Icon';
 
 // Components
 import CalendarSection from '../components/organisms/CalendarSection';
@@ -19,7 +20,7 @@ import Modal from '../components/molecules/Modal';
 import PatientHistoryModal from '../components/molecules/PatientHistoryModal';
 import PatientManagerModal from '../components/molecules/PatientManagerModal';
 import PrescriptionModal from '../components/organisms/PrescriptionModal';
-import NextSlotCalendarModal from '../components/organisms/NextSlotCalendarModal';
+import SlotExplorerDropdown from '../components/organisms/SlotExplorerDropdown';
 import WhatsAppModal from '../components/molecules/WhatsAppModal';
 import AdminAuthModal from '../components/molecules/AdminAuthModal';
 import PatientHistoryView from '../components/organisms/PatientHistoryView';
@@ -84,6 +85,10 @@ const Appointments = () => {
         }
     });
 
+    // "Encontrar Próximo Libre": panel bajo el botón del encabezado
+    const nextSlotAnchorRef = useRef(null);
+    const closeNextSlot = useCallback(() => setShowNextSlotModal(false), [setShowNextSlotModal]);
+
     if (loading) return <Loading variant="full-page" />;
 
     return (
@@ -94,9 +99,40 @@ const Appointments = () => {
                 t={t}
             />
 
-            <header className="dashboard-header animate-fadeIn">
-                <h1 className="dashboard-header__title">{t('appointments_title') || 'Agenda de Turnos'}</h1>
-                <p className="dashboard-header__subtitle">{t('appointments_subtitle') || 'Gestiona tu agenda diaria y visualiza los próximos compromisos.'}</p>
+            <header className="dashboard-header appointments-header animate-fadeIn">
+                <div>
+                    <h1 className="dashboard-header__title">{t('appointments_title')}</h1>
+                    <p className="dashboard-header__subtitle">{t('appointments_subtitle')}</p>
+                </div>
+                <div className="appointments-header__actions" ref={nextSlotAnchorRef}>
+                    <Button
+                        variant="accent"
+                        size="sm"
+                        onClick={() => (showNextSlotModal ? setShowNextSlotModal(false) : handlers.openNextSlot())}
+                        icon={<Icon name={showNextSlotModal ? 'close' : 'bolt'} size="1rem" />}
+                        active={showNextSlotModal}
+                        disabled={nextSlot.loading && !showNextSlotModal}
+                    >
+                        {t('find_next_free')}
+                    </Button>
+                    <SlotExplorerDropdown
+                        isOpen={showNextSlotModal}
+                        onClose={closeNextSlot}
+                        anchorRef={nextSlotAnchorRef}
+                        loading={nextSlot.loading}
+                        nextSlotData={nextSlot.nextSlotData}
+                        includeOutOfHours={nextSlot.includeOutOfHours}
+                        onToggleOutOfHours={(val) => {
+                            nextSlot.setIncludeOutOfHours(val);
+                            handlers.handleNextFreeSlot(null, val);
+                        }}
+                        onSelect={handlers.confirmNextSlot}
+                        onWhatsApp={handlers.handleWhatsAppSlot}
+                        onJumpToMonth={(startDate) => handlers.handleNextFreeSlot(startDate)}
+                        onLoadMore={nextSlot.loadMoreSlots}
+                        hasMore={!!nextSlot.nextSlotData?.nextStartDate}
+                    />
+                </div>
             </header>
 
             <div className="appointments-tab-content animate-fadeIn">
@@ -150,7 +186,6 @@ const Appointments = () => {
                                 onSearchPatientId={setSearchPatientId}
                                 searchPatientId={searchPatientId}
                                 onCreatePatient={booking.createPatient}
-                                onNextFreeSlot={handlers.openNextSlot}
                                 onSyncDayToGoogle={() => handlers.syncDayToGoogle(viewDoctorId, selectedDate)}
                             />
                         </aside>
@@ -220,22 +255,6 @@ const Appointments = () => {
                 phone={whatsappModal.phone}
                 message={whatsappModal.message}
                 onMessageChange={(msg) => setWhatsappModal({ ...whatsappModal, message: msg })}
-            />
-
-            <NextSlotCalendarModal
-                isOpen={showNextSlotModal}
-                onClose={() => setShowNextSlotModal(false)}
-                loading={nextSlot.loading}
-                nextSlotData={nextSlot.nextSlotData}
-                includeOutOfHours={nextSlot.includeOutOfHours}
-                onToggleOutOfHours={(val) => {
-                    nextSlot.setIncludeOutOfHours(val);
-                    handlers.handleNextFreeSlot(null, val);
-                }}
-                onSelect={handlers.confirmNextSlot}
-                onWhatsApp={handlers.handleWhatsAppSlot}
-                onLoadMore={nextSlot.loadMoreSlots}
-                hasMore={!!nextSlot.nextSlotData?.nextStartDate}
             />
 
             {

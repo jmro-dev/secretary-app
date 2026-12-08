@@ -51,10 +51,13 @@ export const useNextFreeSlot = (doctorId) => {
 
             if (res.data && res.data.results && res.data.results.length > 0) {
                 if (append && nextSlotData) {
-                    // Append new results to existing ones (for calendar view)
+                    // The next batch starts on the last day already shown: skip days we have
+                    const known = new Set(nextSlotData.results.map(d => d.date));
+                    const fresh = res.data.results.filter(d => !known.has(d.date));
                     setNextSlotData({
-                        results: [...nextSlotData.results, ...res.data.results],
-                        nextStartDate: res.data.nextStartDate
+                        results: [...nextSlotData.results, ...fresh],
+                        // Nothing new means there is nothing further to load
+                        nextStartDate: fresh.length > 0 ? res.data.nextStartDate : null
                     });
                 } else {
                     // Replace data (for initial load or when changing filters)
@@ -63,6 +66,9 @@ export const useNextFreeSlot = (doctorId) => {
                 setSlotsPage(0);
                 setShowModal(true);
             } else {
+                if (append && nextSlotData) {
+                    setNextSlotData({ ...nextSlotData, nextStartDate: null });
+                }
                 if (!append) {
                     if (useOutOfHours) {
                         showMessage("No se encontraron turnos libres (ni siquiera fuera de horario).", 'info');
