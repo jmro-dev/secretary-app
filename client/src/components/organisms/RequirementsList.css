@@ -78,7 +78,7 @@
 /* Table structure inside list */
 .requirements-list__table-container {
     background: white;
-    border-radius: var(--radius-lg, 0.75rem);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--gray-200);
     overflow: hidden;
     box-shadow: var(--shadow-sm);

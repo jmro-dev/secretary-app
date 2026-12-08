@@ -23,7 +23,7 @@
 
 .qr-modal-content__expiry {
     font-size: 0.75rem;
-    color: var(--slate-500);
+    color: var(--gray-500);
     margin-top: 0.5rem;
 }
 

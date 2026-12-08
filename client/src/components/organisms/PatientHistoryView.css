@@ -65,7 +65,7 @@
 }
 
 .patient-history-view__empty-text {
-    color: var(--slate-500);
+    color: var(--gray-500);
     font-size: 1.125rem;
     margin-bottom: 1rem;
 }
@@ -78,11 +78,11 @@
 
 .patient-history-view__appt-date {
     font-weight: 700;
-    color: var(--slate-800);
+    color: var(--gray-800);
 }
 
 .patient-history-view__appt-doctor {
-    color: var(--slate-600);
+    color: var(--gray-600);
     font-size: 0.875rem;
 }
 
@@ -96,7 +96,7 @@
 
 .patient-history-view__appt-reason {
     font-size: 0.75rem;
-    color: var(--slate-500);
+    color: var(--gray-500);
     font-style: italic;
     white-space: nowrap;
     overflow: hidden;
@@ -105,12 +105,12 @@
 
 .patient-history-view__appt-date-small {
     font-weight: 600;
-    color: var(--slate-700);
+    color: var(--gray-700);
 }
 
 .patient-history-view__appt-doctor-small {
     font-size: 0.875rem;
-    color: var(--slate-600);
+    color: var(--gray-600);
     margin-bottom: 0.25rem;
 }
 
@@ -125,6 +125,6 @@
 .patient-history-view__appt-reason-small {
     font-size: 0.875rem;
     font-style: italic;
-    color: var(--slate-500);
+    color: var(--gray-500);
     margin-bottom: 0.75rem;
 }

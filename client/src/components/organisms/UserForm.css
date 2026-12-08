@@ -18,7 +18,7 @@
 }
 
 .user-form__hint--danger {
-    color: var(--color-danger);
+    color: var(--red-600);
     font-weight: 600;
 }
 

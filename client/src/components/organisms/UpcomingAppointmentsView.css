@@ -20,7 +20,7 @@
 }
 
 .upcoming-appointments-view__empty {
-    background-color: var(--gray-25);
+    background-color: var(--gray-50);
 }
 
 .upcoming-appointments-view__list {

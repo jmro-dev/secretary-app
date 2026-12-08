@@ -3,7 +3,7 @@
     height: calc(100vh - 4rem);
     /* Adjust based on MainLayout header height */
     overflow: hidden;
-    background-color: var(--bg-color);
+    background-color: var(--background-bg);
 }
 
 .system-config-main {
@@ -20,7 +20,7 @@
 .settings-content-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--text-color);
+    color: var(--text-main);
     margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 1rem;

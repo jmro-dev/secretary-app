@@ -10,7 +10,7 @@
 .appointment-modal__reason {
     background-color: var(--gray-50);
     padding: 1rem 1.25rem;
-    border-radius: var(--radius-lg, 0.75rem);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--gray-200);
 }
 
@@ -35,7 +35,7 @@
 .appointment-medical-panel {
     background-color: var(--blue-50);
     padding: 1.25rem;
-    border-radius: var(--radius-lg, 0.75rem);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--blue-100);
     display: flex;
     flex-direction: column;

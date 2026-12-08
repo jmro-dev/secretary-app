@@ -213,7 +213,7 @@
 }
 
 .slots-list__row--extra {
-    background-color: var(--amber-25);
+    background-color: var(--amber-50);
 }
 
 .slots-list__cell {
@@ -313,5 +313,5 @@
     padding: 0.5rem;
     display: flex;
     justify-content: center;
-    background: var(--gray-25);
+    background: var(--gray-50);
 }

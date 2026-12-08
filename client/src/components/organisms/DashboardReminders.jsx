@@ -90,7 +90,7 @@ const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMarkNotifi
             <div className="dashboard-reminders__list">
                 {currentTasks.length === 0 ? (
                     <div className="dashboard-reminders__empty">
-                        <Icon name="info" size="3rem" color="var(--slate-300)" />
+                        <Icon name="info" size="3rem" color="var(--gray-300)" />
                         <p>
                             {activeSection === 'pending'
                                 ? (t('no_pending_reminders') || 'No hay recordatorios pendientes.')
