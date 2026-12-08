@@ -1,3 +1,6 @@
+-- ⚠️ NO APLICAR: reemplazada por 51_limpieza_vistas_deleted_appointments.sql (2026-12-07).
+--    Nunca se aplicó en producción. La 51 agrega la PK y el estado 'arrived' en
+--    deleted_appointments y no purga transaction_audits.
 -- Migration 37: Deuda técnica de esquema (Phase 3)
 -- Origen: auditoría RPi 2026-12-05 - ítems TODO.md líneas 155-159
 -- Aplicar en ventana de mantenimiento; DDL no es transaccional en MariaDB.
