@@ -14,7 +14,7 @@ import './Sidebar.css';
  * Sidebar Organism.
  * Main navigation component following BEM and Atomic patterns.
  */
-const Sidebar = () => {
+const Sidebar = ({ isOpen = false, onClose }) => {
     const { user, logout } = useAuth();
     const { t, toggleLanguage } = useLanguage();
     const { settings } = useConfig();
@@ -63,9 +63,14 @@ const Sidebar = () => {
     if (!user) return null;
 
     return (
-        <aside className="sidebar">
+        <aside className={`sidebar ${isOpen ? 'sidebar--open' : ''}`}>
             <header className="sidebar__header">
                 <h2 className="sidebar__title">{t('app_name')}</h2>
+                {onClose && (
+                    <button type="button" className="sidebar__close-btn" onClick={onClose} aria-label={t('close_menu')}>
+                        <Icon name="close" size="1.4rem" />
+                    </button>
+                )}
             </header>
 
             <nav className="sidebar__nav">

@@ -1255,5 +1255,7 @@ export const es = {
     view_detail: "Ver detalle",
     year: "Año",
     your_answer: "Tu respuesta",
-    your_question: "Tu consulta"
+    your_question: "Tu consulta",
+    open_menu: "Abrir menú",
+    close_menu: "Cerrar menú"
 };
