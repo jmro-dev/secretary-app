@@ -251,7 +251,7 @@
 }
 
 .floating-chat__tick--blue {
-    color: #38bdf8;
+    color: var(--sky-400);
 }
 
 .floating-chat__tick--grey {

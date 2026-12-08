@@ -56,71 +56,71 @@
 .doctor-color-0 {
   --doc-bg: rgba(75, 85, 99, 0.15);
   --doc-border: rgba(75, 85, 99, 0.25);
-  --doc-text: #374151;
-  --doc-accent: #1f2937;
+  --doc-text: var(--primary-color);
+  --doc-accent: var(--text-main);
 }
 
 .doctor-color-1 {
   --doc-bg: rgba(59, 130, 246, 0.15);
   --doc-border: rgba(59, 130, 246, 0.3);
-  --doc-text: #2563eb;
-  --doc-accent: #1d4ed8;
+  --doc-text: var(--blue-600);
+  --doc-accent: var(--blue-700);
 }
 
 .doctor-color-2 {
   --doc-bg: rgba(16, 185, 129, 0.15);
   --doc-border: rgba(16, 185, 129, 0.3);
-  --doc-text: #059669;
-  --doc-accent: #047857;
+  --doc-text: var(--emerald-600);
+  --doc-accent: var(--emerald-700);
 }
 
 .doctor-color-3 {
   --doc-bg: rgba(245, 158, 11, 0.15);
   --doc-border: rgba(245, 158, 11, 0.3);
-  --doc-text: #d97706;
-  --doc-accent: #b45309;
+  --doc-text: var(--amber-600);
+  --doc-accent: var(--amber-700);
 }
 
 .doctor-color-4 {
   --doc-bg: rgba(139, 92, 246, 0.15);
   --doc-border: rgba(139, 92, 246, 0.3);
-  --doc-text: #7c3aed;
-  --doc-accent: #6d28d9;
+  --doc-text: var(--violet-600);
+  --doc-accent: var(--violet-700);
 }
 
 .doctor-color-5 {
   --doc-bg: rgba(236, 72, 153, 0.15);
   --doc-border: rgba(236, 72, 153, 0.3);
-  --doc-text: #db2777;
-  --doc-accent: #be185d;
+  --doc-text: var(--pink-600);
+  --doc-accent: var(--pink-700);
 }
 
 .doctor-color-6 {
   --doc-bg: rgba(14, 165, 233, 0.15);
   --doc-border: rgba(14, 165, 233, 0.3);
-  --doc-text: #0284c7;
-  --doc-accent: #0369a1;
+  --doc-text: var(--sky-600);
+  --doc-accent: var(--sky-700);
 }
 
 .doctor-color-7 {
   --doc-bg: rgba(234, 179, 8, 0.15);
   --doc-border: rgba(234, 179, 8, 0.3);
-  --doc-text: #ca8a04;
-  --doc-accent: #a16207;
+  --doc-text: var(--yellow-600);
+  --doc-accent: var(--yellow-700);
 }
 
 .doctor-color-8 {
   --doc-bg: rgba(99, 102, 241, 0.15);
   --doc-border: rgba(99, 102, 241, 0.3);
-  --doc-text: #4f46e5;
-  --doc-accent: #4338ca;
+  --doc-text: var(--indigo-600);
+  --doc-accent: var(--indigo-700);
 }
 
 .doctor-color-9 {
   --doc-bg: rgba(20, 184, 166, 0.15);
   --doc-border: rgba(20, 184, 166, 0.3);
-  --doc-text: #0d9488;
-  --doc-accent: #0f766e;
+  --doc-text: var(--teal-600);
+  --doc-accent: var(--teal-700);
 }
 
 .doctor-themed-bg {

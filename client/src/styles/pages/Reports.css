@@ -142,13 +142,13 @@
 
 /* JSON Viewer (Simple Custom) */
 .json-viewer {
-    background-color: #f8f9fa;
+    background-color: var(--gray-50);
     padding: var(--space-lg);
     font-family: 'Monaco', 'Consolas', monospace;
     font-size: var(--font-size-sm);
     overflow-x: auto;
     white-space: pre-wrap;
-    color: #333;
+    color: var(--text-main);
 }
 
 tr,

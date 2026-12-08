@@ -54,7 +54,7 @@
     padding: 0.3rem 0.65rem;
     font-size: 0.72rem;
     font-weight: 600;
-    background: var(--gray-100, #f3f4f6);
+    background: var(--gray-100);
     color: var(--text-muted);
     border: 1px solid var(--border-color);
     border-radius: 99px;
@@ -63,15 +63,15 @@
 }
 
 .prescription-modal__freq-btn:hover {
-    background: var(--blue-50, #eff6ff);
-    color: var(--blue-700, #1d4ed8);
-    border-color: var(--blue-200, #bfdbfe);
+    background: var(--blue-50);
+    color: var(--blue-700);
+    border-color: var(--blue-200);
 }
 
 .prescription-modal__freq-btn--active {
-    background: var(--blue-600, #2563eb);
-    color: #fff;
-    border-color: var(--blue-700, #1d4ed8);
+    background: var(--blue-600);
+    color: var(--white);
+    border-color: var(--blue-700);
 }
 
 /* ── Numeric fields row (3 inputs + add btn) ── */
@@ -113,11 +113,11 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 0.9rem;
-    background: var(--success-50, #ecfdf5);
-    border: 1px solid var(--success-200, #a7f3d0);
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
     border-radius: 0.6rem;
     font-size: 0.8rem;
-    color: var(--success-700, #065f46);
+    color: var(--emerald-800);
 }
 
 /* ── Habitual medications ── */
@@ -126,7 +126,7 @@
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem;
-    background: var(--gray-50, #f9fafb);
+    background: var(--gray-50);
     border: 1px solid var(--border-color);
     border-radius: 0.75rem;
 }
@@ -144,9 +144,9 @@
     padding: 0.35rem 0.7rem;
     font-size: 0.75rem;
     font-weight: 600;
-    background: var(--blue-50, #eff6ff);
-    color: var(--blue-700, #1d4ed8);
-    border: 1px solid var(--blue-100, #dbeafe);
+    background: var(--blue-50);
+    color: var(--blue-700);
+    border: 1px solid var(--blue-100);
     border-radius: 0.5rem;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -154,13 +154,13 @@
 }
 
 .prescription-modal__habitual-btn:hover {
-    background: var(--blue-100, #dbeafe);
+    background: var(--blue-100);
 }
 
 .prescription-modal__habitual-btn--active {
-    background: var(--success-500, #10b981);
-    border-color: var(--success-600, #059669);
-    color: #fff;
+    background: var(--green-500);
+    border-color: var(--emerald-600);
+    color: var(--white);
 }
 
 .prescription-modal__habitual-name {
@@ -178,7 +178,7 @@
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem;
-    background: var(--gray-50, #f9fafb);
+    background: var(--gray-50);
     border: 1px solid var(--border-color);
     border-radius: 0.75rem;
 }
@@ -188,7 +188,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.6rem 0.75rem;
-    background: var(--bg-card, #fff);
+    background: var(--white);
     border: 1px solid var(--border-color);
     border-radius: 0.5rem;
 }
@@ -212,7 +212,7 @@
 
 .prescription-modal__item-supply {
     font-weight: 700;
-    color: var(--success-600, #059669);
+    color: var(--emerald-600);
 }
 
 /* ── Textarea (preview and instructions) ── */

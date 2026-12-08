@@ -19,5 +19,5 @@
 .language-selector__text {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--text-secondary, #475569);
+    color: var(--text-secondary);
 }

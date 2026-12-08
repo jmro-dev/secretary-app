@@ -5,8 +5,8 @@
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem;
-    background: var(--gray-50, #f9fafb);
-    border: 1px solid var(--border-color, #e5e7eb);
+    background: var(--gray-50);
+    border: 1px solid var(--border-color);
     border-radius: 0.75rem;
 }
 
@@ -14,7 +14,7 @@
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--text-muted, #6b7280);
+    color: var(--text-muted);
     letter-spacing: 0.05em;
     margin-bottom: 0.25rem;
 }
@@ -24,8 +24,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.6rem 0.75rem;
-    background: var(--bg-card, #ffffff);
-    border: 1px solid var(--border-color, #e5e7eb);
+    background: var(--white);
+    border: 1px solid var(--border-color);
     border-radius: 0.5rem;
 }
 
@@ -38,15 +38,15 @@
 .prescription-items-list__item-name {
     font-weight: 700;
     font-size: 0.85rem;
-    color: var(--text-main, #111827);
+    color: var(--text-main);
 }
 
 .prescription-items-list__item-meta {
     font-size: 0.72rem;
-    color: var(--text-muted, #6b7280);
+    color: var(--text-muted);
 }
 
 .prescription-items-list__item-supply {
     font-weight: 700;
-    color: var(--success-600, #059669);
+    color: var(--emerald-600);
 }

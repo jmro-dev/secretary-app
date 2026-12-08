@@ -56,14 +56,14 @@
 
 /* Sunday Column */
 .calendar-grid__body> :nth-child(7n+1) {
-    background-color: var(--rose-50, #fff1f2);
-    border-color: var(--rose-200, #fecdd3);
+    background-color: var(--rose-50);
+    border-color: var(--rose-200);
 }
 
 /* Saturday Column */
 .calendar-grid__body> :nth-child(7n) {
-    background-color: var(--indigo-50, #eef2ff);
-    border-color: var(--indigo-200, #c7d2fe);
+    background-color: var(--indigo-50);
+    border-color: var(--indigo-200);
 }
 
 .calendar-grid__cell--empty {

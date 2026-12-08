@@ -11,23 +11,23 @@
 
 .user-table__header {
     text-align: left;
-    background: #f8fafc;
+    background: var(--gray-50);
 }
 
 .user-table__header-cell {
     padding: 0.75rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--gray-200);
     font-weight: 600;
-    color: #475569;
+    color: var(--gray-600);
 }
 
 .user-table__row {
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--gray-200);
     transition: background-color 0.15s ease;
 }
 
 .user-table__row:hover {
-    background: #f8fafc;
+    background: var(--gray-50);
 }
 
 .user-table__cell {
@@ -37,23 +37,23 @@
 
 .user-table__username {
     font-weight: bold;
-    color: #0f172a;
+    color: var(--gray-900);
 }
 
 .user-table__dni {
     font-size: 0.75rem;
-    color: #64748b;
+    color: var(--gray-500);
     margin-top: 0.25rem;
 }
 
 .user-table__full-name {
     font-weight: 500;
-    color: #0f172a;
+    color: var(--gray-900);
 }
 
 .user-table__phone-container {
     font-size: 0.75rem;
-    color: #64748b;
+    color: var(--gray-500);
     display: flex;
     align-items: center;
     gap: 0.5rem;
