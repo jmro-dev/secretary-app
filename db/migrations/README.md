@@ -21,7 +21,8 @@ Las migraciones se aplican a mano, una por vez, con su script de respaldo y conf
 Producción tiene aplicadas de la 38 a la 51.
 
 - La 37 nunca se aplicó: la reemplazó la 51 y no está acá.
-- La 51 agrega la PK de `deleted_appointments` con `IF NOT EXISTS`, porque el esquema base ya la trae.
+- La 51 agrega la PK de `deleted_appointments` (el esquema base no la trae). Usa `IF NOT EXISTS`
+  para que se pueda volver a correr sin error.
 
 ## Agregar una migración
 

@@ -24,6 +24,6 @@ DROP VIEW IF EXISTS `view_daily_cash_reconciliation`;
 
 ALTER TABLE `deleted_appointments`
   MODIFY `status` ENUM('pending','confirmed','completed','cancelled','suspended','absent','rescheduled','arrived','reserved') DEFAULT 'pending',
-  ADD PRIMARY KEY IF NOT EXISTS (`id`);  -- el esquema base ya la trae; en producción la agregó esta migración
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);  -- el esquema base no la trae: en una base nueva la agrega esta migración
 
 SET sql_mode = @saved_sql_mode;
