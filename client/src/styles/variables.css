@@ -160,6 +160,35 @@
     --teal-400: #2dd4bf;
     --green-vivid: #22c55e;
     --whatsapp-green: #25d366;
+    /* Tonos que se usaban sin estar definidos (2026-12-08) */
+    --amber-900: #78350f;
+    --emerald-50: #ecfdf5;
+    --emerald-100: #d1fae5;
+    --emerald-200: #a7f3d0;
+    --emerald-500: #10b981;
+    --emerald-900: #064e3b;
+    --green-900: #14532d;
+    --indigo-300: #a5b4fc;
+    --indigo-800: #3730a3;
+    --orange-100: #ffedd5;
+    --orange-900: #7c2d12;
+    --purple-900: #581c87;
+    --rose-100: #ffe4e6;
+
+    /* Radios, sombra, tipografía y espacios que se usaban sin estar definidos (2026-12-08) */
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-2xl: 1.5rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-3xl: 4rem;
     /* UI Tokens */
     --radius: 1rem;
     --radius-sm: 0.5rem;

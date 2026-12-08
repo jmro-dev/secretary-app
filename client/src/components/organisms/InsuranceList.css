@@ -9,8 +9,8 @@
 .insurance-list__empty {
     text-align: center;
     padding: 3rem;
-    background-color: var(--slate-50);
-    border: 2px dashed var(--slate-200);
+    background-color: var(--gray-50);
+    border: 2px dashed var(--gray-200);
     border-radius: 0.75rem;
 }
 
@@ -72,7 +72,7 @@
     margin: 0;
     font-size: 1.125rem;
     font-weight: 700;
-    color: var(--main-800);
+    color: var(--gray-800);
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
@@ -82,7 +82,7 @@
 .insurance-card__cuit {
     margin: 0.25rem 0 0;
     font-size: 0.875rem;
-    color: var(--main-500);
+    color: var(--gray-500);
 }
 
 .insurance-card__body {
@@ -110,14 +110,14 @@
 
 .insurance-card__data-value {
     font-size: 0.875rem;
-    color: var(--main-800);
+    color: var(--gray-800);
     font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .insurance-card__link {
-    color: var(--main-800);
+    color: var(--gray-800);
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -151,5 +151,5 @@
     gap: 0.75rem;
     margin-top: 0.5rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--slate-100);
+    border-top: 1px solid var(--gray-100);
 }

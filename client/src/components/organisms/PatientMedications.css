@@ -37,7 +37,7 @@
 }
 
 .patient-medications__table-row {
-    border-bottom: 1px solid var(--slate-50);
+    border-bottom: 1px solid var(--gray-50);
 }
 
 .patient-medications__table-cell {
@@ -58,13 +58,13 @@
 
 .patient-medications__doctor-name {
     font-size: 0.75rem;
-    color: var(--slate-400);
+    color: var(--gray-400);
     margin-top: 0.25rem;
 }
 
 .patient-medications__request-note {
     font-weight: 600;
-    color: var(--slate-700);
+    color: var(--gray-700);
     white-space: pre-line;
 }
 
@@ -117,8 +117,8 @@
 
 /* Adding Form */
 .patient-medications__form {
-    background-color: var(--slate-50);
-    border: 1px solid var(--slate-200);
+    background-color: var(--gray-50);
+    border: 1px solid var(--gray-200);
     border-radius: 1rem;
     padding: 1.5rem;
     margin-bottom: 2rem;
@@ -135,10 +135,10 @@
 }
 
 .patient-medications__mode-selector {
-    background: var(--slate-100);
+    background: var(--gray-100);
     padding: 0.75rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--slate-200);
+    border: 1px solid var(--gray-200);
 }
 
 .patient-medications__mode-badge {
@@ -170,7 +170,7 @@
 .patient-medications__pending-list {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--slate-100);
+    border-top: 1px solid var(--gray-100);
 }
 
 .patient-medications__pending-item {
@@ -190,16 +190,16 @@
     align-items: center;
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--slate-200);
+    border-top: 1px solid var(--gray-200);
 }
 
 .patient-medications__empty-state {
     text-align: center;
     padding: 3rem;
-    background-color: var(--slate-50);
-    border: 2px dashed var(--slate-200);
+    background-color: var(--gray-50);
+    border: 2px dashed var(--gray-200);
     border-radius: 1rem;
-    color: var(--slate-400);
+    color: var(--gray-400);
 }
 
 @media (max-width: 768px) {

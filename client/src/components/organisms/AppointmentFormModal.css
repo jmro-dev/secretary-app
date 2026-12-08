@@ -167,7 +167,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: var(--slate-300);
+    background-color: var(--gray-300);
 }
 
 .whatsapp-status__indicator--active {

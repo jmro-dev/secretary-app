@@ -1,5 +1,5 @@
 .profile-editor .header-banner {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
     border-radius: var(--radius-lg);
     padding: 2.5rem 2rem;
     position: relative;

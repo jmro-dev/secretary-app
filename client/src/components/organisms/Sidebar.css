@@ -235,7 +235,7 @@
         width: 2.5rem;
         height: 2.5rem;
         border: none;
-        border-radius: var(--radius-md, 0.5rem);
+        border-radius: var(--radius-md);
         background: transparent;
         color: var(--text-secondary);
         cursor: pointer;

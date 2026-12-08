@@ -70,7 +70,7 @@
 .appointment-card__time {
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--slate-900);
+    color: var(--gray-900);
 }
 
 /* Col 2: Info */
@@ -85,7 +85,7 @@
 
 .appointment-card__patient-name {
     font-weight: 700;
-    color: var(--slate-800);
+    color: var(--gray-800);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -110,7 +110,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 11px;
-    color: var(--slate-500);
+    color: var(--gray-500);
     overflow: hidden;
     min-width: 0;
 }

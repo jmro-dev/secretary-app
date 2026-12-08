@@ -80,7 +80,7 @@ screen and (max-height: 800px) {
         width: 2.75rem;
         height: 2.75rem;
         border: none;
-        border-radius: var(--radius-md, 0.5rem);
+        border-radius: var(--radius-md);
         background: transparent;
         color: var(--text-main);
         cursor: pointer;

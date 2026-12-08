@@ -23,7 +23,7 @@
 .dashboard-reminders__tab {
     padding: 0.75rem 1.5rem;
     font-weight: 600;
-    color: var(--slate-500);
+    color: var(--gray-500);
     background: none;
     border: none;
     border-bottom: 3px solid transparent;
@@ -43,8 +43,8 @@
 .dashboard-reminders__count {
     margin-left: 0.5rem;
     font-size: 0.75rem;
-    background: var(--slate-100);
-    color: var(--slate-600);
+    background: var(--gray-100);
+    color: var(--gray-600);
     padding: 0.1rem 0.5rem;
     border-radius: 1rem;
     transition: all 0.2s ease;
@@ -58,7 +58,7 @@
 .dashboard-reminders__title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--slate-800);
+    color: var(--gray-800);
 }
 
 .dashboard-reminders__list {
@@ -70,11 +70,11 @@
 .dashboard-reminders__empty {
     text-align: center;
     padding: 3rem;
-    color: var(--slate-400);
+    color: var(--gray-400);
     font-style: italic;
-    background: var(--slate-50);
+    background: var(--gray-50);
     border-radius: 0.75rem;
-    border: 2px dashed var(--slate-200);
+    border: 2px dashed var(--gray-200);
 }
 
 .dashboard-reminders__item {
@@ -84,7 +84,7 @@
     padding: 0.85rem 1.25rem;
     background: white;
     border: 1px solid var(--gray-100);
-    border-radius: var(--radius-lg, 0.75rem);
+    border-radius: var(--radius-lg);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: var(--shadow-sm);
 }
@@ -102,7 +102,7 @@
 .dashboard-reminders__item-name {
     font-weight: 600;
     font-size: 1.05rem;
-    color: var(--slate-900);
+    color: var(--gray-900);
     margin-bottom: 0.25rem;
 }
 

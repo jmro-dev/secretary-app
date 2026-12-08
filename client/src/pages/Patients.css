@@ -18,7 +18,7 @@
 .patients-list-view .pagination {
     padding: 1rem 1.5rem;
     border-top: 1px solid var(--border-color);
-    background: var(--bg-secondary);
+    background: var(--gray-50);
 }
 
 .patients__dot-badge {

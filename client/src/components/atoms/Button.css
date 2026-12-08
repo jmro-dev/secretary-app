@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.625rem 1.25rem;
-    border-radius: var(--radius-lg, 0.75rem);
+    border-radius: var(--radius-lg);
     font-weight: 600;
     cursor: pointer;
     border: 1px solid transparent;

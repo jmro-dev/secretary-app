@@ -10,7 +10,7 @@
     align-items: center;
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
-    border-bottom: 2px solid var(--slate-100);
+    border-bottom: 2px solid var(--gray-100);
 }
 
 .patient-details__title {
@@ -18,7 +18,7 @@
     font-weight: 900;
     text-transform: capitalize;
     margin-bottom: 2rem;
-    color: var(--slate-900);
+    color: var(--gray-900);
     letter-spacing: -0.04em;
     line-height: 1;
 }
@@ -50,7 +50,7 @@
 /* Unified Block Structure */
 .details-block {
     background: white;
-    border: 1px solid var(--slate-200);
+    border: 1px solid var(--gray-200);
     border-radius: 1rem;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
@@ -60,7 +60,7 @@
 
 .details-block__header {
     padding: 1.25rem 1.5rem;
-    background: var(--slate-50);
+    background: var(--gray-50);
     border-bottom: 2px solid var(--blue-500);
     display: flex;
     justify-content: space-between;
@@ -70,7 +70,7 @@
 .details-block__title {
     font-size: 1rem;
     font-weight: 800;
-    color: var(--slate-800);
+    color: var(--gray-800);
     margin: 0;
     display: flex;
     align-items: center;
@@ -105,7 +105,7 @@
 }
 
 .details-block--history .details-block__header {
-    border-bottom-color: var(--slate-700);
+    border-bottom-color: var(--gray-700);
 }
 
 .details-block--financial .details-block__header {
@@ -127,7 +127,7 @@
 }
 
 .patient-details__info-row {
-    border-bottom: 1px solid var(--slate-50);
+    border-bottom: 1px solid var(--gray-50);
 }
 
 .patient-details__info-row:last-child {
@@ -151,13 +151,13 @@
     padding: 1rem 1.5rem;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--slate-800);
+    color: var(--gray-800);
 }
 
 .patient-details__info-hint {
     font-size: 0.85rem;
     font-weight: 500;
-    color: var(--slate-400);
+    color: var(--gray-400);
     margin-left: 0.5rem;
 }
 
@@ -180,7 +180,7 @@
 
 .patient-details__text-empty {
     font-style: italic;
-    color: var(--slate-300);
+    color: var(--gray-300);
     font-weight: 400;
 }
 
@@ -198,14 +198,14 @@
     background: white;
     padding: 0.25rem 0.75rem;
     border-radius: 2rem;
-    border: 1px solid var(--slate-200);
+    border: 1px solid var(--gray-200);
 }
 
 .patient-details__contact-indicator {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background-color: var(--slate-200);
+    background-color: var(--gray-200);
 }
 
 .patient-details__contact-indicator--primary {
@@ -275,7 +275,7 @@
 .date-indicator__value {
     font-size: 1rem;
     font-weight: 800;
-    color: var(--slate-800);
+    color: var(--gray-800);
 }
 
 .date-indicator__action {
@@ -286,7 +286,7 @@
     height: auto;
     font-size: 0.65rem;
     font-weight: 800;
-    color: var(--slate-600);
+    color: var(--gray-600);
     transition: all 0.2s ease;
 }
 
@@ -298,7 +298,7 @@
 
 /* Financial Debt Block */
 .patient-details__financial-card {
-    background: linear-gradient(135deg, var(--slate-800), var(--slate-900));
+    background: linear-gradient(135deg, var(--gray-800), var(--gray-900));
     color: white;
     text-align: center;
     border-radius: 1rem;
@@ -366,7 +366,7 @@
 .patient-details__history-header {
     position: sticky;
     top: 0;
-    background-color: var(--slate-50);
+    background-color: var(--gray-50);
     z-index: 10;
 }
 
@@ -377,21 +377,21 @@
     color: white;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: linear-gradient(to right, var(--slate-700), var(--slate-800));
-    border-bottom: 2px solid var(--slate-900);
+    background: linear-gradient(to right, var(--gray-700), var(--gray-800));
+    border-bottom: 2px solid var(--gray-900);
 }
 
 .patient-details__history-row:nth-child(even) {
-    background-color: var(--slate-50);
+    background-color: var(--gray-50);
 }
 
 .patient-details__history-row {
-    border-bottom: 1px solid var(--slate-50);
+    border-bottom: 1px solid var(--gray-50);
     transition: background-color 0.2s ease;
 }
 
 .patient-details__history-row:hover {
-    background-color: var(--slate-50);
+    background-color: var(--gray-50);
 }
 
 .patient-details__history-cell {
@@ -405,12 +405,12 @@
 
 .patient-details__table-cell-date-main {
     font-weight: 700;
-    color: var(--slate-800);
+    color: var(--gray-800);
 }
 
 .patient-details__table-cell-date-sub {
     font-size: 0.75rem;
-    color: var(--slate-400);
+    color: var(--gray-400);
 }
 
 .patient-details__table-cell-bold {
@@ -432,7 +432,7 @@
 
 .patient-details__table-cell-reason {
     font-size: 0.85rem;
-    color: var(--slate-600);
+    color: var(--gray-600);
     max-width: 200px;
     line-height: 1.4;
 }
@@ -480,7 +480,7 @@
 .history-empty-state {
     padding: 4rem 2rem;
     text-align: center;
-    color: var(--slate-400);
+    color: var(--gray-400);
 }
 
 @keyframes fadeIn {

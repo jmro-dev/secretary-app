@@ -38,12 +38,12 @@
 .insurance-modal__section-title {
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--main-600);
+    color: var(--gray-600);
     text-transform: uppercase;
     letter-spacing: 0.025em;
     margin-top: 0.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--slate-100);
+    border-bottom: 1px solid var(--gray-100);
 }
 
 .insurance-modal__manager-wrapper {

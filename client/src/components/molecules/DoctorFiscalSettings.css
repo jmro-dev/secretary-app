@@ -188,7 +188,7 @@
 .doctor-fiscal-settings__guide {
     margin-top: 1rem;
     padding: 1rem;
-    background: var(--slate-50);
+    background: var(--gray-50);
     border-radius: var(--radius);
 }
 
