@@ -8,7 +8,7 @@
     padding: 1rem 2rem;
     border-radius: 8px;
     box-shadow: var(--shadow-md);
-    z-index: 99999;
+    z-index: var(--z-toast);
     font-weight: 500;
     animation: slideInDown 0.3s ease-out;
 }

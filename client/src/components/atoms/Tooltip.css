@@ -27,7 +27,7 @@
     text-align: center;
     padding: 8px 12px;
     border-radius: 6px;
-    z-index: 1001;
+    z-index: var(--z-tooltip);
     opacity: 0;
     transition: opacity 0.3s, visibility 0.3s;
     font-size: 0.75rem;

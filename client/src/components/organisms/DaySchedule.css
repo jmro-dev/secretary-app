@@ -226,7 +226,7 @@
     color: var(--text-muted);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .day-schedule__header {
         flex-direction: column;
         align-items: stretch;

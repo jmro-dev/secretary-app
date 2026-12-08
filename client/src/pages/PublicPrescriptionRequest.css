@@ -189,10 +189,10 @@
     border: 2px solid var(--blue-600);
     border-top-color: transparent;
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    animation: spin-centered 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes spin-centered {
     from {
         transform: translateY(-50%) rotate(0deg);
     }
