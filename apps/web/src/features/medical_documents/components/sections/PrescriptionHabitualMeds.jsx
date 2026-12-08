@@ -32,7 +32,7 @@ const QuickSelectTable = ({ meds, label, items, onSelect, t }) => {
                                     <td className={styles.PrescriptionHabitualMeds__metaCell}>
                                         {m.frequency ? (
                                             <div className={styles.PrescriptionHabitualMeds__metaItem}>
-                                                <Icon name="schedule" size="0.9rem" />
+                                                <Icon name="TIME" size="xs" />
                                                 {m.frequency}
                                             </div>
                                         ) : '-'}
@@ -43,7 +43,7 @@ const QuickSelectTable = ({ meds, label, items, onSelect, t }) => {
                                     <td className={styles.PrescriptionHabitualMeds__metaCell}>
                                         {(m.boxes_count || m.quantity) && (m.boxes_count || m.quantity) !== '0' ? (
                                             <div className={styles.PrescriptionHabitualMeds__metaItem}>
-                                                <Icon name="inventory_2" size="0.9rem" />
+                                                <Icon name="INVENTORY_2" size="xs" />
                                                 {m.boxes_count || m.quantity} {parseInt(m.boxes_count || m.quantity) === 1 ? (t('box')) : (t('boxes_plural'))}
                                             </div>
                                         ) : '-'}

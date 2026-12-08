@@ -12,7 +12,7 @@ export const AppointmentSyncAlert = ({ info }) => {
     if (!info) return null;
     return (
         <div className={`${styles.AppointmentSyncAlert__root}`}>
-            <Icon name="auto_awesome" size="1.2rem" className={`${styles.AppointmentSyncAlert__icon}`} />
+            <Icon name="NEW" size="lg" className={`${styles.AppointmentSyncAlert__icon}`} />
             <div className={`${styles.AppointmentSyncAlert__content}`}>
                 <span className={`${styles.AppointmentSyncAlert__title}`}>{t('google_calendar_adjustment')}</span>
                 <p className={`${styles.AppointmentSyncAlert__text}`}>{t('completing_appointment_for')}: <em>{info}</em></p>

@@ -12,7 +12,7 @@ const StatusContent = ({ type, title, message, icon }) => {
         case 'error':
             return (
                 <div className={`${styles.StatusDisplay__root} ${styles.StatusDisplay__error}`}>
-                    <div className={`${styles.StatusDisplay__icon}`}>{icon || <Icon name="warning" size="2.5rem" />}</div>
+                    <div className={`${styles.StatusDisplay__icon}`}>{icon || <Icon name="WARNING" size="hero" />}</div>
                     <h2 className={`${styles.StatusDisplay__title}`}>{title || 'Error'}</h2>
                     <p className={`${styles.StatusDisplay__message}`}>{message}</p>
                 </div>
@@ -20,7 +20,7 @@ const StatusContent = ({ type, title, message, icon }) => {
         case 'success':
             return (
                 <div className={`${styles.StatusDisplay__root} ${styles.StatusDisplay__success}`}>
-                    <div className={`${styles.StatusDisplay__icon}`}>{icon || <Icon name="check_circle" size="2.5rem" />}</div>
+                    <div className={`${styles.StatusDisplay__icon}`}>{icon || <Icon name="CONFIRMED" size="hero" />}</div>
                     <h2 className={`${styles.StatusDisplay__title}`}>{title || 'Completado'}</h2>
                     <p className={`${styles.StatusDisplay__message}`}>{message}</p>
                 </div>

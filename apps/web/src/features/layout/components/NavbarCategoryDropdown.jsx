@@ -54,10 +54,10 @@ export const NavbarCategoryDropdown = ({
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                 >
-                    {icon && <Icon name={icon} size="1.1rem" />}
+                    {icon && <Icon name={icon} size="md" />}
                     <span>{label}</span>
                     <div className={`${styles.NavbarCategoryDropdown__chevron} ${isOpen ? styles.NavbarCategoryDropdown__chevronRotated : ''}`}>
-                        <Icon name="expand_more" size="0.95rem" />
+                        <Icon name="EXPAND_MORE" size="sm" />
                     </div>
                 </button>
 
@@ -74,7 +74,7 @@ export const NavbarCategoryDropdown = ({
                                         className={styles.NavbarCategoryDropdown__link}
                                         onClick={() => onToggle(null)}
                                     >
-                                        {item.icon && <Icon name={item.icon} size="1.05rem" />}
+                                        {item.icon && <Icon name={item.icon} size="sm" />}
                                         <span>{item.label}</span>
                                     </a>
                                 );
@@ -86,7 +86,7 @@ export const NavbarCategoryDropdown = ({
                                     className={`${styles.NavbarCategoryDropdown__link} ${item.isActive ? styles.NavbarCategoryDropdown__linkActive : ''}`}
                                     onClick={() => onToggle(null)}
                                 >
-                                    {item.icon && <Icon name={item.icon} size="1.05rem" />}
+                                    {item.icon && <Icon name={item.icon} size="sm" />}
                                     <span>{item.label}</span>
                                 </Link>
                             );
@@ -106,10 +106,10 @@ export const NavbarCategoryDropdown = ({
                 aria-expanded={isOpen}
                 aria-haspopup="true"
             >
-                {icon && <Icon name={icon} size="1.1rem" />}
+                {icon && <Icon name={icon} size="md" />}
                 <span>{label}</span>
                 <div className={`${styles.NavbarCategoryDropdown__chevron} ${isOpen ? styles.NavbarCategoryDropdown__chevronRotated : ''}`}>
-                    <Icon name="expand_more" size="0.95rem" />
+                    <Icon name="EXPAND_MORE" size="sm" />
                 </div>
             </button>
 
@@ -126,7 +126,7 @@ export const NavbarCategoryDropdown = ({
                                     className={styles.NavbarCategoryDropdown__link}
                                     onClick={() => onToggle(null)}
                                 >
-                                    {item.icon && <Icon name={item.icon} size="1.05rem" />}
+                                    {item.icon && <Icon name={item.icon} size="sm" />}
                                     <span>{item.label}</span>
                                 </a>
                             );
@@ -138,7 +138,7 @@ export const NavbarCategoryDropdown = ({
                                 className={`${styles.NavbarCategoryDropdown__link} ${item.isActive ? styles.NavbarCategoryDropdown__linkActive : ''}`}
                                 onClick={() => onToggle(null)}
                             >
-                                {item.icon && <Icon name={item.icon} size="1.05rem" />}
+                                {item.icon && <Icon name={item.icon} size="sm" />}
                                 <span>{item.label}</span>
                             </Link>
                         );

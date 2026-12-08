@@ -249,7 +249,7 @@ export const PriceAdjustmentModal = ({
             footer={
                 <div className={styles.PriceAdjustmentModal__footer}>
                     <div className={styles.PriceAdjustmentModal__notice}>
-                        <Icon name="info" size="1rem" />
+                        <Icon name="INFO" size="sm" />
                         <span>
                             {t('price_adjustment_immutable_notice') ||
                              'Los aranceles pactados por paciente (override) y transacciones pasadas son inmutables.'}
@@ -263,7 +263,7 @@ export const PriceAdjustmentModal = ({
                             variant="primary"
                             onClick={handleApply}
                             disabled={!preview || preview.count === 0 || isApplying || isPreviewLoading}
-                            icon={<Icon name="check_circle" size="1.1rem" />}
+                            icon={<Icon name="CONFIRMED" size="md" />}
                         >
                             {isApplying
                                 ? (t('applying') || 'Aplicando...')
@@ -281,7 +281,7 @@ export const PriceAdjustmentModal = ({
                         <div className={styles.PriceAdjustmentModal__statusCard}>
                             <div className={styles.PriceAdjustmentModal__statusHeader}>
                                 <div className={styles.PriceAdjustmentModal__statusTitle}>
-                                    <Icon name="schedule" size="1.1rem" />
+                                    <Icon name="TIME" size="md" />
                                     <span>Cadencia de Ajuste Trimestral (90 días)</span>
                                 </div>
                                 {status?.isAdjustmentPending ? (
@@ -300,19 +300,19 @@ export const PriceAdjustmentModal = ({
                         {inflation?.available ? (
                             <div className={styles.PriceAdjustmentModal__inflationBanner}>
                                 <div className={styles.PriceAdjustmentModal__inflationInfo}>
-                                    <Icon name="trending_up" size="1.3rem" />
+                                    <Icon name="GROWTH" size="lg" />
                                     <div>
                                         <span>Inflación ({inflation.source} · {inflation.from} a {inflation.to} · {inflation.months} meses):</span>
                                         <div className={styles.PriceAdjustmentModal__inflationPercent}>+{inflation.percent}%</div>
                                     </div>
                                 </div>
-                                <Button variant="secondary" size="sm" onClick={handleApplySuggested} icon={<Icon name="auto_fix_high" size="1rem" />}>
+                                <Button variant="secondary" size="sm" onClick={handleApplySuggested} icon={<Icon name="AUTO_FIX_HIGH" size="sm" />}>
                                     Usar sugerencia
                                 </Button>
                             </div>
                         ) : (
                             <div className={styles.PriceAdjustmentModal__notice}>
-                                <Icon name="warning" size="1rem" />
+                                <Icon name="WARNING" size="sm" />
                                 <span>{inflation?.reason || 'Servicio de consulta IPC no disponible. Ingrese el porcentaje manualmente.'}</span>
                             </div>
                         )}
@@ -402,7 +402,7 @@ export const PriceAdjustmentModal = ({
                                 variant="secondary"
                                 onClick={handlePreview}
                                 disabled={isPreviewLoading || !percent}
-                                icon={<Icon name="visibility" size="1.1rem" />}
+                                icon={<Icon name="VIEW" size="md" />}
                             >
                                 {isPreviewLoading ? 'Calculando previsualización...' : 'Previsualizar impacto antes de aplicar'}
                             </Button>
@@ -410,7 +410,7 @@ export const PriceAdjustmentModal = ({
 
                         {errorMessage && (
                             <div className={styles.PriceAdjustmentModal__notice} style={{ borderColor: '#ef4444', color: '#b91c1c' }}>
-                                <Icon name="error" size="1.1rem" />
+                                <Icon name="ERROR" size="md" />
                                 <span>{errorMessage}</span>
                             </div>
                         )}

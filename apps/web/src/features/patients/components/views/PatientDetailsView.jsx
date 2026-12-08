@@ -139,7 +139,7 @@ export const PatientDetailsView = ({
                         className={`${styles.PatientDetailsView__tabLink} ${activeTab === tab.id ? styles.PatientDetailsView__tabLinkActive : ''}`}
                         onClick={() => setActiveTab(tab.id)}
                     >
-                        <Icon name={tab.icon} size="1.1rem" />
+                        <Icon name={tab.icon} size="md" />
                         <span>{tab.label}</span>
                     </button>
                 ))}

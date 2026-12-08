@@ -28,7 +28,7 @@ export const DayListItem = ({ dayName, dateStr: _dateStr, dateLabel, isToday, in
                 {isToday && <span className={styles.todayBadge}>{t('today_caps')}</span>}
             </div>
             <div className={styles.chipGroup}>
-                {isOutOnly && <Icon name="lock_open" size="0.85rem" className={styles.outIcon} />}
+                {isOutOnly && <Icon name="LOCK_OPEN" size="xs" className={styles.outIcon} />}
                 <span className={`${styles.chip} ${styles[chipVariant === 'amber' ? 'chipAmber' : 'chipGreen']}`}>{chipCount}</span>
             </div>
         </div>

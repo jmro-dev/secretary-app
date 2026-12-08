@@ -18,12 +18,12 @@ const DoctorCard = ({ id, name, balances, compact, t }) => {
                 <span className={`${styles.CashBoxSummary__nameCompact}`}>{name?.split(' ')[0] || t('general_clinic')}</span>
                 <div className={`${styles.CashBoxSummary__valuesCompact}`}>
                     <span className={`${styles.CashBoxSummary__methodCompact} ${styles.CashBoxSummary__methodCompactCash}`}>
-                        <Icon name="PAYMENTS" size="0.8rem" className={`${styles.CashBoxSummary__iconCompact}`} />
+                        <Icon name="FINANCES" size="xs" className={`${styles.CashBoxSummary__iconCompact}`} />
                         ${balances.cash.toLocaleString()}
                     </span>
                     <span className={`${styles.CashBoxSummary__separatorCompact}`}>|</span>
                     <span className={`${styles.CashBoxSummary__methodCompact} ${styles.CashBoxSummary__methodCompactTransfer}`}>
-                        <Icon name="ACCOUNT_BALANCE" size="0.8rem" className={`${styles.CashBoxSummary__iconCompact}`} />
+                        <Icon name="INSTITUTIONS" size="xs" className={`${styles.CashBoxSummary__iconCompact}`} />
                         ${balances.transfer.toLocaleString()}
                     </span>
                 </div>
@@ -37,7 +37,7 @@ const DoctorCard = ({ id, name, balances, compact, t }) => {
             <div className={`${styles.CashBoxSummary__details}`}>
                 <div className={`${styles.CashBoxSummary__row}`}>
                     <span className={`${styles.CashBoxSummary__label}`}>
-                        <Icon name="PAYMENTS" size="1.1rem" className={`${styles.CashBoxSummary__iconCash} cash-box__icon`} />
+                        <Icon name="FINANCES" size="md" className={`${styles.CashBoxSummary__iconCash} cash-box__icon`} />
                         {t('cash')}
                         <span className={`${styles.CashBoxSummary__hint}`}>(Rendible)</span>
                     </span>
@@ -47,7 +47,7 @@ const DoctorCard = ({ id, name, balances, compact, t }) => {
                 </div>
                 <div className={`${styles.CashBoxSummary__row}`}>
                     <span className={`${styles.CashBoxSummary__label}`}>
-                        <Icon name="ACCOUNT_BALANCE" size="1.1rem" className={`${styles.CashBoxSummary__iconTransfer} cash-box__icon`} />
+                        <Icon name="INSTITUTIONS" size="md" className={`${styles.CashBoxSummary__iconTransfer} cash-box__icon`} />
                         {t('transfer')}
                         <span className={`${styles.CashBoxSummary__hint}`}>({t('stats')})</span>
                     </span>

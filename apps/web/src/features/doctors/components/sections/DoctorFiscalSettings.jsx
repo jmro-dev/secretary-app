@@ -86,7 +86,7 @@ export const DoctorFiscalSettings = ({
                 </p>
 
                 <div className={`${styles.DoctorFiscalSettings__actions}`}>
-                    <Button size="sm" variant="secondary" onClick={onGenerateCsr} loading={generatingCsr} icon={<Icon name="settings" size="1.1rem" />}>
+                    <Button size="sm" variant="secondary" onClick={onGenerateCsr} loading={generatingCsr} icon={<Icon name="CONFIG" size="md" />}>
                         {t('generate_csr')}
                     </Button>
                     <input
@@ -96,7 +96,7 @@ export const DoctorFiscalSettings = ({
                         accept=".crt,.key"
                         style={{ display: 'none' }}
                     />
-                    <Button size="sm" variant="ghost" onClick={handleUploadClick} loading={uploading} icon={<Icon name="upload" size="1.1rem" />}>
+                    <Button size="sm" variant="ghost" onClick={handleUploadClick} loading={uploading} icon={<Icon name="UPLOAD" size="md" />}>
                         {t('upload_certificate')}
                     </Button>
                 </div>
@@ -116,7 +116,7 @@ export const DoctorFiscalSettings = ({
                         />
                         <div className={`${styles.DoctorFiscalSettings__csrFooter}`}>
                             <span className={`${styles.DoctorFiscalSettings__hint}`}>{t('copy_to_wsass')}</span>
-                            <Button size="sm" variant="primary" onClick={handleCopyCsr} icon={<Icon name="content_copy" size="1.1rem" />}>
+                            <Button size="sm" variant="primary" onClick={handleCopyCsr} icon={<Icon name="COPY" size="md" />}>
                                 {t('copy_text')}
                             </Button>
                         </div>
@@ -131,7 +131,7 @@ export const DoctorFiscalSettings = ({
                             variant="secondary"
                             onClick={onTestConnection}
                             loading={connectionStatus === 'checking'}
-                            icon={<Icon name="power" size="1.1rem" />}
+                            icon={<Icon name="POWER" size="md" />}
                         >
                             {t('test_connection')}
                         </Button>
@@ -140,7 +140,7 @@ export const DoctorFiscalSettings = ({
                     {connectionStatus === 'ok' && (
                         <div className={`${styles.DoctorFiscalSettings__statusBox} ${styles.DoctorFiscalSettings__statusBoxSuccess} animate-fade-in`}>
                             <div className={`${styles.DoctorFiscalSettings__statusIcon}`}>
-                                <Icon name="check_circle" size="1.5rem" />
+                                <Icon name="CONFIRMED" size="xl" />
                             </div>
                             <div className={`${styles.DoctorFiscalSettings__statusContent}`}>
                                 <strong>{t('afip_connection_success')}</strong>
@@ -154,7 +154,7 @@ export const DoctorFiscalSettings = ({
                     {connectionStatus === 'error' && (
                         <div className={`${styles.DoctorFiscalSettings__statusBox} ${styles.DoctorFiscalSettings__statusBoxError} animate-fade-in`}>
                             <div className={`${styles.DoctorFiscalSettings__statusIcon}`}>
-                                <Icon name="error" size="1.5rem" />
+                                <Icon name="ERROR" size="xl" />
                             </div>
                             <div className={`${styles.DoctorFiscalSettings__statusContent}`}>
                                 <strong>{t('afip_connection_error')}</strong>
@@ -165,7 +165,7 @@ export const DoctorFiscalSettings = ({
 
                     <details className={`${styles.DoctorFiscalSettings__guide}`}>
                         <summary className={`${styles.DoctorFiscalSettings__guideSummary}`}>
-                            <Icon name="history_edu" size="1.2rem" />
+                            <Icon name="LOGS" size="lg" />
                             {t('afip_setup_guide')}
                         </summary>
                         <ol className={`${styles.DoctorFiscalSettings__guideList}`}>

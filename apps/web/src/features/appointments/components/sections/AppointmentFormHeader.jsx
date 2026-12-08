@@ -16,7 +16,7 @@ export const AppointmentFormHeader = ({ isEdit, date, t }) => {
                     {isEdit ? (t('edit_appointment')) : (t('new_appointment'))}
                 </h3>
                 <p className={styles.date}>
-                    <Icon name="calendar_month" size="1.1rem" />
+                    <Icon name="APPOINTMENTS" size="md" />
                     {date ? formatDate(date, true) : t('select_date')}
                 </p>
             </section>

@@ -49,7 +49,7 @@ describe('AppointmentHeader Component', () => {
             confirmed_at: '2026-07-30T18:00:00Z'
         };
         render(<AppointmentHeader appt={apptConfirmed} t={(k) => k} />);
-        expect(screen.getByText(/confirmed/i)).toBeInTheDocument();
+        expect(screen.getByText(/^confirmed:/)).toBeInTheDocument();
     });
 
     it('renders arrived_at badge (En sala) when arrived_at timestamp exists', () => {

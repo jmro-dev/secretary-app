@@ -13,7 +13,7 @@ export const RescheduleBanner = ({ rescheduleAppt, onExit, t }) => {
     return (
         <div className={`${styles.RescheduleBanner__root}`}>
             <div className={`${styles.RescheduleBanner__content}`}>
-                <Icon name="rocket_launch" className={`${styles.RescheduleBanner__icon}`} />
+                <Icon size="md" name="ROCKET_LAUNCH" className={`${styles.RescheduleBanner__icon}`} />
                 <span>
                     {t('rescheduling_mode')}: <strong className={`${styles.RescheduleBanner__patient}`}>{rescheduleAppt.patient_name}</strong>. 
                     <span className={`${styles.RescheduleBanner__instruction}`}> {t('reschedule_instruction')}</span>

@@ -78,7 +78,7 @@ export const PatientAddressFields = ({ formData, updatePatientData, t }) => {
             {formData.street_name && (
                 <div className={`${styles.PatientAddressFields__mapCard} ${styles.PatientAddressFields__groupSpan6}`}>
                     <div className={`${styles.PatientAddressFields__mapInfo}`}>
-                        <Icon name="map" size="1.25rem" />
+                        <Icon name="MAP" size="lg" />
                         <div className={`${styles.PatientAddressFields__mapText}`}>
                             <span className={`${styles.PatientAddressFields__mapLabel}`}>{t('geolocalized_address')}</span>
                             <p className={`${styles.PatientAddressFields__mapAddress}`}>
@@ -94,7 +94,7 @@ export const PatientAddressFields = ({ formData, updatePatientData, t }) => {
                         variant="secondary"
                         size="sm"
                         className={styles.PatientAddressFields__mapBtn}
-                        icon={<Icon name="open_in_new" size="0.9rem" />}
+                        icon={<Icon name="OPEN_IN_NEW" size="xs" />}
                         iconPosition="right"
                     >
                         {t('verify_on_map')}

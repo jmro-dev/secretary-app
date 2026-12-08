@@ -42,7 +42,7 @@ export const PageHeader = ({
                     <div className={`${styles.PageHeader__center}`}>
                         {!hideSearch && (
                             <div className={`${styles.PageHeader__searchContainer}`}>
-                                <Icon name="search" size="1rem" className={`${styles.PageHeader__searchIcon}`} />
+                                <Icon name="SEARCH" size="sm" className={`${styles.PageHeader__searchIcon}`} />
                                 <Input
                                     type="text"
                                     className={`${styles['PageHeader__searchInput--input']}`}
@@ -57,7 +57,7 @@ export const PageHeader = ({
                                         className={styles.PageHeader__clearSearchBtn}
                                         onClick={() => onSearchChange('')}
                                         title="Limpiar"
-                                        icon={<Icon name="close" size="0.85rem" />}
+                                        icon={<Icon name="CLOSE" size="xs" />}
                                     />
                                 )}
                             </div>

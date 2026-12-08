@@ -24,14 +24,14 @@ export const RequirementMedicationList = ({
             {meds.length > 0 && (
                 <div className="medication-list">
                     <h4 className="requirements-detail__section-title">
-                        <Icon name="medication" size="1.2rem" color="var(--accent-color)" />
+                        <Icon name="PRESCRIPTION" size="lg" tone="accent" />
                         {t('requested_medication')}
                     </h4>
 
                     {unknownMeds.length > 0 && (
                         <section className="requirements-detail__group">
                             <h5 className="requirements-detail__group-title requirements-detail__group-title--unknown">
-                                <Icon name="warning" size="1rem" color="var(--error)" />
+                                <Icon name="WARNING" size="sm" tone="danger" />
                                 {t('new_meds_warning')}
                             </h5>
                             <div className="requirements-detail__grid">
@@ -53,7 +53,7 @@ export const RequirementMedicationList = ({
                     {knownMeds.length > 0 && (
                         <section className="requirements-detail__group">
                             <h5 className="requirements-detail__group-title requirements-detail__group-title--known">
-                                <Icon name="verified" size="1rem" color="var(--success)" />
+                                <Icon name="CERTIFICATE" size="sm" tone="success" />
                                 {t('habitual_meds')}
                             </h5>
                             <div className="requirements-detail__grid">
@@ -75,7 +75,7 @@ export const RequirementMedicationList = ({
             {notes && (
                 <div className="requirements-detail__notes mt-6">
                     <strong className="requirements-detail__label">
-                        <Icon name="notes" size="1rem" color="var(--text-secondary)" />
+                        <Icon name="NOTES" size="sm" tone="muted" />
                         {meds.length > 0 ? t('additional_notes') : t('detail_reason')}:
                     </strong>
                     <div className="requirements-detail__notes-content">

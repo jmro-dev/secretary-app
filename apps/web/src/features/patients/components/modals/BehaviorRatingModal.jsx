@@ -72,7 +72,7 @@ const BehaviorRatingDialogContent = ({
                             variant="ghost"
                             onClick={handleResetAuto}
                             disabled={submitting}
-                            icon={<Icon name="restart_alt" size="1rem" />}
+                            icon={<Icon name="RESTART_ALT" size="sm" />}
                             title={t('behavior_rating_reset_auto')}
                         >
                             {t('behavior_rating_reset_auto')}
@@ -82,7 +82,7 @@ const BehaviorRatingDialogContent = ({
                         variant="primary"
                         onClick={handleConfirm}
                         disabled={submitting}
-                        icon={<Icon name="save" size="1rem" />}
+                        icon={<Icon name="SAVE" size="sm" />}
                     >
                         {t('save_rating')}
                     </Button>
@@ -91,7 +91,7 @@ const BehaviorRatingDialogContent = ({
         >
             <div className={styles.BehaviorRatingModal__root}>
                 <div className={styles.BehaviorRatingModal__patientInfo}>
-                    <Icon name="person" size="1.2rem" />
+                    <Icon name="PROFILE" size="lg" />
                     <span className={styles.BehaviorRatingModal__patientLabel}>{t('patient')}:</span>
                     <strong className={styles.BehaviorRatingModal__patientName}>{patientDisplayName}</strong>
                 </div>
@@ -100,7 +100,7 @@ const BehaviorRatingDialogContent = ({
                 <div className={styles.BehaviorRatingModal__derivedBox}>
                     <div className={styles.BehaviorRatingModal__derivedHeader}>
                         <div className={styles.BehaviorRatingModal__derivedTitle}>
-                            <Icon name="auto_awesome" size="1rem" color="var(--primary-color)" />
+                            <Icon name="NEW" size="sm" tone="primary" />
                             <span>
                                 {t('behavior_rating_auto')}: {derivedRating} / 5 ★
                             </span>
@@ -142,8 +142,8 @@ const BehaviorRatingDialogContent = ({
                                         onMouseEnter={() => setHoverRating(starVal)}
                                     >
                                         <Icon
-                                            name={isFilled ? 'star' : 'star_outline'}
-                                            size="1.6rem"
+                                            name={isFilled ? 'STAR' : 'STAR_OUTLINE'}
+                                            size="xl"
                                         />
                                     </button>
                                 );
@@ -172,7 +172,7 @@ const BehaviorRatingDialogContent = ({
                     />
                     {validationError ? (
                         <span className={styles.BehaviorRatingModal__errorText}>
-                            <Icon name="error" size="0.85rem" />
+                            <Icon name="ERROR" size="xs" />
                             {validationError}
                         </span>
                     ) : (

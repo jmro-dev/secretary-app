@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useFetch } from '@/hooks/useFetch';
 import { useLanguage } from '@/hooks/useLanguage';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import styles from './PublicRegisterPage.module.css';
 
 /**
@@ -173,7 +174,7 @@ export const PublicRegisterPage = () => {
         <div className={`${styles.PublicRegisterPage__publicRegisterPaginated}`}>
             {success ? (
                 <div className={`${styles.PublicRegisterPage__successCard} step-card `}>
-                    <span className={`${styles.PublicRegisterPage__successEmoji}`}>✅</span>
+                    <IconBadge icon="CONFIRMED" size="xl" tone="success" className={styles.PublicRegisterPage__successIcon} />
                     <h1 className={`${styles.PublicRegisterPage__accessibleTitle}`}>{t('all_done')}</h1>
                     <p className={`${styles.PublicRegisterPage__accessibleText}`}>{t('data_saved_successfully')}</p>
                     <p className={`${styles.PublicRegisterPage__accessibleSubtext}`}>{t('can_close_page_whatsapp')}</p>

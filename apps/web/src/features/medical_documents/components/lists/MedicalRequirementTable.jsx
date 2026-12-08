@@ -48,13 +48,13 @@ export const MedicalRequirementTable = ({
 
             {requests.length === 0 ? (
                 <div className={managerStyles.MedicalRequirementManager__empty}>
-                    <Icon name="inbox" size="3rem" />
+                    <Icon name="INBOX" size="hero" />
                     <p>{t('no_requests')}</p>
                     {filter === 'active' && (
                         <Button
                             variant="primary"
                             onClick={handleNewTab}
-                            icon={<Icon name="add_circle" />}
+                            icon={<Icon size="sm" name="ADD_CIRCLE" />}
                         >
                             {t('create_first_request')}
                         </Button>

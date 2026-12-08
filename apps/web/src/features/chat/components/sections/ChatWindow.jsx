@@ -34,7 +34,7 @@ export const ChatWindow = ({
     if (!selectedConvo) {
         return (
             <section className={`${styles.ChatWindow__root} ${styles.ChatWindow__empty}`}>
-                <div className={`${styles.ChatWindow__emptyIcon}`}><Icon name="chat" size="4rem" /></div>
+                <div className={`${styles.ChatWindow__emptyIcon}`}><Icon name="MESSAGES" size="hero" /></div>
                 <h2 className={`${styles.ChatWindow__emptyTitle}`}>{t('your_messages')}</h2>
                 <p className={`${styles.ChatWindow__emptyText}`}>{t('select_convo_hint')}</p>
             </section>
@@ -47,7 +47,7 @@ export const ChatWindow = ({
             <header className={`${styles.ChatWindow__header}`}>
                 {/* Back button for mobile navigation */}
                 <button type="button" className={`${styles.ChatWindow__backButton}`} onClick={onBack} title={t('back_to_list')}>
-                    <Icon name="arrow_back" />
+                    <Icon size="md" name="ARROW_BACK" />
                 </button>
 
                 <div className={`${styles.ChatWindow__convoAvatar}`}>
@@ -67,7 +67,7 @@ export const ChatWindow = ({
                     </div>
                 ) : thread.length === 0 ? (
                     <div className={`${styles.ChatWindow__messagesStatus} ${styles.ChatWindow__messagesStatusEmpty}`}>
-                        <div className={`${styles.ChatWindow__emptyIcon}`}><Icon name="waving_hand" size="2rem" /></div>
+                        <div className={`${styles.ChatWindow__emptyIcon}`}><Icon name="WAVING_HAND" size="xl" /></div>
                         <p>{t('say_hello')}</p>
                     </div>
                 ) : (
@@ -105,7 +105,7 @@ export const ChatWindow = ({
                         disabled={sending || !messageText.trim()}
                         variant="primary"
                     >
-                        {sending ? <Loading variant="inline" size="sm" /> : <Icon name="send" size="1.1rem" />}
+                        {sending ? <Loading variant="inline" size="sm" /> : <Icon name="SEND" size="md" />}
                     </Button>
                 </form>
             </footer>

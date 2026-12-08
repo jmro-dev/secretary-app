@@ -90,7 +90,7 @@ export const UserManagement = ({ excludeRoles = EMPTY_EXCLUDE, role = null, defa
             <section className={sharedStyles.ActionBar}>
                 <div className={sharedStyles.ActionBar__search}>
                     <div className={sharedStyles.SearchBox__wrapper}>
-                        <span className={sharedStyles.SearchBox__icon}><Icon name="search" /></span>
+                        <span className={sharedStyles.SearchBox__icon}><Icon size="lg" name="SEARCH" /></span>
                         <input
                             type="text"
                             placeholder={t('search_users_placeholder')}
@@ -104,14 +104,14 @@ export const UserManagement = ({ excludeRoles = EMPTY_EXCLUDE, role = null, defa
                     <Button 
                         variant="primary" 
                         onClick={() => openModal('CREATE')}
-                        icon={<Icon name="add" size="1.1rem" />}
+                        icon={<Icon name="ADD" size="md" />}
                     >
                         {t('add_user')}
                     </Button>
                     <Button 
                         variant="outline" 
                         onClick={loadData}
-                        icon={<Icon name="sync" size="1.1rem" />}
+                        icon={<Icon name="SYNC" size="md" />}
                     >
                         {t('refresh')}
                     </Button>

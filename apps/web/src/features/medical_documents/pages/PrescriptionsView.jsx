@@ -27,7 +27,7 @@ export const PrescriptionsView = () => {
     return (
         <article className={`medical-documents__prescriptions-layout`}>
             <div className={styles.MedicalDocPages__actionRow}>
-                <Button variant="primary" onClick={() => setIsCreating(true)} icon={<Icon name="add" />}>
+                <Button variant="primary" onClick={() => setIsCreating(true)} icon={<Icon size="sm" name="ADD" />}>
                     {getNewButtonLabel()}
                 </Button>
             </div>

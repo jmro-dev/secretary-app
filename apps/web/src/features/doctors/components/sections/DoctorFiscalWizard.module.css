@@ -88,10 +88,6 @@
     border-left: 2px solid var(--success);
 }
 
-:global(.material-symbols-outlined) {
-    color: inherit;
-}
-
 .DoctorFiscalWizard__statusBoxError {
     border-left: 2px solid var(--danger);
 }

@@ -45,14 +45,14 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, t, totalCoun
                         size="sm-compact"
                         onClick={() => onPageChange(1)}
                         disabled={currentPage === 1}
-                        icon={<Icon name="FIRST_PAGE" size="1.2rem" />}
+                        icon={<Icon name="FIRST_PAGE" size="lg" />}
                     />
                     <Button
                         variant="ghost"
                         size="sm-compact"
                         onClick={() => onPageChange(currentPage - 1)}
                         disabled={currentPage === 1}
-                        icon={<Icon name="CHEVRON_LEFT" size="1.2rem" />}
+                        icon={<Icon name="CHEVRON_LEFT" size="lg" />}
                     />
                     
                     <div className={`${styles.Pagination__pages}`}>
@@ -76,14 +76,14 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, t, totalCoun
                         size="sm-compact"
                         onClick={() => onPageChange(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        icon={<Icon name="CHEVRON_RIGHT" size="1.2rem" />}
+                        icon={<Icon name="CHEVRON_RIGHT" size="lg" />}
                     />
                     <Button
                         variant="ghost"
                         size="sm-compact"
                         onClick={() => onPageChange(totalPages)}
                         disabled={currentPage === totalPages}
-                        icon={<Icon name="LAST_PAGE" size="1.2rem" />}
+                        icon={<Icon name="LAST_PAGE" size="lg" />}
                     />
                 </div>
             )}

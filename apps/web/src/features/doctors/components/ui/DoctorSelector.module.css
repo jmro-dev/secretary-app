@@ -31,17 +31,6 @@
     border-color: var(--primary-color);
 }
 
-.DoctorSelector__iconContainer {
-    width: 22px;
-    height: 22px;
-    background: rgb(13 148 136 / 10%);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
 .DoctorSelector__labelGroup {
     display: flex;
     flex-direction: column;

@@ -33,14 +33,14 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                     isActive={activeTab === 'appointments'}
                     onClick={() => setActiveTab('appointments')}
                 >
-                    <Icon name="APPOINTMENTS" size="1.1rem" className="mr-1" />
+                    <Icon name="APPOINTMENTS" size="md" className="mr-1" />
                     {t('appointments')}
                 </TabButton>
                 <TabButton
                     isActive={activeTab === 'medical'}
                     onClick={() => setActiveTab('medical')}
                 >
-                    <Icon name="PRESCRIPTION" size="1.1rem" className="mr-1" />
+                    <Icon name="PRESCRIPTION" size="md" className="mr-1" />
                     {t('medical_records')}
                 </TabButton>
             </div>
@@ -54,7 +54,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                             <div className={`${baseClass}__list`}>
                                 {history.appointments.length === 0 ? (
                                     <div className={`${baseClass}__empty`}>
-                                        <Icon name="history" size="3rem" color="var(--gray-300)" />
+                                        <Icon name="HISTORY" size="hero" tone="muted" />
                                         <p>{t('no_history')}</p>
                                     </div>
                                 ) : (
@@ -62,13 +62,13 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                         <article key={appt.id} className={`${baseClass}__item ${appt.status === 'cancelled' ? baseClass + '__item--cancelled' : ''}`}>
                                             <div className={`${baseClass}__item-header`}>
                                                 <span className={`${baseClass}__date`}>
-                                                    <Icon name="calendar_month" size="1.2rem" className="mr-1" />
+                                                    <Icon name="APPOINTMENTS" size="lg" className="mr-1" />
                                                     <DateTimeDisplay date={appt.appointment_date} />
                                                 </span>
                                                 <span className={`status-chip status-${appt.status}`}>{t(appt.status) || appt.status}</span>
                                             </div>
                                             <div className={`${baseClass}__doctor`}>
-                                                <Icon name="medical_services" size="1rem" />
+                                                <Icon name="DOCTORS" size="sm" />
                                                 {t('doctor')}: {appt.doctor_name}
                                             </div>
                                             {appt.reason && (
@@ -78,13 +78,13 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                             )}
                                             {appt.cancellation_reason && (
                                                 <div className={`${baseClass}__cancellation`}>
-                                                    <Icon name="block" size="1.1rem" className="mr-2" />
+                                                    <Icon name="REJECT" size="md" className="mr-2" />
                                                     {t('reason')}: {appt.cancellation_reason}
                                                 </div>
                                             )}
                                             {appt.behavior_rating && (
                                                 <div className={`${baseClass}__rating`}>
-                                                    <Icon name="auto_awesome" size="1.1rem" />
+                                                    <Icon name="NEW" size="md" />
                                                     {t('rating')}: {appt.behavior_rating}/5
                                                 </div>
                                             )}
@@ -99,7 +99,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                 {/* Prescriptions */}
                                 <section className={`${baseClass}__section`}>
                                     <h4 className={`${baseClass}__section-title`}>
-                                        <Icon name="medication" size="1.2rem" />
+                                        <Icon name="PRESCRIPTION" size="lg" />
                                         {t('prescriptions')}
                                     </h4>
                                     {history.prescriptions.length === 0 ? (
@@ -111,7 +111,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                                     <div className={`${baseClass}__record-header`}>
                                                         <span><DateTimeDisplay date={p.created_at || p.appointment_date} /></span>
                                                         <span className={`${baseClass}__doctor`}>
-                                                            <Icon name="person" size="0.9rem" />
+                                                            <Icon name="PROFILE" size="xs" />
                                                             {p.doctor_name}
                                                         </span>
                                                     </div>
@@ -125,7 +125,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                 {/* Requests */}
                                 <section className={`${baseClass}__section`}>
                                     <h4 className={`${baseClass}__section-title`}>
-                                        <Icon name="assignment" size="1.2rem" />
+                                        <Icon name="REQUESTS" size="lg" />
                                         {t('requests')}
                                     </h4>
                                     {history.requests.length === 0 ? (
@@ -140,7 +140,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                                     </div>
                                                     <div className={`${baseClass}__record-text`}>"{r.request_note}"</div>
                                                     <div className={`${baseClass}__record-status`}>
-                                                        <Icon name="task_alt" size="0.9rem" className="mr-1" />
+                                                        <Icon name="COMPLETED" size="xs" className="mr-1" />
                                                         {t(r.status)}
                                                     </div>
                                                 </div>
@@ -152,7 +152,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                 {/* Licenses */}
                                 <section className={`${baseClass}__section`}>
                                     <h4 className={`${baseClass}__section-title`}>
-                                        <Icon name="badge" size="1.2rem" />
+                                        <Icon name="LICENSE" size="lg" />
                                         {t('licenses')}
                                     </h4>
                                     {history.licenses.length === 0 ? (
@@ -163,7 +163,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                                 <div key={l.id} className={`${baseClass}__record ${baseClass}__record--lic`}>
                                                     <div className={`${baseClass}__record-header`}>
                                                         <span>
-                                                            <Icon name="calendar_today" size="0.9rem" className="mr-1" />
+                                                            <Icon name="TODAY" size="xs" className="mr-1" />
                                                             <SimpleDateDisplay date={l.start_date} />
                                                         </span>
                                                         <span className={`${baseClass}__record-type`}>
@@ -180,7 +180,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                 {/* Files / Documents */}
                                 <section className={`${baseClass}__section`}>
                                     <h4 className={`${baseClass}__section-title`}>
-                                        <Icon name="folder_open" size="1.2rem" />
+                                        <Icon name="DOCUMENTS" size="lg" />
                                         {t('documents')}
                                     </h4>
                                     {(!history.files || history.files.length === 0) ? (
@@ -191,7 +191,7 @@ const PatientHistoryModalBase = ({ isOpen, onClose, patientId, patientName }) =>
                                                 <div key={f.id} className={`${baseClass}__record`}>
                                                     <div className={`${baseClass}__record-header`}>
                                                         <span>
-                                                            <Icon name={f.file_type?.includes('pdf') ? 'picture_as_pdf' : 'description'} size="1rem" className="mr-1" />
+                                                            <Icon name={f.file_type?.includes('PDF') ? 'PICTURE_AS_PDF' : 'DESCRIPTION'} size="sm" className="mr-1" />
                                                             <strong>{f.file_name}</strong>
                                                         </span>
                                                         <span><SimpleDateDisplay date={f.created_at} /></span>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal } from '@/components/molecules/Modal';
 import { Button } from '@/components/atoms/Button';
 import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { FormGroup } from '@/components/molecules/FormGroup';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useMessage } from '@/context/MessageContext';
@@ -72,7 +73,7 @@ export const WhatsAppModal = ({ isOpen, onClose, phone, message, onMessageChange
             onClose={onClose}
             title={
                 <div className={`${styles.WhatsAppModal__title}`}>
-                    <Icon name="chat" size="1.2rem" />
+                    <Icon name="MESSAGES" size="lg" />
                     {t('whatsapp_confirmation')}
                 </div>
             }
@@ -86,7 +87,7 @@ export const WhatsAppModal = ({ isOpen, onClose, phone, message, onMessageChange
                         className={`${styles.WhatsAppModal__sendBtn}`}
                         onClick={handleAutoSend}
                     >
-                        <Icon name="bolt" size="1.1rem" className="mr-1" />
+                        <Icon name="BOLT" size="md" className="mr-1" />
                         {t('send_automatically')}
                     </Button>
                     <Button
@@ -101,9 +102,7 @@ export const WhatsAppModal = ({ isOpen, onClose, phone, message, onMessageChange
         >
             <div className={`${styles.WhatsAppModal__root} animate-fade-in`}>
                 <div className={`${styles.WhatsAppModal__info}`}>
-                    <div className={`${styles.WhatsAppModal__icon}`}>
-                        <Icon name="smartphone" size="1.2rem" />
-                    </div>
+                    <IconBadge icon="SMARTPHONE" size="md" tone="success" />
                     <div>
                         <p className={`${styles.WhatsAppModal__recipient}`}>{t('sending_to')}: {phone}</p>
                         <p className={`${styles.WhatsAppModal__help}`}>{t('wa_help_text')}</p>

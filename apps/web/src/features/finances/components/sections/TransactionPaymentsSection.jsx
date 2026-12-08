@@ -41,7 +41,7 @@ export const TransactionPaymentsSection = ({
                             variant="ghost" 
                             size="sm-compact" 
                             onClick={addPaymentMethod} 
-                            icon={<Icon name="add_circle" size="1.1rem" />}
+                            icon={<Icon name="ADD_CIRCLE" size="md" />}
                         >
                             {t('add_payment_method')}
                         </Button>
@@ -66,7 +66,7 @@ export const TransactionPaymentsSection = ({
                                 {payments.length > 1 && (
                                     <Button
                                         variant="ghost" size="sm-compact" onClick={() => removePaymentMethod(index)}
-                                        icon={<Icon name="close" size="1rem" />}
+                                        icon={<Icon name="CLOSE" size="sm" />}
                                     />
                                 )}
                             </div>
@@ -86,7 +86,7 @@ export const TransactionPaymentsSection = ({
                             </div>
                             {isOverpaid ? (
                                 <div className={styles.TransactionModal__statusOverpaid}>
-                                    <Icon name="warning" size="1.2rem" />
+                                    <Icon name="WARNING" size="lg" />
                                     <span>{t('exceeds_total_by')} {formatCurrency(excessAmount)}</span>
                                 </div>
                             ) : debtAmount > 0 ? (
@@ -96,7 +96,7 @@ export const TransactionPaymentsSection = ({
                                 </div>
                             ) : (
                                 <div className={styles.TransactionModal__status}>
-                                    <Icon name="check" size="1.2rem" />
+                                    <Icon name="CHECK" size="lg" />
                                     {t('completed_payment')}
                                 </div>
                             )}

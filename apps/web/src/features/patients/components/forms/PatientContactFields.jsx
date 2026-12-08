@@ -33,7 +33,7 @@ export const PatientContactFields = ({ formData, updatePatientData, updatePhoneN
                                 to={`mailto:${formData.email}`}
                                 variant="secondary"
                                 size="sm"
-                                icon={<Icon name="send" size="0.9rem" />}
+                                icon={<Icon name="SEND" size="xs" />}
                             />
                         )}
                     </div>

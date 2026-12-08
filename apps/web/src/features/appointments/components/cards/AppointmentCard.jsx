@@ -76,7 +76,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
             </div>
             <div className={`${styles.AppointmentCard__info}`}>
                 <div className={`${styles.AppointmentCard__patientName}`}>
-                    {appt.type === 'virtual' && <Icon name="videocam" size="1.1rem" />}
+                    {appt.type === 'virtual' && <Icon name="VIRTUAL" size="md" />}
                     <div className={`${styles.AppointmentCard__patientNameText}`}>
                         {(() => {
                             const parts = (appt.patient_name || 'S/N').split(' ').filter(Boolean);
@@ -97,7 +97,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
                             className={styles.visitCount} 
                             title={`${t('attended_appointments')}: ${appt.attended_appointments}`}
                         >
-                            <Icon name="history" size="0.9rem" /> {appt.attended_appointments}
+                            <Icon name="HISTORY" size="xs" /> {appt.attended_appointments}
                         </Badge>
                     )}
                 </div>
@@ -108,7 +108,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
                     </span>
                     {(appt.reason_for_visit || appt.notes) && (
                         <span className={`${styles.AppointmentCard__reason}`}>
-                            <Icon name="event_note" size="1rem" />
+                            <Icon name="EVENT_NOTE" size="sm" />
                             <span className={`${styles.AppointmentCard__reasonText}`}>
                                 {appt.reason_for_visit || appt.notes}
                             </span>
@@ -116,7 +116,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
                     )}
                     {appt.rescheduled_from_date && (
                         <span className={styles.rescheduledInfo} title={`${t('rescheduled')}: ${rescheduledFull}`}>
-                            <Icon name="history" size="0.9rem" />
+                            <Icon name="HISTORY" size="xs" />
                             {rescheduledDate}
                         </span>
                     )}
@@ -138,7 +138,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
                     if (appt.bonified === 1 || appt.bonified === true || appt.bonified === 'true') {
                         return (
                             <div className={`${styles.AppointmentCard__paymentBadge} ${styles.AppointmentCard__paymentBadgeBonified}`} title={t('bonified')}>
-                                <Icon name="verified" size="0.85rem" className={styles.AppointmentCard__paymentBadgeIcon} />
+                                <Icon name="CERTIFICATE" size="xs" className={styles.AppointmentCard__paymentBadgeIcon} />
                                 <span className={styles.AppointmentCard__paymentBadgeLabel}>{t('bonified')}</span>
                             </div>
                         );
@@ -189,7 +189,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
                             title={titleTooltip}
                         >
                             {statusIconName && (
-                                <Icon name={statusIconName} size="0.85rem" className={styles.AppointmentCard__paymentBadgeIcon} />
+                                <Icon name={statusIconName} size="xs" className={styles.AppointmentCard__paymentBadgeIcon} />
                             )}
                             {statusLabel && (
                                 <span className={styles.AppointmentCard__paymentBadgeLabel}>
@@ -221,7 +221,7 @@ export const AppointmentCard = ({ appt, onClick, showActions: _showActions = fal
 
                     return (
                         <span className={`${styles.AppointmentCard__statusChip} ${chipClass}`}>
-                            {statusIconName && <Icon name={statusIconName} size="0.85rem" className={styles.AppointmentCard__statusIcon} />}
+                            {statusIconName && <Icon name={statusIconName} size="xs" className={styles.AppointmentCard__statusIcon} />}
                             <span>{t(appt.status) || appt.status}</span>
                         </span>
                     );

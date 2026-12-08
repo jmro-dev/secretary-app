@@ -177,7 +177,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                         onClick={() => setSubTab('behavior')}
                         className={styles.AiKnowledgeSettings__subTabBtn}
                     >
-                        <Icon name="psychology" size="1.1rem" />
+                        <Icon name="PSYCHOLOGY" size="md" />
                         <span>Comportamiento y Reglas</span>
                     </TabButton>
                     <TabButton
@@ -185,7 +185,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                         onClick={() => setSubTab('documents')}
                         className={styles.AiKnowledgeSettings__subTabBtn}
                     >
-                        <Icon name="library_books" size="1.1rem" />
+                        <Icon name="LIBRARY_BOOKS" size="md" />
                         <span>Base de Conocimiento RAG ({documents.length})</span>
                     </TabButton>
                 </TabNav>
@@ -246,7 +246,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
 
                         <div className={styles.AiKnowledgeSettings__actions}>
                             <Button variant="primary" onClick={handleSaveAiSettings}>
-                                <Icon name="save" size="1rem" />
+                                <Icon name="SAVE" size="sm" />
                                 <span>Guardar Comportamiento</span>
                             </Button>
                         </div>
@@ -264,7 +264,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                                 onClick={handleStartNewDoc}
                                 disabled={isCreatingNew}
                             >
-                                <Icon name="add" size="1rem" />
+                                <Icon name="ADD" size="sm" />
                                 <span>Nuevo Documento</span>
                             </Button>
                         </div>
@@ -282,7 +282,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                                             className={`${styles.AiKnowledgeSettings__docTab} ${!isCreatingNew && selectedDocId === doc.document_id ? styles['AiKnowledgeSettings__docTab--active'] : ''}`}
                                             onClick={() => handleSelectDoc(doc.document_id)}
                                         >
-                                            <Icon name="description" size="1rem" />
+                                            <Icon name="DESCRIPTION" size="sm" />
                                             <span>{doc.title || doc.document_id}</span>
                                         </button>
                                     ))}
@@ -298,7 +298,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                                 <div className={styles.AiKnowledgeSettings__docEditor}>
                                     {isCreatingNew ? (
                                         <div className={styles.AiKnowledgeSettings__badgeCreating}>
-                                            <Icon name="note_add" size="1.1rem" />
+                                            <Icon name="NOTE_ADD" size="md" />
                                             <span>Creando Nuevo Documento Normativo</span>
                                         </div>
                                     ) : null}
@@ -355,7 +355,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                                                 onClick={handleDeleteDoc}
                                                 disabled={deletingDoc}
                                             >
-                                                <Icon name="delete" size="1rem" />
+                                                <Icon name="DELETE" size="sm" />
                                                 <span>{deletingDoc ? 'Eliminando...' : 'Eliminar Documento'}</span>
                                             </Button>
                                         ) : null}
@@ -376,7 +376,7 @@ export const AiKnowledgeSettings = ({ settings = {}, updateSetting }) => {
                                                 onClick={handleSaveDoc}
                                                 disabled={savingDoc}
                                             >
-                                                <Icon name="check" size="1rem" />
+                                                <Icon name="CHECK" size="sm" />
                                                 <span>{savingDoc ? 'Guardando...' : (isCreatingNew ? 'Crear Documento RAG' : 'Guardar y Actualizar RAG')}</span>
                                             </Button>
                                         </div>

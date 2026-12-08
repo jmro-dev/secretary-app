@@ -27,7 +27,7 @@ export const ProfileEditor = ({
             <div className={`${styles.ProfileEditor__root} animate-fade-in`}>
                 <div className={`${styles.ProfileEditor__card}`}>
                     <div className={`${styles.ProfileEditor__sectionTitle}`}>
-                        <Icon name="USERS" size="1.2rem" />
+                        <Icon name="USERS" size="lg" />
                         {t('admin_account_msg')}
                     </div>
                     <p><strong>{t('username')}:</strong> {user.username}</p>
@@ -45,7 +45,7 @@ export const ProfileEditor = ({
                     {/* PERSONAL INFORMATION SECTION */}
                     <div className={`${styles.ProfileEditor__card}`}>
                         <div className={`${styles.ProfileEditor__sectionTitle}`}>
-                            <Icon name="PROFILE" size="1.2rem" />
+                            <Icon name="PROFILE" size="lg" />
                             {t('personal_information')}
                         </div>
 
@@ -81,7 +81,7 @@ export const ProfileEditor = ({
                     {/* ROLE-SPECIFIC INFORMATION SECTION */}
                     <div className={`${styles.ProfileEditor__card}`}>
                         <div className={`${styles.ProfileEditor__sectionTitle}`}>
-                            <Icon name={isDoctor ? 'DOCTORS' : 'DOCUMENTS'} size="1.2rem" />
+                            <Icon name={isDoctor ? 'DOCTORS' : 'DOCUMENTS'} size="lg" />
                             {isDoctor ? t('professional_details') : t('medical_data')}
                         </div>
 
@@ -106,7 +106,7 @@ export const ProfileEditor = ({
                 </div>
 
                 <div className={`${styles.ProfileEditor__actions}`}>
-                    <Button type="submit" variant="primary" size="lg" icon={<Icon name="SAVE" />}>
+                    <Button type="submit" variant="primary" size="lg" icon={<Icon size="sm" name="SAVE" />}>
                         {t('save_changes')}
                     </Button>
                 </div>

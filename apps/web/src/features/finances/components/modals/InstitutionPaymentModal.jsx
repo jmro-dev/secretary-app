@@ -70,7 +70,7 @@ export const InstitutionPaymentModal = ({
                     <Button
                         onClick={onSubmit}
                         disabled={!paymentData.amount || Number(paymentData.amount) <= 0}
-                        icon={<Icon name="check_circle" size="1.1rem" />}
+                        icon={<Icon name="CONFIRMED" size="md" />}
                     >
                         {t('confirm_payment_btn')}
                     </Button>

@@ -47,14 +47,14 @@ export const IntegrationMetaWhatsApp = ({ settings, updateSetting, onTestMeta, l
                     <Button
                         onClick={onTestMeta}
                         disabled={loading || !settings.meta_phone_number_id}
-                        icon={<Icon name="science" />}
+                        icon={<Icon size="sm" name="SCIENCE" />}
                     >
                         {t('meta_test_connection')}
                     </Button>
                     <Button
                         variant="secondary"
                         onClick={() => window.open('https://developers.facebook.com/apps/', '_blank')}
-                        icon={<Icon name="open_in_new" />}
+                        icon={<Icon size="sm" name="OPEN_IN_NEW" />}
                     >
                         {t('meta_developer_portal')}
                     </Button>

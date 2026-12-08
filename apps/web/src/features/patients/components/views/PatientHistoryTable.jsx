@@ -19,7 +19,7 @@ export const PatientHistoryTable = ({ details, t, onPayDebt }) => {
         <section className={`${styles.PatientHistoryTable__detailsBlock} ${styles.PatientHistoryTable__detailsBlockHistory}`}>
             <header className={styles.PatientHistoryTable__header}>
                 <h3 className={styles.PatientHistoryTable__title}>
-                    <Icon name="calendar_month" size="1.2rem" />
+                    <Icon name="APPOINTMENTS" size="lg" />
                     <span>{t('appointment_history')}</span>
                 </h3>
             </header>
@@ -74,7 +74,7 @@ export const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                                                 variant="action-pay"
                                                                 onClick={() => onPayDebt(null, details.id, pendingVal)}
                                                                 title={t('pay')}
-                                                                icon={<Icon name="payments" size="0.9rem" />}
+                                                                icon={<Icon name="FINANCES" size="xs" />}
                                                             >
                                                                 {t('pay')}
                                                             </Button>
@@ -87,7 +87,7 @@ export const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                                     {app.reason}
                                                     {app.cancellation_reason && (
                                                         <div className={styles.PatientHistoryTable__cancelReason}>
-                                                            <Icon name="block" size="0.8rem" />
+                                                            <Icon name="REJECT" size="xs" />
                                                             <span>{app.cancellation_reason}</span>
                                                         </div>
                                                     )}
@@ -97,7 +97,7 @@ export const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                                             title={`${t('originally_for')} ${formatDateTimeLong(app.rescheduled_from_date)}`}
                                                             suppressHydrationWarning
                                                         >
-                                                            <Icon name="history" size="0.8rem" />
+                                                            <Icon name="HISTORY" size="xs" />
                                                             <span>{t('rescheduled_from')}: {formatDate(app.rescheduled_from_date)}</span>
                                                         </div>
                                                     )}

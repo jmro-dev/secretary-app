@@ -95,7 +95,7 @@ export const PhoneNumbersManager = ({ phoneNumbers, onChange, texts = EMPTY_OBJE
                             onClick={() => handleUpdate(index, 'is_primary', true)}
                             title={tx.markAsPrimary}
                         >
-                            <Icon name={pn.is_primary ? 'star' : 'star_outline'} size="1rem" />
+                            <Icon name={pn.is_primary ? 'STAR' : 'STAR_OUTLINE'} size="sm" />
                         </button>
 
                         <button
@@ -104,14 +104,14 @@ export const PhoneNumbersManager = ({ phoneNumbers, onChange, texts = EMPTY_OBJE
                             onClick={() => handleRemove(index)}
                             title={tx.deleteBtn}
                         >
-                            <Icon name="close" size="1rem" />
+                            <Icon name="CLOSE" size="sm" />
                         </button>
                     </div>
                 </div>
             ))}
 
             <button type="button" className={`${styles.PhoneNumbersManager__add}`} onClick={handleAdd}>
-                <Icon name="add" size="0.9rem" />
+                <Icon name="ADD" size="xs" />
                 <span>{tx.addAnotherPhone}</span>
             </button>
         </div>

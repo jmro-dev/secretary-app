@@ -18,7 +18,7 @@ export const PatientBlocker = () => {
         <div className={`${styles.PatientBlocker__root}`}>
             <div className={`${styles.PatientBlocker__card}`}>
                 <div className={`${styles.PatientBlocker__iconContainer}`}>
-                    <Icon name="check_circle" size="4rem" className={`${styles.PatientBlocker__iconSuccess}`} />
+                    <Icon name="CONFIRMED" size="hero" className={`${styles.PatientBlocker__iconSuccess}`} />
                 </div>
                 <h2 className={`${styles.PatientBlocker__title}`}>{t('registration_completed')}</h2>
                 <p className={`${styles.PatientBlocker__message}`}>

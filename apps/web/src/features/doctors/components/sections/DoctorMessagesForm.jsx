@@ -55,7 +55,7 @@ export const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
                         onClick={() => setActiveSubTab(tab.id)}
                         className={`${styles.DoctorMessagesForm__tabButton}`}
                     >
-                        <Icon name={tab.icon} size="0.9rem" className={`${styles.DoctorMessagesForm__tabIcon}`} />
+                        <Icon name={tab.icon} size="xs" className={`${styles.DoctorMessagesForm__tabIcon}`} />
                         {tab.label}
                     </TabButton>
                 ))}
@@ -120,7 +120,7 @@ export const DoctorMessagesForm = ({ data, onChange, settings, t }) => {
             </div>
 
             <footer className={`${styles.DoctorMessagesForm__footer}`}>
-                <Icon name="info" size="1rem" className={`${styles.DoctorMessagesForm__infoIcon}`} />
+                <Icon name="INFO" size="sm" className={`${styles.DoctorMessagesForm__infoIcon}`} />
                 <p className={`${styles.DoctorMessagesForm__footerText}`}>
                     {t('doctor_messages_hint')}
                 </p>

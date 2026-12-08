@@ -625,32 +625,6 @@
     max-width: 320px;
 }
 
-.GlobalWhatsappMessenger__pairingIconWrapper {
-    position: relative;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.GlobalWhatsappMessenger__pairingIcon {
-    width: 80px;
-    height: 80px;
-    background: #f0f2f5;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #075e54;
-    position: relative;
-    z-index: 2;
-    transition: all 0.3s ease;
-}
-
-.GlobalWhatsappMessenger__pairingIconOffline {
-    color: #ef4444;
-}
-
 .GlobalWhatsappMessenger__pulseRing {
     position: absolute;
     width: 80px;

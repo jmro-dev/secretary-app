@@ -210,7 +210,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                     unstyled
                     className={styles.GlobalWhatsappMessenger__globalWaSimpleBtn} 
                     onClick={() => setIsOpen(true)}
-                    icon={<Icon name="CHAT" size="1.35rem" />}
+                    icon={<Icon name="CHAT" size="lg" />}
                     aria-label={t('whatsapp_messenger')}
                     title={t('whatsapp_messenger')}
                 >
@@ -233,7 +233,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                     className={`${styles.GlobalWhatsappMessenger__tab} ${activeTab === 'inbox' ? styles.GlobalWhatsappMessenger__tabActive : ''}`}
                     onClick={() => dispatch({ type: 'SET_TAB', payload: 'inbox' })}
                 >
-                    <Icon name="forum" size="1rem" />
+                    <Icon name="FORUM" size="sm" />
                     {t('inbox_tab')}
                 </button>
                 <button
@@ -242,7 +242,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                     className={`${styles.GlobalWhatsappMessenger__tab} ${activeTab === 'broadcast' ? styles.GlobalWhatsappMessenger__tabActive : ''}`}
                     onClick={() => dispatch({ type: 'SET_TAB', payload: 'broadcast' })}
                 >
-                    <Icon name="campaign" size="1rem" />
+                    <Icon name="CAMPAIGN" size="sm" />
                     {t('broadcast_tab')}
                 </button>
             </div>
@@ -269,7 +269,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                                 size="sm"
                                 className={`${styles.GlobalWhatsappMessenger__backBtn}`} 
                                 onClick={handleBack}
-                                icon={<Icon name="arrow_back" size="1.2rem" />}
+                                icon={<Icon name="ARROW_BACK" size="lg" />}
                             />
                         )}
                         <div className={`${styles.GlobalWhatsappMessenger__chatUser}`}>
@@ -302,7 +302,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                                     });
                                     window.dispatchEvent(event);
                                 }}
-                                icon={<Icon name="person_add" size="1rem" />}
+                                icon={<Icon name="PERSON_ADD" size="sm" />}
                             >
                                 {t('register_contact')}
                             </Button>
@@ -312,7 +312,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                             size="sm"
                             className={`${styles.GlobalWhatsappMessenger__closeBtn}`} 
                             onClick={() => setIsOpen(false)}
-                            icon={<Icon name="close" size="1.2rem" />}
+                            icon={<Icon name="CLOSE" size="lg" />}
                         />
                     </div>
                 </header>
@@ -340,7 +340,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                 <div className={styles.GlobalWhatsappMessenger__pairingOverlay}>
                     <header className={styles.GlobalWhatsappMessenger__overlayHeader}>
                         <div className={styles.GlobalWhatsappMessenger__title}>
-                            <Icon name="CHAT" size="1.25rem" color="var(--success, #10b981)" />
+                            <Icon name="CHAT" size="lg" tone="success" />
                             <h3>{t('whatsapp_messenger')}</h3>
                         </div>
                         <Button 
@@ -348,7 +348,7 @@ export const GlobalWhatsappMessenger = ({ t }) => {
                             size="sm"
                             className={styles.GlobalWhatsappMessenger__closeBtn} 
                             onClick={() => setIsOpen(false)}
-                            icon={<Icon name="close" size="1.2rem" />}
+                            icon={<Icon name="CLOSE" size="lg" />}
                             aria-label={t('close')}
                             title={t('close')}
                         />

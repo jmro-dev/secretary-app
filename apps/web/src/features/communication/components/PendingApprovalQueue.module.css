@@ -39,11 +39,6 @@
     color: var(--primary-color);
 }
 
-.PendingApprovalQueue__collapse {
-    cursor: pointer;
-    color: var(--text-muted, var(--text-muted));
-}
-
 .PendingApprovalQueue__body {
     overflow-y: auto;
     padding: 0.5rem;

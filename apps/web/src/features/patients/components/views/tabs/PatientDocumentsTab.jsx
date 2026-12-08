@@ -52,7 +52,7 @@ export const PatientDocumentsTab = ({
             <section className={styles.PatientDocumentsTab__block}>
                 <header className={styles.PatientDocumentsTab__blockHeader}>
                     <h3 className={styles.PatientDocumentsTab__blockTitle}>
-                        <Icon name="cloud_upload" size="1.2rem" />
+                        <Icon name="CLOUD_UPLOAD" size="lg" />
                         <span>{t('upload_file_for_patient')}</span>
                     </h3>
                 </header>
@@ -82,7 +82,7 @@ export const PatientDocumentsTab = ({
                             size="sm"
                             variant="primary"
                             disabled={uploadingFile || !newFile}
-                            icon={<Icon name="upload" size="1rem" />}
+                            icon={<Icon name="UPLOAD" size="sm" />}
                         >
                             {uploadingFile ? t('loading') : t('upload')}
                         </Button>
@@ -94,7 +94,7 @@ export const PatientDocumentsTab = ({
             <section className={styles.PatientDocumentsTab__block}>
                 <header className={styles.PatientDocumentsTab__blockHeader}>
                     <h3 className={styles.PatientDocumentsTab__blockTitle}>
-                        <Icon name="folder" size="1.2rem" />
+                        <Icon name="FOLDER" size="lg" />
                         <span>{t('patient_files')}</span>
                     </h3>
                 </header>
@@ -119,8 +119,8 @@ export const PatientDocumentsTab = ({
                                             <td className={styles.PatientDocumentsTab__tdFileName}>
                                                 <span className={styles.PatientDocumentsTab__fileCell}>
                                                     <Icon
-                                                        name={f.file_type?.includes('pdf') ? 'picture_as_pdf' : 'description'}
-                                                        size="1.1rem"
+                                                        name={f.file_type?.includes('PDF') ? 'PICTURE_AS_PDF' : 'DESCRIPTION'}
+                                                        size="md"
                                                     />
                                                     <span>{f.file_name}</span>
                                                 </span>
@@ -139,7 +139,7 @@ export const PatientDocumentsTab = ({
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => onViewFile && onViewFile(f)}
-                                                    icon={<Icon name="visibility" size="1rem" />}
+                                                    icon={<Icon name="VIEW" size="sm" />}
                                                 >
                                                     {t('view')}
                                                 </Button>

@@ -9,7 +9,7 @@ export const SlotSection = ({ title, icon, slots, type, t, onWhatsApp, onSelect 
     return (
         <div className={styles.section}>
             <div className={`${styles.sectionHeader} ${type === 'normal' ? styles.sectionHeaderNormal : styles.sectionHeaderExtra}`}>
-                <Icon name={icon} size="0.95rem" />
+                <Icon name={icon} size="sm" />
                 {title}
             </div>
             <table className={styles.table}>
@@ -35,7 +35,7 @@ export const SlotSection = ({ title, icon, slots, type, t, onWhatsApp, onSelect 
                                             dayName: slot.dayName?.split(' ')[0] || formatDate(slot.iso, { weekday: true }), 
                                             formattedDate: formatDate(slot.iso, { monthName: true }) 
                                         })}
-                                        icon={<Icon name="chat" size="1.2rem" />}
+                                        icon={<Icon name="MESSAGES" size="lg" />}
                                         title={t('whatsapp')}
                                     />
                                     <Button

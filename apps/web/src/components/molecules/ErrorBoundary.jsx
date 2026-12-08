@@ -42,7 +42,7 @@ export class ErrorBoundary extends React.Component {
             <div className={`${styles.ErrorBoundary__errorBoundaryContainer} ${sharedStyles.AnimateFadeIn}`}>
                 <div className={`${styles.ErrorBoundary__errorBoundaryCard}`}>
                     <div className={`${styles.ErrorBoundary__errorBoundaryIcon}`}>
-                        <Icon name="error_outline" size="4rem" color="#e74c3c" />
+                        <Icon name="ERROR_OUTLINE" size="hero" tone="danger" />
                     </div>
                     <h2>{t('error_boundary_title')}</h2>
                     <p>{t('error_boundary_desc')}</p>
@@ -57,7 +57,7 @@ export class ErrorBoundary extends React.Component {
                         <Button
                             variant="primary"
                             onClick={this.handleReload}
-                            icon={<Icon name="refresh" />}
+                            icon={<Icon size="sm" name="REFRESH" />}
                             className={`${styles.ErrorBoundary__errorReloadBtn}`}
                         >
                             {t('reload_page')}
@@ -66,7 +66,7 @@ export class ErrorBoundary extends React.Component {
                             variant="secondary"
                             outline
                             onClick={this.handleCopy}
-                            icon={<Icon name={this.state.copied ? "check" : "content_copy"} />}
+                            icon={<Icon size="sm" name={this.state.copied ? 'CHECK' : 'COPY'} />}
                             className={`${styles.ErrorBoundary__errorCopyBtn}`}
                         >
                             {this.state.copied ? t('copied') : t('copy_error')}

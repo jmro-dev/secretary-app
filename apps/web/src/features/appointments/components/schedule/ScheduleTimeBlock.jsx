@@ -60,7 +60,7 @@ export const ScheduleTimeBlock = ({
                         onChange={(e) => onChange(block._key, 'force_hour_alignment', e.target.checked ? 1 : 0)}
                     />
                     <span className={`${styles.ScheduleTimeBlock__alignmentText}`}>
-                        <Icon name="schedule" size="1rem" />
+                        <Icon name="TIME" size="sm" />
                         Coord. :00
                     </span>
                 </label>
@@ -71,7 +71,7 @@ export const ScheduleTimeBlock = ({
                     onClick={onRemove}
                     className={`${styles.ScheduleTimeBlock__remove}`}
                     title={t('remove_time_slot')}
-                    icon={<Icon name="delete" />}
+                    icon={<Icon size="sm" name="DELETE" />}
                 />
             </div>
         </div>

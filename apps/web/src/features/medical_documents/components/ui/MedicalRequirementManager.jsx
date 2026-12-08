@@ -58,11 +58,11 @@ export const MedicalRequirementManager = ({
         <section className={styles.MedicalRequirementManager__root}>
             {!hideTabs && (
                 <nav className={styles.MedicalRequirementManager__tabs}>
-                    <TabButton isActive={activeTab === 'list'} onClick={() => setActiveTab('list')} variant="pill" icon={<Icon name="view_list" />}>
+                    <TabButton isActive={activeTab === 'list'} onClick={() => setActiveTab('list')} variant="pill" icon={<Icon size="sm" name="VIEW_LIST" />}>
                         {t('request_status')}
                     </TabButton>
                     <div className={styles.MedicalRequirementManager__tabWrapper}>
-                        <TabButton isActive={activeTab === 'recycle'} onClick={() => setActiveTab('recycle')} variant="pill" icon={<Icon name="delete" />}>
+                        <TabButton isActive={activeTab === 'recycle'} onClick={() => setActiveTab('recycle')} variant="pill" icon={<Icon size="sm" name="DELETE" />}>
                             {t('recycle_bin')}
                         </TabButton>
                         {recycleRequests.length > 0 && <span className={styles.MedicalRequirementManager__badge}>{recycleRequests.length}</span>}

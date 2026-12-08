@@ -24,7 +24,7 @@ export const NavbarDropdown = React.memo(({ label, isOpen, onToggle, children })
                 aria-expanded={isOpen}
             >
                 {label}
-                <Icon name={isOpen ? 'EXPAND_LESS' : 'EXPAND_MORE'} size="1rem" />
+                <Icon name={isOpen ? 'EXPAND_LESS' : 'EXPAND_MORE'} size="sm" />
             </button>
             {isOpen && (
                 <div className={styles.Navbar__dropdownContent}>

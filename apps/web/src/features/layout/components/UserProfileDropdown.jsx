@@ -131,7 +131,7 @@ export const UserProfileDropdown = ({
                     <span className={styles.UserProfileDropdown__userRole}>{roleName}</span>
                 </div>
                 <div className={`${styles.UserProfileDropdown__chevron} ${isOpen ? styles.UserProfileDropdown__chevronRotated : ''}`}>
-                    <Icon name="expand_more" size="1.1rem" />
+                    <Icon name="EXPAND_MORE" size="md" />
                 </div>
             </button>
 
@@ -163,7 +163,7 @@ export const UserProfileDropdown = ({
                             onClick={handleToggleTheme}
                         >
                             <div className={styles.UserProfileDropdown__itemLeft}>
-                                <Icon name={getThemeIcon()} size="1.1rem" />
+                                <Icon name={getThemeIcon()} size="md" />
                                 <span>{t('theme_mode') || 'Tema'}</span>
                             </div>
                             <span className={styles.UserProfileDropdown__badgeValue}>{getThemeLabel()}</span>
@@ -175,7 +175,7 @@ export const UserProfileDropdown = ({
                             onClick={toggleLanguage}
                         >
                             <div className={styles.UserProfileDropdown__itemLeft}>
-                                <Icon name="language" size="1.1rem" />
+                                <Icon name="LANGUAGE" size="md" />
                                 <span>{t('language') || 'Idioma'}</span>
                             </div>
                             <span className={styles.UserProfileDropdown__badgeValue}>{language === 'es' ? 'Español' : 'English'}</span>
@@ -188,7 +188,7 @@ export const UserProfileDropdown = ({
                                 onClick={() => setIsOpen(false)}
                             >
                                 <div className={styles.UserProfileDropdown__itemLeft}>
-                                    <Icon name="settings" size="1.1rem" />
+                                    <Icon name="CONFIG" size="md" />
                                     <span>{t('system_config') || 'Configuración'}</span>
                                 </div>
                             </Link>
@@ -208,7 +208,7 @@ export const UserProfileDropdown = ({
                             }}
                         >
                             <div className={styles.UserProfileDropdown__itemLeft}>
-                                <Icon name="logout" size="1.1rem" />
+                                <Icon name="LOGOUT" size="md" />
                                 <span>{t('sign_out') || 'Cerrar Sesión'}</span>
                             </div>
                         </button>

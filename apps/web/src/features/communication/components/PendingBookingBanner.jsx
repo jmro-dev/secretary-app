@@ -26,10 +26,10 @@ export const PendingBookingBanner = ({ count = 0, expanded = false, loading = fa
             aria-expanded={expanded}
             aria-label={t(expanded ? 'pending_approval_close' : 'pending_approval_open')}
         >
-            <Icon name="NOTIFICATIONS" size="1.1rem" className={styles.PendingBookingBanner__icon} />
+            <Icon name="NOTIFICATIONS" size="md" className={styles.PendingBookingBanner__icon} />
             <span className={styles.PendingBookingBanner__label}>{label}</span>
             {loading && <span className={styles.PendingBookingBanner__loading} aria-hidden="true" />}
-            <Icon name={expanded ? 'EXPAND_LESS' : 'EXPAND_MORE'} size="1.1rem" className={styles.PendingBookingBanner__chevron} />
+            <Icon name={expanded ? 'EXPAND_LESS' : 'EXPAND_MORE'} size="md" className={styles.PendingBookingBanner__chevron} />
         </button>
     );
 };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/atoms/Icon';
+import { IconButton } from '@/components/molecules/IconButton';
 import { Loading } from '@/components/atoms/Loading';
 import { Button } from '@/components/atoms/Button';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -99,14 +100,14 @@ export const PendingApprovalQueue = () => {
                 <aside className={styles.PendingApprovalQueue} aria-label={t('pending_approval_title')}>
                     <header className={styles.PendingApprovalQueue__header}>
                         <h4 className={styles.PendingApprovalQueue__title}>
-                            <Icon name="NOTIFICATIONS" size="1rem" />
+                            <Icon name="NOTIFICATIONS" size="sm" />
                             {t('pending_approval_title')}
                         </h4>
-                        <Icon
-                            name="EXPAND_LESS"
-                            size="1.2rem"
-                            className={styles.PendingApprovalQueue__collapse}
-                            onIconClick={() => setExpanded(false)}
+                        <IconButton
+                            icon="EXPAND_LESS"
+                            size="sm"
+                            label={t('hide')}
+                            onClick={() => setExpanded(false)}
                         />
                     </header>
                     <div className={styles.PendingApprovalQueue__body}>
@@ -122,21 +123,21 @@ export const PendingApprovalQueue = () => {
                                             <div className={styles.PendingApprovalQueue__headerRow}>
                                                 <strong className={styles.PendingApprovalQueue__patient}>{item.patient_name}</strong>
                                                 <span className={styles.PendingApprovalQueue__doctor}>
-                                                    <Icon name="DOCTORS" size="0.85rem" />
+                                                    <Icon name="DOCTORS" size="xs" />
                                                     {item.doctor_name}
                                                 </span>
                                             </div>
 
                                             {item.patient_message && (
                                                 <div className={styles.PendingApprovalQueue__messageQuote} title={t('pending_approval_patient_message')}>
-                                                    <Icon name="CHAT" size="0.85rem" className={styles.PendingApprovalQueue__quoteIcon} />
+                                                    <Icon name="CHAT" size="xs" className={styles.PendingApprovalQueue__quoteIcon} />
                                                     <p className={styles.PendingApprovalQueue__quoteText}>"{item.patient_message}"</p>
                                                 </div>
                                             )}
 
                                             <div className={styles.PendingApprovalQueue__slotRow}>
                                                 <span className={styles.PendingApprovalQueue__slotLabel}>
-                                                    <Icon name="AUTO_AWESOME" size="0.85rem" />
+                                                    <Icon name="NEW" size="xs" />
                                                     {t('pending_approval_suggested_slot')}
                                                 </span>
                                                 <button
@@ -145,7 +146,7 @@ export const PendingApprovalQueue = () => {
                                                     onClick={() => handleViewInAgenda(item)}
                                                     title={t('pending_approval_view_in_agenda')}
                                                 >
-                                                    <Icon name="CALENDAR" size="0.85rem" />
+                                                    <Icon name="APPOINTMENTS" size="xs" />
                                                     {formatDate(
                                                         new Date(`${item.requested_slot_date}T${item.requested_slot_time}:00`),
                                                         { monthName: true }
@@ -186,14 +187,14 @@ export const PendingApprovalQueue = () => {
                                                     className={styles.PendingApprovalQueue__chatBtn}
                                                     onClick={() => handleOpenChat(item)}
                                                     title={t('pending_approval_view_chat')}
-                                                    icon={<Icon name="CHAT" size="0.9rem" />}
+                                                    icon={<Icon name="CHAT" size="xs" />}
                                                 >
                                                     {t('pending_approval_view_chat')}
                                                 </Button>
                                             </div>
                                         ) : (
                                             <span className={styles.PendingApprovalQueue__status}>
-                                                <Icon name="PENDING" size="0.85rem" />
+                                                <Icon name="PENDING" size="xs" />
                                                 {t('pending_approval_status_alternative')}
                                             </span>
                                         )}

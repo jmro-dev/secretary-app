@@ -10,7 +10,7 @@ export const WhatsappChatPlaceholder = ({ t }) => {
     return (
         <div className={styles.GlobalWhatsappMessenger__placeholder}>
             <div className={styles.GlobalWhatsappMessenger__placeholderIcon}>
-                <Icon name="whatsapp" size="4rem" />
+                <Icon name="WHATSAPP" size="hero" />
             </div>
             <h3>{t('select_chat_title')}</h3>
             <p>{t('select_chat_desc')}</p>

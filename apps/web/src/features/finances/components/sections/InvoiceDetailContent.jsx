@@ -99,7 +99,7 @@ export const InvoiceDetailContent = ({ tx, formatDate }) => {
                         variant="primary"
                         size="md"
                         onClick={handlePrint}
-                        icon={<Icon name="PRINT" size="1.2rem" />}
+                        icon={<Icon name="PRINT" size="lg" />}
                     >
                         {t('print_invoice')}
                     </Button>

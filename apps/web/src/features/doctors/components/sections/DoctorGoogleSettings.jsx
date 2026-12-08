@@ -35,7 +35,7 @@ export const DoctorGoogleSettings = ({
                             className="w-full"
                             size="lg"
                             onClick={onConnect}
-                            icon={<Icon name="link" />}
+                            icon={<Icon size="sm" name="LINK" />}
                         >
                             {t('connect_gsuite')}
                         </Button>
@@ -44,7 +44,7 @@ export const DoctorGoogleSettings = ({
                             className="w-full"
                             size="md"
                             onClick={onHandover}
-                            icon={<Icon name="qr_code_scanner" />}
+                            icon={<Icon size="sm" name="QR_CODE_SCANNER" />}
                         >
                             {t('link_via_phone')}
                         </Button>
@@ -58,7 +58,7 @@ export const DoctorGoogleSettings = ({
                         className="w-full"
                         size="lg"
                         onClick={onDisconnect}
-                        icon={<Icon name="close" />}
+                        icon={<Icon size="sm" name="CLOSE" />}
                     >
                         {t('disconnect_account')}
                     </Button>
@@ -67,23 +67,23 @@ export const DoctorGoogleSettings = ({
 
             {connected && (
                 <div className={`${styles.DoctorGoogleSettings__tools}`}>
-                    <Button variant="secondary" onClick={onVerifyCalendar} icon={<Icon name="calendar_today" />}>
+                    <Button variant="secondary" onClick={onVerifyCalendar} icon={<Icon size="sm" name="TODAY" />}>
                         {t('verify_calendar_appointments')}
                     </Button>
-                    <Button variant="primary" onClick={onImportContacts} icon={<Icon name="file_download" />}>
+                    <Button variant="primary" onClick={onImportContacts} icon={<Icon size="sm" name="DOWNLOAD" />}>
                         {t('sync_contacts')}
                     </Button>
                     <div className={`${styles.DoctorGoogleSettings__divider}`} />
                     <div className={`${styles.DoctorGoogleSettings__resetBox}`}>
                         <p className={`${styles.DoctorGoogleSettings__resetNotice}`}>
-                            <Icon name="warning" size="1rem" />{t('spreadsheet_problems_notice')}
+                            <Icon name="WARNING" size="sm" tone="warning" />{t('spreadsheet_problems_notice')}
                         </p>
                         <Button
                             variant="ghost"
                             size="sm"
                             className={`${styles.DoctorGoogleSettings__resetBtn}`}
                             onClick={onResetSpreadsheet}
-                            icon={<Icon name="restore" />}
+                            icon={<Icon size="sm" name="RESTORE" />}
                         >
                             {t('regenerate_finance_spreadsheet')}
                         </Button>

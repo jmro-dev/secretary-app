@@ -157,7 +157,7 @@ export const MedicationInputSection = ({
 
                 {daysSupply !== null && (
                     <div className={`${baseClass ? `${baseClass}__supply-preview` : ''} ${compClass}__supply-preview animate-fade-in`}>
-                        <Icon name="notifications" size="1.1rem" color="var(--accent-color)" />
+                        <Icon name="NOTIFICATIONS" size="md" tone="accent" />
                         <div className={`${baseClass ? `${baseClass}__supply-text` : ''} ${compClass}__supply-text`}>
                             {t('supply_prefix')} <strong className={compClass + '__text-accent'}>~{daysSupply} {t('days')}</strong>
                             {refillDateStr && (
@@ -173,7 +173,7 @@ export const MedicationInputSection = ({
                 type="button"
                 variant="primary"
                 onClick={onAddItem}
-                icon={<Icon name="add" size="1.2rem" />}
+                icon={<Icon name="ADD" size="lg" />}
                 className={compClass + "__add-btn"}
             />
         </div>

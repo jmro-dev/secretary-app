@@ -19,7 +19,7 @@ export const PatientHistoryView = ({ patientAppointments, loading, onClose, t, s
     if (!patientAppointments || patientAppointments.length === 0) {
         return (
             <div className={`${styles.PatientHistoryView__empty}`}>
-                <Icon name="history_off" size="3rem" className={`${styles.PatientHistoryView__emptyIcon}`} />
+                <Icon name="HISTORY_OFF" size="hero" className={`${styles.PatientHistoryView__emptyIcon}`} />
                 <h3 className={`${styles.PatientHistoryView__emptyTitle}`}>{translate('no_history_found')}</h3>
                 <Button onClick={onClose} variant="ghost">{translate('back')}</Button>
             </div>
@@ -33,7 +33,7 @@ export const PatientHistoryView = ({ patientAppointments, loading, onClose, t, s
             <header className={`${styles.PatientHistoryView__header}`}>
                 <div className={`${styles.PatientHistoryView__headerInfo}`}>
                     <h2 className={`${styles.PatientHistoryView__title}`}>
-                        <Icon name="person_search" size="1.2rem" />
+                        <Icon name="PERSON_SEARCH" size="lg" />
                         {patientName}
                     </h2>
                     <span className={`${styles.PatientHistoryView__count}`}>
@@ -44,7 +44,7 @@ export const PatientHistoryView = ({ patientAppointments, loading, onClose, t, s
                     onClick={onClose}
                     variant="ghost"
                     size="sm-compact"
-                    icon={<Icon name="close" size="1.1rem" />}
+                    icon={<Icon name="CLOSE" size="md" />}
                     title={translate('back')}
                 />
             </header>
@@ -106,7 +106,7 @@ export const PatientHistoryView = ({ patientAppointments, loading, onClose, t, s
                                     <td className={`${styles.PatientHistoryView__td} ${styles.PatientHistoryView__tdReason}`}>
                                         <span title={appt.reason}>{appt.reason || '-'}</span>
                                         {appt.type === 'virtual' && (
-                                            <Icon name="videocam" size="0.9rem" className={styles.PatientHistoryView__virtualIcon} title={translate('virtual')} />
+                                            <Icon name="VIRTUAL" size="xs" className={styles.PatientHistoryView__virtualIcon} title={translate('virtual')} />
                                         )}
                                     </td>
                                     <td className={`${styles.PatientHistoryView__td}`}>
@@ -127,7 +127,7 @@ export const PatientHistoryView = ({ patientAppointments, loading, onClose, t, s
                                                 to={`tel:${String(appt.patient_phone).replace(/[^0-9+]/g, '')}`}
                                                 variant="ghost"
                                                 size="sm-compact"
-                                                icon={<Icon name="call" size="1rem" />}
+                                                icon={<Icon name="PHONE" size="sm" />}
                                                 title={appt.patient_phone}
                                             />
                                         )}

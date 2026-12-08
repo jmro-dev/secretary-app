@@ -48,7 +48,7 @@ export const DoctorGoogleHandoverModal = ({ isOpen, onClose, authUrl, doctorPhon
                     <Button 
                         variant="success" 
                         size="md" 
-                        icon={<Icon name="chat" />}
+                        icon={<Icon size="sm" name="MESSAGES" />}
                         onClick={handleWhatsApp}
                     >
                         {t('send_whatsapp')}
@@ -57,7 +57,7 @@ export const DoctorGoogleHandoverModal = ({ isOpen, onClose, authUrl, doctorPhon
                     <div className={styles.DoctorGoogleHandoverModal__urlBox}>
                         <span>{authUrl}</span>
                         <button onClick={handleCopy} className={styles.DoctorGoogleHandoverModal__copyBtn} title={copied ? t('link_copied') : t('copy_link')}>
-                            <Icon name={copied ? "check" : "content_copy"} size="1.2rem" />
+                            <Icon name={copied ? 'CHECK' : 'COPY'} size="lg" />
                         </button>
                     </div>
                 </div>

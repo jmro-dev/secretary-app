@@ -68,7 +68,7 @@ export const ThemeToggle = ({ className = '' }) => {
             aria-label={t('change_theme_mode')}
             title={`${t('current_theme')}: ${getLabel()}`}
             className={`${styles.ThemeToggle__toggle} ${className}`}
-            icon={<Icon name={getIcon()} size="1.1rem" />}
+            icon={<Icon name={getIcon()} size="md" />}
         >
             {getLabel()}
         </Button>

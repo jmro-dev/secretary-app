@@ -140,9 +140,7 @@
     padding: 3rem;
 }
 
-.PublicRegisterPage__successEmoji {
-    font-size: 6rem;
-    display: block;
+.PublicRegisterPage__successIcon {
     margin-bottom: 2rem;
 }
 

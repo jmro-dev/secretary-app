@@ -99,7 +99,7 @@ export const ScheduleTimeline = ({
                         )}
                         {isBlockedByGoogle ? (
                             <div className={`${styles.ScheduleTimeline__googleBlocked}`}>
-                                <Icon name="lock" size="1.2rem" />
+                                <Icon name="LOCK" size="lg" />
                                 <span>{t('blocked')}</span>
                             </div>
                         ) : slotApps.length > 0 ? (
@@ -129,7 +129,7 @@ export const ScheduleTimeline = ({
                                 </div>
                                 <div className={styles.ScheduleTimeline__availableBody}>
                                     <span className={`${styles.ScheduleTimeline__availableIcon}`}>
-                                        <Icon name={isSlotClosed ? 'lock' : 'add'} size="1.5rem" />
+                                        <Icon name={isSlotClosed ? 'LOCK' : 'ADD'} size="xl" />
                                     </span>
                                     <span className={`${styles.ScheduleTimeline__availableLabel}`}>
                                         {isSlotClosed ? (t('closed_hours')) : (t('available'))}

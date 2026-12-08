@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { Button } from '@/components/atoms/Button';
 import { api } from '@/api/axios';
 import styles from './WhatsappPairing.module.css';
@@ -38,12 +39,12 @@ export const WhatsappPairing = ({ bridgeStatus, onRefresh, statusLoading, t, qrC
             <div className={`${styles.WhatsappPairing__pairingCard} ${styles.WhatsappPairing__animateFadeIn}`}>
 
                 <div className={styles.WhatsappPairing__pairingIconWrapper}>
-                    <div className={`${styles.WhatsappPairing__pairingIcon} ${isOffline ? styles.WhatsappPairing__pairingIconOffline : ''}`}>
-                        <Icon
-                            name={isOffline ? 'cloud_off' : isConnected ? 'check_circle' : 'qr_code_scanner'}
-                            size="2.5rem"
-                        />
-                    </div>
+                    <IconBadge
+                        icon={isOffline ? 'CLOUD_OFF' : isConnected ? 'CONFIRMED' : 'QR_CODE_SCANNER'}
+                        size="xl"
+                        tone={isOffline ? 'danger' : 'primary'}
+                        className={styles.WhatsappPairing__pairingIcon}
+                    />
                     <div className={`${styles.WhatsappPairing__pulseRing} ${isOffline ? styles.WhatsappPairing__pulseRingOffline : ''}`} />
                 </div>
 
@@ -90,7 +91,7 @@ export const WhatsappPairing = ({ bridgeStatus, onRefresh, statusLoading, t, qrC
                             size="sm"
                             onClick={handleLogout}
                             loading={logoutLoading}
-                            icon={<Icon name="link_off" size="1rem" />}
+                            icon={<Icon name="LINK_OFF" size="sm" />}
                         >
                             {t('whatsapp_disconnect')}
                         </Button>
@@ -100,7 +101,7 @@ export const WhatsappPairing = ({ bridgeStatus, onRefresh, statusLoading, t, qrC
                             size="sm"
                             onClick={onRefresh}
                             loading={statusLoading}
-                            icon={<Icon name="refresh" size="1rem" />}
+                            icon={<Icon name="REFRESH" size="sm" />}
                         >
                             {t('whatsapp_refresh')}
                         </Button>

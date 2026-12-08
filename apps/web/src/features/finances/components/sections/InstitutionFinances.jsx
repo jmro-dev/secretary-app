@@ -82,7 +82,7 @@ export const InstitutionFinances = ({ institutions, selectedInstId, viewMode, se
         return (
             <div className={`${styles.InstitutionFinances__root}`}>
                 <div className={`${styles.InstitutionFinances__emptyState}`}>
-                    <span className={`${styles.InstitutionFinances__emptyIcon}`}><Icon name="local_hospital" size="2rem" /></span>
+                    <span className={`${styles.InstitutionFinances__emptyIcon}`}><Icon name="LOCAL_HOSPITAL" size="xl" /></span>
                     <p className={`${styles.InstitutionFinances__emptyText}`}>
                         {t('select_institution_desc')}
                     </p>
@@ -100,7 +100,7 @@ export const InstitutionFinances = ({ institutions, selectedInstId, viewMode, se
                         variant={viewMode === 'transactions' ? 'primary' : 'ghost'}
                         size="sm-compact"
                         onClick={() => setViewMode('transactions')}
-                        icon={<Icon name="analytics" size="1.1rem" />}
+                        icon={<Icon name="STATS" size="md" />}
                     >
                         {t('finances')}
                     </Button>
@@ -108,7 +108,7 @@ export const InstitutionFinances = ({ institutions, selectedInstId, viewMode, se
                         variant={viewMode === 'patients' ? 'primary' : 'ghost'}
                         size="sm-compact"
                         onClick={() => setViewMode('patients')}
-                        icon={<Icon name="group" size="1.1rem" />}
+                        icon={<Icon name="GROUP" size="md" />}
                     >
                         {t('patients')}
                     </Button>

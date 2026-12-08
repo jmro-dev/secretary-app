@@ -60,7 +60,7 @@ export const NextSlotModal = ({
                         variant="secondary" 
                         onClick={() => setSlotsPage(p => Math.max(0, p - 1))}
                         disabled={slotsPage === 0 || loading}
-                        icon={<Icon name="chevron_left" />}
+                        icon={<Icon size="sm" name="CHEVRON_LEFT" />}
                     >
                         {t('prev')}
                     </Button>
@@ -73,7 +73,7 @@ export const NextSlotModal = ({
                         variant="primary" 
                         onClick={handleNext}
                         disabled={loading || (slotsPage >= slotPages.length - 1 && !hasNextGroup)}
-                        iconRight={<Icon name="chevron_right" />}
+                        iconRight={<Icon size="sm" name="CHEVRON_RIGHT" />}
                     >
                         {t('next')}
                     </Button>
@@ -132,7 +132,7 @@ export const NextSlotModal = ({
                                                 variant="whatsapp" 
                                                 size="sm" 
                                                 round 
-                                                icon={<Icon name="chat" size="1rem"/>} 
+                                                icon={<Icon name="MESSAGES" size="sm"/>} 
                                                 onClick={() => onWhatsApp(slot)}
                                             />
                                             <Button 

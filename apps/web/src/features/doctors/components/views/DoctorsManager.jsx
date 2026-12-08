@@ -28,12 +28,12 @@ export const DoctorsManager = ({
                     variant="primary"
                     size="sm"
                     onClick={() => handlers.onEditDoctor(null)}
-                    icon={<Icon name="add" size="1.1rem" />}
+                    icon={<Icon name="ADD" size="md" />}
                 >
                     {t('new')}
                 </Button>
                 <div className={`${styles.DoctorsManager__counter}`}>
-                    <Icon name="medical_services" size="1.2rem" />
+                    <Icon name="DOCTORS" size="lg" />
                     <span>{filteredDoctors.length} {t('doctors_count')}</span>
                 </div>
             </div>
@@ -45,7 +45,7 @@ export const DoctorsManager = ({
                     {filteredDoctors.length === 0 ? (
                         <div className={`${styles.DoctorsManager__emptyState}`}>
                             <div className={`${styles.DoctorsManager__emptyIcon}`}>
-                                <Icon name="medical_services" size="3rem" />
+                                <Icon name="DOCTORS" size="hero" />
                             </div>
                             <p className={`${styles.DoctorsManager__emptyText}`}>{t('no_doctors_found')}</p>
                         </div>

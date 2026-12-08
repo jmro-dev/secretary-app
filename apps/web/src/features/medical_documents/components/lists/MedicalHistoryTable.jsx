@@ -87,7 +87,7 @@ export const MedicalHistoryTable = ({
                                             size="sm-compact"
                                             onClick={() => onView({ ...item, _readOnly: true })}
                                             title={t('view')}
-                                            icon={<Icon name="visibility" size="1rem" />}
+                                            icon={<Icon name="VIEW" size="sm" />}
                                         />
                                         {showDelete && (
                                             <Button
@@ -95,7 +95,7 @@ export const MedicalHistoryTable = ({
                                                 size="sm-compact"
                                                 onClick={() => onView(item)}
                                                 title={t('edit')}
-                                                icon={<Icon name="edit" size="1rem" />}
+                                                icon={<Icon name="EDIT" size="sm" />}
                                             />
                                         )}
                                         {showDelete && (
@@ -104,7 +104,7 @@ export const MedicalHistoryTable = ({
                                                 size="sm-compact"
                                                 onClick={() => onDelete(item.id, item)}
                                                 title={t('delete')}
-                                                icon={<Icon name="delete" size="1rem" />}
+                                                icon={<Icon name="DELETE" size="sm" />}
                                             />
                                         )}
                                     </div>

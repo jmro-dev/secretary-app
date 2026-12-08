@@ -165,7 +165,7 @@ const SlotExplorerDropdownBase = ({
                                                  onClick={() => onSelect(slot.iso, slot.is_out_of_hours)}>
                                                 <span className={styles.SlotExplorerDropdown__time}>{slot.time} hs</span>
                                                 <span className={styles.SlotExplorerDropdown__actions}>
-                                                    <Icon name="chat" className={styles.SlotExplorerDropdown__waIcon} onClick={(e) => { e.stopPropagation(); onWhatsApp(slot); }} />
+                                                    <Icon size="lg" name="MESSAGES" className={styles.SlotExplorerDropdown__waIcon} onClick={(e) => { e.stopPropagation(); onWhatsApp(slot); }} />
                                                     <span className={styles.SlotExplorerDropdown__selectText}>
                                                         {t('select_short') && t('select_short') !== 'select_short' ? t('select_short') : 'Elegir'}
                                                     </span>

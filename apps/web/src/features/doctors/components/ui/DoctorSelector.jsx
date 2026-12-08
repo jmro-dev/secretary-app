@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useDoctors } from '@/context/DoctorContextDefinition';
 import styles from './DoctorSelector.module.css';
@@ -28,7 +29,7 @@ export const DoctorSelector = () => {
     if (!isStaff) {
         return doctorDisplayName ? (
             <div className={styles.DoctorSelector__readonly}>
-                <Icon name="medical_services" size="1rem" />
+                <Icon name="DOCTORS" size="sm" />
                 <span>{doctorDisplayName}</span>
             </div>
         ) : null;
@@ -50,16 +51,14 @@ export const DoctorSelector = () => {
                 role="button"
                 tabIndex={0}
             >
-                <div className={styles.DoctorSelector__iconContainer}>
-                    <Icon name="medical_services" size="1rem" color="var(--primary-color)" />
-                </div>
+                <IconBadge icon="DOCTORS" size="sm" shape="square" />
                 <div className={styles.DoctorSelector__labelGroup}>
                     <span className={styles.DoctorSelector__label}>{t('doctor')}</span>
                     <span className={styles.DoctorSelector__value}>
                         {currentDoctor ? currentDoctor.full_name : (t('please_select_doctor'))}
                     </span>
                 </div>
-                <Icon name={isOpen ? 'expand_less' : 'expand_more'} size="1.2rem" className={styles.DoctorSelector__chevron} />
+                <Icon name={isOpen ? 'EXPAND_LESS' : 'EXPAND_MORE'} size="lg" className={styles.DoctorSelector__chevron} />
             </div>
 
             {isOpen && (

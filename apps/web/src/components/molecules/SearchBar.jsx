@@ -59,7 +59,7 @@ export const SearchBar = ({
         <div className={`${styles.SearchBar__root} ${className}`} ref={wrapperRef}>
             <div className={styles.SearchBar__wrapper}>
                 <span className={styles.SearchBar__icon}>
-                    <Icon name="search" size="1.1rem" />
+                    <Icon name="SEARCH" size="md" />
                 </span>
                 <input
                     type="search"
@@ -78,7 +78,7 @@ export const SearchBar = ({
                             variant="ghost" 
                             size="sm-compact"
                             onClick={handleClearSearch}
-                            icon={<Icon name="close" size="0.9rem" />}
+                            icon={<Icon name="CLOSE" size="xs" />}
                             title={labels.clearSearch}
                             aria-label={labels.clearSearch}
                         />
@@ -89,7 +89,7 @@ export const SearchBar = ({
             {showSuggestions && suggestions.length > 0 && !value && (
                 <div className={styles.SearchBar__suggestions}>
                     <header className={styles.SearchBar__suggestionsHeader}>
-                        <Icon name="history" size="0.9rem" /> {labels.recentActivity}
+                        <Icon name="HISTORY" size="xs" /> {labels.recentActivity}
                     </header>
                     <ul className={styles.SearchBar__suggestionsList} role="listbox">
                         {suggestions.map((item) => {
@@ -112,7 +112,7 @@ export const SearchBar = ({
                                     tabIndex={0}
                                 >
                                     <div className={styles.SearchBar__suggestionIcon}>
-                                        <Icon name={item.type === 'patient' ? 'person' : 'calendar_today'} size="1rem" />
+                                        <Icon name={item.type === 'PATIENT' ? 'PROFILE' : 'TODAY'} size="sm" />
                                     </div>
                                     <div className={styles.SearchBar__suggestionInfo}>
                                         <span className={styles.SearchBar__suggestionName}>

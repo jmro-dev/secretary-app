@@ -1,6 +1,6 @@
 import React from 'react';
 import { ConfigToggle } from '@/features/config/components/ui/ConfigToggle';
-import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { useLanguage } from '@/hooks/useLanguage';
 import styles from './ModulesSettings.module.css';
 
@@ -18,9 +18,7 @@ export const ModulesSettings = ({ user, settings, updateSetting }) => {
                 {/* Office Rentals Module */}
                 <article className={styles.ModulesSettings__card}>
                     <div className={styles.ModulesSettings__info}>
-                        <div className={styles.ModulesSettings__iconWrapper}>
-                            <Icon name="domain" size="1.4rem" />
-                        </div>
+                        <IconBadge icon="RENTALS" size="md" shape="square" />
                         <div className={styles.ModulesSettings__text}>
                             <h4 className={styles.ModulesSettings__title}>
                                 {t('office_rentals_module')}

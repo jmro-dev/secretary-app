@@ -45,7 +45,7 @@ export const RentalsPage = () => {
                         actions={
                             <div className="rentals-page__toolbar-actions">
                                 <div className="rentals-page__status-info">
-                                    <Icon name="domain" size="1.2rem" />
+                                    <Icon name="RENTALS" size="lg" />
                                     <span>{consultorios.length} {t('offices_count')}</span>
                                 </div>
                             </div>
@@ -63,7 +63,7 @@ export const RentalsPage = () => {
                                         <article className={`${styles.RentalsPage__card}`}>
                                             <div className={`${styles.RentalsPage__cardHeader}`}>
                                                 <h3 className={`${styles.RentalsPage__cardTitle}`}>
-                                                    <Icon name="calendar_month" size="1.2rem" />
+                                                    <Icon name="APPOINTMENTS" size="lg" />
                                                     {t('book_office')}
                                                 </h3>
                                             </div>
@@ -124,7 +124,7 @@ export const RentalsPage = () => {
                                         <article className={`${styles.RentalsPage__card}`}>
                                             <div className={`${styles.RentalsPage__cardHeader}`}>
                                                 <h3 className={`${styles.RentalsPage__cardTitle}`}>
-                                                    <Icon name="meeting_room" size="1.2rem" />
+                                                    <Icon name="ARRIVED" size="lg" />
                                                     {t('available_offices')}
                                                 </h3>
                                             </div>
@@ -195,7 +195,7 @@ export const RentalsPage = () => {
                                     <section className={`${styles.RentalsPage__main}`}>
                                         <article className={`${styles.RentalsPage__card}`}>
                                             <div className={`${styles.RentalsPage__staffPlaceholder}`}>
-                                                <Icon name="payments" size="3rem" />
+                                                <Icon name="FINANCES" size="hero" />
                                                 <h3>{t('rentals_management_panel')}</h3>
                                                 <p>{t('rentals_management_soon')}</p>
                                             </div>

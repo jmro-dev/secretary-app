@@ -53,7 +53,7 @@ export const AppointmentHeader = ({ appt, t }) => {
                     {appt.patient_name || appt.reason || t('sync_required')}
                 </h3>
                 <p className={styles.AppointmentHeader__date}>
-                    <Icon name="calendar_month" size="1.1rem" />
+                    <Icon name="APPOINTMENTS" size="md" />
                     {formatDate(appt.appointment_date, true)}
                 </p>
 
@@ -61,35 +61,35 @@ export const AppointmentHeader = ({ appt, t }) => {
                 <div className={styles.AppointmentHeader__timelineList}>
                     {appt.created_at && (
                         <div className={`${styles.AppointmentHeader__timelineItem} ${styles.AppointmentHeader__itemCreated}`} title={t('appointment_creation_title')}>
-                            <Icon name="add_circle" size="0.85rem" />
+                            <Icon name="ADD_CIRCLE" size="xs" />
                             <span>{t('created')}: {formatDate(appt.created_at, true)}</span>
                         </div>
                     )}
 
                     {appt.confirmed_at && (
                         <div className={`${styles.AppointmentHeader__timelineItem} ${styles.AppointmentHeader__itemConfirmed}`} title={t('appointment_confirmation_title')}>
-                            <Icon name="check_circle" size="0.85rem" />
+                            <Icon name="CONFIRMED" size="xs" />
                             <span>{t('confirmed')}: {formatDate(appt.confirmed_at, true)}</span>
                         </div>
                     )}
 
                     {appt.arrived_at && (
                         <div className={`${styles.AppointmentHeader__timelineItem} ${styles.AppointmentHeader__itemArrived}`} title={t('appointment_arrived_title')}>
-                            <Icon name="meeting_room" size="0.85rem" />
+                            <Icon name="ARRIVED" size="xs" />
                             <span>{t('in_waiting_room')}: {formatDate(appt.arrived_at, true)}</span>
                         </div>
                     )}
 
                     {appt.completed_at && (
                         <div className={`${styles.AppointmentHeader__timelineItem} ${styles.AppointmentHeader__itemCompleted}`} title={t('appointment_completed_title')}>
-                            <Icon name="task_alt" size="0.85rem" />
+                            <Icon name="COMPLETED" size="xs" />
                             <span>{t('attended')}: {formatDate(appt.completed_at, true)}</span>
                         </div>
                     )}
 
                     {appt.paid_at && (
                         <div className={`${styles.AppointmentHeader__timelineItem} ${!(appt.bonified === 1 || appt.bonified === true || appt.bonified === 'true') ? styles.AppointmentHeader__itemPaid : styles.AppointmentHeader__itemBonified}`} title={!(appt.bonified === 1 || appt.bonified === true || appt.bonified === 'true') ? t('payment_registered') : t('bonified_appointment')}>
-                            <Icon name={!(appt.bonified === 1 || appt.bonified === true || appt.bonified === 'true') ? "payments" : "card_giftcard"} size="0.85rem" />
+                            <Icon name={!(appt.bonified === 1 || appt.bonified === true || appt.bonified === 'TRUE') ? 'FINANCES' : 'CARD_GIFTCARD'} size="xs" />
                             <span>{!(appt.bonified === 1 || appt.bonified === true || appt.bonified === 'true') ? t('paid') : t('bonified')}: {formatDate(appt.paid_at, true)}</span>
                         </div>
                     )}

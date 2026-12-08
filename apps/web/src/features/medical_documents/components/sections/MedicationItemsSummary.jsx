@@ -25,7 +25,7 @@ export const MedicationItemsSummary = ({ items, onRemove, baseClass }) => {
                         variant="ghost"
                         size="sm-compact"
                         onClick={() => onRemove(idx)}
-                        icon={<Icon name="close" size="1.1rem" color="var(--error)" />}
+                        icon={<Icon name="CLOSE" size="md" tone="danger" />}
                         className={`${styles.MedicationItemsSummary__removeBtn}`}
                     />
                 </li>

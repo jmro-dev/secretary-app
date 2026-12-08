@@ -21,7 +21,7 @@ export const DayScheduleHeader = ({
                     variant="ghost" 
                     size="sm-compact" 
                     onClick={onPrevDay} 
-                    icon={<Icon name="chevron_left" size="1.1rem" />} 
+                    icon={<Icon name="CHEVRON_LEFT" size="md" />} 
                     title={t('previous_day')}
                 />
                 <h3 className={styles.DayScheduleHeader__title}>
@@ -31,7 +31,7 @@ export const DayScheduleHeader = ({
                     variant="ghost" 
                     size="sm-compact" 
                     onClick={onNextDay} 
-                    icon={<Icon name="chevron_right" size="1.1rem" />} 
+                    icon={<Icon name="CHEVRON_RIGHT" size="md" />} 
                     title={t('next_day')}
                 />
                 <Button 
@@ -43,7 +43,7 @@ export const DayScheduleHeader = ({
                 </Button>
                 {holiday && (
                     <span className={styles.DayScheduleHeader__holidayBadge}>
-                        <Icon name="beach_access" size="0.9rem" />
+                        <Icon name="BEACH_ACCESS" size="xs" />
                         <span>{holiday.description}</span>
                     </span>
                 )}
@@ -55,7 +55,7 @@ export const DayScheduleHeader = ({
                     <Switch label={t('show_out_of_hours')} checked={showOutOfHours} onChange={setShowOutOfHours} />
                     <Switch label={t('show_cancelled')} checked={showCancelled} onChange={setShowCancelled} />
                 </div>
-                <Button variant="ghost" size="sm-compact" onClick={onPrint} icon={<Icon name="print" size="1rem" />}>
+                <Button variant="ghost" size="sm-compact" onClick={onPrint} icon={<Icon name="PRINT" size="sm" />}>
                     {t('print')}
                 </Button>
             </div>

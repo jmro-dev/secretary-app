@@ -18,7 +18,7 @@ export const AppointmentTypeSelector = ({ type, onChange, t }) => {
                 onClick={() => onChange('consultation')}
                 unstyled
             >
-                <Icon name="person" size="1.2rem" className={`${styles.AppointmentTypeSelector__icon}`} />
+                <Icon name="PROFILE" size="lg" className={`${styles.AppointmentTypeSelector__icon}`} />
                 <span>{t('in_person')}</span>
             </Button>
             <Button
@@ -27,7 +27,7 @@ export const AppointmentTypeSelector = ({ type, onChange, t }) => {
                 onClick={() => onChange('virtual')}
                 unstyled
             >
-                <Icon name="videocam" size="1.2rem" className={`${styles.AppointmentTypeSelector__icon}`} />
+                <Icon name="VIRTUAL" size="lg" className={`${styles.AppointmentTypeSelector__icon}`} />
                 <span>{t('virtual_type')}</span>
             </Button>
         </div>

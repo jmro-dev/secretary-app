@@ -73,14 +73,14 @@ export const TransactionModal = ({
             size="lg"
             footer={
                 <div className={styles.TransactionModal__footerButtons}>
-                    <Button variant="secondary" onClick={onClose} icon={<Icon name="close" size="1.1rem" />}>
+                    <Button variant="secondary" onClick={onClose} icon={<Icon name="CLOSE" size="md" />}>
                         {t('cancel')}
                     </Button>
                     <Button 
                         onClick={saveTransaction} 
                         disabled={loading || isOverpaid || currentPaidTotal <= 0} 
                         variant="primary" 
-                        icon={<Icon name="check" size="1.2rem" />}
+                        icon={<Icon name="CHECK" size="lg" />}
                         title={isOverpaid ? t('payment_exceeds_total_tooltip') : ''}
                     >
                         {loading ? t('processing') : t('confirm_payment')}
@@ -108,7 +108,7 @@ export const TransactionModal = ({
                                     onChange={e => { setPatientSearch(e.target.value); setShowPatientList(true); updateField('related_user_id', ''); }}
                                     onFocus={() => !initialData?.patientId && setShowPatientList(true)}
                                     placeholder={t('search_name_dni')} disabled={!!initialData?.patientId}
-                                    icon={<Icon name="search" size="1.1rem" />} className="transaction-modal__input"
+                                    icon={<Icon name="SEARCH" size="md" />} className="transaction-modal__input"
                                 />
                                 {showPatientList && patientSearch && !formData.related_user_id && (
                                     <ul className={`${styles.TransactionModal__results}`} role="listbox">
@@ -176,7 +176,7 @@ export const TransactionModal = ({
                     <div className={styles.TransactionModal__fieldFull}>
                         <div className={styles.TransactionModal__creditBanner}>
                             <div className={styles.TransactionModal__creditInfo}>
-                                <Icon name="stars" size="1.2rem" className={styles.TransactionModal__creditIcon} />
+                                <Icon name="STARS" size="lg" className={styles.TransactionModal__creditIcon} />
                                 <span>
                                     El paciente posee <strong>{formatCurrency(patientCredit)}</strong> de saldo a favor por cancelaciones previas.
                                 </span>
@@ -185,7 +185,7 @@ export const TransactionModal = ({
                                 variant="primary" 
                                 size="sm-compact" 
                                 onClick={applyPatientCredit}
-                                icon={<Icon name="check_circle" size="1rem" />}
+                                icon={<Icon name="CONFIRMED" size="sm" />}
                             >
                                 Aplicar crédito
                             </Button>

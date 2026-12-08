@@ -35,7 +35,7 @@ export const LiveClock = ({ className = '', hideDate = false, premium: _premium 
     return (
         <div className={rootClass} suppressHydrationWarning>
             <span className={styles.LiveClock__liveDot} aria-hidden="true" />
-            <Icon name="schedule" size="1.05rem" className={styles.LiveClock__icon} />
+            <Icon name="TIME" size="sm" className={styles.LiveClock__icon} />
             {!hideDate && <span className={styles.LiveClock__date}>{dateLabel}</span>}
             {!hideDate && <span className={styles.LiveClock__separator}>|</span>}
             <span className={styles.LiveClock__time}>{timeLabel}</span>

@@ -23,7 +23,7 @@ export const DoctorCard = ({ doctor, currentUser, onEdit, t }) => {
 
             <div className={`${styles.DoctorCard__details}`}>
                 <div className={`${styles.DoctorCard__detailItem}`}>
-                    <Icon name="phone" size="1rem" className={`${styles.DoctorCard__detailIcon}`} />
+                    <Icon name="PHONE" size="sm" className={`${styles.DoctorCard__detailIcon}`} />
                     {doctor.phone ? (
                         <a
                             href={`tel:${doctor.phone.replace(/[^0-9+]/g, '')}`}
@@ -39,14 +39,14 @@ export const DoctorCard = ({ doctor, currentUser, onEdit, t }) => {
                     )}
                 </div>
                 <div className={`${styles.DoctorCard__detailItem}`}>
-                    <Icon name="location_on" size="1rem" className={`${styles.DoctorCard__detailIcon}`} />
+                    <Icon name="LOCATION_ON" size="sm" className={`${styles.DoctorCard__detailIcon}`} />
                     <span className={`${styles.DoctorCard__officeLabel}`}>
                         {t('office')}: <span className={`${styles.DoctorCard__officeValue}`}>{doctor.office_number || 'N/A'}</span>
                     </span>
                 </div>
                 {doctor.dni && (
                     <div className={`${styles.DoctorCard__detailItem}`}>
-                        <Icon name="badge" size="1rem" className={`${styles.DoctorCard__detailIcon}`} />
+                        <Icon name="LICENSE" size="sm" className={`${styles.DoctorCard__detailIcon}`} />
                         <span className={`${styles.DoctorCard__officeValue}`}>DNI: {doctor.dni}</span>
                     </div>
                 )}
@@ -86,7 +86,7 @@ export const DoctorCard = ({ doctor, currentUser, onEdit, t }) => {
                         size="sm"
                         className={`${styles.DoctorCard__configBtn}`}
                         onClick={() => onEdit(doctor)}
-                        icon={<Icon name="settings" size="1rem" />}
+                        icon={<Icon name="CONFIG" size="sm" />}
                     >
                         {t('configure_doctor')}
                     </Button>

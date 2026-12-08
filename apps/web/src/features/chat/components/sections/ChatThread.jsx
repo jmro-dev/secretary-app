@@ -70,7 +70,7 @@ export const ChatThread = ({
                     variant="primary"
                     size="sm"
                     disabled={sending || !messageText.trim()}
-                    icon={<Icon name="send" size="1rem" />}
+                    icon={<Icon name="SEND" size="sm" />}
                 />
             </form>
         </>

@@ -85,7 +85,7 @@ export const Modal = ({ isOpen, onClose, title, children, footer, size = 'md', v
                         className={`${styles.Modal__close}`}
                         onClick={onClose}
                         aria-label={t('modal_close')}
-                        icon={<Icon name="CLOSE" />}
+                        icon={<Icon size="sm" name="CLOSE" />}
                         unstyled
                     />
                 </header>

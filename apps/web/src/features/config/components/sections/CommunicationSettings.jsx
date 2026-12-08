@@ -49,7 +49,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
             {/* Institución y Ubicación */}
             <div className={shared.ConfigSection}>
                 <div className={shared.ConfigSection__header}>
-                    <Icon name="business" size="1.2rem" className={shared.ConfigSection__icon} />
+                    <Icon name="BUSINESS" size="lg" className={shared.ConfigSection__icon} />
                     <h4 className={shared.ConfigSection__title}>Datos de la Institución y Atención</h4>
                 </div>
 
@@ -129,21 +129,21 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                         isActive={subTab === 'appointments'}
                         onClick={() => setSubTab('appointments')}
                     >
-                        <Icon name="event" size="1.1rem" />
+                        <Icon name="EVENT" size="md" />
                         <span>Turnos y Recordatorios</span>
                     </TabButton>
                     <TabButton
                         isActive={subTab === 'finances'}
                         onClick={() => setSubTab('finances')}
                     >
-                        <Icon name="payments" size="1.1rem" />
+                        <Icon name="FINANCES" size="md" />
                         <span>Cobranzas y Deudas</span>
                     </TabButton>
                     <TabButton
                         isActive={subTab === 'requests'}
                         onClick={() => setSubTab('requests')}
                     >
-                        <Icon name="description" size="1.1rem" />
+                        <Icon name="DESCRIPTION" size="md" />
                         <span>Trámites y Consultas Públicas</span>
                     </TabButton>
                 </TabNav>
@@ -182,7 +182,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="reminder-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="history" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="HISTORY" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('presential_reminder_label')}
                                     </span>
                                 }
@@ -201,7 +201,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="reminder-virtual-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="video_chat" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="VIDEO_CHAT" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('virtual_reminder_label')}
                                     </span>
                                 }
@@ -218,7 +218,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="confirmation-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="check" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="CHECK" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('presential_confirmation_label')}
                                     </span>
                                 }
@@ -238,7 +238,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="confirmation-virtual-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="video_chat" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="VIDEO_CHAT" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('virtual_confirmation_label')}
                                     </span>
                                 }
@@ -308,7 +308,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="whatsapp-prescription-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="medication" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="PRESCRIPTION" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('prescription_request_whatsapp')}
                                     </span>
                                 }
@@ -327,7 +327,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="whatsapp-patient-data-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="account_circle" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="ACCOUNT_CIRCLE" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('data_update_whatsapp')}
                                     </span>
                                 }
@@ -348,7 +348,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="google-review-link"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="star" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="STAR" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('google_review_link_label')}
                                     </span>
                                 }
@@ -364,7 +364,7 @@ export const CommunicationSettings = ({ user, settings = {}, updateSetting, inse
                                 id="medication-refill-template"
                                 label={
                                     <span className={styles.CommunicationSettings__labelWithIcon}>
-                                        <Icon name="medication" size="1rem" className={styles.CommunicationSettings__labelIcon} /> 
+                                        <Icon name="PRESCRIPTION" size="sm" className={styles.CommunicationSettings__labelIcon} /> 
                                         {t('medication_refill_reminder_label')}
                                     </span>
                                 }

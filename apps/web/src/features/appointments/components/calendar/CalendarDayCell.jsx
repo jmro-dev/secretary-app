@@ -115,7 +115,7 @@ export const CalendarDayCell = ({
         <div className={styles.CalendarDayCell__markers}>
           {isHoliday && (
             <span className={`${styles.CalendarDayCell__holidayMarker}`} title={holidayDescription}>
-              <Icon name="event_busy" size="0.7rem" />
+              <Icon name="EVENT_BUSY" size="xs" />
             </span>
           )}
           {isToday && (

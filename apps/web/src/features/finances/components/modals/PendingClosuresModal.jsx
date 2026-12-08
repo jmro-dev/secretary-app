@@ -86,7 +86,7 @@ export const PendingClosuresModal = ({
                                                     size="sm-compact"
                                                     variant="primary"
                                                     onClick={() => handleOpenBalancing(day)}
-                                                    icon={<Icon name="account_balance_wallet" />}
+                                                    icon={<Icon size="sm" name="ACCOUNT_BALANCE_WALLET" />}
                                                 >
                                                     {t('deliver_action')}
                                                 </Button>
@@ -95,7 +95,7 @@ export const PendingClosuresModal = ({
                                                     variant="outline-danger"
                                                     onClick={() => onResetDay(day.date, day.doctor_id)}
                                                     title={t('reset_day_title')}
-                                                    icon={<Icon name="RESTORE" size="1rem" />}
+                                                    icon={<Icon name="RESTORE" size="sm" />}
                                                 />
                                             </td>
                                         </tr>

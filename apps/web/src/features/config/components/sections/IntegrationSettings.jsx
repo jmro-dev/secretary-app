@@ -38,21 +38,21 @@ export const IntegrationSettings = ({
                         isActive={subTab === 'google'}
                         onClick={() => setSubTab('google')}
                     >
-                        <Icon name="calendar_today" size="1.1rem" />
+                        <Icon name="TODAY" size="md" />
                         <span>Google Calendar</span>
                     </TabButton>
                     <TabButton
                         isActive={subTab === 'meta'}
                         onClick={() => setSubTab('meta')}
                     >
-                        <Icon name="chat" size="1.1rem" />
+                        <Icon name="MESSAGES" size="md" />
                         <span>WhatsApp (Meta)</span>
                     </TabButton>
                     <TabButton
                         isActive={subTab === 'remote'}
                         onClick={() => setSubTab('remote')}
                     >
-                        <Icon name="language" size="1.1rem" />
+                        <Icon name="LANGUAGE" size="md" />
                         <span>Acceso Remoto y Red</span>
                     </TabButton>
                 </TabNav>

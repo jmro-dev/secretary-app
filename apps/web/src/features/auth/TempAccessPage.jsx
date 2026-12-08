@@ -85,7 +85,7 @@ export const TempAccessPage = () => {
                 <aside className={`${styles.TempAccessPage__downloadCard} `}>
                     <div className={`${styles.TempAccessPage__downloadInfo}`}>
                         <h4 className={`${styles.TempAccessPage__downloadTitle}`}>
-                            <Icon name="SMARTPHONE" className="mr-2" />
+                            <Icon size="sm" name="SMARTPHONE" className="mr-2" />
                             {t('mobile_app')}
                         </h4>
                         <p className={`${styles.TempAccessPage__downloadText}`}>
@@ -95,7 +95,7 @@ export const TempAccessPage = () => {
                     <Button
                         variant="secondary"
                         className={`${styles.TempAccessPage__downloadButton}`}
-                        icon={<Icon name="DOWNLOAD" size="1.1rem" />}
+                        icon={<Icon name="DOWNLOAD" size="md" />}
                         onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
                     >
                         {t('download_apk')}

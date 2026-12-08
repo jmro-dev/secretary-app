@@ -20,7 +20,7 @@ export const AppointmentMedicalPanel = ({
     return (
         <section className={baseClass}>
             <h4 className={`${baseClass}__title`}>
-                <Icon name="medical_services" size="1.1rem" />
+                <Icon name="DOCTORS" size="md" />
                 {t('medical_panel')}
             </h4>
             <div className={`${baseClass}__actions`}>
@@ -28,7 +28,7 @@ export const AppointmentMedicalPanel = ({
                     <Button
                         variant="primary" className={`${baseClass}__action`}
                         onClick={() => onHistory(appt)}
-                        icon={<Icon name="history" size="1rem" />}
+                        icon={<Icon name="HISTORY" size="sm" />}
                     >
                         {t('view_history')}
                     </Button>
@@ -37,7 +37,7 @@ export const AppointmentMedicalPanel = ({
                     <Button
                         variant="accent" className={`${baseClass}__action`}
                         onClick={() => onPrescribe(appt)}
-                        icon={<Icon name="medication" size="1rem" />}
+                        icon={<Icon name="PRESCRIPTION" size="sm" />}
                     >
                         {t('prescribe')}
                     </Button>
@@ -51,7 +51,7 @@ export const AppointmentMedicalPanel = ({
                                 onClose();
                             }
                         }}
-                        icon={<Icon name="check_circle" size="1rem" />}
+                        icon={<Icon name="CONFIRMED" size="sm" />}
                     >
                         {t('attended')}
                     </Button>
@@ -65,7 +65,7 @@ export const AppointmentMedicalPanel = ({
                 />
                 <Button
                     variant="secondary" className={`${baseClass}__save-btn`}
-                    onClick={onSaveNote} icon={<Icon name="save" size="1.1rem" />}
+                    onClick={onSaveNote} icon={<Icon name="SAVE" size="md" />}
                 />
             </div>
         </section>

@@ -49,7 +49,7 @@ export const PatientInsuranceFields = ({ formData, updatePatientData, insurances
             {formData.insurance_id && (
                 <div className={`${styles.PatientInsuranceFields__statusCard}`}>
                     <div className={`${styles.PatientInsuranceFields__statusInfo}`}>
-                        <Icon name="info" size="1.1rem" />
+                        <Icon name="INFO" size="md" />
                         <div>
                             <span className={`${styles.PatientInsuranceFields__statusLabel}`}>{t('coverage_active')}</span>
                             <p className={`${styles.PatientInsuranceFields__statusDetail}`}>
