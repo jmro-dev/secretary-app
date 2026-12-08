@@ -39,30 +39,18 @@
     color: var(--green-700);
 }
 
-.badge--success {
-    background: var(--green-100);
-    color: var(--green-700);
-}
 
 .badge--danger {
     background: var(--red-100);
     color: var(--red-700);
 }
 
-.badge--rejected {
-    background: var(--red-100);
-    color: var(--red-700);
-}
 
 .badge--warning {
     background: var(--amber-100);
     color: var(--amber-700);
 }
 
-.badge--pending {
-    background: var(--amber-100);
-    color: var(--amber-700);
-}
 
 .badge--consult {
     background: var(--purple-100);
@@ -71,7 +59,26 @@
 
 .badge--accent {
     background: var(--blue-600);
-    color: white;
+    color: var(--white);
+}
+
+/* Fecha / información */
+.badge--sky {
+    background: var(--sky-100);
+    color: var(--sky-700);
+}
+
+/* Crónico */
+.badge--indigo {
+    background: var(--indigo-100);
+    color: var(--indigo-700);
+}
+
+/* Contador dentro de texto (pestañas, chat) */
+.badge--count {
+    background: var(--rose-500);
+    color: var(--white);
+    padding: 0.125rem 0.4rem;
 }
 
 /* Notification Badge (Counter) */
@@ -84,7 +91,7 @@
     height: 1rem;
     padding: 0 0.25rem;
     background: var(--red-500);
-    color: white;
+    color: var(--white);
     font-size: 0.625rem;
     font-weight: 700;
     border-radius: 9999px;

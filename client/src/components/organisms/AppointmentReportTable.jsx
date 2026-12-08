@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { parseDate } from '../../utils/dateUtils';
+import Badge from '../atoms/Badge';
 import './AppointmentReportTable.css';
 
 const AppointmentReportTable = ({ data, t }) => {
@@ -139,20 +140,20 @@ const AppointmentReportTable = ({ data, t }) => {
                                         <td className="appointment-report__cell-day">{appt.dia}</td>
                                         <td>
                                             {appt.info}
-                                            {appt.is_overturn && <span className="appointment-report__overturn-badge">{t('overturn') || 'Sobreturno'}</span>}
+                                            {appt.is_overturn && <Badge variant="blue" size="sm" className="ml-2">{t('overturn') || 'Sobreturno'}</Badge>}
                                         </td>
                                         <td className="appointment-report__cell-patient">{appt.nombre}</td>
                                         <td className="appointment-report__cell-time">{appt.hora}</td>
                                         <td>
-                                            <span className={`appointment-report__badge appointment-report__badge--status-${appt.asistencia}`}>
+                                            <Badge variant={appt.asistencia} size="sm">
                                                 {t(appt.asistencia) || appt.asistencia}
-                                            </span>
+                                            </Badge>
                                         </td>
                                         <td>
                                             <div className="appointment-report__payment-info">
-                                                <span className={`appointment-report__badge appointment-report__badge--payment-${appt.pago}`}>
+                                                <Badge variant={appt.pago} size="sm">
                                                     {t(appt.pago) || appt.pago}
-                                                </span>
+                                                </Badge>
                                                 {appt.metodos_pago && (
                                                     <span className="appointment-report__methods">
                                                         {appt.metodos_pago}

@@ -25,7 +25,7 @@ const InstitutionTransactionsTable = ({
             <div className="inst-table-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 className="inst-table-title">
                     <Icon name="assignment" /> {t('transaction_log')}
-                    <span className="inst-table-badge">{transactions.length}</span>
+                    <Badge size="sm">{transactions.length}</Badge>
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div className="inst-finances__view-toggle">
@@ -114,9 +114,9 @@ const InstitutionTransactionsTable = ({
                                     </td>
                                     <td className="text-center">
                                         {isPending ? (
-                                            <span className={`inst-age-badge ${diffDays > 30 ? 'inst-age-badge--critical' : 'inst-age-badge--warning'}`}>
+                                            <Badge size="sm" variant={diffDays > 30 ? 'danger' : 'warning'}>
                                                 {t('days_count').replace('{days}', diffDays)}
-                                            </span>
+                                            </Badge>
                                         ) : '-'}
                                     </td>
                                     <td className="text-right font-mono font-bold">${tr.amount}</td>

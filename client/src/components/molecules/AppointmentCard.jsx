@@ -2,6 +2,7 @@ import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
+import Badge from '../atoms/Badge';
 import './AppointmentCard.css';
 
 const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction }) => {
@@ -128,9 +129,9 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction 
                     );
                 })()}
 
-                <span className={`appointment-card__status-chip appointment-card__status-chip--${appt.status} status-chip status-${appt.status}`}>
+                <Badge variant={appt.status} size="sm" className="appointment-card__status-chip">
                     {t(appt.status) || appt.status}
-                </span>
+                </Badge>
             </div>
 
             {/* Col 4: Actions (Optional) */}

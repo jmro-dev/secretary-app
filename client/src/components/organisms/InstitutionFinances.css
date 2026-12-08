@@ -190,13 +190,6 @@
     gap: 0.75rem;
 }
 
-.inst-table-badge {
-    background: var(--gray-200);
-    color: var(--text-muted);
-    padding: 0.125rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-}
 
 .inst-table-wrapper {
     overflow-x: auto;
@@ -252,22 +245,8 @@
     text-decoration: underline;
 }
 
-.inst-age-badge {
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
-    font-size: 0.7rem;
-    font-weight: 800;
-}
 
-.inst-age-badge--warning {
-    background: var(--amber-100);
-    color: var(--amber-700);
-}
 
-.inst-age-badge--critical {
-    background: var(--red-100);
-    color: var(--red-700);
-}
 
 .loading-state {
     padding: 4rem;
