@@ -116,8 +116,38 @@ export const useDayScheduleHandlers = ({
         onDateSelect(new Date());
     };
 
-    const handleSlotAction = async (slot) => {
+    // Otro turno en un horario que ya tiene turno: la duración configurada es orientativa
+    // (los turnos se dan según el criterio del día). Propone la mitad del espacio que queda
+    // después del último turno, en múltiplos de 5 minutos; la hora se puede cambiar en el
+    // formulario. La base solo rechaza dos turnos activos en el mismo minuto exacto.
+    const suggestExtraTime = (slot) => {
+        const slotStart = slot.time.getTime();
+        const slotEnd = slotStart + slot.duration * 60000;
+        const step = 5 * 60000;
+        const taken = new Set(appointments
+            .filter(a => !['cancelled', 'suspended', 'absent', 'reserved'].includes(a.status))
+            .map(a => new Date(a.appointment_date).getTime())
+            .filter(ms => ms >= slotStart && ms < slotEnd));
+        const last = Math.max(slotStart, ...taken);
+        let candidate = slotStart + Math.floor(((last + slotEnd) / 2 - slotStart) / step) * step;
+        if (candidate <= last) candidate = last + step;
+        while (taken.has(candidate)) candidate += step;
+        return new Date(candidate);
+    };
+
+    const fmt = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+    const handleSlotAction = async (slot, options = {}) => {
         const isOutOfHours = slot.type === 'closed';
+        if (options.extra) {
+            const when = suggestExtraTime(slot);
+            const confirmed = await confirm(
+                `Este horario ya tiene turno. ¿Dar otro turno a las ${fmt(when)}? ` +
+                'Podés cambiar la hora en el formulario.'
+            );
+            if (confirmed) onSlotClick(when.getHours(), null, when.getMinutes(), isOutOfHours);
+            return;
+        }
         if (isOutOfHours) {
             const confirmed = await confirm(t('confirm_out_of_hours') || "⚠️ Este horario está marcado como NO LABORABLE. ¿Desea asignar un turno de todas formas?");
             if (confirmed) {
