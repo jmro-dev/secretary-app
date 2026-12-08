@@ -130,7 +130,7 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                     {t(appt.status) || appt.status}
                 </Badge>
                 <Badge variant={{ paid: 'green', no_charge: 'default', partial: 'warning' }[appt.payment_status] || 'red'}>
-                    {t(appt.payment_status) || appt.payment_status}
+                    {t('payment')}: {t(appt.payment_status) || appt.payment_status}
                 </Badge>
                 {(appt.bonified === 1 || appt.bonified === true) && (
                     <Badge variant="accent">

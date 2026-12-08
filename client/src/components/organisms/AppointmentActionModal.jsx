@@ -66,20 +66,20 @@ const AppointmentActionModal = ({
             isOpen={isOpen}
             onClose={onClose}
             title={`${t('appointment_title') || 'Turno'}: ${appt.patient_name || appt.reason || 'Sincronización requerida'}`}
-            className="appointment-modal"
+            size="lg"
         >
+            {/* Dos columnas en pantallas anchas: datos a la izquierda, acciones a la derecha */}
             <div className="appointment-modal__content">
+                <div className="appointment-modal__info">
                 <AppointmentHeader
                     appt={appt}
                     t={t}
                     onWhatsApp={onWhatsApp}
                 />
 
-                <div className="appointment-modal__reason">
-                    <p className="appointment-modal__text">
-                        <strong className="appointment-modal__strong">{t('reason')}:</strong> {appt.reason || t('no_description') || 'No description'}
-                    </p>
-                </div>
+                <p className="appointment-modal__reason">
+                    <strong className="appointment-modal__strong">{t('reason')}:</strong> {appt.reason || t('no_description')}
+                </p>
 
                 {showMedicalPanel && (
                     <AppointmentMedicalPanel
@@ -109,6 +109,7 @@ const AppointmentActionModal = ({
                         {t('sync_db') || 'Ingresar Ajuste (Sincronizar BBDD)'}
                     </Button>
                 )}
+                </div>
 
                 {(user.role === 'secretary' || user.role === 'admin') && (
                     <AppointmentAdminPanel
