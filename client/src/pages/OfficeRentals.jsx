@@ -8,8 +8,11 @@ import MainLayout from '../components/templates/MainLayout';
 import Loading from '../components/atoms/Loading';
 import Button from '../components/atoms/Button';
 import Icon from '../components/atoms/Icon';
-import { formatPrice } from '../utils/format';
+import { formatMoney } from '../utils/format';
 import { formatDate } from '../utils/dateUtils';
+
+// Precio fijo del alquiler (demo): el mismo valor se cobra y se muestra en el botón.
+const RENTAL_COST = 50;
 
 const OfficeRentals = () => {
     const { t } = useLanguage();
@@ -52,7 +55,7 @@ const OfficeRentals = () => {
                 rental_date: date,
                 start_time: startTime,
                 end_time: endTime,
-                cost: 50.00 // Fixed cost for demo
+                cost: RENTAL_COST
             });
 
             // Refresh rentals
@@ -126,7 +129,7 @@ const OfficeRentals = () => {
                                             </div>
                                         </div>
                                         <Button type="submit" variant="primary" className="w-full mt-2">
-                                            {t('book_rental_btn') || 'Confirmar Reserva'}
+                                            {t('book_rental_btn').replace('{price}', formatMoney(RENTAL_COST))}
                                         </Button>
                                     </form>
                                 </div>
@@ -182,7 +185,7 @@ const OfficeRentals = () => {
                                                             <td className="pl-6 font-bold text-slate-800">{r.consultorio_name}</td>
                                                             <td>{formatDate(r.rental_date)}</td>
                                                             <td>{r.start_time} - {r.end_time}</td>
-                                                            <td className="pr-6 text-right font-mono text-green-600 font-bold">{formatPrice(r.cost)}</td>
+                                                            <td className="pr-6 text-right font-mono text-green-600 font-bold">{formatMoney(r.cost)}</td>
                                                         </tr>
                                                     ))}
                                                 </tbody>

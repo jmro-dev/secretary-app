@@ -1,8 +1,6 @@
 // Textos de Finanzas. Los números y estados vienen calculados de la base (migraciones 46 y 47);
 // acá solo se les pone nombre en español.
 
-export const money = (v) => `$${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 }).format(Number(v) || 0)}`;
-
 export const CHANNEL_LABELS = {
     cash: 'Efectivo',
     transfer: 'Transferencia',

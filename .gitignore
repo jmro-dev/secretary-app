@@ -43,8 +43,9 @@ server/certs/
 # Server uploads
 server/uploads/
 
-# Android SDK tools
-android_sdk/tools.zip
+# Android SDK: se instala aparte (Android Studio o sdkmanager) y el proyecto lo encuentra
+# por android_native/local.properties. No se versiona: son ~700 MB.
+android_sdk/
 
 # System and IDE
 .vscode/

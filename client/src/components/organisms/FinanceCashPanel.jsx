@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
-import { money, CHANNEL_LABELS, formatDay } from '../../utils/financeLabels';
+import { CHANNEL_LABELS, formatDay } from '../../utils/financeLabels';
+import { formatMoney } from '../../utils/format';
 import './FinanceCashPanel.css';
 
 /**
@@ -51,7 +52,7 @@ const FinanceCashPanel = ({ cash, loading, error, busy, onDeliver, onCloseUntil,
                             <div>
                                 <h3 className="finance-cash__doctor-name">Caja de {doc.name}</h3>
                                 <span className="finance-cash__muted">
-                                    {toDeliver > 0.01 ? `${money(toDeliver)} sin entregar` : 'Caja al día'}
+                                    {toDeliver > 0.01 ? `${formatMoney(toDeliver)} sin entregar` : 'Caja al día'}
                                 </span>
                             </div>
                             {toDeliver > 0.01 && (
@@ -73,7 +74,7 @@ const FinanceCashPanel = ({ cash, loading, error, busy, onDeliver, onCloseUntil,
                                     <li key={b.channel} className="finance-cash__channel">
                                         <span className="finance-cash__channel-name">{CHANNEL_LABELS[b.channel] || b.channel}</span>
                                         <span className={`finance-cash__amount ${b.balance < -0.01 ? 'finance-cash__amount--negative' : ''}`}>
-                                            {money(b.balance)}
+                                            {formatMoney(b.balance)}
                                         </span>
                                         <span className="finance-cash__muted finance-cash__since">
                                             {b.balance < -0.01
@@ -123,9 +124,9 @@ const FinanceCashPanel = ({ cash, loading, error, busy, onDeliver, onCloseUntil,
                                             <tr key={`${d.date}-${d.channel}`}>
                                                 <td>{d.is_today ? 'Hoy' : formatDay(d.date)}</td>
                                                 <td>{CHANNEL_LABELS[d.channel] || d.channel}</td>
-                                                <td className="finance-cash__num">{money(d.income)}</td>
-                                                <td className="finance-cash__num">{d.expense ? money(d.expense) : '-'}</td>
-                                                <td className="finance-cash__num finance-cash__strong">{money(d.to_deliver)}</td>
+                                                <td className="finance-cash__num">{formatMoney(d.income)}</td>
+                                                <td className="finance-cash__num">{d.expense ? formatMoney(d.expense) : '-'}</td>
+                                                <td className="finance-cash__num finance-cash__strong">{formatMoney(d.to_deliver)}</td>
                                                 <td className="finance-cash__num">
                                                     <Button size="sm-compact" variant="ghost" disabled={busy}
                                                         title="Registra como entregado este día y los anteriores de este medio"

@@ -1,4 +1,5 @@
 import QRCode from 'qrcode';
+import { formatMoney } from './format';
 
 export const printInvoice = async (data) => {
     const formattedNumber = `${String(data.ptoVta).padStart(5, '0')}-${String(data.number).padStart(8, '0')}`;
@@ -197,17 +198,17 @@ export const printInvoice = async (data) => {
                                 <td>001</td>
                                 <td>Consulta Médica / Servicio de Salud - Atención Profesional</td>
                                 <td>un</td>
-                                <td>$${data.amount}</td>
-                                <td>$${data.amount}</td>
+                                <td>${formatMoney(data.amount, { cents: true })}</td>
+                                <td>${formatMoney(data.amount, { cents: true })}</td>
                             </tr>
                         </tbody>
                     </table>
 
                     <div class="totals-container">
                         <div style="width: 250px;">
-                            <div class="row"><span class="label">Subtotal:</span> <span>$${data.amount}</span></div>
-                            <div class="row"><span class="label">Importe Otros:</span> <span>$0.00</span></div>
-                            <div class="row" style="font-size: 16pt;"><span class="label">TOTAL:</span> <span>$${data.amount}</span></div>
+                            <div class="row"><span class="label">Subtotal:</span> <span>${formatMoney(data.amount, { cents: true })}</span></div>
+                            <div class="row"><span class="label">Importe Otros:</span> <span>${formatMoney(0, { cents: true })}</span></div>
+                            <div class="row" style="font-size: 16pt;"><span class="label">TOTAL:</span> <span>${formatMoney(data.amount, { cents: true })}</span></div>
                         </div>
                     </div>
 
@@ -217,7 +218,7 @@ export const printInvoice = async (data) => {
                         </div>
                         <div class="cae-section">
                             <div style="font-size: 14pt;">CAE: ${data.cae}</div>
-                            <div>Vto. CAE: ${data.vto ? new Date(data.vto).toLocaleDateString() : '-'}</div>
+                            <div>Vto. CAE: ${data.vto ? new Date(data.vto).toLocaleDateString('es-AR') : '-'}</div>
                             <div style="margin-top: 10px; font-weight: normal; font-size: 8pt; color: #777;">
                                 Comprobante autorizado por AFIP.<br/>
                                 Representación gráfica simplificada.

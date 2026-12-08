@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatMoney } from '../../utils/format';
 
 /**
  * BalanceDebtsTable Molecule.
@@ -29,7 +30,7 @@ const BalanceDebtsTable = ({ debts = [], totalDebt, t }) => {
                                     <td className="balance-view__cell-patient">{d.patient}</td>
                                     <td className="balance-view__cell-type">{d.type}</td>
                                     <td className="balance-view__cell-amount">
-                                        {d.amount > 0 ? `$${d.amount.toLocaleString()}` : '-'}
+                                        {d.amount > 0 ? formatMoney(d.amount) : '-'}
                                     </td>
                                 </tr>
                             ))}
@@ -39,7 +40,7 @@ const BalanceDebtsTable = ({ debts = [], totalDebt, t }) => {
             )}
 
             <div className="balance-view__debt-total">
-                Total Deuda Detectada: $ {totalDebt.toLocaleString()}
+                Total Deuda Detectada: {formatMoney(totalDebt)}
             </div>
         </section>
     );

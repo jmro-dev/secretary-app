@@ -74,7 +74,7 @@ const QRCodeModal = ({ isOpen, onClose, url, expiresAt, patientName, patientPhon
                 </div>
                 {expiresAt && (
                     <p className="qr-modal-content__expiry">
-                        {t('expires_label')}: {new Date(expiresAt).toLocaleTimeString()}
+                        {t('expires_label')}: {new Date(expiresAt).toLocaleTimeString('es-AR')}
                     </p>
                 )}
             </div>

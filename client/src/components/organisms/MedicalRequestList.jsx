@@ -2,7 +2,7 @@ import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { isToday } from '../../utils/time';
-import { formatPrice } from '../../utils/format';
+import { formatMoney } from '../../utils/format';
 import { formatDate } from '../../utils/dateUtils';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
@@ -105,7 +105,7 @@ const MedicalRequestList = ({
                                             <div className={`medical-requests__payment-badge medical-requests__payment-badge--${paymentStatusClass}`}>
                                                 <span className="medical-requests__payment-dot"></span>
                                                 {r.payment_status === 'paid' ? t('paid') :
-                                                    ((r.payment_status === 'debt' || r.payment_status === 'partial') ? `${t(r.payment_status) || (r.payment_status === 'partial' ? 'Parcial' : 'Deuda')} ${formatPrice(r.debt_amount)}` :
+                                                    ((r.payment_status === 'debt' || r.payment_status === 'partial') ? `${t(r.payment_status) || (r.payment_status === 'partial' ? 'Parcial' : 'Deuda')} ${formatMoney(r.debt_amount)}` :
                                                         (r.payment_status === 'bonified' ? (t('bonified') || 'Bonificado') : t('pending')))}
                                             </div>
 

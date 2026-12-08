@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatMoney } from '../../utils/format';
 
 /**
  * BalanceCashFlowTable Molecule.
@@ -42,10 +43,10 @@ const BalanceCashFlowTable = ({ appointments = [], t }) => {
                             return (
                                 <tr key={idx}>
                                     <td>{day.date}</td>
-                                    <td className="text-right">$ {cash.toLocaleString()}</td>
-                                    <td className="text-right">$ {others.toLocaleString()}</td>
+                                    <td className="text-right">{formatMoney(cash)}</td>
+                                    <td className="text-right">{formatMoney(others)}</td>
                                     <td className="text-right" style={{ fontWeight: 'bold' }}>
-                                        $ {total.toLocaleString()}
+                                        {formatMoney(total)}
                                     </td>
                                 </tr>
                             );
@@ -54,9 +55,9 @@ const BalanceCashFlowTable = ({ appointments = [], t }) => {
                     <tfoot>
                         <tr className="balance-view__table-footer">
                             <td>TOTAL:</td>
-                            <td className="text-right">$ {totalCash.toLocaleString()}</td>
-                            <td className="text-right">$ {totalOthers.toLocaleString()}</td>
-                            <td className="text-right">$ {totalIncome.toLocaleString()}</td>
+                            <td className="text-right">{formatMoney(totalCash)}</td>
+                            <td className="text-right">{formatMoney(totalOthers)}</td>
+                            <td className="text-right">{formatMoney(totalIncome)}</td>
                         </tr>
                     </tfoot>
                 </table>

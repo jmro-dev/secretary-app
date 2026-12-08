@@ -2,6 +2,7 @@ import React from 'react';
 import Modal from '../molecules/Modal';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 
 /**
  * InstitutionPaymentModal Molecule.
@@ -30,7 +31,7 @@ const InstitutionPaymentModal = ({
                     <Icon name={paymentData.transaction_ids?.length > 0 ? 'CONFIRMED' : 'INFO'} size="lg" className="mt-0.5" />
                     <p>
                         {paymentData.transaction_ids?.length > 0
-                            ? `Se pagarán las ${paymentData.transaction_ids.length} transacciones seleccionadas por $${Number(paymentData.amount).toLocaleString()}.`
+                            ? `Se pagarán las ${paymentData.transaction_ids.length} transacciones seleccionadas por ${formatMoney(paymentData.amount)}.`
                             : t('payment_info_msg')
                         }
                     </p>

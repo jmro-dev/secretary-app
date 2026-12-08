@@ -7,7 +7,8 @@ import { useMessage } from '../context/MessageContext';
 import { useConfig } from '../context/ConfigContext';
 import { financeService } from '../services/financeService';
 import { getApiErrorMessage } from '../utils/apiError';
-import { money, CHANNEL_LABELS, formatDay } from '../utils/financeLabels';
+import { CHANNEL_LABELS, formatDay } from '../utils/financeLabels';
+import { formatMoney } from '../utils/format';
 
 /**
  * Pantalla de Finanzas. Todo lo que es plata (caja, días sin cerrar, resumen, deuda, totales de la
@@ -121,7 +122,7 @@ export const useFinancesPageController = () => {
         const what = channel ? CHANNEL_LABELS[channel] : 'todos los medios';
         const dayText = until === cash.today ? 'hoy' : `el ${formatDay(until)}`;
         const ok = await confirm(
-            `Se va a registrar como entregado ${money(amount)} de ${doctorName || 'todos los médicos'} (${what}): ` +
+            `Se va a registrar como entregado ${formatMoney(amount)} de ${doctorName || 'todos los médicos'} (${what}): ` +
             `todo lo pendiente hasta ${dayText} inclusive.`,
             'Cerrar caja'
         );
@@ -129,7 +130,7 @@ export const useFinancesPageController = () => {
         setBusy(true);
         try {
             const res = await financeService.closeCashUntil({ doctorId: docId, until, channel });
-            showMessage(`Caja cerrada: ${money(res.total)} entregado.`, 'success');
+            showMessage(`Caja cerrada: ${formatMoney(res.total)} entregado.`, 'success');
             reloadAll();
         } catch (err) {
             alert(getApiErrorMessage(err, 'No se pudo cerrar la caja. Probá de nuevo.'));
@@ -144,7 +145,7 @@ export const useFinancesPageController = () => {
         await financeService.deliverCash({
             doctorId: deliverTarget.doctor_id, channel: deliverTarget.channel, amount, description
         });
-        showMessage(`Entrega registrada: ${money(amount)}.`, 'success');
+        showMessage(`Entrega registrada: ${formatMoney(amount)}.`, 'success');
         setDeliverTarget(null);
         reloadAll();
     };
@@ -159,7 +160,7 @@ export const useFinancesPageController = () => {
 
     // Borrar solo se ofrece para lo que no está cobrado (lo cobrado se anula).
     const deleteTx = async (row) => {
-        if (!await confirm(`¿Borrar "${row.description || 'este movimiento'}" (${money(row.amount)})?`, 'Borrar')) return;
+        if (!await confirm(`¿Borrar "${row.description || 'este movimiento'}" (${formatMoney(row.amount)})?`, 'Borrar')) return;
         try {
             await api.delete(`/finances/transactions/${row.id}`);
             showMessage('Movimiento borrado.', 'success');

@@ -509,7 +509,7 @@ export const en = {
     date: "Date",
     start_time: "Start Time",
     end_time: "End Time",
-    book_rental_btn: "Book Rental ($50.00)",
+    book_rental_btn: "Book Rental ({price})",
     available_offices: "Available Offices",
     my_rentals: "My Rentals",
     office: "Office",

@@ -1,3 +1,4 @@
+import { formatMoney } from './format';
 
 /**
  * Helper to handle report printing with consistent styling
@@ -113,7 +114,7 @@ const generateBalancePrint = (reportData, monthName, year, t) => {
         const status = (p.payment_status || '').toLowerCase();
         if (status === 'paid' || status === 'pagado') totalPres += amt;
         else if (status === 'debt' || status === 'debe') {
-            allDebts.push({ date: p.date ? new Date(p.date).toLocaleDateString() : '-', type: 'Receta', patient: p.patient_name, amount: amt });
+            allDebts.push({ date: p.date ? new Date(p.date).toLocaleDateString('es-AR') : '-', type: 'Receta', patient: p.patient_name, amount: amt });
         }
     });
 
@@ -123,11 +124,11 @@ const generateBalancePrint = (reportData, monthName, year, t) => {
     return `
         <h1>${t('balance_report_title')}: ${monthName} ${year}</h1>
         <div class="summary-box">
-            <div class="row"><span>${t('turn_income')}:</span><span>$${totalAppts.toLocaleString()}</span></div>
-            <div class="row"><span>${t('prescription_income')}:</span><span>$${totalPres.toLocaleString()}</span></div>
-            <div class="row row--total"><span>${t('subtotal_income')}:</span><span>$${totalIncome.toLocaleString()}</span></div>
-            <div class="row withdrawal" style="margin-top: 15px;"><span>(-) ${t('withdrawal')}:</span><span>-$${totalWithdrawals.toLocaleString()}</span></div>
-            <div class="row row--net"><span>${t('result_neto')}:</span><span>$${netTotal.toLocaleString()}</span></div>
+            <div class="row"><span>${t('turn_income')}:</span><span>${formatMoney(totalAppts)}</span></div>
+            <div class="row"><span>${t('prescription_income')}:</span><span>${formatMoney(totalPres)}</span></div>
+            <div class="row row--total"><span>${t('subtotal_income')}:</span><span>${formatMoney(totalIncome)}</span></div>
+            <div class="row withdrawal" style="margin-top: 15px;"><span>(-) ${t('withdrawal')}:</span><span>-${formatMoney(totalWithdrawals)}</span></div>
+            <div class="row row--net"><span>${t('result_neto')}:</span><span>${formatMoney(netTotal)}</span></div>
         </div>
 
         <h2>${t('cash_rendering')}</h2>
@@ -142,14 +143,14 @@ const generateBalancePrint = (reportData, monthName, year, t) => {
                 ${appts.map(day => `
                     <tr>
                         <td>${day.date}</td>
-                        <td class="amount">$${Number(day.total_efectivo || 0).toLocaleString()}</td>
+                        <td class="amount">${formatMoney(day.total_efectivo || 0)}</td>
                     </tr>
                 `).reverse().join('')}
             </tbody>
             <tfoot>
                 <tr style="font-weight: bold; border-top: 2px solid #000;">
                     <td style="padding-top: 10px;">${t('total_cash_to_render')}:</td>
-                    <td class="amount" style="padding-top: 10px;">$${appts.reduce((acc, d) => acc + Number(d.total_efectivo || 0), 0).toLocaleString()}</td>
+                    <td class="amount" style="padding-top: 10px;">${formatMoney(appts.reduce((acc, d) => acc + Number(d.total_efectivo || 0), 0))}</td>
                 </tr>
             </tfoot>
         </table>
@@ -171,13 +172,13 @@ const generateBalancePrint = (reportData, monthName, year, t) => {
                             <td>${d.date} ${d.is_holiday ? '*' : ''}</td>
                             <td>${d.patient}</td>
                             <td>${d.type}</td>
-                            <td class="amount">$${d.amount.toLocaleString()}</td>
+                            <td class="amount">${formatMoney(d.amount)}</td>
                         </tr>
                     `).join('')}
                 </tbody>
             </table>
             <div style="text-align: right; margin-top: 20px; font-weight: bold; font-size: 14px;">
-                ${t('total_debt')}: $${allDebts.reduce((a, b) => a + b.amount, 0).toLocaleString()}
+                ${t('total_debt')}: ${formatMoney(allDebts.reduce((a, b) => a + b.amount, 0))}
             </div>
         ` : `<p>${t('no_debts_found_report')}</p>`}
     `;
@@ -220,7 +221,7 @@ const generateAppointmentsPrint = (reportData, monthName, year, t) => {
                                     ${appt.is_overturn ? `<span class="tag tag--overturn" style="font-size: 8px;">${t('overturn_badge')}</span>` : ''}
                                 </td>
                                 <td class="meta">${metaInfo}</td>
-                                <td class="amount">${paid > 0 ? '$' + paid.toLocaleString() : '-'}</td>
+                                <td class="amount">${paid > 0 ? formatMoney(paid) : '-'}</td>
                             </tr>`;
         }).join('')}
                     </tbody>
@@ -229,7 +230,7 @@ const generateAppointmentsPrint = (reportData, monthName, year, t) => {
     }).join('')
         }
     <div style="margin-top: 30px; border-top: 2px solid #000; padding: 10px 0; text-align: right; font-size: 14px; font-weight: bold;">
-        ${t('total_appointments_income')}: $${total.toLocaleString()}
+        ${t('total_appointments_income')}: ${formatMoney(total)}
     </div>
     `;
 };
@@ -256,21 +257,21 @@ const generatePrescriptionsPrint = (reportData, monthName, year, t) => {
         const amt = Number(item.amount || 0);
         if (item.payment_status === 'paid' || item.payment_status === 'pagado') total += amt;
         const itemStatus = `${item.payment_status || ''} ${item.payment_method ? `(${item.payment_method})` : ''}`;
-        const itemDate = item.date ? new Date(item.date).toLocaleDateString() : '';
+        const itemDate = item.date ? new Date(item.date).toLocaleDateString('es-AR') : '';
         return `
                         <tr>
                             <td>${itemDate}</td>
                             <td><strong>${item.patient_name || ''}</strong></td>
                             <td class="meta" title="${item.medications || ''}">${item.medications || ''}</td>
                             <td class="meta">${itemStatus}</td>
-                            <td class="amount">${amt > 0 ? '$' + amt.toLocaleString() : '-'}</td>
+                            <td class="amount">${amt > 0 ? formatMoney(amt) : '-'}</td>
                         </tr>
                     `;
     }).join('')}
             </tbody>
         </table>
         <div style="text-align: right; margin-top: 20px; font-weight: bold; font-size: 14px;">
-            ${t('total_prescriptions_income')}: $${total.toLocaleString()}
+            ${t('total_prescriptions_income')}: ${formatMoney(total)}
         </div>
     `;
 };

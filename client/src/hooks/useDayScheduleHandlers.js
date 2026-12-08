@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext';
+import { formatDateTimeLong } from '../utils/dateUtils';
 import { useModal } from '../context/ModalContext';
 
 export const useDayScheduleHandlers = ({
@@ -84,7 +85,7 @@ export const useDayScheduleHandlers = ({
                     </tbody>
                 </table>
                 <div style="margin-top: 40px; font-size: 12px; color: #94a3b8; text-align: right;">
-                    ${t('generated_at')} ${new Date().toLocaleString()}
+                    ${t('generated_at')} ${formatDateTimeLong(new Date())}
                 </div>
                 <script>
                     window.onload = function() { 

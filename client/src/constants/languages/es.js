@@ -611,7 +611,7 @@ export const es = {
     select_office: "Seleccionar Consultorio",
     start_time: "Hora Inicio",
     end_time: "Hora Fin",
-    book_rental_btn: "Reservar ($50.00)",
+    book_rental_btn: "Reservar ({price})",
     available_offices: "Consultorios Disponibles",
     my_rentals: "Mis Alquileres",
     office: "Consultorio",

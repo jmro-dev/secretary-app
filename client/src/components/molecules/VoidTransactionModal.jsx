@@ -3,7 +3,8 @@ import Modal from './Modal';
 import Button from '../atoms/Button';
 import Input from '../atoms/Input';
 import { getApiErrorMessage } from '../../utils/apiError';
-import { money, describe, splitDateTime, methodLabel } from '../../utils/financeLabels';
+import { describe, splitDateTime, methodLabel } from '../../utils/financeLabels';
+import { formatMoney } from '../../utils/format';
 import './FinanceModals.css';
 
 /**
@@ -56,7 +57,7 @@ const VoidTransactionModal = ({ row, onClose, onConfirm }) => {
                 <dl className="finance-modal__summary">
                     <div><dt>Fecha</dt><dd>{when.date} {when.time}</dd></div>
                     <div><dt>Medio</dt><dd>{methodLabel(row)}</dd></div>
-                    <div><dt>Monto</dt><dd>{money(row.amount)}</dd></div>
+                    <div><dt>Monto</dt><dd>{formatMoney(row.amount)}</dd></div>
                 </dl>
                 <p className="finance-modal__note">{describe(row.description)}</p>
                 <label className="finance-modal__field">

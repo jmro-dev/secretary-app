@@ -1,6 +1,6 @@
 import React from 'react';
 import Button from '../atoms/Button';
-import { formatDate } from '../../utils/format';
+import { formatDate, formatMoney } from '../../utils/format';
 import { useModal } from '../../context/ModalContext';
 import { printInvoice } from '../../utils/printInvoice';
 import './PatientHistoryView.css';
@@ -52,9 +52,9 @@ const PatientHistoryView = ({
                                             </div>
                                             <div className="patient-history-view__appt-doctor">Dr. {appt.doctor_name}</div>
                                             <div className="patient-history-view__amounts">
-                                                <span className="text-success">{t('paid')}: ${appt.paid_amount || 0}</span>
+                                                <span className="text-success">{t('paid')}: {formatMoney(appt.paid_amount || 0)}</span>
                                                 <span className={Number(appt.pending_amount) > 0 ? 'text-danger' : 'text-muted'}>
-                                                    {t('debt')}: ${appt.pending_amount || 0}
+                                                    {t('debt')}: {formatMoney(appt.pending_amount || 0)}
                                                 </span>
                                             </div>
                                             <div className="patient-history-view__appt-reason">{appt.reason}</div>
@@ -98,9 +98,9 @@ const PatientHistoryView = ({
                                     </div>
                                     <div className="patient-history-view__appt-doctor-small">Dr. {appt.doctor_name}</div>
                                     <div className="patient-history-view__amounts-small">
-                                        <span className="text-success">{t('paid')}: ${appt.paid_amount || 0}</span>
+                                        <span className="text-success">{t('paid')}: {formatMoney(appt.paid_amount || 0)}</span>
                                         <span className={Number(appt.pending_amount) > 0 ? 'text-danger' : 'text-muted'}>
-                                            {t('debt')}: ${appt.pending_amount || 0}
+                                            {t('debt')}: {formatMoney(appt.pending_amount || 0)}
                                         </span>
                                     </div>
                                     <div className="patient-history-view__appt-reason-small">"{appt.reason}"</div>
@@ -123,11 +123,11 @@ const PatientHistoryView = ({
                                                             <p className="invoice-detail__row"><strong>Tipo:</strong> Factura {appt.invoice_cbte_tipo === 11 ? 'C' : appt.invoice_cbte_tipo}</p>
                                                             <p className="invoice-detail__row"><strong>Número:</strong> {String(appt.invoice_punto_vta).padStart(4, '0')}-{String(appt.invoice_number).padStart(8, '0')}</p>
                                                             <p className="invoice-detail__row"><strong>CAE:</strong> {appt.invoice_cae}</p>
-                                                            <p className="invoice-detail__row"><strong>Vto. CAE:</strong> {appt.invoice_cae_vto ? new Date(appt.invoice_cae_vto).toLocaleDateString() : '-'}</p>
+                                                            <p className="invoice-detail__row"><strong>Vto. CAE:</strong> {appt.invoice_cae_vto ? new Date(appt.invoice_cae_vto).toLocaleDateString('es-AR') : '-'}</p>
                                                             <hr className="invoice-detail__divider" />
                                                             <p className="invoice-detail__row"><strong>Paciente:</strong> {appt.patient_name}</p>
                                                             <p className="invoice-detail__row"><strong>Médico:</strong> {appt.doctor_name}</p>
-                                                            <p className="invoice-detail__row"><strong>Monto Pagado:</strong> ${appt.paid_amount}</p>
+                                                            <p className="invoice-detail__row"><strong>Monto Pagado:</strong> {formatMoney(appt.paid_amount)}</p>
                                                         </div>
                                                         <div className="invoice-detail__actions">
                                                             <Button

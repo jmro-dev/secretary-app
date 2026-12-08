@@ -6,10 +6,10 @@ import Select from '../atoms/Select';
 import { getPaymentMethods } from '../../constants/transactionOptions';
 import { financeService } from '../../services/financeService';
 import { getApiErrorMessage } from '../../utils/apiError';
+import { formatMoney } from '../../utils/format';
 import './AppointmentPaymentModal.css';
 import Icon from '../atoms/Icon';
 
-const money = (v) => `$${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 }).format(Number(v) || 0)}`;
 
 /**
  * Cobro de lo que debe el PACIENTE por un turno (migración 45).
@@ -43,7 +43,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
 
     const validationError =
         lines.some(l => !(Number(l.amount) > 0)) ? 'Cada pago tiene que tener un monto mayor a cero.'
-            : total > pending ? `El total (${money(total)}) supera lo que debe el paciente (${money(pending)}).`
+            : total > pending ? `El total (${formatMoney(total)}) supera lo que debe el paciente (${formatMoney(pending)}).`
                 : '';
 
     const handleConfirm = async () => {
@@ -73,7 +73,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
                 <>
                     <Button variant="secondary" onClick={onClose} disabled={saving}>{t('cancel') || 'Cancelar'}</Button>
                     <Button onClick={handleConfirm} disabled={!!validationError || saving}>
-                        {saving ? 'Registrando…' : `Cobrar ${money(total)}`}
+                        {saving ? 'Registrando…' : `Cobrar ${formatMoney(total)}`}
                     </Button>
                 </>
             }
@@ -88,14 +88,14 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
                 </div>
 
                 <dl className="appointment-payment-modal__summary">
-                    <div><dt>Debe</dt><dd className="appointment-payment-modal__due">{money(pending)}</dd></div>
-                    <div><dt>Ya pagó</dt><dd>{money(balance.paid_amount)}</dd></div>
+                    <div><dt>Debe</dt><dd className="appointment-payment-modal__due">{formatMoney(pending)}</dd></div>
+                    <div><dt>Ya pagó</dt><dd>{formatMoney(balance.paid_amount)}</dd></div>
                 </dl>
 
                 {hasInstitution && (
                     <p className="appointment-payment-modal__note">
-                        Parte de {balance.institution_name || 'la institución'}: {money(balance.institution_pending_amount)} pendiente
-                        {Number(balance.institution_paid_amount) > 0 ? `, ${money(balance.institution_paid_amount)} pagado` : ''}.
+                        Parte de {balance.institution_name || 'la institución'}: {formatMoney(balance.institution_pending_amount)} pendiente
+                        {Number(balance.institution_paid_amount) > 0 ? `, ${formatMoney(balance.institution_paid_amount)} pagado` : ''}.
                         Se cobra desde Instituciones; no se incluye acá.
                     </p>
                 )}
@@ -119,7 +119,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
                 <div className="appointment-payment-modal__actions">
                     <Button variant="secondary" size="sm" onClick={addLine} disabled={remaining <= 0}>+ Otro medio de pago</Button>
                     {total > 0 && total < pending && !validationError && (
-                        <span className="appointment-payment-modal__muted">Pago parcial: quedan {money(remaining)} pendientes.</span>
+                        <span className="appointment-payment-modal__muted">Pago parcial: quedan {formatMoney(remaining)} pendientes.</span>
                     )}
                 </div>
 

@@ -2,6 +2,7 @@ import React from 'react';
 import Button from '../atoms/Button';
 import Badge from '../atoms/Badge';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 import './PatientList.css';
 
 const PatientList = ({
@@ -67,7 +68,7 @@ const PatientList = ({
                             <td></td>
                             <td></td>
                             <td>
-                                <Badge variant="warning">${Number(inst.total_debt).toLocaleString()}</Badge>
+                                <Badge variant="warning">{formatMoney(inst.total_debt)}</Badge>
                             </td>
                             <td className="patient-table__actions">
                                 <Button
@@ -153,7 +154,7 @@ const PatientList = ({
                             </td>
                             <td>
                                 <div className="rating-group">
-                                    <div className="rating-item" title={`${t('rating_financial_tooltip')}\nDeuda Actual: $${p.total_debt}`}>
+                                    <div className="rating-item" title={`${t('rating_financial_tooltip')}\nDeuda Actual: ${formatMoney(p.total_debt)}`}>
                                         <span className="rating-item__label">FIN</span>
                                         {renderStars(calculateFinancialRating(Number(p.total_debt)), 'gold')}
                                     </div>
@@ -180,10 +181,10 @@ const PatientList = ({
                                         className="patient-table__debt-badge"
                                         icon={<Icon name="FINANCES" size="sm" />}
                                     >
-                                        ${p.total_debt}
+                                        {formatMoney(p.total_debt)}
                                     </Button>
                                 ) : (
-                                    <span className="patient-table__zero-debt">$0.00</span>
+                                    <span className="patient-table__zero-debt">{formatMoney(0)}</span>
                                 )}
                             </td>
                             <td className="patient-table__actions">

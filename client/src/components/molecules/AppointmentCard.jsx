@@ -3,6 +3,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import Badge from '../atoms/Badge';
+import { formatMoney } from '../../utils/format';
 import './AppointmentCard.css';
 
 /**
@@ -127,7 +128,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                     return (
                         <div className="appt-status__col">
                             <div className={`appt-status__text appt-status__amount--${colorModifier}`}>
-                                <span>${amountToDisplay.toLocaleString()}</span>
+                                <span>{formatMoney(amountToDisplay)}</span>
                                 {statusIcon}
                             </div>
                             {appt.payment_methods && paid > 0 && (

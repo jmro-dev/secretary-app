@@ -2,6 +2,7 @@ import React from 'react';
 import Button from '../atoms/Button';
 import { printInvoice } from '../../utils/printInvoice';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 
 /**
  * InvoiceDetailContent Molecule.
@@ -19,7 +20,7 @@ const InvoiceDetailContent = ({ tx, formatDate }) => {
                 <hr className="invoice-detail__divider" />
                 <p className="invoice-detail__row"><strong>Paciente:</strong> {tx.patient_full_name}</p>
                 <p className="invoice-detail__row"><strong>Médico:</strong> {tx.doctor_name}</p>
-                <p className="invoice-detail__row"><strong>Monto Total:</strong> ${tx.amount}</p>
+                <p className="invoice-detail__row"><strong>Monto Total:</strong> {formatMoney(tx.amount)}</p>
             </div>
             <div className="invoice-detail__actions">
                 <Button

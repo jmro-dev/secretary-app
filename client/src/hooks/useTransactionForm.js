@@ -7,6 +7,7 @@ import { userService } from '../services/userService';
 import { getServiceTypes } from '../constants/transactionOptions';
 import { capitalizeFirst } from '../utils/stringUtils';
 import { toInputDateTime } from '../utils/dateUtils';
+import { formatMoney } from '../utils/format';
 
 export const useTransactionForm = (isOpen, initialData, requestId, onSuccess, onClose) => {
     const { t } = useLanguage();
@@ -233,7 +234,7 @@ export const useTransactionForm = (isOpen, initialData, requestId, onSuccess, on
                     payload.append('debt_amount', debt);
                     // Enrich description with partial payment details
                     const existingDesc = payload.get('description') || '';
-                    payload.set('description', `${existingDesc} [Pago Parcial: $${totalPaid} / Resto: $${debt}]`);
+                    payload.set('description', `${existingDesc} [Pago Parcial: ${formatMoney(totalPaid)} / Resto: ${formatMoney(debt)}]`);
                 }
             }
 

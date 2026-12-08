@@ -2,6 +2,7 @@ import React from 'react';
 import Button from '../atoms/Button';
 import Badge from '../atoms/Badge';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 import './InstitutionList.css';
 
 const InstitutionList = ({ institutions, onEdit, onDelete, t }) => {
@@ -34,10 +35,10 @@ const InstitutionList = ({ institutions, onEdit, onDelete, t }) => {
                                 <span className="institution-list__name">{inst.name}</span>
                             </td>
                             <td className="institution-list__td">
-                                <span className="institution-list__price">${Number(inst.base_price || 0).toLocaleString()}</span>
+                                <span className="institution-list__price">{formatMoney(inst.base_price || 0)}</span>
                             </td>
                             <td className="institution-list__td">
-                                <span className="institution-list__debt">${Number(inst.total_debt || 0).toLocaleString()}</span>
+                                <span className="institution-list__debt">{formatMoney(inst.total_debt || 0)}</span>
                             </td>
                             <td className="institution-list__td">
                                 <Badge variant={inst.status === 'active' ? 'green' : 'red'}>

@@ -6,13 +6,19 @@ services:
     image: mariadb:10.6
     restart: always
     container_name: secretary-db
+    # Los eventos de la base (migración 42 en adelante) no corren si está apagado.
+    command: ["mariadbd", "--event-scheduler=ON"]
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-cima1255}
       MYSQL_DATABASE: clinical_management
       TZ: America/Argentina/Buenos_Aires
     volumes:
       - ./mysql_data:/var/lib/mysql
+      # Solo para una base nueva: esquema de producción + migraciones (db/migrations/README.md).
+      - ../db/initdb/00-database.sql:/docker-entrypoint-initdb.d/00-database.sql:ro
       - ../server/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ../db/initdb/02-migrations.sh:/docker-entrypoint-initdb.d/02-migrations.sh:ro
+      - ../db/migrations:/migrations:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-cima1255}"]
       interval: 10s
