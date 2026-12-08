@@ -5,7 +5,10 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    /* Scroll instead of clipping: on short screens the "Herramientas" card
+       (Próximo Libre) ended up below the fold with no way to reach it. */
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .appointments-grid--monthly {
