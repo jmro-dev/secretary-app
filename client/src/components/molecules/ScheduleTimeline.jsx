@@ -49,6 +49,19 @@ const ScheduleTimeline = ({
                                         />
                                     ))}
 
+                                {isBlocked && (
+                                    <div
+                                        className="available-slot available-slot--extra"
+                                        onClick={() => onSlotAction(slot, { extra: true })}
+                                        title="Dar otro turno dentro de este horario (la hora se puede cambiar en el formulario)"
+                                    >
+                                        <span className="available-slot__icon">+</span>
+                                        <div className="available-slot__info">
+                                            <span className="available-slot__label">Otro turno en este horario</span>
+                                        </div>
+                                    </div>
+                                )}
+
                                 {!isBlocked && (
                                     <div
                                         className={`available-slot ${isSlotClosed ? 'available-slot--closed' : ''}`}

@@ -194,6 +194,13 @@
     cursor: help;
 }
 
+/* Otro turno en un horario que ya tiene turno: más discreto que un horario libre */
+.available-slot--extra {
+    padding: 0.35rem 1rem;
+    border-width: 1px;
+    opacity: 0.45;
+}
+
 .available-slot__icon {
     font-size: 1rem;
     font-weight: 700;
