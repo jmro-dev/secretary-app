@@ -284,7 +284,7 @@
 
 .WhatsappChatHistory__suggestedSlotDismissBtn:hover {
     color: var(--text-main, var(--gray-200));
-    background: rgb(var(--white-rgb) / 10%);
+    background: rgb(var(--white-rgb), 0.1);
 }
 
 .WhatsappChatHistory__inputArea {
@@ -346,7 +346,7 @@
 
 .WhatsappChatHistory__aiBtn:hover:not(:disabled) {
     transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 6px 15px rgb(var(--whatsapp-accent-rgb) / 40%);
+    box-shadow: 0 6px 15px rgb(var(--whatsapp-accent-rgb), 0.4);
 }
 
 .WhatsappChatHistory__aiBtn:disabled {
@@ -453,7 +453,7 @@
 
 .WhatsappChatHistory__bubbleActionBtn:hover {
     color: var(--text-main);
-    background: rgb(var(--white-rgb) / 15%);
+    background: rgb(var(--white-rgb), 0.15);
 }
 
 .WhatsappChatHistory__link {

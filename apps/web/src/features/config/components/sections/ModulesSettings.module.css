@@ -40,7 +40,7 @@
     width: 40px;
     height: 40px;
     border-radius: var(--radius-md);
-    background-color: rgb(var(--primary-rgb) / 10%);
+    background-color: rgb(var(--primary-rgb), 0.1);
     color: var(--primary-color);
     flex-shrink: 0;
 }

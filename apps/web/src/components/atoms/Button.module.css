@@ -241,7 +241,7 @@
     --btn-border: rgb(239 68 68 / 30%);
     --btn-text: var(--red-400, #f87171);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(var(--danger-rgb) / 18%);
+    --btn-hover-bg: rgb(var(--danger-rgb), 0.18);
     --btn-hover-border: var(--red-500, #ef4444);
     --btn-hover-text: var(--red-300, #fca5a5);
 }
@@ -251,7 +251,7 @@
     --btn-border: rgb(34 197 94 / 30%);
     --btn-text: var(--green-400, #4ade80);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(var(--green-bright-rgb) / 18%);
+    --btn-hover-bg: rgb(var(--green-bright-rgb), 0.18);
     --btn-hover-border: var(--green-500, #22c55e);
     --btn-hover-text: var(--green-300, #86efac);
 }
@@ -261,7 +261,7 @@
     --btn-border: rgb(245 158 11 / 30%);
     --btn-text: var(--amber-400, #fbbf24);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(var(--warning-rgb) / 18%);
+    --btn-hover-bg: rgb(var(--warning-rgb), 0.18);
     --btn-hover-border: var(--amber-500, #f59e0b);
     --btn-hover-text: var(--amber-300, #fcd34d);
 }
@@ -272,7 +272,7 @@
     --btn-border: rgb(14 165 233 / 30%);
     --btn-text: var(--sky-400, #38bdf8);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(var(--sky-500-rgb) / 18%);
+    --btn-hover-bg: rgb(var(--sky-500-rgb), 0.18);
     --btn-hover-border: var(--sky-500, #0ea5e9);
     --btn-hover-text: var(--sky-300);
 }
@@ -282,7 +282,7 @@
     --btn-border: rgb(168 85 247 / 30%);
     --btn-text: var(--purple-400, #c084fc);
     --btn-shadow: none;
-    --btn-hover-bg: rgb(var(--purple-rgb) / 18%);
+    --btn-hover-bg: rgb(var(--purple-rgb), 0.18);
     --btn-hover-border: var(--purple-500, #a855f7);
     --btn-hover-text: var(--purple-200);
 }
@@ -302,7 +302,7 @@
 .Button__link {
     --btn-bg: transparent;
     --btn-text: var(--primary-color);
-    --btn-hover-bg: rgb(var(--info-rgb) / 5%);
+    --btn-hover-bg: rgb(var(--info-rgb), 0.05);
     --btn-hover-text: var(--primary-hover);
     --btn-hover-y: 0;
 }

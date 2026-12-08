@@ -105,7 +105,7 @@
 }
 
 .NextSlotCalendarModal__itemToday {
-    border-color: rgb(var(--primary-rgb, 99 102 241) / 40%);
+    border-color: rgb(var(--primary-rgb, 99, 102, 241), 0.4);
 }
 
 .NextSlotCalendarModal__itemOutOnly {
@@ -145,10 +145,10 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--primary-color);
-    background: rgb(var(--primary-rgb, 99 102 241) / 12%);
+    background: rgb(var(--primary-rgb, 99, 102, 241), 0.12);
     padding: 0.15rem 0.5rem;
     border-radius: 9999px;
-    border: 1px solid rgb(var(--primary-rgb, 99 102 241) / 30%);
+    border: 1px solid rgb(var(--primary-rgb, 99, 102, 241), 0.3);
 }
 
 /* Right: chip */

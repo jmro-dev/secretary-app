@@ -44,8 +44,8 @@
 }
 
 .EditTransactionModal__amountCardIncome {
-    border-color: rgb(var(--success-rgb) / 30%);
-    background: linear-gradient(180deg, rgb(var(--success-rgb) / 8%) 0%, var(--card-surface-bg) 100%);
+    border-color: rgb(var(--success-rgb), 0.3);
+    background: linear-gradient(180deg, rgb(var(--success-rgb), 0.08) 0%, var(--card-surface-bg) 100%);
 }
 
 .EditTransactionModal__amountCardIncome .EditTransactionModal__amountValue {
@@ -53,8 +53,8 @@
 }
 
 .EditTransactionModal__amountCardExpense {
-    border-color: rgb(var(--danger-rgb) / 30%);
-    background: linear-gradient(180deg, rgb(var(--danger-rgb) / 8%) 0%, var(--card-surface-bg) 100%);
+    border-color: rgb(var(--danger-rgb), 0.3);
+    background: linear-gradient(180deg, rgb(var(--danger-rgb), 0.08) 0%, var(--card-surface-bg) 100%);
 }
 
 .EditTransactionModal__amountCardExpense .EditTransactionModal__amountValue {
@@ -62,8 +62,8 @@
 }
 
 .EditTransactionModal__amountCardWithdrawal {
-    border-color: rgb(var(--warning-rgb) / 30%);
-    background: linear-gradient(180deg, rgb(var(--warning-rgb) / 8%) 0%, var(--card-surface-bg) 100%);
+    border-color: rgb(var(--warning-rgb), 0.3);
+    background: linear-gradient(180deg, rgb(var(--warning-rgb), 0.08) 0%, var(--card-surface-bg) 100%);
 }
 
 .EditTransactionModal__amountCardWithdrawal .EditTransactionModal__amountValue {
@@ -189,8 +189,8 @@
     gap: var(--spacing-sm, 8px);
     padding: var(--spacing-md, 16px);
     border-radius: var(--radius-md, 6px);
-    background: rgb(var(--accent-rgb) / 5%);
-    border: 1px solid rgb(var(--accent-rgb) / 20%);
+    background: rgb(var(--accent-rgb), 0.05);
+    border: 1px solid rgb(var(--accent-rgb), 0.2);
 }
 
 .EditTransactionModal__afipHeader {
@@ -240,8 +240,8 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm, 8px);
-    background: rgb(var(--warning-rgb) / 10%);
-    border: 1px solid rgb(var(--warning-rgb) / 25%);
+    background: rgb(var(--warning-rgb), 0.1);
+    border: 1px solid rgb(var(--warning-rgb), 0.25);
     color: var(--warning);
     padding: var(--spacing-sm, 8px) var(--spacing-md, 16px);
     border-radius: var(--radius-sm, 4px);

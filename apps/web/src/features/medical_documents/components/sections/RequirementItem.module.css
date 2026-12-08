@@ -4,7 +4,7 @@
 }
 
 .RequirementItem__root:hover {
-    background-color: rgb(var(--gray-neutral-rgb) / 8%);
+    background-color: rgb(var(--gray-neutral-rgb), 0.08);
 }
 
 .RequirementItem__cell {

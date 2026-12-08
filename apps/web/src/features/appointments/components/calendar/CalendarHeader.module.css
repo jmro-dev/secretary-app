@@ -36,7 +36,7 @@
 
 .CalendarHeader__navButton:hover {
     color: var(--text-main);
-    background-color: rgb(var(--gray-neutral-rgb) / 8%);
+    background-color: rgb(var(--gray-neutral-rgb), 0.08);
     border-color: var(--primary-color);
     transform: scale(1.05);
 }

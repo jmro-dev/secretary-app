@@ -90,7 +90,7 @@
 
 .TagInputField__removeBtn:hover {
     opacity: 1;
-    background-color: rgb(var(--black-rgb) / 8%);
+    background-color: rgb(var(--black-rgb), 0.08);
 }
 
 .TagInputField__input {

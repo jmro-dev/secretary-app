@@ -21,7 +21,7 @@
 
 .UserProfileDropdown__trigger:hover,
 .UserProfileDropdown__triggerOpen {
-    background: var(--bg-hover, rgb(var(--white-rgb) / 6%));
+    background: var(--bg-hover, rgb(var(--white-rgb), 0.06));
     border-color: var(--border-color);
 }
 
@@ -187,7 +187,7 @@
 }
 
 .UserProfileDropdown__item:hover {
-    background: var(--bg-hover, rgb(var(--white-rgb) / 6%));
+    background: var(--bg-hover, rgb(var(--white-rgb), 0.06));
     color: var(--primary-color);
 }
 
@@ -217,6 +217,6 @@
 }
 
 .UserProfileDropdown__logoutItem:hover {
-    background: rgb(var(--danger-rgb) / 10%);
+    background: rgb(var(--danger-rgb), 0.1);
     color: var(--danger, var(--danger));
 }

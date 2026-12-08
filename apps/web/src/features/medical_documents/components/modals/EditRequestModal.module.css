@@ -26,7 +26,7 @@
 
 .EditRequestModal__paymentStatus {
     padding: 1rem;
-    background: rgb(var(--accent-color-rgb), 0.10);
+    background: rgb(var(--accent-rgb), 0.10);
     border: 1px solid var(--glass);
     border-radius: 12px;
     backdrop-filter: blur(16px);

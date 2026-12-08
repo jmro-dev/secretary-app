@@ -3,7 +3,7 @@
     --switch-bg: var(--gray-500);
     --switch-checked-bg: var(--accent-color);
     --switch-dot-bg: var(--white);
-    --switch-focus-ring: rgb(var(--accent-rgb, 2, 132, 199) / 20%);
+    --switch-focus-ring: rgb(var(--accent-rgb, 2, 132, 199), 0.2);
     --switch-label-color: var(--text-main);
 
     /* ------------------------------ */

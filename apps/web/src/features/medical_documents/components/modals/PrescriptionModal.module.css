@@ -212,7 +212,7 @@
 }
 
 .PrescriptionModal__habitualBtnActive {
-    background: rgb(var(--primary-rgb) / 20%);
+    background: rgb(var(--primary-rgb), 0.2);
     border-color: var(--primary-color);
     color: var(--text-main);
 }

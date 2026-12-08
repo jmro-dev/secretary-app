@@ -83,7 +83,7 @@
 }
 
 .PatientHistoryView__row:hover {
-    background-color: rgb(var(--gray-neutral-rgb) / 8%);
+    background-color: rgb(var(--gray-neutral-rgb), 0.08);
 }
 
 .PatientHistoryView__row:last-child {
