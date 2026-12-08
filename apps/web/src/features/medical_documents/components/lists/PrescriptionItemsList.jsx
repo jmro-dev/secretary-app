@@ -157,7 +157,7 @@ export const PrescriptionItemsList = ({
                                 </td>
                                 <td className={styles.PrescriptionItemsList__metaCell}>
                                     <div className={styles.PrescriptionItemsList__metaItem}>
-                                        <Icon name="schedule" size="0.9rem" />
+                                        <Icon name="TIME" size="xs" />
                                         {item.frequency}
                                     </div>
                                 </td>
@@ -167,7 +167,7 @@ export const PrescriptionItemsList = ({
                                 <td className={styles.PrescriptionItemsList__metaCell}>
                                     {item.quantity && item.quantity !== '0' && (
                                         <div className={styles.PrescriptionItemsList__metaItem}>
-                                            <Icon name="inventory_2" size="0.9rem" />
+                                            <Icon name="INVENTORY_2" size="xs" />
                                             {item.quantity} {parseInt(item.quantity) === 1 ? (t('box')) : (t('boxes_plural'))}
                                         </div>
                                     )}
@@ -184,7 +184,7 @@ export const PrescriptionItemsList = ({
                                         variant="danger"
                                         size="sm"
                                         onClick={() => handleRemoveItem(idx)}
-                                        icon={<Icon name="close" size="1.2rem" />}
+                                        icon={<Icon name="CLOSE" size="lg" />}
                                     />
                                 </td>
                             </tr>

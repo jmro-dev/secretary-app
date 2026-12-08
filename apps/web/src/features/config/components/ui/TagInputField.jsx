@@ -88,7 +88,7 @@ export const TagInputField = ({
                                     title={`Eliminar "${tag}"`}
                                     aria-label={`Eliminar término ${tag}`}
                                 >
-                                    <Icon name="close" size="0.85rem" />
+                                    <Icon name="CLOSE" size="xs" />
                                 </button>
                             )}
                         </span>

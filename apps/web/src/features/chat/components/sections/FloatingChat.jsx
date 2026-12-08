@@ -17,17 +17,17 @@ const formatMessageTime = (dateString = '') => formatTime(dateString);
 const renderTicks = (status) => {
     if (status === 0) return (
         <div className={`${styles.FloatingChat__ticks}`}>
-            <Icon name="check" size="0.75rem" className={`${styles.FloatingChat__tickGrey}`} />
+            <Icon name="CHECK" size="xs" className={`${styles.FloatingChat__tickGrey}`} />
         </div>
     );
     if (status === 1) return (
         <div className={`${styles.FloatingChat__ticks}`}>
-            <Icon name="done_all" size="0.75rem" className={`${styles.FloatingChat__tickGrey}`} />
+            <Icon name="DONE_ALL" size="xs" className={`${styles.FloatingChat__tickGrey}`} />
         </div>
     );
     if (status === 2) return (
         <div className={`${styles.FloatingChat__ticks}`}>
-            <Icon name="done_all" size="0.75rem" className={`${styles.FloatingChat__tickBlue}`} />
+            <Icon name="DONE_ALL" size="xs" className={`${styles.FloatingChat__tickBlue}`} />
         </div>
     );
     return null;
@@ -78,12 +78,12 @@ export const FloatingChat = () => {
                                     className={`${baseClass}__back`}
                                     onClick={(e) => { e.stopPropagation(); backToList(); }}
                                 >
-                                    <Icon name="arrow_back" size="1.1rem" />
+                                    <Icon name="ARROW_BACK" size="md" />
                                     {selectedConvo.other_display_name}
                                 </button>
                             ) : (
                                 <>
-                                    <Icon name="chat" size="1.1rem" />
+                                    <Icon name="MESSAGES" size="md" />
                                     {t('messages')}
                                     {unreadCount > 0 && <span className={`${baseClass}__badge`}>{unreadCount}</span>}
                                 </>
@@ -94,7 +94,7 @@ export const FloatingChat = () => {
                                 variant="ghost"
                                 size="sm-compact"
                                 onClick={closeChat}
-                                icon={<Icon name="remove" size="1.1rem" />}
+                                icon={<Icon name="REMOVE" size="md" />}
                             />
                         </div>
                     </div>
@@ -132,7 +132,7 @@ export const FloatingChat = () => {
                     className={`${baseClass}__minimized`}
                     onClick={toggleChat}
                 >
-                    <Icon name="chat" size="1.1rem" />
+                    <Icon name="MESSAGES" size="md" />
                     <span>{t('messages')}</span>
                     {unreadCount > 0 && <span className={`${baseClass}__badge`}>{unreadCount}</span>}
                 </button>

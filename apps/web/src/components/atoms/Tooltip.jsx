@@ -11,7 +11,7 @@ export const Tooltip = ({ text, position = 'top' }) => {
 
     return (
         <div className={`${styles.Tooltip__root} tooltip--${position}`}>
-            <Icon name="INFO" size="1.1rem" className={`${styles.Tooltip__icon}`} />
+            <Icon name="INFO" size="md" className={`${styles.Tooltip__icon}`} />
             <div className={`${styles.Tooltip__content}`}>
                 {text}
             </div>

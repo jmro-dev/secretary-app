@@ -40,13 +40,13 @@ export const DashboardPage = () => {
                 {shouldShowErrorState ? (
                     <div className={styles.DashboardPage__errorBanner}>
                         <div className={styles.DashboardPage__errorContent}>
-                            <Icon name="error" className={styles.DashboardPage__errorIcon} />
+                            <Icon size="xl" name="ERROR" className={styles.DashboardPage__errorIcon} />
                             <div>
                                 <h3 className={styles.DashboardPage__errorTitle}>{t('error')}</h3>
                                 <p className={styles.DashboardPage__errorText}>{t('dashboard_error_message')}</p>
                             </div>
                         </div>
-                        <Button variant="premium" size="sm" onClick={refreshDashboard} icon={<Icon name="refresh" />}>{t('retry')}</Button>
+                        <Button variant="premium" size="sm" onClick={refreshDashboard} icon={<Icon name="REFRESH" />}>{t('retry')}</Button>
                     </div>
                 ) : (
                     <>
@@ -138,7 +138,7 @@ export const DashboardPage = () => {
                                             variant="secondary"
                                             size="sm"
                                             onClick={() => navigate('/reports')}
-                                            icon={<Icon name="chevron_right" size="1.1rem" />}
+                                            icon={<Icon name="CHEVRON_RIGHT" size="md" />}
                                         >
                                             {t('reports')}
                                         </Button>

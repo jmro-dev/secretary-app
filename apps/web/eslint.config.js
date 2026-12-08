@@ -49,8 +49,8 @@ export default defineConfig([
           message: 'Use named exports (export const / export function) instead of export default.',
         },
       ],
-      // Receta única de íconos. En 'warn' hasta migrar las llamadas viejas; después pasa a 'error'.
-      'local/icon-recipe': 'warn',
+      // Receta única de íconos (eslint-rules/icon-recipe.js).
+      'local/icon-recipe': 'error',
       'react/jsx-uses-vars': 'error',
       'no-unused-vars': ['warn', {
         vars: 'all',

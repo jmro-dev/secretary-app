@@ -66,7 +66,7 @@ export const PatientPrintableFilters = ({
                 </div>
             </div>
 
-            <Button variant="primary" size="sm-compact" onClick={() => window.print()} icon={<Icon name="print" size="1.2rem" />}>
+            <Button variant="primary" size="sm-compact" onClick={() => window.print()} icon={<Icon name="PRINT" size="lg" />}>
                 {t('print')}
             </Button>
         </header>

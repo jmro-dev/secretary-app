@@ -96,7 +96,7 @@ export const AppointmentAdminPanel = ({
                                             {canConfirm && (
                                                 <Button
                                                     variant="primary" className={styles.AppointmentAdminPanel__action} onClick={() => { onUpdateStatus(appt.id, 'confirmed'); }}
-                                                    icon={<Icon name="check_circle" size="1.1rem" />}
+                                                    icon={<Icon name="CONFIRMED" size="md" />}
                                                 >
                                                     {t('confirm')}
                                                 </Button>
@@ -104,7 +104,7 @@ export const AppointmentAdminPanel = ({
                                             {canArrive && (
                                                 <Button
                                                     variant="teal" className={styles.AppointmentAdminPanel__action} onClick={() => { onUpdateStatus(appt.id, 'arrived'); }}
-                                                    icon={<Icon name="meeting_room" size="1.1rem" />}
+                                                    icon={<Icon name="ARRIVED" size="md" />}
                                                 >
                                                     {t('patient_arrived')}
                                                 </Button>
@@ -112,7 +112,7 @@ export const AppointmentAdminPanel = ({
                                             {canAttend && (
                                                 <Button
                                                     variant="success" className={styles.AppointmentAdminPanel__action} onClick={() => { onUpdateStatus(appt.id, 'completed'); onClose(); }}
-                                                    icon={<Icon name="task_alt" size="1.1rem" />}
+                                                    icon={<Icon name="COMPLETED" size="md" />}
                                                 >
                                                     {t('attended')}
                                                 </Button>
@@ -127,13 +127,13 @@ export const AppointmentAdminPanel = ({
                                         <div className={styles.AppointmentAdminPanel__grid}>
                                             <Button
                                                 variant="success" className={styles.AppointmentAdminPanel__action} onClick={() => { onPay(appt); onClose(); }}
-                                                icon={<Icon name="payments" size="1.1rem" />}
+                                                icon={<Icon name="FINANCES" size="md" />}
                                             >
                                                 {isPendingPayment ? (t('pay')) : (t('record_payment'))}
                                             </Button>
                                             <Button
                                                 variant="purple" className={styles.AppointmentAdminPanel__action} onClick={() => onBonify(appt)}
-                                                icon={<Icon name="card_giftcard" size="1.1rem" />}
+                                                icon={<Icon name="CARD_GIFTCARD" size="md" />}
                                             >
                                                 {t('bonify')}
                                             </Button>
@@ -154,7 +154,7 @@ export const AppointmentAdminPanel = ({
                                 {canReschedule && (
                                     <Button
                                         variant="primary" className={styles.AppointmentAdminPanel__action} onClick={() => { onReschedule(appt); onClose(); }}
-                                        icon={<Icon name="calendar_month" size="1.1rem" />}
+                                        icon={<Icon name="APPOINTMENTS" size="md" />}
                                     >
                                         {t('reschedule')}
                                     </Button>
@@ -162,7 +162,7 @@ export const AppointmentAdminPanel = ({
                                 {canPassToVideo && (
                                     <Button
                                         variant="accent" className={styles.AppointmentAdminPanel__action} onClick={() => { onUpdateType(appt.id, 'virtual'); onClose(); }}
-                                        icon={<Icon name="videocam" size="1.1rem" />}
+                                        icon={<Icon name="VIRTUAL" size="md" />}
                                     >
                                         {t('pass_to_video')}
                                     </Button>
@@ -182,7 +182,7 @@ export const AppointmentAdminPanel = ({
                                     to={`tel:${appt.patient_phone.replace(/[^0-9+]/g, '')}`}
                                     variant="secondary"
                                     className={styles.AppointmentAdminPanel__action}
-                                    icon={<Icon name="call" size="1.1rem" />}
+                                    icon={<Icon name="PHONE" size="md" />}
                                 >
                                     {t('call')}
                                 </Button>
@@ -190,7 +190,7 @@ export const AppointmentAdminPanel = ({
                                     variant="success"
                                     className={styles.AppointmentAdminPanel__action}
                                     onClick={() => onWhatsApp(appt, 'chat')}
-                                    icon={<Icon name="chat" size="1.1rem" />}
+                                    icon={<Icon name="MESSAGES" size="md" />}
                                 >
                                     {t('whatsapp_chat')}
                                 </Button>
@@ -199,7 +199,7 @@ export const AppointmentAdminPanel = ({
                                         variant="accent"
                                         className={styles.AppointmentAdminPanel__action}
                                         onClick={() => onWhatsAppConfirmation(appt)}
-                                        icon={<Icon name="notifications" size="1.1rem" />}
+                                        icon={<Icon name="NOTIFICATIONS" size="md" />}
                                         title={t('notify_appointment_whatsapp_title')}
                                     >
                                         {t('notify_whatsapp')}
@@ -207,14 +207,14 @@ export const AppointmentAdminPanel = ({
                                 )}
                                 <div className={styles.AppointmentAdminPanel__phoneInline}>
                                     <span className={styles.AppointmentAdminPanel__phoneNumber}>
-                                        <Icon name="phone" size="0.95rem" />
+                                        <Icon name="PHONE" size="sm" />
                                         {appt.patient_phone}
                                     </span>
                                     <Button
                                         variant="ghost"
                                         size="sm"
                                         onClick={handleCopyPhone}
-                                        icon={<Icon name="content_copy" size="0.85rem" />}
+                                        icon={<Icon name="COPY" size="xs" />}
                                         title={t('copy_phone')}
                                         className={styles.AppointmentAdminPanel__copyBtn}
                                     />
@@ -233,7 +233,7 @@ export const AppointmentAdminPanel = ({
                                 {canSuspend && (
                                     <Button
                                         variant="warning" className={styles.AppointmentAdminPanel__action} onClick={() => { onUpdateStatus(appt.id, 'suspended'); onClose(); }}
-                                        icon={<Icon name="pause_circle" size="1.1rem" />}
+                                        icon={<Icon name="PAUSE_CIRCLE" size="md" />}
                                     >
                                         {t('suspend')}
                                     </Button>
@@ -241,7 +241,7 @@ export const AppointmentAdminPanel = ({
                                 {canMarkAbsent && (
                                     <Button
                                         variant="darkDanger" className={styles.AppointmentAdminPanel__action} onClick={() => { onUpdateStatus(appt.id, 'absent'); onClose(); }}
-                                        icon={<Icon name="block" size="1.1rem" />}
+                                        icon={<Icon name="REJECT" size="md" />}
                                     >
                                         {t('absent')}
                                     </Button>
@@ -259,13 +259,13 @@ export const AppointmentAdminPanel = ({
                             <div className={styles.AppointmentAdminPanel__grid}>
                                 <Button
                                     variant="warning" className={styles.AppointmentAdminPanel__action} onClick={() => { onCancel(appt.id, note); onClose(); }}
-                                    icon={<Icon name="cancel" size="1.1rem" />}
+                                    icon={<Icon name="CANCEL" size="md" />}
                                 >
                                     {t('cancel')}
                                 </Button>
                                 <Button
                                     variant="danger" className={styles.AppointmentAdminPanel__action} onClick={() => { onDelete(appt.id, appt.status); onClose(); }}
-                                    icon={<Icon name="delete_forever" size="1.1rem" />}
+                                    icon={<Icon name="DELETE_FOREVER" size="md" />}
                                 >
                                     {t('delete_error')}
                                 </Button>

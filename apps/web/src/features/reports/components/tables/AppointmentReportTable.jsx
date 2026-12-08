@@ -118,8 +118,8 @@ export const AppointmentReportTable = ({ data, t }) => {
                                 >
                                     <td>
                                         {day.date}
-                                        {day.is_holiday && <span className={styles.AppointmentReportTable__tagSmall}><Icon name="celebration" size="1rem" /></span>}
-                                        {day.is_weekend && !day.is_holiday && <span className={styles.AppointmentReportTable__tagSmall}><Icon name="calendar_today" size="1rem" /></span>}
+                                        {day.is_holiday && <span className={styles.AppointmentReportTable__tagSmall}><Icon name="CELEBRATION" size="sm" /></span>}
+                                        {day.is_weekend && !day.is_holiday && <span className={styles.AppointmentReportTable__tagSmall}><Icon name="TODAY" size="sm" /></span>}
 
                                         <span className={styles.AppointmentReportTable__dayName}> {getDayOfWeek(day.date)}</span>
                                     </td>
@@ -176,10 +176,10 @@ export const AppointmentReportTable = ({ data, t }) => {
                             <React.Fragment key={dayGroup.date}>
                                 <tr className={`${styles.AppointmentReportTable__dayHeader} ${dayGroup.is_weekend ? styles['AppointmentReportTable__dayHeader--weekend'] : ''} ${dayGroup.is_holiday ? styles['AppointmentReportTable__dayHeader--holiday'] : ''}`}>
                                     <td colSpan="7">
-                                        <Icon name="calendar_today" size="1rem" className="mr-1" /> {dayGroup.date}
+                                        <Icon name="TODAY" size="sm" className="mr-1" /> {dayGroup.date}
                                         {dayGroup.is_holiday && (
                                             <span className={styles.AppointmentReportTable__holidayTag}>
-                                                <Icon name="celebration" size="1rem" />
+                                                <Icon name="CELEBRATION" size="sm" />
                                                 {dayGroup.holiday_description}
                                             </span>
                                         )}

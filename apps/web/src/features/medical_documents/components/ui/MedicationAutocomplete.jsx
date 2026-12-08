@@ -110,12 +110,12 @@ export const MedicationAutocomplete = ({
                             aria-label={t('clear')}
                             tabIndex="-1"
                             unstyled
-                            icon={<Icon name="close" />}
+                            icon={<Icon name="CLOSE" />}
                         >
                         </Button>
                     ) : (
                         <span className={styles.icon}>
-                            <Icon name="search" />
+                            <Icon name="SEARCH" />
                         </span>
                     )}
                 </div>

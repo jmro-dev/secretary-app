@@ -89,7 +89,7 @@ export const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMar
             <div className={`${styles.DashboardReminders__list}`}>
                 {currentTasks.length === 0 ? (
                     <div className={`${styles.DashboardReminders__empty}`}>
-                        <Icon name="info" size="3rem" color="var(--slate-300)" />
+                        <Icon name="INFO" size="hero" tone="muted" />
                         <p>
                             {activeSection === 'pending'
                                 ? t('no_pending_reminders')
@@ -113,7 +113,7 @@ export const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMar
                                     variant="whatsapp"
                                     size="sm-compact"
                                     onClick={() => onWhatsApp(task, task.taskType)}
-                                    icon={<Icon name="chat" size="1rem" />}
+                                    icon={<Icon name="MESSAGES" size="sm" />}
                                     tooltip={t('notify_via_whatsapp')}
                                 >
                                     {t('whatsapp_label')}
@@ -124,7 +124,7 @@ export const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMar
                                         variant="ghost"
                                         size="sm-compact"
                                         onClick={() => onMarkNotified(task, task.taskType, true)}
-                                        icon={<Icon name="notifications_active" size="1rem" />}
+                                        icon={<Icon name="NOTIFICATIONS" size="sm" />}
                                         tooltip={t('mark_as_notified')}
                                     >
                                         {t('notified')}
@@ -134,7 +134,7 @@ export const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMar
                                         variant="ghost"
                                         size="sm-compact"
                                         onClick={() => onMarkNotified(task, task.taskType, false)}
-                                        icon={<Icon name="undo" size="1rem" />}
+                                        icon={<Icon name="UNDO" size="sm" />}
                                         tooltip={t('unmark_notified')}
                                     >
                                         {t('undo')}
@@ -145,7 +145,7 @@ export const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMar
                                     variant="success"
                                     size="sm-compact"
                                     onClick={() => onComplete(task, task.taskType)}
-                                    icon={<Icon name="check" size="1rem" />}
+                                    icon={<Icon name="CHECK" size="sm" />}
                                 >
                                     {t('done')}
                                 </Button>
@@ -154,7 +154,7 @@ export const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMar
                                     variant="outline-accent"
                                     size="sm-compact"
                                     onClick={() => onViewProfile(task.id)}
-                                    icon={<Icon name="person" size="1rem" />}
+                                    icon={<Icon name="PROFILE" size="sm" />}
                                 >
                                     {t('profile')}
                                 </Button>

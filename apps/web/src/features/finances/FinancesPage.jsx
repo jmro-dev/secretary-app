@@ -62,7 +62,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                     variant="secondary"
                                     size="sm"
                                     onClick={() => setShowStats(!showStats)}
-                                    icon={<Icon name={showStats ? "visibility_off" : "visibility"} size="1.1rem" />}
+                                    icon={<Icon name={showStats ? 'VISIBILITY_OFF' : 'VIEW'} size="md" />}
                                 >
                                     {showStats ? (t('hide_summary')) : (t('show_summary'))}
                                 </Button>
@@ -71,7 +71,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                     variant="primary"
                                     size="sm"
                                     onClick={handlers.onOpenNewTransaction}
-                                    icon={<Icon name="add" size="1.1rem" />}
+                                    icon={<Icon name="ADD" size="md" />}
                                 >
                                     {t('new_transaction')}
                                 </Button>
@@ -81,7 +81,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                     size="sm"
                                     className="finances-page__action-btn--badge"
                                     onClick={() => handlers.setPriceAdjustmentModalOpen(true)}
-                                    icon={<Icon name="price_change" size="1.1rem" />}
+                                    icon={<Icon name="PRICE_CHANGE" size="md" />}
                                     title={t('price_adjustment_title') || 'Ajuste de Aranceles por Inflación'}
                                 >
                                     {t('adjust_tariffs') || 'Ajustar Aranceles'}
@@ -99,7 +99,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                         size="sm"
                                         className="finances-page__action-btn--badge"
                                         onClick={() => setDeliveryMenuOpen(!deliveryMenuOpen)}
-                                        icon={<Icon name="calendar_view_week" size="1.1rem" />}
+                                        icon={<Icon name="CALENDAR_VIEW_WEEK" size="md" />}
                                     >
                                         {t('deliver_box')}
                                         <Badge 
@@ -120,7 +120,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                                 }}
                                             >
                                                 <span className={styles.FinancesPage__dropdownItemContent}>
-                                                    <Icon name="history" size="1rem" />
+                                                    <Icon name="HISTORY" size="sm" />
                                                     {t('view_pending_closures') || 'Ver Cierres Pendientes'}
                                                 </span>
                                                 {controller.pendingClosures.length > 0 && (
@@ -140,7 +140,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                                 }}
                                             >
                                                 <span className={styles.FinancesPage__dropdownItemContent}>
-                                                    <Icon name="account_balance_wallet" size="1.1rem" />
+                                                    <Icon name="ACCOUNT_BALANCE_WALLET" size="md" />
                                                     {t('today_cash_balancing') || 'Arqueo de Hoy'}
                                                 </span>
                                             </button>
@@ -170,7 +170,7 @@ export const FinancesPage = ({ MedicationInputComponent }) => {
                                 <div className={styles.FinancesPage__pricePanel}>
                                     <div className={styles.FinancesPage__pricePanelHeader}>
                                         <h3 className={styles.FinancesPage__pricePanelTitle}>
-                                            <Icon name="monitoring" size="1rem" />
+                                            <Icon name="MONITORING" size="sm" />
                                             Price adjustment overview ({new Date().getFullYear()})
                                         </h3>
                                         <span className={styles.FinancesPage__pricePanelNote}>Annual closing is an additional confronte; quarterly evaluation remains active.</span>

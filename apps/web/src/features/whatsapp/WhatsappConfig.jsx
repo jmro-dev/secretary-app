@@ -57,7 +57,7 @@ export const WhatsappConfig = ({ t }) => {
             {/* Doctor selector */}
             <div className={shared.ConfigSection}>
                 <div className={shared.ConfigSection__header}>
-                    <Icon name="person" size="1.2rem" className={shared.ConfigSection__icon} />
+                    <Icon name="PROFILE" size="lg" className={shared.ConfigSection__icon} />
                     <h4 className={shared.ConfigSection__title}>{t('wa_config_doctor')}</h4>
                 </div>
                 <div className={shared.ConfigSection__body}>
@@ -79,7 +79,7 @@ export const WhatsappConfig = ({ t }) => {
             {/* Quick responses */}
             <div className={shared.ConfigSection}>
                 <div className={shared.ConfigSection__header}>
-                    <Icon name="quickreply" size="1.2rem" className={shared.ConfigSection__icon} />
+                    <Icon name="QUICKREPLY" size="lg" className={shared.ConfigSection__icon} />
                     <h4 className={shared.ConfigSection__title}>{t('wa_config_quick_label')}</h4>
                 </div>
                 <div className={shared.ConfigSection__body}>
@@ -96,7 +96,7 @@ export const WhatsappConfig = ({ t }) => {
                                     variant="ghost"
                                     onClick={() => copyResponse(qr.text)}
                                 >
-                                    <Icon name="content_copy" size="0.9rem" />
+                                    <Icon name="COPY" size="xs" />
                                     {t('wa_copy_btn')}
                                 </Button>
                             </div>

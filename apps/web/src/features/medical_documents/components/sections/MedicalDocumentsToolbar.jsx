@@ -42,7 +42,7 @@ export const MedicalDocumentsToolbar = ({
                                 variant="secondary"
                                 size="sm"
                                 onClick={handleExportJSON}
-                                icon={<Icon name="save" size="1rem" />}
+                                icon={<Icon name="SAVE" size="sm" />}
                             >
                                 {t('export_json')}
                             </Button>
@@ -51,7 +51,7 @@ export const MedicalDocumentsToolbar = ({
                             variant="secondary"
                             size="sm"
                             onClick={handlePrintPrescriptions}
-                            icon={<Icon name="print" size="1rem" />}
+                            icon={<Icon name="PRINT" size="sm" />}
                         >
                             {t('print_backup')}
                         </Button>

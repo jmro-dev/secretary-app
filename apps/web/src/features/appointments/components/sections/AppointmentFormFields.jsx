@@ -74,7 +74,7 @@ export const AppointmentFormFields = ({
                     <Input id="appointment-date" type="datetime-local" value={date} onChange={handleDateChange} required />
                     {isOutOfHours && (
                         <div className={`${styles.AppointmentFormFields__extraBadge} ${styles.AppointmentFormFields__extraBadgePulse}`}>
-                            <Icon name="warning" size="1rem" />
+                            <Icon name="WARNING" size="sm" />
                             {t('out_of_hours_appointment')}
                         </div>
                     )}

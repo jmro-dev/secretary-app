@@ -52,7 +52,7 @@ export const PatientManagerModal = ({
                 {referenceInfo && !isEdit && (
                     <header className={styles.PatientManagerModal__reference}>
                         <span className={styles.PatientManagerModal__referenceLabel}>
-                            <Icon name="description" size="1.2rem" />
+                            <Icon name="DESCRIPTION" size="lg" />
                             {t('appointment_info_reference')}
                         </span>
                         <div className={styles.PatientManagerModal__referenceContent}>

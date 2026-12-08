@@ -13,7 +13,7 @@ const InstitutionRow = ({ inst, t }) => {
         <tr className={`${styles.PatientList__row} ${styles.PatientList__rowInstitution}`}>
             <td>
                 <div className={styles.PatientList__nameCell}>
-                    <Icon name="account_balance" size="1.1rem" className={styles.PatientList__instIcon} />
+                    <Icon name="INSTITUTIONS" size="md" className={styles.PatientList__instIcon} />
                     <span className={styles.PatientList__instName}>
                         {t('institution_prefix')}: {inst.name}
                     </span>
@@ -34,7 +34,7 @@ const InstitutionRow = ({ inst, t }) => {
                     to="/institutions"
                     onClick={(e) => e.stopPropagation()}
                     title={t('go')}
-                    icon={<Icon name="arrow_forward" size="1rem" />}
+                    icon={<Icon name="ARROW_FORWARD" size="sm" />}
                 />
             </td>
         </tr>
@@ -88,7 +88,7 @@ const PatientRow = ({
 
                             {Number(p.attended_appointments) > 0 && (
                                 <Badge variant="success" size="sm" title={`${t('attended_appointments')}: ${p.attended_appointments}`}>
-                                    <Icon name="history" size="0.75rem" /> {p.attended_appointments} {p.attended_appointments === 1 ? (t('visit')) : (t('visits'))}
+                                    <Icon name="HISTORY" size="xs" /> {p.attended_appointments} {p.attended_appointments === 1 ? (t('visit')) : (t('visits'))}
                                 </Badge>
                             )}
                         </div>
@@ -120,7 +120,7 @@ const PatientRow = ({
                                 size="sm-compact"
                                 onClick={(e) => e.stopPropagation()}
                                 title={t('whatsapp')}
-                                icon={<Icon name="chat" size="1rem" />}
+                                icon={<Icon name="MESSAGES" size="sm" />}
                             />
                             <Button
                                 to={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}
@@ -129,14 +129,14 @@ const PatientRow = ({
                                 className={styles.PatientList__contactLink}
                                 onClick={(e) => e.stopPropagation()}
                                 title={t('call')}
-                                icon={<Icon name="call" size="0.9rem" />}
+                                icon={<Icon name="PHONE" size="xs" />}
                             >
                                 {p.phone}
                             </Button>
                         </div>
                     ) : (
                         <div className={styles.PatientList__noContact}>
-                            <Icon name="phone_disabled" size="0.85rem" />
+                            <Icon name="PHONE_DISABLED" size="xs" />
                             <span>{t('no_phone_short')}</span>
                         </div>
                     )}
@@ -148,7 +148,7 @@ const PatientRow = ({
                             size="sm"
                             className={styles.PatientList__contactLinkEmail}
                             onClick={(e) => e.stopPropagation()}
-                            icon={<Icon name="mail" size="0.85rem" />}
+                            icon={<Icon name="MAIL" size="xs" />}
                         >
                             {p.email}
                         </Button>
@@ -190,11 +190,11 @@ const PatientRow = ({
                             title={`${t('behavior_note_tooltip_prefix')} ${p.behavior_rating_note}`}
                             aria-label={`${t('behavior_note_tooltip_prefix')} ${p.behavior_rating_note}`}
                         >
-                            <Icon name="chat_bubble" size="0.75rem" />
+                            <Icon name="CHAT_BUBBLE" size="xs" />
                         </span>
                     )}
                     {canEditRating && (
-                        <Icon name="edit" size="0.75rem" className={styles.PatientList__ratingEditHint} />
+                        <Icon name="EDIT" size="xs" className={styles.PatientList__ratingEditHint} />
                     )}
                 </div>
             </td>
@@ -205,13 +205,13 @@ const PatientRow = ({
                         variant="warning"
                         onClick={(e) => onOpenDebt(e, p.id, p.total_debt)}
                         className={styles.PatientList__debtBadge}
-                        icon={<Icon name="payments" size="0.9rem" />}
+                        icon={<Icon name="FINANCES" size="xs" />}
                     >
                         ${Number(p.total_debt).toLocaleString()}
                     </Button>
                 ) : (
                     <span className={styles.PatientList__zeroDebt}>
-                        <Icon name="check" size="0.8rem" />
+                        <Icon name="CHECK" size="xs" />
                         $0.00
                     </span>
                 )}
@@ -220,7 +220,7 @@ const PatientRow = ({
                 <Button
                     variant="action-view"
                     size="sm-compact"
-                    icon={<Icon name="visibility" size="1rem" />}
+                    icon={<Icon name="VIEW" size="sm" />}
                     onClick={() => onViewDetails(p.id)}
                     title={t('view_details')}
                     aria-label={t('view_details')}
@@ -362,16 +362,16 @@ const PatientListBase = ({
         if (sortConfig.key === key) {
             return (
                 <Icon
-                    name={sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward'}
-                    size="0.85rem"
+                    name={sortConfig.direction === 'ASC' ? 'ARROW_UPWARD' : 'ARROW_DOWNWARD'}
+                    size="xs"
                     className={styles.PatientList__sortIcon}
                 />
             );
         }
         return (
             <Icon
-                name="unfold_more"
-                size="0.85rem"
+                name="UNFOLD_MORE"
+                size="xs"
                 className={styles.PatientList__sortIconIdle}
             />
         );

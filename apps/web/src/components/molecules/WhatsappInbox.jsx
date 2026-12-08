@@ -63,12 +63,12 @@ export const WhatsappInbox = ({
         <section className={styles.GlobalWhatsappMessenger__sidebar}>
             <header className={styles.GlobalWhatsappMessenger__sidebarHeader}>
                 <div className={styles.GlobalWhatsappMessenger__title}>
-                    <Icon name="whatsapp" size="1.2rem" color="#25D366" />
+                    <Icon name="WHATSAPP" size="lg" tone="success" />
                     <h3>{t('contacts')}</h3>
                 </div>
                 {viewDoctorId && (
                     <div className={styles.GlobalWhatsappMessenger__doctorFilter} title={t('filtering_by_doctor')}>
-                        <Icon name="person" size="0.9rem" />
+                        <Icon name="PROFILE" size="xs" />
                         <span>{doctorDisplayName || t('doctor')}</span>
                     </div>
                 )}
@@ -78,7 +78,7 @@ export const WhatsappInbox = ({
                         size="sm"
                         onClick={onRefresh} 
                         title={t('whatsapp_refresh')}
-                        icon={<Icon name="refresh" size="1.1rem" />}
+                        icon={<Icon name="REFRESH" size="md" />}
                     />
                     {bridgeStatus?.status === 'connected' && (
                         <Button 
@@ -86,7 +86,7 @@ export const WhatsappInbox = ({
                             size="sm"
                             onClick={onLogout} 
                             title={t('whatsapp_logout')}
-                            icon={<Icon name="logout" size="1.1rem" color="var(--danger)" />}
+                            icon={<Icon name="LOGOUT" size="md" tone="danger" />}
                         />
                     )}
                     <Button 
@@ -94,7 +94,7 @@ export const WhatsappInbox = ({
                         size="sm"
                         className={styles.GlobalWhatsappMessenger__closeBtn} 
                         onClick={onClose}
-                        icon={<Icon name="close" size="1.2rem" />}
+                        icon={<Icon name="CLOSE" size="lg" />}
                     />
                 </div>
             </header>

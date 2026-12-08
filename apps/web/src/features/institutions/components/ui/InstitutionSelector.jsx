@@ -21,7 +21,7 @@ export const InstitutionSelector = ({
         <div className={`${styles.InstitutionSelector__root} ${sharedStyles.AnimateFadeIn}`}>
             <div className={`${styles.InstitutionSelector__group}`}>
                 <label htmlFor="institution-selector-select" className={`${styles.InstitutionSelector__label}`}>
-                    <Icon name="business" size="1.2rem" color="var(--accent-color)" />
+                    <Icon name="BUSINESS" size="lg" tone="accent" />
                     {t('institutions')}:
                 </label>
                 <select
@@ -44,7 +44,7 @@ export const InstitutionSelector = ({
                         onClick={() => setViewMode('transactions')}
                         unstyled
                     >
-                        <Icon name="analytics" size="1.1rem" />
+                        <Icon name="STATS" size="md" />
                         {t('finances')}
                     </Button>
                     <Button
@@ -52,7 +52,7 @@ export const InstitutionSelector = ({
                         onClick={() => setViewMode('patients')}
                         unstyled
                     >
-                        <Icon name="groups" size="1.1rem" />
+                        <Icon name="PATIENTS" size="md" />
                         {t('patients')}
                     </Button>
                 </div>

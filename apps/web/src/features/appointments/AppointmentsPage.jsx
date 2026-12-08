@@ -65,7 +65,7 @@ export const AppointmentsPage = () => {
                             if (showNextSlotModal) setShowNextSlotModal(false);
                             else handlers.openNextSlot();
                         }}
-                        icon={<Icon name={showNextSlotModal ? "close" : "bolt"} size="1rem" />}
+                        icon={<Icon name={showNextSlotModal ? 'CLOSE' : 'BOLT'} size="sm" />}
                         active={showNextSlotModal}
                     >
                         {t('find_next_free')}

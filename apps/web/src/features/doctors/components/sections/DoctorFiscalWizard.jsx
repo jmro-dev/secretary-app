@@ -90,13 +90,13 @@ export const DoctorFiscalWizard = ({
                         <div className={styles.DoctorFiscalWizard__instructions}>
                             {t('wizard_step2_csr_instructions')}
                         </div>
-                        <Button size="sm" variant="secondary" onClick={onGenerateCsr} loading={generatingCsr} icon={<Icon name="settings" size="1.1rem" />}>
+                        <Button size="sm" variant="secondary" onClick={onGenerateCsr} loading={generatingCsr} icon={<Icon name="CONFIG" size="md" />}>
                             {t('generate_csr')}
                         </Button>
                         
                         {error && (
                             <div className={`${styles.DoctorFiscalWizard__statusBox} ${styles.DoctorFiscalWizard__statusBoxError} animate-fade-in`} style={{ marginTop: '1rem' }}>
-                                <div><Icon name="error" size="1.5rem" color="var(--danger)" /></div>
+                                <div><Icon name="ERROR" size="xl" tone="danger" /></div>
                                 <div><strong>{t('error_label')}:</strong> <p>{error}</p></div>
                             </div>
                         )}
@@ -112,7 +112,7 @@ export const DoctorFiscalWizard = ({
                                     aria-label={t('your_csr')}
                                 />
                                 <div>
-                                    <Button size="sm" variant="primary" onClick={handleCopyCsr} icon={<Icon name="content_copy" size="1.1rem" />}>
+                                    <Button size="sm" variant="primary" onClick={handleCopyCsr} icon={<Icon name="COPY" size="md" />}>
                                         {t('copy_text')}
                                     </Button>
                                 </div>
@@ -133,7 +133,7 @@ export const DoctorFiscalWizard = ({
                             accept=".crt,.key"
                             style={{ display: 'none' }}
                         />
-                        <Button size="sm" variant="ghost" onClick={handleUploadClick} loading={uploading} icon={<Icon name="upload" size="1.1rem" />}>
+                        <Button size="sm" variant="ghost" onClick={handleUploadClick} loading={uploading} icon={<Icon name="UPLOAD" size="md" />}>
                             {t('upload_certificate')}
                         </Button>
                     </div>
@@ -147,7 +147,7 @@ export const DoctorFiscalWizard = ({
                                 variant="secondary"
                                 onClick={onTestConnection}
                                 loading={connectionStatus === 'checking'}
-                                icon={<Icon name="power" size="1.1rem" />}
+                                icon={<Icon name="POWER" size="md" />}
                             >
                                 {t('test_connection')}
                             </Button>
@@ -156,7 +156,7 @@ export const DoctorFiscalWizard = ({
                         {connectionStatus === 'ok' && (
                             <div className={`${styles.DoctorFiscalWizard__statusBox} ${styles.DoctorFiscalWizard__statusBoxSuccess} animate-fade-in`}>
                                 <div>
-                                    <Icon name="check_circle" size="1.5rem" color="var(--success)" />
+                                    <Icon name="CONFIRMED" size="xl" tone="success" />
                                 </div>
                                 <div>
                                     <strong>{t('afip_connection_success')}</strong>
@@ -170,7 +170,7 @@ export const DoctorFiscalWizard = ({
                         {connectionStatus === 'error' && (
                             <div className={`${styles.DoctorFiscalWizard__statusBox} ${styles.DoctorFiscalWizard__statusBoxError} animate-fade-in`}>
                                 <div>
-                                    <Icon name="error" size="1.5rem" color="var(--danger)" />
+                                    <Icon name="ERROR" size="xl" tone="danger" />
                                 </div>
                                 <div>
                                     <strong>{t('afip_connection_error')}</strong>

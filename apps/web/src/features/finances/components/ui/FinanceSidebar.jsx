@@ -40,7 +40,7 @@ export const FinanceSidebar = ({
                                     size="sm"
                                     className={`${styles.FinanceSidebar__actionBtn}`}
                                     onClick={onOpenNewTransaction}
-                                    icon={<Icon name="add" size="1.1rem" />}
+                                    icon={<Icon name="ADD" size="md" />}
                                 >
                                     {t('new_transaction')}
                                 </Button>
@@ -50,7 +50,7 @@ export const FinanceSidebar = ({
                                     size="sm"
                                     className={`${styles.FinanceSidebar__actionBtn} ${styles.FinanceSidebar__actionBtnBadge}`}
                                     onClick={onOpenPendingClosures}
-                                    icon={<Icon name="calendar_view_week" size="1.1rem" />}
+                                    icon={<Icon name="CALENDAR_VIEW_WEEK" size="md" />}
                                 >
                                     {t('deliver_box')}
                                     <Badge 
@@ -74,7 +74,7 @@ export const FinanceSidebar = ({
                                         size="sm"
                                         className={`${styles.FinanceSidebar__actionBtn}`}
                                         onClick={() => onOpenCloseBox(d, balances.cash)}
-                                        icon={<Icon name="payments" size="1rem" />}
+                                        icon={<Icon name="FINANCES" size="sm" />}
                                     >
                                         {t('deliver')} a {d.full_name?.split(' ')[0]}
                                     </Button>

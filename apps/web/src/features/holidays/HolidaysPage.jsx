@@ -44,7 +44,7 @@ export const HolidaysPage = () => {
                                 value={description} 
                                 onChange={(e) => setDescription(e.target.value)} 
                             />
-                            <Button type="submit" variant="primary" icon={<Icon name="add" />}>
+                            <Button type="submit" variant="primary" icon={<Icon name="ADD" />}>
                                 {t('add')}
                             </Button>
                         </form>

@@ -8,13 +8,13 @@ import styles from './RatingStars.module.css';
  *
  * @param {number} rating - Score 0 to 5
  * @param {'gold'|'blue'|'pink'} colorClass - Color variant
- * @param {string} size - Size of star icons (default '13px')
+ * @param {'xs'|'sm'|'md'} size - Escala de íconos (default 'xs')
  * @param {string} className - Optional container class
  */
 export const RatingStars = ({
     rating = 5,
     colorClass = 'gold',
-    size = '13px',
+    size = 'xs',
     className = ''
 }) => {
     const numericRating = (rating !== null && rating !== undefined && !Number.isNaN(Number(rating)))
@@ -34,7 +34,7 @@ export const RatingStars = ({
                 return (
                     <Icon
                         key={s}
-                        name={isFilled ? 'star' : 'star_outline'}
+                        name={isFilled ? 'STAR' : 'STAR_OUTLINE'}
                         size={size}
                         className={isFilled ? styles['RatingStars__star--filled'] : styles['RatingStars__star--empty']}
                     />

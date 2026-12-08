@@ -45,7 +45,7 @@ export const PatientDetailsHeader = ({
         <header className={styles.PatientDetailsHeader__root}>
             {/* Top Navigation & Actions Bar */}
             <div className={styles.PatientDetailsHeader__topBar}>
-                <Button variant="secondary" size="sm" onClick={onBack} icon={<Icon name="arrow_back" size="1rem" />}>
+                <Button variant="secondary" size="sm" onClick={onBack} icon={<Icon name="ARROW_BACK" size="sm" />}>
                     {t('back_to_list')}
                 </Button>
 
@@ -54,7 +54,7 @@ export const PatientDetailsHeader = ({
                         size="sm"
                         variant="ghost"
                         onClick={onPrint}
-                        icon={<Icon name="print" size="1rem" />}
+                        icon={<Icon name="PRINT" size="sm" />}
                         className="no-print"
                     >
                         {t('print')}
@@ -65,13 +65,13 @@ export const PatientDetailsHeader = ({
                             size="sm"
                             variant={details.is_new_patient ? 'primary' : 'secondary'}
                             onClick={() => onToggleNew(details.id)}
-                            icon={details.is_new_patient ? <Icon name="person_add" size="1rem" /> : <Icon name="person" size="1rem" />}
+                            icon={details.is_new_patient ? <Icon name="PERSON_ADD" size="sm" /> : <Icon name="PROFILE" size="sm" />}
                         >
                             {details.is_new_patient ? t('new_patient') : t('existing_patient')}
                         </Button>
                     )}
 
-                    <Button size="sm" variant="secondary" onClick={onEdit} icon={<Icon name="edit" size="1rem" />}>
+                    <Button size="sm" variant="secondary" onClick={onEdit} icon={<Icon name="EDIT" size="sm" />}>
                         {t('edit_info')}
                     </Button>
 
@@ -81,7 +81,7 @@ export const PatientDetailsHeader = ({
                             variant="ghost"
                             className={styles.PatientDetailsHeader__deleteBtn}
                             onClick={() => onDelete(details)}
-                            icon={<Icon name="delete" size="1rem" />}
+                            icon={<Icon name="DELETE" size="sm" />}
                         >
                             {t('delete')}
                         </Button>
@@ -99,13 +99,13 @@ export const PatientDetailsHeader = ({
                     <div className={styles.PatientDetailsHeader__chipsRow}>
                         {details.dni && (
                             <span className={styles.PatientDetailsHeader__chip}>
-                                <Icon name="badge" size="0.9rem" />
+                                <Icon name="LICENSE" size="xs" />
                                 <span>{t('dni')}: <strong>{details.dni}</strong></span>
                             </span>
                         )}
 
                         <span className={styles.PatientDetailsHeader__chip}>
-                            <Icon name="health_and_safety" size="0.9rem" />
+                            <Icon name="HEALTH_AND_SAFETY" size="xs" />
                             <span>
                                 {details.insurance_name || t('particular')}
                                 {details.affiliate_number && <small> ({details.affiliate_number})</small>}
@@ -114,7 +114,7 @@ export const PatientDetailsHeader = ({
 
                         {patientAge !== null && (
                             <span className={styles.PatientDetailsHeader__chip}>
-                                <Icon name="cake" size="0.9rem" />
+                                <Icon name="CAKE" size="xs" />
                                 <span>{patientAge} {t('years')}</span>
                             </span>
                         )}
@@ -125,7 +125,7 @@ export const PatientDetailsHeader = ({
                                 variant="warning"
                                 onClick={(e) => onPayDebt && onPayDebt(e, details.id, details.total_debt)}
                                 className={styles.PatientDetailsHeader__debtBtn}
-                                icon={<Icon name="payments" size="0.9rem" />}
+                                icon={<Icon name="FINANCES" size="xs" />}
                                 title={t('pay_debt')}
                             >
                                 ${Number(details.total_debt).toLocaleString()}
@@ -148,7 +148,7 @@ export const PatientDetailsHeader = ({
                         <span className={styles.PatientDetailsHeader__ratingLabel}>
                             {t('rating_financial') || 'Financiera'}
                         </span>
-                        <RatingStars rating={details.financial_rating} colorClass="gold" size="14px" />
+                        <RatingStars rating={details.financial_rating} colorClass="gold" size="xs" />
                     </div>
 
                     {/* Attendance Rating */}
@@ -159,7 +159,7 @@ export const PatientDetailsHeader = ({
                         <span className={styles.PatientDetailsHeader__ratingLabel}>
                             {t('rating_attendance') || 'Asistencia'}
                         </span>
-                        <RatingStars rating={details.attendance_rating} colorClass="blue" size="14px" />
+                        <RatingStars rating={details.attendance_rating} colorClass="blue" size="xs" />
                     </div>
 
                     {/* Behavior Rating (Interactive for staff) */}
@@ -187,18 +187,18 @@ export const PatientDetailsHeader = ({
                         </div>
 
                         <div className={styles.PatientDetailsHeader__behaviorRow}>
-                            <RatingStars rating={details.behavior_rating} colorClass="pink" size="14px" />
+                            <RatingStars rating={details.behavior_rating} colorClass="pink" size="xs" />
                             {details.behavior_rating_note && (
                                 <span
                                     className={styles.PatientDetailsHeader__noteBadge}
                                     title={`${t('behavior_note_tooltip_prefix')} ${details.behavior_rating_note}`}
                                     aria-label={`${t('behavior_note_tooltip_prefix')} ${details.behavior_rating_note}`}
                                 >
-                                    <Icon name="chat_bubble" size="0.8rem" />
+                                    <Icon name="CHAT_BUBBLE" size="xs" />
                                 </span>
                             )}
                             {canEditRating && (
-                                <Icon name="edit" size="0.8rem" className={styles.PatientDetailsHeader__editHint} />
+                                <Icon name="EDIT" size="xs" className={styles.PatientDetailsHeader__editHint} />
                             )}
                         </div>
                     </div>

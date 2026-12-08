@@ -59,7 +59,7 @@ export const AppointmentActionModal = ({
                         variant="accent"
                         className={`${styles.AppointmentActionModal__syncBtn}`}
                         onClick={() => onSync(appt)}
-                        icon={<Icon name="auto_awesome" size="1.1rem" />}
+                        icon={<Icon name="NEW" size="md" />}
                     >
                         {t('sync_db')}
                     </Button>

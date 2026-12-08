@@ -50,7 +50,7 @@ export const LoginForm = () => {
                             variant="outline"
                             size="sm"
                             className={`${styles.LoginForm__downloadBtn}`}
-                            icon={<Icon name="DOWNLOAD" size="1.1rem" />}
+                            icon={<Icon name="DOWNLOAD" size="md" />}
                             onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
                         >
                             {t('download_apk')}

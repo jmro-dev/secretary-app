@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
+import { Icon } from '@/components/atoms/Icon';
 import { MainLayout } from '@/components/templates/MainLayout';
 import { useOutreach } from '@/features/outreach/hooks/useOutreach';
 import { SegmentSelector } from '@/features/outreach/components/SegmentSelector';
@@ -113,7 +114,7 @@ export const OutreachPage = () => {
                                 aria-current={isActive ? 'step' : undefined}
                             >
                                 <span className={styles['OutreachPage__outreach__step-number']}>
-                                    {isCompleted ? '✓' : stepNum}
+                                    {isCompleted ? <Icon name="CHECK" size="xs" /> : stepNum}
                                 </span>
                                 <span className={styles['OutreachPage__outreach__step-label']}>
                                     {t(key)}

@@ -73,7 +73,7 @@ export const FinanceFilters = ({
     return (
         <div className={`${styles.FinanceFilters__root}`}>
             <div className={`${styles.FinanceFilters__searchWrapper}`}>
-                <Icon name="SEARCH" className={`${styles.FinanceFilters__searchIcon}`} size="1.2rem" />
+                <Icon name="SEARCH" className={`${styles.FinanceFilters__searchIcon}`} size="lg" />
                 <Input
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -143,7 +143,7 @@ export const FinanceFilters = ({
                                 setYearFilter('all');
                                 setPaymentMethodFilter('all');
                             }}
-                            icon={<Icon name="CANCEL" size="1.1rem" />}
+                            icon={<Icon name="CANCEL" size="md" />}
                         >
                             {t('clear_filters')}
                         </Button>

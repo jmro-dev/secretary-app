@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLayoutController } from '@/features/layout/hooks/useLayoutController';
 import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { NavbarCategoryDropdown } from './NavbarCategoryDropdown';
 import { UserProfileDropdown } from './UserProfileDropdown';
 import styles from './Navbar.module.css';
@@ -88,12 +89,10 @@ export const Navbar = () => {
                         className={styles.Navbar__mobileToggle}
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     >
-                        <Icon name="menu" size="1.5rem" />
+                        <Icon name="MENU" size="xl" />
                     </button>
                     <Link to={isAdmin ? "/config?tab=users" : "/dashboard"} className={styles.Navbar__logo}>
-                        <div className={styles.Navbar__logoIcon}>
-                            <Icon name="local_hospital" size="1.5rem" color="var(--primary-color)" />
-                        </div>
+                        <IconBadge icon="LOCAL_HOSPITAL" size="md" shape="square" className={styles.Navbar__logoIcon} />
                         <span className={styles.Navbar__logoText}>{t('app_name')}</span>
                     </Link>
                 </div>
@@ -134,7 +133,7 @@ export const Navbar = () => {
                 {/* --- Right: Notifications & UserProfileDropdown --- */}
                 <div className={styles.Navbar__right}>
                     <div className={styles.Navbar__actionIcon} title="Notificaciones">
-                        <Icon name="notifications" size="1.25rem" />
+                        <Icon name="NOTIFICATIONS" size="lg" />
                         <span className={styles.Navbar__badge}></span>
                     </div>
 

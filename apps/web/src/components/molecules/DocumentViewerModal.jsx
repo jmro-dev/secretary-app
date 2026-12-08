@@ -104,7 +104,7 @@ export const DocumentViewerModal = ({
                                 onClick={handlePrevFile}
                                 disabled={!hasPrev}
                                 title={t('previous')}
-                                icon={<Icon name="chevron_left" size="1.2rem" />}
+                                icon={<Icon name="CHEVRON_LEFT" size="lg" />}
                             >
                                 {t('prev')}
                             </Button>
@@ -117,7 +117,7 @@ export const DocumentViewerModal = ({
                                 onClick={handleNextFile}
                                 disabled={!hasNext}
                                 title={t('next')}
-                                iconRight={<Icon name="chevron_right" size="1.2rem" />}
+                                iconRight={<Icon name="CHEVRON_RIGHT" size="lg" />}
                             >
                                 {t('next')}
                             </Button>
@@ -131,7 +131,7 @@ export const DocumentViewerModal = ({
                             size="sm"
                             onClick={handleZoomIn}
                             title={t('zoom_in')}
-                            icon={<Icon name="zoom_in" size="1.2rem" />}
+                            icon={<Icon name="ZOOM_IN" size="lg" />}
                             disabled={!isImage}
                         />
                         <span className={styles.DocumentViewerModal__zoomLabel}>{Math.round(zoom * 100)}%</span>
@@ -140,7 +140,7 @@ export const DocumentViewerModal = ({
                             size="sm"
                             onClick={handleZoomOut}
                             title={t('zoom_out')}
-                            icon={<Icon name="zoom_out" size="1.2rem" />}
+                            icon={<Icon name="ZOOM_OUT" size="lg" />}
                             disabled={!isImage}
                         />
                         <Button
@@ -148,7 +148,7 @@ export const DocumentViewerModal = ({
                             size="sm"
                             onClick={handleReset}
                             title={t('reset_view')}
-                            icon={<Icon name="restart_alt" size="1.2rem" />}
+                            icon={<Icon name="RESTART_ALT" size="lg" />}
                             disabled={!isImage}
                         />
                     </div>
@@ -160,7 +160,7 @@ export const DocumentViewerModal = ({
                             size="sm"
                             onClick={handleRotateLeft}
                             title={t('rotate_left')}
-                            icon={<Icon name="rotate_left" size="1.2rem" />}
+                            icon={<Icon name="ROTATE_LEFT" size="lg" />}
                             disabled={!isImage}
                         />
                         <Button
@@ -168,7 +168,7 @@ export const DocumentViewerModal = ({
                             size="sm"
                             onClick={handleRotateRight}
                             title={t('rotate_right')}
-                            icon={<Icon name="rotate_right" size="1.2rem" />}
+                            icon={<Icon name="ROTATE_RIGHT" size="lg" />}
                             disabled={!isImage}
                         />
                     </div>
@@ -181,14 +181,14 @@ export const DocumentViewerModal = ({
                             variant="ghost"
                             size="sm"
                             title={t('open_in_new_tab')}
-                            icon={<Icon name="open_in_new" size="1.2rem" />}
+                            icon={<Icon name="OPEN_IN_NEW" size="lg" />}
                         />
                         <Button
                             to={fileUrl}
                             target="_blank"
                             variant="secondary"
                             size="sm"
-                            icon={<Icon name="download" size="1.2rem" />}
+                            icon={<Icon name="DOWNLOAD" size="lg" />}
                         >
                             {t('download')}
                         </Button>
@@ -205,7 +205,7 @@ export const DocumentViewerModal = ({
                             onClick={handlePrevFile}
                             aria-label={t('previous_file')}
                         >
-                            <Icon name="chevron_left" size="2.5rem" />
+                            <Icon name="CHEVRON_LEFT" size="hero" />
                         </button>
                     )}
 
@@ -216,7 +216,7 @@ export const DocumentViewerModal = ({
                             onClick={handleNextFile}
                             aria-label={t('next_file')}
                         >
-                            <Icon name="chevron_right" size="2.5rem" />
+                            <Icon name="CHEVRON_RIGHT" size="hero" />
                         </button>
                     )}
 
@@ -247,10 +247,10 @@ export const DocumentViewerModal = ({
 
                     {!isImage && !isPdf && (
                         <div className={styles.DocumentViewerModal__genericFileBox}>
-                            <Icon name="description" size="4rem" />
+                            <Icon name="DESCRIPTION" size="hero" />
                             <h4>{fileName}</h4>
                             <p>{file.description || t('no_description')}</p>
-                            <Button to={fileUrl} target="_blank" variant="primary" size="md" icon={<Icon name="download" size="1.2rem" />}>
+                            <Button to={fileUrl} target="_blank" variant="primary" size="md" icon={<Icon name="DOWNLOAD" size="lg" />}>
                                 {t('download_file')}
                             </Button>
                         </div>

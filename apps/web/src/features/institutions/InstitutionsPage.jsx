@@ -60,7 +60,7 @@ export const InstitutionsPage = () => {
                                             variant="primary"
                                             size="sm"
                                             onClick={() => handleOpenFormModal()}
-                                            icon={<Icon name="add" size="1.1rem" />}
+                                            icon={<Icon name="ADD" size="md" />}
                                         >
                                             {t('new_institution')}
                                         </Button>
@@ -72,14 +72,14 @@ export const InstitutionsPage = () => {
                                                     size="sm-compact"
                                                     onClick={() => handleOpenFormModal(institutions.find(i => String(i.id) === selectedInstId))}
                                                     title={t('edit')}
-                                                    icon={<Icon name="edit" size="1rem" />}
+                                                    icon={<Icon name="EDIT" size="sm" />}
                                                 />
                                                 <Button
                                                     variant="action-delete"
                                                     size="sm-compact"
                                                     onClick={() => handleDelete(Number(selectedInstId))}
                                                     title={t('delete')}
-                                                    icon={<Icon name="delete" size="1rem" />}
+                                                    icon={<Icon name="DELETE" size="sm" />}
                                                 />
                                             </div>
                                         )}

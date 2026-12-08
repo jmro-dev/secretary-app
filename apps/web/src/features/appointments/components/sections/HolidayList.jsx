@@ -16,7 +16,7 @@ export const HolidayList = ({ holidays, onDelete }) => {
     if (!sortedHolidays || sortedHolidays.length === 0) {
         return (
             <div className={`${styles.HolidayList__empty}`}>
-                <Icon name="beach_access" size="3rem" className={`${styles.HolidayList__emptyIcon}`} />
+                <Icon name="BEACH_ACCESS" size="hero" className={`${styles.HolidayList__emptyIcon}`} />
                 No hay feriados configurados.
             </div>
         );
@@ -28,7 +28,7 @@ export const HolidayList = ({ holidays, onDelete }) => {
                 <div key={h.id} className={`${styles.HolidayList__item} animate-fade-in`}>
                     <div className={`${styles.HolidayList__info}`}>
                         <span className={`${styles.HolidayList__date}`}>
-                            <Icon name="calendar_today" size="0.9rem" />
+                            <Icon name="TODAY" size="xs" />
                             {formatDate(h.date, { monthName: true })}
                         </span>
                         <div className={`${styles.HolidayList__description}`}>{h.description}</div>
@@ -38,7 +38,7 @@ export const HolidayList = ({ holidays, onDelete }) => {
                         size="sm-compact"
                         onClick={() => onDelete(h.id)}
                         title="Eliminar"
-                        icon={<Icon name="delete" size="1rem" />}
+                        icon={<Icon name="DELETE" size="sm" />}
                     />
                 </div>
             ))}

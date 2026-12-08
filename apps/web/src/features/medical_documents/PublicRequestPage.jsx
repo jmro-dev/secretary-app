@@ -44,7 +44,7 @@ export const PublicRequestPage = () => {
             <div className={`${styles.PublicRequestPage__container}`}>
                 <header className={`${styles.PublicRequestPage__header}`}>
                     <div className={`${styles.PublicRequestPage__iconWrapper}`}>
-                        <Icon name="PRESCRIPTION" size="2rem" />
+                        <Icon name="PRESCRIPTION" size="xl" />
                     </div>
                     <h1 className={`${styles.PublicRequestPage__title}`}>{t('prescription_request')}</h1>
                     <p className={`${styles.PublicRequestPage__subtitle}`}>
@@ -63,7 +63,7 @@ export const PublicRequestPage = () => {
                 {patientInfo?.recentMeds?.length > 0 && (
                     <section className={`${styles.PublicRequestPage__section}`}>
                         <h2 className={`${styles.PublicRequestPage__sectionTitle}`}>
-                            <Icon name="HISTORY" size="1.2rem" className="mr-2" />
+                            <Icon name="HISTORY" size="lg" className="mr-2" />
                             {t('recent_medication')}
                         </h2>
                         <div className={`${styles.PublicRequestPage__medChipGrid}`}>
@@ -85,7 +85,7 @@ export const PublicRequestPage = () => {
                 {selectedMeds.length > 0 && (
                     <section className={`${styles.PublicRequestPage__section} `}>
                         <h2 className={`${styles.PublicRequestPage__sectionTitle}`}>
-                            <Icon name="CHECK" size="1.2rem" className="mr-2" />
+                            <Icon name="CHECK" size="lg" className="mr-2" />
                             {t('selected')} ({selectedMeds.length})
                         </h2>
                         <ul className={`${styles.PublicRequestPage__selectedList} list-none`}>
@@ -97,7 +97,7 @@ export const PublicRequestPage = () => {
                                         className={`${styles.PublicRequestPage__remove}`}
                                         title={t('remove')}
                                         unstyled
-                                        icon={<Icon name="close" />}
+                                        icon={<Icon name="CLOSE" />}
                                         aria-label={t('remove')}
                                     >
                                     </Button>
@@ -109,7 +109,7 @@ export const PublicRequestPage = () => {
 
                 <section className={`${styles.PublicRequestPage__section}`}>
                     <h2 className={`${styles.PublicRequestPage__sectionTitle}`}>
-                        <Icon name="SEARCH" size="1.2rem" className="mr-2" />
+                        <Icon name="SEARCH" size="lg" className="mr-2" />
                         {t('search_other_medication')}
                     </h2>
                     <div className={`${styles.PublicRequestPage__searchWrapper}`}>
@@ -152,7 +152,7 @@ export const PublicRequestPage = () => {
                                 variant="secondary"
                                 size="sm"
                                 onClick={handleAddManualMed}
-                                icon={<Icon name="ADD" size="1rem" />}
+                                icon={<Icon name="ADD" size="sm" />}
                             >
                                 {t('add')} "{searchTerm}"
                             </Button>
@@ -162,7 +162,7 @@ export const PublicRequestPage = () => {
 
                 <section className={`${styles.PublicRequestPage__section}`}>
                     <h2 className={`${styles.PublicRequestPage__sectionTitle}`}>
-                        <Icon name="NOTES" size="1.2rem" className="mr-2" />
+                        <Icon name="NOTES" size="lg" className="mr-2" />
                         {t('notes_optional')}
                     </h2>
                     <label htmlFor="public-request-notes" className={`${styles.PublicRequestPage__label}`}>
@@ -184,7 +184,7 @@ export const PublicRequestPage = () => {
                         className={`${styles.PublicRequestPage__btnSubmit} w-full`}
                         disabled={selectedMeds.length === 0 || loading}
                         onClick={handleSubmit}
-                        icon={<Icon name="SEND" size="1.2rem" />}
+                        icon={<Icon name="SEND" size="lg" />}
                     >
                         {loading ? (t('sending')) : (t('send_request'))}
                     </Button>

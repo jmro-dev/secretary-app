@@ -31,7 +31,7 @@ const PatientRecycleBinBase = ({
     if (!recycleItems || recycleItems.length === 0) {
         return (
             <div className={`${styles.PatientRecycleBin__emptyState}`}>
-                <div className={`${styles.PatientRecycleBin__emptyIcon}`}><Icon name="delete" size="2rem" /></div>
+                <div className={`${styles.PatientRecycleBin__emptyIcon}`}><Icon name="DELETE" size="xl" /></div>
                 <p className={`${styles.PatientRecycleBin__emptyTitle}`}>
                     {t('recycle_bin_empty')}
                 </p>
@@ -75,14 +75,14 @@ const PatientRecycleBinBase = ({
                                     <div className={`${styles.PatientRecycleBin__contactInfo}`}>
                                         {item.phone ? (
                                             <div className={`${styles.PatientRecycleBin__contactItem}`}>
-                                                <span className={styles.PatientRecycleBin__contactIcon}><Icon name="phone" size="1rem" /></span> {item.phone}
+                                                <span className={styles.PatientRecycleBin__contactIcon}><Icon name="PHONE" size="sm" /></span> {item.phone}
                                             </div>
                                         ) : (
                                             <span className={`${styles.PatientRecycleBin__contactMissing}`}>{t('no_phone_short')}</span>
                                         )}
                                         {item.email ? (
                                             <div className={`${styles.PatientRecycleBin__contactItem}`}>
-                                                <span className={styles.PatientRecycleBin__contactIcon}><Icon name="mail" size="1rem" /></span> {item.email}
+                                                <span className={styles.PatientRecycleBin__contactIcon}><Icon name="MAIL" size="sm" /></span> {item.email}
                                             </div>
                                         ) : null}
                                     </div>
@@ -105,7 +105,7 @@ const PatientRecycleBinBase = ({
                                             className={`${styles.PatientRecycleBin__actionBtnRestore}`}
                                             onClick={() => onRestore && onRestore(item.id)}
                                             title={t('restore')}
-                                            icon={<Icon name="restore" />}
+                                            icon={<Icon name="RESTORE" />}
                                         >
                                             {t('restore')}
                                         </Button>
@@ -117,7 +117,7 @@ const PatientRecycleBinBase = ({
                 </table>
             </div>
             <div className={`${styles.PatientRecycleBin__footerHint}`}>
-                <p><Icon name="warning" size="1rem" className={styles.PatientRecycleBin__warningIcon} />{t('permanent_delete_warning')}</p>
+                <p><Icon name="WARNING" size="sm" className={styles.PatientRecycleBin__warningIcon} />{t('permanent_delete_warning')}</p>
             </div>
         </div>
     );

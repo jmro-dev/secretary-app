@@ -34,7 +34,7 @@ export const ReportFilters = ({
                         size="sm-compact"
                         onClick={() => onStepMonth(-1)}
                     >
-                        <Icon name="chevron_left" size="1.1rem" />
+                        <Icon name="CHEVRON_LEFT" size="md" />
                     </Button>
                     <Select
                         value={month}
@@ -47,7 +47,7 @@ export const ReportFilters = ({
                         size="sm-compact"
                         onClick={() => onStepMonth(1)}
                     >
-                        <Icon name="chevron_right" size="1.1rem" />
+                        <Icon name="CHEVRON_RIGHT" size="md" />
                     </Button>
                 </div>
 
@@ -57,7 +57,7 @@ export const ReportFilters = ({
                         size="sm-compact"
                         onClick={() => onStepYear(-1)}
                     >
-                        <Icon name="chevron_left" size="1.1rem" />
+                        <Icon name="CHEVRON_LEFT" size="md" />
                     </Button>
                     <Input
                         type="number"
@@ -72,7 +72,7 @@ export const ReportFilters = ({
                         size="sm-compact"
                         onClick={() => onStepYear(1)}
                     >
-                        <Icon name="chevron_right" size="1.1rem" />
+                        <Icon name="CHEVRON_RIGHT" size="md" />
                     </Button>
                 </div>
             </div>
@@ -93,14 +93,14 @@ export const ReportFilters = ({
                             variant="secondary"
                             size="sm"
                             onClick={onDownload}
-                            icon={<Icon name="download" size="1.1rem" />}
+                            icon={<Icon name="DOWNLOAD" size="md" />}
                             title={t('download_json')}
                         />
                         <Button
                             variant="secondary"
                             size="sm"
                             onClick={onPrint}
-                            icon={<Icon name="print" size="1.1rem" />}
+                            icon={<Icon name="PRINT" size="md" />}
                             title={t('print')}
                         />
                     </div>

@@ -21,7 +21,7 @@ export const PatientAdminFields = ({ formData, doctors = EMPTY_ARRAY, handleDoct
                 {/* Compact Doctor Section */}
                 <section className={`${styles.PatientAdminFields__section} ${styles.PatientAdminFields__groupSpan12}`}>
                     <header className={`${styles.PatientAdminFields__miniHeader}`}>
-                        <Icon name="medical_services" size="1.1rem" />
+                        <Icon name="DOCTORS" size="md" />
                         <h4 className={`${styles.PatientAdminFields__miniTitle}`}>{t('assigned_doctors')}</h4>
                         <span className={`${styles.PatientAdminFields__count}`}>{formData.assignedDoctors?.length || 0}</span>
                     </header>
@@ -36,7 +36,7 @@ export const PatientAdminFields = ({ formData, doctors = EMPTY_ARRAY, handleDoct
                                         checked={isSelected}
                                         onChange={() => handleDoctorToggle(doc.id)}
                                     />
-                                    {isSelected && <Icon name="check_circle" size="0.75rem" />}
+                                    {isSelected && <Icon name="CONFIRMED" size="xs" />}
                                     <span>{doc.full_name}</span>
                                 </label>
                             );

@@ -121,7 +121,7 @@ export const EditTransactionModal = ({
                             <Button variant="secondary" onClick={() => setIsEditing(false)}>
                                 {t('cancel')}
                             </Button>
-                            <Button onClick={handleSave} variant="primary" icon={<Icon name="save" size="1.1rem" />}>
+                            <Button onClick={handleSave} variant="primary" icon={<Icon name="SAVE" size="md" />}>
                                 {t('save')}
                             </Button>
                         </>
@@ -131,7 +131,7 @@ export const EditTransactionModal = ({
                                 <Button
                                     variant="secondary"
                                     onClick={handlePrintInvoice}
-                                    icon={<Icon name="PRINT" size="1.1rem" />}
+                                    icon={<Icon name="PRINT" size="md" />}
                                 >
                                     {t('print_invoice')}
                                 </Button>
@@ -143,7 +143,7 @@ export const EditTransactionModal = ({
                                 <Button
                                     variant="primary"
                                     onClick={() => setIsEditing(true)}
-                                    icon={<Icon name="edit" size="1.1rem" />}
+                                    icon={<Icon name="EDIT" size="md" />}
                                 >
                                     {t('edit')}
                                 </Button>
@@ -225,7 +225,7 @@ export const EditTransactionModal = ({
                         {/* Proof Attachment */}
                         {formData.proof_file && (
                             <div className={styles.EditTransactionModal__proofCard}>
-                                <Icon name="attachment" size="1.2rem" className={styles.EditTransactionModal__proofIcon} />
+                                <Icon name="ATTACHMENT" size="lg" className={styles.EditTransactionModal__proofIcon} />
                                 <div className={styles.EditTransactionModal__proofInfo}>
                                     <span className={styles.EditTransactionModal__proofLabel}>{t('proof_file_attached')}</span>
                                     <a
@@ -244,7 +244,7 @@ export const EditTransactionModal = ({
                         {formData.invoice_number && (
                             <div className={styles.EditTransactionModal__afipCard}>
                                 <div className={styles.EditTransactionModal__afipHeader}>
-                                    <Icon name="receipt" size="1.2rem" />
+                                    <Icon name="RECEIPT" size="lg" />
                                     <span>{t('electronic_invoice_afip')}</span>
                                 </div>
                                 <div className={styles.EditTransactionModal__afipGrid}>
@@ -308,7 +308,7 @@ export const EditTransactionModal = ({
                                     onChange={e => handleFormChange('transaction_date', e.target.value)}
                                 />
                                 <div className={styles.EditTransactionModal__warning}>
-                                    <Icon name="WARNING" size="1.1rem" className={styles.EditTransactionModal__warningIcon} />
+                                    <Icon name="WARNING" size="md" className={styles.EditTransactionModal__warningIcon} />
                                     <span>{t('date_order_warning') || t('date_browser_warning')}</span>
                                 </div>
                             </FormGroup>

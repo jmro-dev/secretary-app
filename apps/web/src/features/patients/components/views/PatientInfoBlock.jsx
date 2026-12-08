@@ -13,7 +13,7 @@ export const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink: _onGe
         <section className={`${styles.PatientInfoBlock__detailsBlock} ${styles.PatientInfoBlock__detailsBlockInfo}`}>
             <header className={styles.PatientInfoBlock__header}>
                 <h3 className={styles.PatientInfoBlock__title}>
-                    <Icon name="person" size="1.2rem" />
+                    <Icon name="PROFILE" size="lg" />
                     <span>{t('patient_info')}</span>
                 </h3>
             </header>
@@ -84,7 +84,7 @@ export const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink: _onGe
                                         variant="link"
                                         size="sm"
                                         className={styles.PatientInfoBlock__mapLink}
-                                        icon={<Icon name="map" size="0.9rem" />}
+                                        icon={<Icon name="MAP" size="xs" />}
                                     >
                                         {t('view_on_map')}
                                     </Button>
@@ -109,7 +109,7 @@ export const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink: _onGe
                                                         variant="phone"
                                                         size="sm"
                                                         className={styles.PatientInfoBlock__contactLink}
-                                                        icon={<Icon name="call" size="0.9rem" />}
+                                                        icon={<Icon name="PHONE" size="xs" />}
                                                     >
                                                         {p.phone_number}
                                                     </Button>
@@ -126,7 +126,7 @@ export const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink: _onGe
                                                         variant="phone"
                                                         size="sm"
                                                         className={styles.PatientInfoBlock__contactLink}
-                                                        icon={<Icon name="call" size="0.9rem" />}
+                                                        icon={<Icon name="PHONE" size="xs" />}
                                                     >
                                                         {details.phone}
                                                     </Button>
@@ -148,7 +148,7 @@ export const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink: _onGe
                                                 variant="link"
                                                 size="sm"
                                                 className={`${styles.PatientInfoBlock__contactLink} ${styles.PatientInfoBlock__contactLinkEmail}`}
-                                                icon={<Icon name="mail" size="0.9rem" />}
+                                                icon={<Icon name="MAIL" size="xs" />}
                                             >
                                                 {details.email}
                                             </Button>

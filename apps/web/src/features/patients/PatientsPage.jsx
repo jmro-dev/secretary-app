@@ -158,7 +158,7 @@ export const PatientsPage = () => {
                                         variant="primary"
                                         size="sm"
                                         onClick={handleNewClick}
-                                        icon={<Icon name="add" size="1.1rem" />}
+                                        icon={<Icon name="ADD" size="md" />}
                                     >
                                         {t('new_patient_btn')}
                                     </Button>

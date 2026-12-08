@@ -107,17 +107,6 @@
     gap: var(--spacing-sm);
 }
 
-.IntegrationRemoteAccess__mobileIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-sm);
-    background-color: rgb(var(--primary-rgb), 0.1);
-    color: var(--primary-color);
-}
-
 .IntegrationRemoteAccess__mobileTitle {
     margin: 0;
     font-size: 0.9rem;

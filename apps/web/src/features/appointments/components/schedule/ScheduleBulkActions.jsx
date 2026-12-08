@@ -13,7 +13,7 @@ export const ScheduleBulkActions = ({ bulkStart, setBulkStart, bulkEnd, setBulkE
     return (
         <div className={`${styles.ScheduleBulkActions__root}`}>
             <h4 className={`${styles.ScheduleBulkActions__title}`}>
-                <Icon name="calendar_month" size="1.2rem" className={`${styles.ScheduleBulkActions__titleIcon}`} />
+                <Icon name="APPOINTMENTS" size="lg" className={`${styles.ScheduleBulkActions__titleIcon}`} />
                 {t('apply_to_multiple_days')}
             </h4>
             <div className={`${styles.ScheduleBulkActions__actions}`}>

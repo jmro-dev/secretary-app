@@ -82,7 +82,7 @@ export const TransactionRow = ({
                     <span className="transactions-table__beneficiary-name">
                         {tx.patient_full_name ? (
                             <>
-                                <Icon name="PROFILE" size="1.2rem" className="transactions-table__beneficiary-icon" />
+                                <Icon name="PROFILE" size="lg" className="transactions-table__beneficiary-icon" />
                                 {tx.patient_full_name}
                             </>
                         ) : (tx.doctor_name || t('general_clinic'))}
@@ -105,7 +105,7 @@ export const TransactionRow = ({
                             variant="action-view" 
                             onClick={() => onEdit({ ...tx, _isDirectEdit: false })}
                             title={t('view_details')} 
-                            icon={<Icon name="visibility" size="1rem" />} 
+                            icon={<Icon name="VIEW" size="sm" />} 
                         />
                         {tx.type === 'income_patient' && tx.status === 'paid' && !tx.invoice_number && (
                             <Button 
@@ -113,7 +113,7 @@ export const TransactionRow = ({
                                 variant="action-invoice" 
                                 onClick={() => onGenerateInvoice(tx.id)} 
                                 title={t('generate_invoice')} 
-                                icon={<Icon name="receipt" size="1rem" />} 
+                                icon={<Icon name="RECEIPT" size="sm" />} 
                             />
                         )}
                         {tx.status === 'pending' && (
@@ -122,7 +122,7 @@ export const TransactionRow = ({
                                 variant="action-pay" 
                                 onClick={() => onEdit({ ...tx, status: 'paid', _isDirectEdit: true })} 
                                 title={t('pay')} 
-                                icon={<Icon name="payments" size="1rem" />} 
+                                icon={<Icon name="FINANCES" size="sm" />} 
                             />
                         )}
                         <Button 
@@ -130,14 +130,14 @@ export const TransactionRow = ({
                             variant="action-view" 
                             onClick={() => onEdit({ ...tx, _isDirectEdit: false })} 
                             title={t('view')} 
-                            icon={<Icon name="visibility" size="1rem" />} 
+                            icon={<Icon name="VIEW" size="sm" />} 
                         />
                         <Button 
                             size="sm-compact" 
                             variant="action-edit" 
                             onClick={() => onEdit({ ...tx, _isDirectEdit: true })} 
                             title={t('edit')} 
-                            icon={<Icon name="edit" size="1rem" />} 
+                            icon={<Icon name="EDIT" size="sm" />} 
                         />
                         {tx.status === 'paid' && (
                             <Button 
@@ -145,7 +145,7 @@ export const TransactionRow = ({
                                 variant="action-sync" 
                                 onClick={() => onSync(tx.id)} 
                                 title={t('sync_google')} 
-                                icon={<Icon name="sync" size="1rem" />} 
+                                icon={<Icon name="SYNC" size="sm" />} 
                             />
                         )}
                         <Button 
@@ -153,7 +153,7 @@ export const TransactionRow = ({
                             variant="action-delete" 
                             onClick={() => onDelete(tx.id)} 
                             title={t('delete')} 
-                            icon={<Icon name="delete" size="1rem" />} 
+                            icon={<Icon name="DELETE" size="sm" />} 
                         />
                     </div>
                 </td>

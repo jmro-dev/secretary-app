@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '@/components/atoms/Button';
 import { Badge } from '@/components/atoms/Badge';
 import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { useLanguage } from '@/hooks/useLanguage';
 import styles from './InsuranceList.module.css';
 
@@ -48,7 +49,7 @@ export const InsuranceList = React.memo(({ insurances, onEdit, onDelete, hasFilt
                         <div className={`${styles.InsuranceList__body}`}>
                             <div className={`${styles.InsuranceList__dataList}`}>
                                 <div className={`${styles.InsuranceList__dataRow}`}>
-                                    <span className={`${styles.InsuranceList__dataIcon}`}><Icon name="map" size="1rem" /></span>
+                                    <IconBadge icon="MAP" size="sm" shape="square" />
                                     <a
                                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ins.address || `${ins.name} Tandil`)}`}
                                         target="_blank"
@@ -59,7 +60,7 @@ export const InsuranceList = React.memo(({ insurances, onEdit, onDelete, hasFilt
                                     </a>
                                 </div>
                                 <div className={`${styles.InsuranceList__dataRow}`}>
-                                    <span className={`${styles.InsuranceList__dataIcon}`}><Icon name="phone" size="1rem" /></span>
+                                    <IconBadge icon="PHONE" size="sm" shape="square" />
                                     <div className={`${styles.InsuranceList__dataValue}`}>
                                         {ins.phoneNumbers && ins.phoneNumbers.length > 0 ? (
                                             <div className={`${styles.InsuranceList__phones}`}>
@@ -83,7 +84,7 @@ export const InsuranceList = React.memo(({ insurances, onEdit, onDelete, hasFilt
                                     </div>
                                 </div>
                                 <div className={`${styles.InsuranceList__dataRow}`}>
-                                    <span className={`${styles.InsuranceList__dataIcon}`}><Icon name="mail" size="1rem" /></span>
+                                    <IconBadge icon="MAIL" size="sm" shape="square" />
                                     <div className={`${styles.InsuranceList__dataValue}`}>
                                         {ins.email ? (
                                             <a href={`mailto:${ins.email}`} className={`${styles.InsuranceList__link}`}>
@@ -94,7 +95,7 @@ export const InsuranceList = React.memo(({ insurances, onEdit, onDelete, hasFilt
                                 </div>
                                 {ins.website && (
                                     <div className={`${styles.InsuranceList__dataRow}`}>
-                                        <span className={`${styles.InsuranceList__dataIcon}`}><Icon name="language" size="1rem" /></span>
+                                        <IconBadge icon="LANGUAGE" size="sm" shape="square" />
                                         <a href={ins.website.startsWith('http') ? ins.website : `https://${ins.website}`} target="_blank" rel="noreferrer" className={`${styles.InsuranceList__dataValue} ${styles.InsuranceList__link}`} title={ins.website}>
                                             {ins.website}
                                         </a>
@@ -109,14 +110,14 @@ export const InsuranceList = React.memo(({ insurances, onEdit, onDelete, hasFilt
                                 size="sm-compact"
                                 onClick={() => onEdit(ins)}
                                 title={t('edit')}
-                                icon={<Icon name="edit" size="1rem" />}
+                                icon={<Icon name="EDIT" size="sm" />}
                             />
                             <Button
                                 variant="action-delete"
                                 size="sm-compact"
                                 onClick={() => onDelete(ins.id)}
                                 title={t('delete')}
-                                icon={<Icon name="delete" size="1rem" />}
+                                icon={<Icon name="DELETE" size="sm" />}
                             />
                         </footer>
                     </article>

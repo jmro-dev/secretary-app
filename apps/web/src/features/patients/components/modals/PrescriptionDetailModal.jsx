@@ -35,7 +35,7 @@ export const PrescriptionDetailModal = ({
             <div className={styles.PrescriptionDetailModal__body}>
                 <div className={styles.PrescriptionDetailModal__header}>
                     <h3 className={styles.PrescriptionDetailModal__name}>
-                        <Icon name="person" size="1.1rem" />
+                        <Icon name="PROFILE" size="md" />
                         <span>{patient?.full_name || 'N/A'}</span>
                         <span className={styles.PrescriptionDetailModal__dni}>
                             ({t('dni')}: {patient?.dni || '—'})
@@ -43,15 +43,15 @@ export const PrescriptionDetailModal = ({
                     </h3>
                     <div className={styles.PrescriptionDetailModal__meta}>
                         <div>
-                            <Icon name="calendar_month" size="0.9rem" />
+                            <Icon name="APPOINTMENTS" size="xs" />
                             <strong>{t('appointment_date')}:</strong> {formatDate(prescription.created_at || prescription.appointment_date)}
                         </div>
                         <div>
-                            <Icon name="stethoscope" size="0.9rem" />
+                            <Icon name="STETHOSCOPE" size="xs" />
                             <strong>{t('appointment_doctor')}:</strong> {prescription.doctor_name || '—'}
                         </div>
                         <div>
-                            <Icon name="label" size="0.9rem" />
+                            <Icon name="LABEL" size="xs" />
                             <strong>{t('status')}:</strong> {prescription.status || 'Completada'}
                         </div>
                     </div>
@@ -59,7 +59,7 @@ export const PrescriptionDetailModal = ({
 
                 <div>
                     <h4 className={styles.PrescriptionDetailModal__subtitle}>
-                        <Icon name="medication" size="1rem" />
+                        <Icon name="PRESCRIPTION" size="sm" />
                         <span>{t('medications')}:</span>
                     </h4>
                     <div className={styles.PrescriptionDetailModal__medsList}>
@@ -74,7 +74,7 @@ export const PrescriptionDetailModal = ({
                 {prescription.diagnosis && (
                     <div>
                         <h4 className={styles.PrescriptionDetailModal__diagTitle}>
-                            <Icon name="notes" size="1rem" />
+                            <Icon name="NOTES" size="sm" />
                             <span>{t('diagnosis')}:</span>
                         </h4>
                         <div className={styles.PrescriptionDetailModal__diagContent}>
@@ -87,7 +87,7 @@ export const PrescriptionDetailModal = ({
                     <Button
                         variant="secondary"
                         onClick={() => onCopyLink && onCopyLink(prescription)}
-                        icon={<Icon name="content_copy" size="1rem" />}
+                        icon={<Icon name="COPY" size="sm" />}
                     >
                         {t('copy_link')}
                     </Button>
@@ -95,7 +95,7 @@ export const PrescriptionDetailModal = ({
                         <Button
                             variant="primary"
                             onClick={() => onSendWhatsapp && onSendWhatsapp(prescription)}
-                            icon={<Icon name="chat" size="1rem" />}
+                            icon={<Icon name="MESSAGES" size="sm" />}
                         >
                             {t('send_whatsapp')}
                         </Button>

@@ -55,7 +55,7 @@ export const ChatSidebar = ({
                     </h2>
                 </div>
                 <div className={`${styles.ChatSidebar__searchWrapper}`}>
-                    <span className={`${styles.ChatSidebar__searchIcon}`}><Icon name="search" /></span>
+                    <span className={`${styles.ChatSidebar__searchIcon}`}><Icon name="SEARCH" /></span>
                     <input
                         type="text"
                         placeholder={t('search_chats_contacts')}

@@ -86,7 +86,7 @@ export const MedicalRequestForm = ({ doctors, onRequestCreated, initialType, loc
                     {isExpired && reqType === 'prescription' && (
                         <div className={styles.MedicalRequestForm__badgeWrapper}>
                             <Badge variant="warning">
-                                <Icon name="warning" size="1rem" />
+                                <Icon name="WARNING" size="sm" />
                                 {t('patient_has_valid_until')}: {formatDate(patientData.next_suggested_prescription_date)}
                             </Badge>
                         </div>
@@ -148,7 +148,7 @@ export const MedicalRequestForm = ({ doctors, onRequestCreated, initialType, loc
                     type="submit"
                     disabled={isSubmitting}
                     variant="primary"
-                    icon={<Icon name="send" />}
+                    icon={<Icon name="SEND" />}
                 >
                     {isSubmitting ? (t('sending')) : t('send_request')}
                 </Button>

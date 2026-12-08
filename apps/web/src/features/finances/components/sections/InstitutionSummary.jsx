@@ -17,7 +17,7 @@ export const InstitutionSummary = ({
             <div className="institution-finances__stats">
                 <div className="institution-finances__stat-item">
                     <div className="institution-finances__stat-icon institution-finances__stat-icon--blue">
-                        <Icon name="HISTORY" size="1.2rem" />
+                        <Icon name="HISTORY" size="lg" />
                     </div>
                     <div className="institution-finances__stat-info">
                         <p className="institution-finances__stat-label">{t('historical_total')}</p>
@@ -26,7 +26,7 @@ export const InstitutionSummary = ({
                 </div>
                 <div className="institution-finances__stat-item">
                     <div className="institution-finances__stat-icon institution-finances__stat-icon--red">
-                        <Icon name="PENDING" size="1.2rem" />
+                        <Icon name="PENDING" size="lg" />
                     </div>
                     <div className="institution-finances__stat-info">
                         <p className="institution-finances__stat-label">{t('pending')}</p>
@@ -35,7 +35,7 @@ export const InstitutionSummary = ({
                 </div>
                 <div className="institution-finances__stat-item">
                     <div className="institution-finances__stat-icon institution-finances__stat-icon--orange">
-                        <Icon name="NOTES" size="1.2rem" />
+                        <Icon name="NOTES" size="lg" />
                     </div>
                     <div className="institution-finances__stat-info">
                         <p className="institution-finances__stat-label">{t('unpaid_count')}</p>
@@ -52,7 +52,7 @@ export const InstitutionSummary = ({
                 {selectedAmount > 0 && (
                     <div className="institution-finances__stat-item institution-finances__stat-item--selected">
                         <div className="institution-finances__stat-icon institution-finances__stat-icon--green">
-                            <Icon name="CONFIRMED" size="1.2rem" />
+                            <Icon name="CONFIRMED" size="lg" />
                         </div>
                         <div className="institution-finances__stat-info">
                             <p className="institution-finances__stat-label">{t('to_collect')}</p>

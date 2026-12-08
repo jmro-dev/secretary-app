@@ -153,7 +153,7 @@ export const PatientForm = ({
                                 aria-current={index === currentStep ? 'step' : undefined}
                             >
                                 <div className={`${styles.PatientForm__stepIcon}`}>
-                                    <Icon name={index < currentStep && !isStepMissing ? 'check' : step.icon} size="1.2rem" />
+                                    <Icon name={index < currentStep && !isStepMissing ? 'CHECK' : step.icon} size="lg" />
                                     {isStepMissing && (
                                         <span className={styles.PatientForm__stepMissingDot} aria-hidden="true" />
                                     )}
@@ -179,7 +179,7 @@ export const PatientForm = ({
                                 variant="secondary"
                                 type="button"
                                 onClick={prevStep}
-                                icon={<Icon name="arrow_back" />}
+                                icon={<Icon name="ARROW_BACK" />}
                             >
                                 {t('back')}
                             </Button>
@@ -201,7 +201,7 @@ export const PatientForm = ({
                                 variant="primary"
                                 type="button"
                                 onClick={nextStep}
-                                icon={<Icon name="arrow_forward" />}
+                                icon={<Icon name="ARROW_FORWARD" />}
                                 iconPosition="right"
                             >
                                 {t('next')}
@@ -212,7 +212,7 @@ export const PatientForm = ({
                                 variant="success"
                                 className={styles.PatientForm__submitBtn}
                                 disabled={isSubmitting}
-                                icon={<Icon name="save" />}
+                                icon={<Icon name="SAVE" />}
                             >
                                 {isEdit ? t('save_changes') : t('create_account')}
                             </Button>

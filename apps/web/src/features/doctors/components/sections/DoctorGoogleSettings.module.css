@@ -93,10 +93,6 @@
     line-height: 1.4;
 }
 
-.DoctorGoogleSettings__resetNotice :global(.material-symbols-outlined) {
-    color: var(--warning);
-}
-
 .DoctorGoogleSettings__resetBtn {
     width: 100%;
 }

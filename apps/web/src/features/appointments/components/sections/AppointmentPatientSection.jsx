@@ -21,7 +21,7 @@ export const AppointmentPatientSection = ({
             <div className={styles.AppointmentPatientSection__fieldsRow}>
                 <div className={styles.AppointmentPatientSection__patientField}>
                     <label htmlFor="patient-search-input" className={styles.AppointmentPatientSection__groupLabel}>
-                        <Icon name="person" size="0.85rem" />
+                        <Icon name="PROFILE" size="xs" />
                         {t('patients')}
                     </label>
                     {PatientSearchSelect ? (
@@ -44,7 +44,7 @@ export const AppointmentPatientSection = ({
 
                 <div className={styles.AppointmentPatientSection__phoneField}>
                     <label htmlFor="appointment-phone-input" className={styles.AppointmentPatientSection__groupLabel}>
-                        <Icon name="phone" size="0.85rem" />
+                        <Icon name="PHONE" size="xs" />
                         {t('phone')}
                     </label>
                     <PhoneInput
@@ -58,7 +58,7 @@ export const AppointmentPatientSection = ({
             {missingData.length > 0 && (
                 <div className={styles.AppointmentPatientSection__missingAlert}>
                     <span className={styles.AppointmentPatientSection__missingText}>
-                        <Icon name="warning" size="0.9rem" />
+                        <Icon name="WARNING" size="xs" />
                         <strong>{t('missing_data_prefix')}:</strong>{' '}
                         {missingData.map((item, idx) => {
                             const label = typeof item === 'string' ? item : item.label;

@@ -33,18 +33,6 @@
     flex: 1;
 }
 
-.ModulesSettings__iconWrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background-color: rgb(var(--primary-rgb), 0.1);
-    color: var(--primary-color);
-    flex-shrink: 0;
-}
-
 .ModulesSettings__text {
     display: flex;
     flex-direction: column;

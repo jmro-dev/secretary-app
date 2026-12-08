@@ -130,7 +130,7 @@ const CashBalancingDialogContent = ({
                                 variant="secondary" 
                                 onClick={handleQuickFill}
                                 title={t('quick_fill') || 'Rellenar con saldo del sistema'}
-                                icon={<Icon name="sync" size="0.9rem" />}
+                                icon={<Icon name="SYNC" size="xs" />}
                             >
                                 {t('match_system_amount') || 'Coincide con sistema'}
                             </Button>

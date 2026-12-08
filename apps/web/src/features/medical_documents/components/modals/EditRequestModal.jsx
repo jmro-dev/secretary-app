@@ -32,7 +32,7 @@ export const EditRequestModal = ({
             size="xl"
             title={
                 <div className={`${styles.EditRequestModal__titleFlex}`}>
-                    <Icon name={isReadOnly ? "visibility" : "edit_note"} size="1.5rem" color="var(--accent-color)" />
+                    <Icon name={isReadOnly ? 'VIEW' : 'EDIT_NOTE'} size="xl" tone="accent" />
                     {isReadOnly ? t('request_detail') || 'Detalle de Solicitud' : t('edit_request')}
                 </div>
             }
@@ -48,7 +48,7 @@ export const EditRequestModal = ({
                             {t('cancel')}
                         </Button>
                         <Button variant="primary" onClick={onUpdate}>
-                            <Icon name="save" size="1.1rem" />
+                            <Icon name="SAVE" size="md" />
                             {t('save')}
                         </Button>
                     </>
@@ -89,7 +89,7 @@ export const EditRequestModal = ({
                         {request.type === 'prescription' && editData.items && editData.items.length > 0 && (
                             <div className={`${styles.EditRequestModal__section}`}>
                                 <span className={styles.EditRequestModal__groupLabel}>
-                                    <Icon name="medication" size="1.1rem" />
+                                    <Icon name="PRESCRIPTION" size="md" />
                                     {t('medications')}
                                 </span>
                                 <div className={`${styles.EditRequestModal__prescriptions}`}>
@@ -106,7 +106,7 @@ export const EditRequestModal = ({
                         <div className={styles.EditRequestModal__detailCard}>
                             <div className={styles.EditRequestModal__detailHeader}>
                                 <span className={styles.EditRequestModal__groupLabel}>
-                                    <Icon name="description" size="1rem" />
+                                    <Icon name="DESCRIPTION" size="sm" />
                                     {request.type === 'prescription' ? t('medications') : t('request_note')}
                                 </span>
                             </div>
@@ -120,7 +120,7 @@ export const EditRequestModal = ({
                         <div className={styles.EditRequestModal__detailCard}>
                             <div className={styles.EditRequestModal__detailHeader}>
                                 <span className={styles.EditRequestModal__groupLabel}>
-                                    <Icon name="medical_services" size="1rem" />
+                                    <Icon name="DOCTORS" size="sm" />
                                     {t('doctor_says')}
                                 </span>
                             </div>
@@ -133,7 +133,7 @@ export const EditRequestModal = ({
 
                         <div className={`${styles.EditRequestModal__paymentStatus}`}>
                             <span className={`${styles.EditRequestModal__groupLabel}`}>
-                                <Icon name="payments" size="1rem" />
+                                <Icon name="FINANCES" size="sm" />
                                 {t('payment_status') || 'Estado de Pago'}
                             </span>
                             <div>
@@ -169,7 +169,7 @@ export const EditRequestModal = ({
                         <FormGroup
                             label={(
                                 <>
-                                    <Icon name="description" size="1rem" />
+                                    <Icon name="DESCRIPTION" size="sm" />
                                     {request.type === 'prescription' ? t('medications') : t('request_note')}
                                 </>
                             )}
@@ -188,7 +188,7 @@ export const EditRequestModal = ({
                         <FormGroup
                             label={(
                                 <>
-                                    <Icon name="medical_services" size="1rem" />
+                                    <Icon name="DOCTORS" size="sm" />
                                     {t('doctor_says')}
                                 </>
                             )}

@@ -27,7 +27,7 @@ export const CertificatesView = () => {
     return (
         <article className={`medical-documents__certificates-layout`}>
             <div className={styles.MedicalDocPages__actionRow}>
-                <Button variant="primary" onClick={() => setIsCreating(true)} icon={<Icon name="add" />}>
+                <Button variant="primary" onClick={() => setIsCreating(true)} icon={<Icon name="ADD" />}>
                     {getNewButtonLabel()}
                 </Button>
             </div>

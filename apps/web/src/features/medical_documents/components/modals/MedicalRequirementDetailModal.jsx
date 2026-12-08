@@ -59,7 +59,7 @@ export const MedicalRequirementDetailModal = ({
                         {typeLabels[selectedRequest.type] || selectedRequest.type}
                     </Badge>
                     {canEdit && !isEditing && (
-                        <Button size="sm-compact" variant="secondary" onClick={handleOpenEdit} icon={<Icon name="edit" size="0.9rem" />}>
+                        <Button size="sm-compact" variant="secondary" onClick={handleOpenEdit} icon={<Icon name="EDIT" size="xs" />}>
                             {t('edit_list')}
                         </Button>
                     )}
@@ -69,7 +69,7 @@ export const MedicalRequirementDetailModal = ({
                     {isEditing ? (
                         <div className={`${styles.MedicalRequirementDetailModal__requirementsEdit}`}>
                             <h4 className={`${styles.MedicalRequirementDetailModal__sectionTitle}`}>
-                                <Icon name="edit_note" />
+                                <Icon name="EDIT_NOTE" />
                                 {t('editing_medication')}
                             </h4>
                             <MedicationEditor
@@ -105,7 +105,7 @@ export const MedicalRequirementDetailModal = ({
                                 <Button variant="ghost" onClick={handleCancelEdit}>
                                     {t('cancel')}
                                 </Button>
-                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon name="save" />}>
+                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon name="SAVE" />}>
                                     {t('save_changes')}
                                 </Button>
                             </div>

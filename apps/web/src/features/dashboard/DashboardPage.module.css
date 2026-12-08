@@ -198,7 +198,6 @@
 
 .DashboardPage__errorIcon {
     color: var(--danger);
-    font-size: 1.5rem;
 }
 
 .DashboardPage__errorTitle {

@@ -2,6 +2,7 @@ import React from 'react';
 import shared from '@/styles/shared.module.css';
 import { Button } from '@/components/atoms/Button';
 import { Icon } from '@/components/atoms/Icon';
+import { IconBadge } from '@/components/molecules/IconBadge';
 import { Input } from '@/components/atoms/Input';
 import { ConfigField } from '@/features/config/components/ui/ConfigField';
 import { Select } from '@/components/atoms/Select';
@@ -54,7 +55,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                                     variant="secondary"
                                     onClick={onShowQr}
                                     title={t('remote_access_qr_title')}
-                                    icon={<Icon name="smartphone" size="1.2rem" />}
+                                    icon={<Icon name="SMARTPHONE" size="lg" />}
                                 >
                                     {t('remote_access_qr_button')}
                                 </Button>
@@ -117,7 +118,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                                 variant="secondary"
                                 onClick={onRefreshTunnel}
                                 disabled={loading || !settings.duckdns_domain || !settings.duckdns_token}
-                                icon={<Icon name="sync" />}
+                                icon={<Icon name="SYNC" />}
                             >
                                 {t('remote_access_renew_ip')}
                             </Button>
@@ -126,7 +127,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                         <div className={shared.ConfigSection__divider}></div>
 
                         <div className={styles.IntegrationRemoteAccess__guide}>
-                            <h4 className={styles.IntegrationRemoteAccess__guideTitle}><Icon name="menu_book" className="mr-1" />{t('duckdns_guide_title')}</h4>
+                            <h4 className={styles.IntegrationRemoteAccess__guideTitle}><Icon name="BOOK" className="mr-1" />{t('duckdns_guide_title')}</h4>
                             <ol className={styles.IntegrationRemoteAccess__guideList}>
                                 <li>{t('duckdns_guide_step1')} <a href="https://www.duckdns.org" target="_blank" rel="noreferrer" className={styles.IntegrationRemoteAccess__link}>duckdns.org</a>.</li>
                                 <li>{t('duckdns_guide_step2_p1')} <b>Token</b> {t('duckdns_guide_step2_p2')} <b>{t('subdomain')}</b> {t('duckdns_guide_step2_p3')}</li>
@@ -143,9 +144,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                 {/* Mobile App Download Card */}
                 <div className={styles.IntegrationRemoteAccess__mobileCard}>
                     <div className={styles.IntegrationRemoteAccess__mobileInfo}>
-                        <div className={styles.IntegrationRemoteAccess__mobileIcon}>
-                            <Icon name="smartphone" size="1.2rem" />
-                        </div>
+                        <IconBadge icon="SMARTPHONE" size="md" shape="square" />
                         <div>
                             <h4 className={styles.IntegrationRemoteAccess__mobileTitle}>
                                 {t('remote_access_mobile_app_title')}
@@ -158,7 +157,7 @@ export const IntegrationRemoteAccess = ({ settings, updateSetting, onRefreshTunn
                     <Button
                         variant="secondary"
                         size="sm"
-                        icon={<Icon name="DOWNLOAD" size="1rem" />}
+                        icon={<Icon name="DOWNLOAD" size="sm" />}
                         onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
                     >
                         {t('remote_access_download_apk')}

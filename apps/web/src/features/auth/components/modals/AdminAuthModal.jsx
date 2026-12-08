@@ -35,14 +35,14 @@ export const AdminAuthModal = ({ isOpen, onClose, onConfirm }) => {
             onClose={onClose}
             title={
                 <div className={`${styles.AdminAuthModal__title}`}>
-                    <Icon name="lock" size="1.2rem" />
+                    <Icon name="LOCK" size="lg" />
                     {t('admin_auth_title')}
                 </div>
             }
         >
             <form onSubmit={handleSubmit} className={`${styles.AdminAuthModal__body}`}>
                 <p className={`${styles.AdminAuthModal__instruction}`}>
-                    <Icon name="warning" size="1.1rem" color="var(--warning)" className="inline-icon" />
+                    <Icon name="WARNING" size="md" tone="warning" className="inline-icon" />
                     {t('admin_auth_instruction')}
                 </p>
                 <div className={`${styles.AdminAuthModal__inputGroup}`}>

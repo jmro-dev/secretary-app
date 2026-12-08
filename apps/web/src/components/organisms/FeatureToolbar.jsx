@@ -42,7 +42,7 @@ export const FeatureToolbar = ({
                                 onClick={() => handleTabClick(tab.id)}
                                 className={styles.FeatureToolbar__tabButton}
                             >
-                                {tab.icon && <Icon name={tab.icon} size="1.1rem" />}
+                                {tab.icon && <Icon name={tab.icon} size="md" />}
                                 {tab.label}
                                 {tab.badge && <span className={styles.FeatureToolbar__badge}>{tab.badge}</span>}
                             </TabButton>

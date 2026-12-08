@@ -13,7 +13,7 @@ export const UserTable = ({ users, onEdit, onReset, onDelete, onOpenPermissions 
         if (u.role === 'admin') {
             return (
                 <Badge variant="admin" className={styles.UserTable__permBadge}>
-                    <Icon name="shield" size="0.9rem" />
+                    <Icon name="SHIELD" size="xs" />
                     {t('full_access')}
                 </Badge>
             );
@@ -110,7 +110,7 @@ export const UserTable = ({ users, onEdit, onReset, onDelete, onOpenPermissions 
                                             size="sm-compact"
                                             onClick={() => onOpenPermissions(u)}
                                             title={t('edit_permissions')}
-                                            icon={<Icon name="tune" size="1rem" />}
+                                            icon={<Icon name="TUNE" size="sm" />}
                                         />
                                     )}
                                     <Button
@@ -118,14 +118,14 @@ export const UserTable = ({ users, onEdit, onReset, onDelete, onOpenPermissions 
                                         size="sm-compact"
                                         onClick={() => onEdit(u)}
                                         title={t('edit')}
-                                        icon={<Icon name="edit" size="1rem" />}
+                                        icon={<Icon name="EDIT" size="sm" />}
                                     />
                                     <Button
                                         variant="action-sync"
                                         size="sm-compact"
                                         onClick={() => onReset(u)}
                                         title={t('reset_pwd')}
-                                        icon={<Icon name="key" size="1rem" />}
+                                        icon={<Icon name="KEY" size="sm" />}
                                     />
                                     {u.role !== 'admin' && (
                                         <Button
@@ -133,7 +133,7 @@ export const UserTable = ({ users, onEdit, onReset, onDelete, onOpenPermissions 
                                             size="sm-compact"
                                             onClick={() => onDelete(u)}
                                             title={t('delete')}
-                                            icon={<Icon name="delete" size="1rem" />}
+                                            icon={<Icon name="DELETE" size="sm" />}
                                         />
                                     )}
                                 </div>

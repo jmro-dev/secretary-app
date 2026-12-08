@@ -29,7 +29,7 @@ export const RequestsPage = () => {
                             variant="secondary"
                             size="sm"
                             onClick={() => window.location.reload()}
-                            icon={<Icon name="sync" size="1.1rem" />}
+                            icon={<Icon name="SYNC" size="md" />}
                         >
                             {t('refresh')}
                         </Button>

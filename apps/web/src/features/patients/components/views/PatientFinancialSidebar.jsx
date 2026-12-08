@@ -114,14 +114,14 @@ export const PatientFinancialSidebar = ({
                                     size="sm"
                                     className={styles.PatientFinancialSidebar__btnFlex1}
                                     onClick={(e) => onPayDebt(e, details.id, activeDebt)}
-                                    icon={<Icon name="payments" size="1rem" />}
+                                    icon={<Icon name="FINANCES" size="sm" />}
                                 >
                                     {t('pay_debt')}
                                 </Button>
                                 <Button
                                     variant="whatsapp"
                                     size="sm"
-                                    icon={<Icon name="chat" size="1rem" />}
+                                    icon={<Icon name="MESSAGES" size="sm" />}
                                     onClick={() => {
                                         const phone = details.phoneNumbers?.find(p => p.is_primary)?.phone_number || details.phone;
                                         if (!phone) { showMessage(t('no_phone_available'), 'error'); return; }
@@ -175,7 +175,7 @@ export const PatientFinancialSidebar = ({
             <div className={styles.PatientFinancialSidebar__ledgerCard}>
                 <header className={styles.PatientFinancialSidebar__ledgerHeader}>
                     <h3 className={styles.PatientFinancialSidebar__ledgerTitle}>
-                        <span className={styles.PatientFinancialSidebar__iconPrimary}><Icon name="receipt_long" size="1.25rem" /></span>
+                        <span className={styles.PatientFinancialSidebar__iconPrimary}><Icon name="FISCAL" size="lg" /></span>
                         {t('financial_ledger_breakdown')}
                     </h3>
                     <span className={styles.PatientFinancialSidebar__ledgerRecords}>
@@ -207,7 +207,7 @@ export const PatientFinancialSidebar = ({
                                         <td className={styles.PatientFinancialSidebar__ledgerTd}>
                                             <div className={styles.PatientFinancialSidebar__tdConcept}>{item.concept}</div>
                                             <small className={styles.PatientFinancialSidebar__tdConceptSub}>
-                                                🏷️ {item.typeLabel} {item.payment_method !== '—' ? `• ${item.payment_method}` : ''}
+                                                <Icon name="LABEL" size="xs" /> {item.typeLabel} {item.payment_method !== '—' ? `• ${item.payment_method}` : ''}
                                             </small>
                                         </td>
                                         <td className={`${styles.PatientFinancialSidebar__ledgerTd} ${styles.PatientFinancialSidebar__tdDoctor}`}>
@@ -230,7 +230,7 @@ export const PatientFinancialSidebar = ({
                                                     size="sm-compact"
                                                     variant="primary"
                                                     onClick={(e) => onPayDebt(e, details.id, item.pending)}
-                                                    icon={<Icon name="payments" size="0.85rem" />}
+                                                    icon={<Icon name="FINANCES" size="xs" />}
                                                 >
                                                     {t('pay')}
                                                 </Button>

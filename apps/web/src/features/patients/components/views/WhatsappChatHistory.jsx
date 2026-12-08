@@ -88,14 +88,14 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
             {!hideHeader && (
                 <header className={`${styles.WhatsappChatHistory__header}`}>
                     <div className={`${styles.WhatsappChatHistory__headerInfo}`}>
-                        <Icon name="whatsapp" size="1.2rem" />
+                        <Icon name="WHATSAPP" size="lg" />
                         <h3 className={`${styles.WhatsappChatHistory__title}`}>{t('whatsapp_history')}</h3>
                         <div className={styles.WhatsappChatHistory__phoneInputContainer} title={t('whatsmeow_phone_hint')}>
                             <label htmlFor="whatsapp-target-phone" className={styles.WhatsappChatHistory__label}>
                                 {t('whatsapp_target_phone')}
                             </label>
                             <div className={styles.WhatsappChatHistory__phoneInputRow}>
-                                <Icon name="edit" size="0.85rem" />
+                                <Icon name="EDIT" size="xs" />
                                 <input
                                     id="whatsapp-target-phone"
                                     type="text"
@@ -108,13 +108,13 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                         </div>
                     </div>
                     <div className={styles.WhatsappChatHistory__headerActions}>
-                        <Button size="sm" variant="ghost" onClick={handleSyncChat} title={t('sync_phone_chat', 'Sincronizar del celular')} icon={<Icon name="sync" size="1rem" />}>
+                        <Button size="sm" variant="ghost" onClick={handleSyncChat} title={t('sync_phone_chat', 'Sincronizar del celular')} icon={<Icon name="SYNC" size="sm" />}>
                             {t('sync', 'Sincronizar')}
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={fetchHistory} title={t('refresh')} icon={<Icon name="refresh" size="1rem" />}>
+                        <Button size="sm" variant="ghost" onClick={fetchHistory} title={t('refresh')} icon={<Icon name="REFRESH" size="sm" />}>
                             {t('refresh')}
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={handleDeleteConversation} title={t('delete_conversation')} icon={<Icon name="delete" size="1rem" />}>
+                        <Button size="sm" variant="ghost" onClick={handleDeleteConversation} title={t('delete_conversation')} icon={<Icon name="DELETE" size="sm" />}>
                         </Button>
                     </div>
                 </header>
@@ -143,7 +143,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                                                         className={`${styles.WhatsappChatHistory__status} ${msg.status === 'delivered' ? styles.WhatsappChatHistory__statusDelivered : msg.status === 'failed' ? styles.WhatsappChatHistory__statusFailed : ''}`}
                                                         title={msg.status === 'failed' ? 'Error al enviar por WhatsApp' : ''}
                                                     >
-                                                        <Icon name={msg.status === 'delivered' ? 'done_all' : msg.status === 'failed' ? 'error_outline' : 'done'} size="12px" />
+                                                        <Icon name={msg.status === 'DELIVERED' ? 'DONE_ALL' : msg.status === 'FAILED' ? 'ERROR_OUTLINE' : 'DONE'} size="xs" />
                                                     </span>
                                                     {msg.meta_id && (
                                                         <span className={styles.WhatsappChatHistory__bubbleActions}>
@@ -153,7 +153,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                                                                 onClick={() => dispatch({ type: 'SET_EDITING_MESSAGE', payload: { id: msg.meta_id, body: msg.body } })}
                                                                 title={t('edit_message', 'Editar')}
                                                             >
-                                                                <Icon name="edit" size="11px" />
+                                                                <Icon name="EDIT" size="xs" />
                                                             </button>
                                                             <button
                                                                 type="button"
@@ -165,7 +165,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                                                                 }}
                                                                 title={t('revoke_message', 'Eliminar para todos')}
                                                             >
-                                                                <Icon name="delete" size="11px" />
+                                                                <Icon name="DELETE" size="xs" />
                                                             </button>
                                                         </span>
                                                     )}
@@ -184,7 +184,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
             {suggestedSlot && (
                 <div className={styles.WhatsappChatHistory__suggestedSlotBanner}>
                     <div className={styles.WhatsappChatHistory__suggestedSlotInfo}>
-                        <Icon name="event_available" size="1.25rem" className={styles.WhatsappChatHistory__suggestedSlotIcon} />
+                        <Icon name="EVENT_AVAILABLE" size="lg" className={styles.WhatsappChatHistory__suggestedSlotIcon} />
                         <div className={styles.WhatsappChatHistory__suggestedSlotContent}>
                             <div className={styles.WhatsappChatHistory__suggestedSlotLabel}>
                                 {t('suggested_slot_label', 'Turno sugerido en agenda:')}
@@ -203,7 +203,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                             onClick={() => handleViewInCalendar(suggestedSlot)}
                             title={t('view_in_calendar', 'Ver en Calendario')}
                         >
-                            <Icon name="calendar_month" size="1rem" />
+                            <Icon name="APPOINTMENTS" size="sm" />
                             <span>{t('view_in_calendar', 'Ver en Calendario')}</span>
                         </button>
                         <button
@@ -213,7 +213,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                             title={t('dismiss_suggestion', 'Descartar')}
                             aria-label={t('dismiss_suggestion', 'Descartar')}
                         >
-                            <Icon name="close" size="1rem" />
+                            <Icon name="CLOSE" size="sm" />
                         </button>
                     </div>
                 </div>
@@ -222,7 +222,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
             {editingMessage && (
                 <div className={styles.WhatsappChatHistory__editingBanner}>
                     <div className={styles.WhatsappChatHistory__editingInfo}>
-                        <Icon name="edit" size="1rem" />
+                        <Icon name="EDIT" size="sm" />
                         <span>{t('editing_message_indicator', 'Editando mensaje enviado')}</span>
                     </div>
                     <button
@@ -231,7 +231,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                         onClick={() => dispatch({ type: 'CANCEL_EDIT' })}
                         title={t('cancel', 'Cancelar')}
                     >
-                        <Icon name="close" size="1rem" />
+                        <Icon name="CLOSE" size="sm" />
                     </button>
                 </div>
             )}
@@ -251,7 +251,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                     title={t('attach_file', 'Adjuntar archivo / imagen')}
                     disabled={sending}
                 >
-                    <Icon name="attach_file" size="1.2rem" />
+                    <Icon name="ATTACH_FILE" size="lg" />
                 </button>
                 <textarea
                     className={`${styles.WhatsappChatHistory__input} ${styles.WhatsappChatHistory__textarea}`}
@@ -275,7 +275,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                     title={t('ai_suggestion')}
                     disabled={aiLoading || sending || Boolean(editingMessage)}
                 >
-                    <Icon name="auto_awesome" size="1.2rem" />
+                    <Icon name="NEW" size="lg" />
                 </button>
                 <button
                     type="submit"
@@ -284,7 +284,7 @@ export const WhatsappChatHistory = ({ patientId, phone, t, hideHeader = false })
                     aria-label={editingMessage ? t('save', 'Guardar') : t('send_message')}
                     title={editingMessage ? t('save_edited_message', 'Guardar edición') : t('send_message')}
                 >
-                    <Icon name={editingMessage ? 'check' : 'send'} size="1.2rem" />
+                    <Icon name={editingMessage ? 'CHECK' : 'SEND'} size="lg" />
                 </button>
             </form>
         </section>

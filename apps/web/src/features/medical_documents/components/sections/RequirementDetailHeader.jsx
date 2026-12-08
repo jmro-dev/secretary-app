@@ -16,7 +16,7 @@ export const RequirementDetailHeader = ({ selectedRequest }) => {
                 )}
             </div>
             <div className={`${styles.RequirementDetailHeader__doctor}`}>
-                <Icon name="medical_services" size="1.1rem" color="var(--accent-color)" />
+                <Icon name="DOCTORS" size="md" tone="accent" />
                 <span className="requirements-detail__doctor-name">Dr. {selectedRequest.doctor_name}</span>
             </div>
         </header>

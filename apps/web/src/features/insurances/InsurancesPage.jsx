@@ -46,7 +46,7 @@ export const InsurancesPage = () => {
                             variant="primary"
                             size="sm"
                             onClick={handleOpenCreate}
-                            icon={<Icon name="add" size="1.1rem" />}
+                            icon={<Icon name="ADD" size="md" />}
                         >
                             {t('new_insurance')}
                         </Button>

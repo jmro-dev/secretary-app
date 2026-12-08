@@ -82,7 +82,7 @@ export const DoctorEditModal = ({
             {type === 'EDIT' && (
                 <div className={`${styles.DoctorEditModal__headerInfo} animate-fade-in`}>
                     <div className={`${styles.DoctorEditModal__avatar}`}>
-                        <Icon name="person" size="1.5rem" />
+                        <Icon name="PROFILE" size="xl" />
                     </div>
                     <div className={`${styles.DoctorEditModal__doctorInfo}`}>
                         <h4 className={`${styles.DoctorEditModal__doctorName}`}>{data.full_name}</h4>
@@ -106,7 +106,7 @@ export const DoctorEditModal = ({
                             isActive={activeTab === tab.id}
                             onClick={() => onTabChange(tab.id)}
                         >
-                            <Icon name={tab.icon} size="1rem" className={`${styles.DoctorEditModal__tabIcon}`} />
+                            <Icon name={tab.icon} size="sm" className={`${styles.DoctorEditModal__tabIcon}`} />
                             {tab.label}
                         </TabButton>
                     ))}
@@ -169,7 +169,7 @@ export const DoctorEditModal = ({
 
                             <div className={`${styles.DoctorEditModal__overturnSection}`}>
                                 <h4 className={`${styles.DoctorEditModal__overturnTitle}`}>
-                                    <Icon name="schedule" size="1rem" /> {t('overturn_range_title')}
+                                    <Icon name="TIME" size="sm" /> {t('overturn_range_title')}
                                 </h4>
                                 <div className={`${styles.DoctorEditModal__overturnGrid}`}>
                                     <FormGroup label={t('overturn_start_label')}>
@@ -240,7 +240,7 @@ export const DoctorEditModal = ({
                             </p>
                             <Button 
                                 onClick={() => setIsFiscalWizardOpen(true)}
-                                icon={<Icon name="launch" size="1.2rem" />}
+                                icon={<Icon name="LAUNCH" size="lg" />}
                                 variant="primary"
                             >
                                 {t('open_afip_wizard')}

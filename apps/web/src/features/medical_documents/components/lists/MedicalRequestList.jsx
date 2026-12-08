@@ -32,7 +32,7 @@ export const MedicalRequestList = ({
     if (!loading && (!requests || requests.length === 0)) {
         return (
             <section className={`${styles.MedicalRequestList__empty} animate-fade-in`}>
-                <Icon name="description" size="3rem" className={`${styles.MedicalRequestList__emptyIcon}`} />
+                <Icon name="DESCRIPTION" size="hero" className={`${styles.MedicalRequestList__emptyIcon}`} />
                 {t('no_requests')}
             </section>
         );
@@ -82,7 +82,7 @@ export const MedicalRequestList = ({
                                             </span>
                                             {!!r.is_patient_submitted && (
                                                 <span className={`${styles.MedicalRequestList__sourceTag}`}>
-                                                    <Icon name="smartphone" size="1rem" /> App
+                                                    <Icon name="SMARTPHONE" size="sm" /> App
                                                 </span>
                                             )}
                                         </div>
@@ -124,8 +124,8 @@ export const MedicalRequestList = ({
                                             {r.payment_method && (
                                                 <div className={`${styles.MedicalRequestList__paymentMethod}`}>
                                                     <Icon
-                                                        name={r.payment_method === 'cash' ? 'payments' : r.payment_method === 'transfer' ? 'account_balance' : 'credit_card'}
-                                                        size="1rem"
+                                                        name={r.payment_method === 'CASH' ? 'FINANCES' : r.payment_method === 'TRANSFER' ? 'INSTITUTIONS' : 'CREDIT_CARD'}
+                                                        size="sm"
                                                         className="medical-requests__payment-method-icon"
                                                     />
                                                     {t(r.payment_method) || r.payment_method}
@@ -157,7 +157,7 @@ export const MedicalRequestList = ({
                                                             reqId: r.id
                                                         })}
                                                         title={t('collect')}
-                                                        icon={<Icon name="payments" size="1rem" />}
+                                                        icon={<Icon name="FINANCES" size="sm" />}
                                                     />
                                                     <Button
                                                         variant="ghost"
@@ -165,7 +165,7 @@ export const MedicalRequestList = ({
                                                         className={`${styles.MedicalRequestList__actionBtn} ${styles.MedicalRequestList__actionBtnBonify}`}
                                                         onClick={() => onBonify(r.id)}
                                                         title={t('bonify')}
-                                                        icon={<Icon name="card_giftcard" size="1rem" />}
+                                                        icon={<Icon name="CARD_GIFTCARD" size="sm" />}
                                                     />
                                                 </>
                                             )}
@@ -177,7 +177,7 @@ export const MedicalRequestList = ({
                                                     className={`${styles.MedicalRequestList__actionBtn} ${styles.MedicalRequestList__actionBtnDone}`}
                                                     onClick={() => openActionModal('completed', r.id)}
                                                     title={t('mark_as_done')}
-                                                    icon={<Icon name="task_alt" size="1rem" />}
+                                                    icon={<Icon name="COMPLETED" size="sm" />}
                                                 />
                                             )}
 
@@ -188,7 +188,7 @@ export const MedicalRequestList = ({
                                                     className={`${styles.MedicalRequestList__actionBtn} ${styles.MedicalRequestList__actionBtnReject}`}
                                                     onClick={() => openActionModal('rejected', r.id)}
                                                     title={t('reject')}
-                                                    icon={<Icon name="block" size="1rem" />}
+                                                    icon={<Icon name="REJECT" size="sm" />}
                                                 />
                                             )}
 
@@ -198,7 +198,7 @@ export const MedicalRequestList = ({
                                                 className={`${styles.MedicalRequestList__actionBtn} ${styles.MedicalRequestList__actionBtnView}`}
                                                 onClick={() => handleEditRequest({ ...r, _origin: 'request', _readOnly: true })}
                                                 title={t('view')}
-                                                icon={<Icon name="visibility" size="1rem" />}
+                                                icon={<Icon name="VIEW" size="sm" />}
                                             />
 
                                             {(user?.role === 'admin' || canDelete) && (
@@ -208,7 +208,7 @@ export const MedicalRequestList = ({
                                                     className={`${styles.MedicalRequestList__actionBtn} ${styles.MedicalRequestList__actionBtnEdit}`}
                                                     onClick={() => handleEditRequest({ ...r, _origin: 'request' })}
                                                     title={t('edit')}
-                                                    icon={<Icon name="edit" size="1rem" />}
+                                                    icon={<Icon name="EDIT" size="sm" />}
                                                 />
                                             )}
 
@@ -219,7 +219,7 @@ export const MedicalRequestList = ({
                                                     className={`${styles.MedicalRequestList__actionBtn} ${styles.MedicalRequestList__actionBtnDelete}`}
                                                     onClick={() => handleDeleteRequest(r.id, r)}
                                                     title={t('delete')}
-                                                    icon={<Icon name="delete" size="1rem" />}
+                                                    icon={<Icon name="DELETE" size="sm" />}
                                                 />
                                             )}
                                         </div>

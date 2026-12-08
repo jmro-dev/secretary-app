@@ -58,7 +58,7 @@ export const RequirementItem = ({
                         size="sm-compact"
                         onClick={() => onSelect(request)}
                         title={t('view')}
-                        icon={<Icon name="visibility" size="1rem" />}
+                        icon={<Icon name="VIEW" size="sm" />}
                     />
                     {canDelete && (
                         <Button
@@ -66,7 +66,7 @@ export const RequirementItem = ({
                             size="sm-compact"
                             onClick={() => onDelete(id)}
                             title={t('delete')}
-                            icon={<Icon name="delete" size="1rem" />}
+                            icon={<Icon name="DELETE" size="sm" />}
                         />
                     )}
                     {setPaymentModal && payment_status && payment_status !== 'paid' && payment_status !== 'bonified' && isAdminOrSecretary && (
@@ -89,7 +89,7 @@ export const RequirementItem = ({
                                 reqId: id
                             })}
                             title={t('pay')}
-                            icon={<Icon name="payments" size="1rem" />}
+                            icon={<Icon name="FINANCES" size="sm" />}
                         />
                     )}
                     {isAdminOrSecretary && status === 'consult' && (
@@ -98,7 +98,7 @@ export const RequirementItem = ({
                             size="sm-compact"
                             onClick={() => onAction('reply', id)}
                             title={t('reply')}
-                            icon={<Icon name="chat" size="1rem" />}
+                            icon={<Icon name="MESSAGES" size="sm" />}
                         />
                     )}
                     {(status === 'pending' || status === 'consult') && (
@@ -108,21 +108,21 @@ export const RequirementItem = ({
                                 size="sm-compact"
                                 onClick={() => onAction('completed', id)}
                                 title={t('mark_as_done')}
-                                icon={<Icon name="check_circle" size="1rem" />}
+                                icon={<Icon name="CONFIRMED" size="sm" />}
                             />
                             <Button
                                 variant="action-consult"
                                 size="sm-compact"
                                 onClick={() => onAction('consult', id)}
                                 title={t('consult_secretary')}
-                                icon={<Icon name="help" size="1rem" />}
+                                icon={<Icon name="HELP" size="sm" />}
                             />
                             <Button
                                 variant="action-reject"
                                 size="sm-compact"
                                 onClick={() => onAction('rejected', id)}
                                 title={t('reject')}
-                                icon={<Icon name="cancel" size="1rem" />}
+                                icon={<Icon name="CANCEL" size="sm" />}
                             />
                         </>
                     )}

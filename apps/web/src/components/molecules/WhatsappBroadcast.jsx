@@ -88,7 +88,7 @@ export const WhatsappBroadcast = ({ t }) => {
         return (
             <div className={styles.WhatsappBroadcast__root}>
                 <div className={styles.WhatsappBroadcast__resultCard}>
-                    <Icon name="check_circle" size="3rem" className={styles.WhatsappBroadcast__resultIcon} />
+                    <Icon name="CONFIRMED" size="hero" className={styles.WhatsappBroadcast__resultIcon} />
                     <h3 className={styles.WhatsappBroadcast__resultTitle}>
                         {t('broadcast_success_summary')
                             .replace('{success}', result.success.length)
@@ -110,7 +110,7 @@ export const WhatsappBroadcast = ({ t }) => {
         return (
             <div className={styles.WhatsappBroadcast__root}>
                 <div className={styles.WhatsappBroadcast__confirmCard}>
-                    <Icon name="warning" size="2.5rem" className={styles.WhatsappBroadcast__confirmIcon} />
+                    <Icon name="WARNING" size="hero" className={styles.WhatsappBroadcast__confirmIcon} />
                     <h3 className={styles.WhatsappBroadcast__confirmTitle}>{t('broadcast_confirm_title')}</h3>
                     <p className={styles.WhatsappBroadcast__confirmDesc}>
                         {t('broadcast_confirm_desc').replace('{count}', recipientCount ?? '?')}
@@ -129,7 +129,7 @@ export const WhatsappBroadcast = ({ t }) => {
                             size="sm"
                             onClick={handleConfirm}
                             disabled={sending}
-                            icon={sending ? <Icon name="progress_activity" size="1rem" className={styles.WhatsappBroadcast__spin} /> : null}
+                            icon={sending ? <Icon name="PROGRESS_ACTIVITY" size="sm" className={styles.WhatsappBroadcast__spin} /> : null}
                         >
                             {sending ? t('broadcast_sending') : t('broadcast_confirm_yes')}
                         </Button>
@@ -144,7 +144,7 @@ export const WhatsappBroadcast = ({ t }) => {
             {/* Filter selector */}
             <div className={styles.WhatsappBroadcast__field}>
                 <label htmlFor="broadcast-filter" className={styles.WhatsappBroadcast__label}>
-                    <Icon name="group" size="1rem" />
+                    <Icon name="GROUP" size="sm" />
                     {t('broadcast_filter_label')}
                 </label>
                 <div className={styles.WhatsappBroadcast__filterRow}>
@@ -169,7 +169,7 @@ export const WhatsappBroadcast = ({ t }) => {
             {/* Message textarea */}
             <div className={styles.WhatsappBroadcast__field}>
                 <label htmlFor="broadcast-message" className={styles.WhatsappBroadcast__label}>
-                    <Icon name="edit" size="1rem" />
+                    <Icon name="EDIT" size="sm" />
                     {t('broadcast_message_label')}
                 </label>
                 <textarea
@@ -181,7 +181,7 @@ export const WhatsappBroadcast = ({ t }) => {
                     onChange={(e) => dispatch({ type: 'SET_MESSAGE', payload: e.target.value })}
                 />
                 <p className={styles.WhatsappBroadcast__hint}>
-                    <Icon name="info" size="0.85rem" />
+                    <Icon name="INFO" size="xs" />
                     {t('broadcast_personalization_hint')}
                 </p>
             </div>
@@ -190,7 +190,7 @@ export const WhatsappBroadcast = ({ t }) => {
             {previewMessage && (
                 <div className={styles.WhatsappBroadcast__field}>
                     <span className={styles.WhatsappBroadcast__label}>
-                        <Icon name="visibility" size="1rem" />
+                        <Icon name="VIEW" size="sm" />
                         {t('broadcast_preview_label')}
                     </span>
                     <div className={styles.WhatsappBroadcast__preview}>{previewMessage}</div>
@@ -206,7 +206,7 @@ export const WhatsappBroadcast = ({ t }) => {
                 className={styles.WhatsappBroadcast__sendBtn}
                 onClick={handleSendClick}
                 disabled={!message.trim() || recipientCount === 0}
-                icon={<Icon name="campaign" size="1.1rem" />}
+                icon={<Icon name="CAMPAIGN" size="md" />}
             >
                 {t('broadcast_send_btn').replace('{count}', recipientCount ?? '?')}
             </Button>

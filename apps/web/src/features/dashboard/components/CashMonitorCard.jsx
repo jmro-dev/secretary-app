@@ -18,7 +18,7 @@ export const CashMonitorCard = React.memo(({ stats, t, className = '' }) => {
     return (
         <article className={`${styles.CashMonitorCard__root} ${className}`}>
             <header className={styles.CashMonitorCard__header}>
-                <Icon name="payments" className={styles.CashMonitorCard__headerIcon} />
+                <Icon name="FINANCES" className={styles.CashMonitorCard__headerIcon} />
                 {t('cash_monitor')}
             </header>
 

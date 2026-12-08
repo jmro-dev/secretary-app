@@ -41,7 +41,7 @@ export const FinanceStatsCards = ({ stats, totalDebt = 0, rentalDebt = 0, t }) =
                     <h3 className={`${styles.FinanceStatsCards__title}`}>
                         <Icon 
                             name={typeIcons[s.type]} 
-                            size="0.8rem" 
+                            size="xs" 
                             className={`${styles.FinanceStatsCards__icon} finance-stats__icon--${s.type}`} 
                         />
                         {(t(s.type) || s.type).toUpperCase()}
@@ -100,7 +100,7 @@ export const FinanceStatsCards = ({ stats, totalDebt = 0, rentalDebt = 0, t }) =
             {(tableStats.length > 0 || financialSummary.length > 0) && (
                 <Card className={`${styles.FinanceStatsCards__card} ${styles.FinanceStatsCards__cardWide}`}>
                     <h3 className={`${styles.FinanceStatsCards__title}`}>
-                        <Icon name="payments" size="0.8rem" className={`${styles.FinanceStatsCards__icon}`} />
+                        <Icon name="FINANCES" size="xs" className={`${styles.FinanceStatsCards__icon}`} />
                         {(t('payment_methods_summary')).toUpperCase()}
                     </h3>
                     <div className={`${styles.FinanceStatsCards__breakdown}`}>
@@ -121,7 +121,7 @@ export const FinanceStatsCards = ({ stats, totalDebt = 0, rentalDebt = 0, t }) =
                                             <td className={`${styles.FinanceStatsCards__tableCell} ${styles.FinanceStatsCards__label}`}>
                                                 <Icon 
                                                     name={typeIcons[s.type]} 
-                                                    size="0.7rem" 
+                                                    size="xs" 
                                                     className={`${styles.FinanceStatsCards__icon} finance-stats__icon--${s.type}`} 
                                                 />
                                                 {(t(s.type) || s.type).toUpperCase()}
@@ -145,7 +145,7 @@ export const FinanceStatsCards = ({ stats, totalDebt = 0, rentalDebt = 0, t }) =
                                         <td className={`${styles.FinanceStatsCards__tableCell} ${styles.FinanceStatsCards__label} ${styles.FinanceStatsCards__labelBold}`}>
                                             <Icon 
                                                 name={typeIcons[s.type]} 
-                                                size="0.75rem" 
+                                                size="xs" 
                                                 className={`${styles.FinanceStatsCards__icon} finance-stats__icon--${s.type}`} 
                                             />
                                             = {(t(s.type) || s.type).toUpperCase()}
@@ -170,7 +170,7 @@ export const FinanceStatsCards = ({ stats, totalDebt = 0, rentalDebt = 0, t }) =
             {/* Outstanding Debts Card */}
             <Card className={`${styles.FinanceStatsCards__card}`}>
                 <h3 className={`${styles.FinanceStatsCards__title}`}>
-                    <Icon name="warning" size="0.8rem" className={`${styles.FinanceStatsCards__icon} finance-stats__icon--pending_debt`} />
+                    <Icon name="WARNING" size="xs" className={`${styles.FinanceStatsCards__icon} finance-stats__icon--pending_debt`} />
                     {(t('outstanding_debts')).toUpperCase()}
                 </h3>
                 <div className={`${styles.FinanceStatsCards__breakdown}`}>

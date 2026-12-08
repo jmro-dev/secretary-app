@@ -43,7 +43,7 @@ export const PatientAccountFields = ({ formData, updatePatientData, t }) => {
             </div>
 
             <footer className={`${styles.PatientAccountFields__securityNote}`}>
-                <Icon name="security" size="1rem" />
+                <Icon name="SECURITY" size="sm" />
                 <p>{t('account_security_note')}</p>
             </footer>
         </article>

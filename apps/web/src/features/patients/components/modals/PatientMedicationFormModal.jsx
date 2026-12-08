@@ -256,7 +256,7 @@ export const PatientMedicationFormModal = ({
                     <Button type="button" variant="secondary" onClick={onClose} disabled={saving}>
                         {t('cancel')}
                     </Button>
-                    <Button type="submit" variant="primary" disabled={saving || !medName.trim()} icon={<Icon name="save" size="1rem" />}>
+                    <Button type="submit" variant="primary" disabled={saving || !medName.trim()} icon={<Icon name="SAVE" size="sm" />}>
                         {saving ? t('saving') : (t('save'))}
                     </Button>
                 </div>

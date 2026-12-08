@@ -58,7 +58,7 @@ export const HistoricalWithdrawalModal = ({ isOpen, onClose, doctors, onConfirm,
                     <Button variant="secondary" onClick={onClose}>
                         {t('cancel')}
                     </Button>
-                    <Button onClick={handleSubmit} variant="primary" icon={<Icon name="save" size="1.2rem" />}>
+                    <Button onClick={handleSubmit} variant="primary" icon={<Icon name="SAVE" size="lg" />}>
                         {t('save_withdrawal')}
                     </Button>
                 </div>

@@ -31,7 +31,7 @@ export const HolidayForm = ({ onAdd, t: propT }) => {
                     placeholder={t('holiday_desc_placeholder')} required
                 />
             </FormGroup>
-            <Button type="submit" variant="primary" className="w-full mt-2" icon={<Icon name="auto_awesome" size="1.1rem" />}>
+            <Button type="submit" variant="primary" className="w-full mt-2" icon={<Icon name="NEW" size="md" />}>
                 {t('add_holiday')}
             </Button>
         </form>

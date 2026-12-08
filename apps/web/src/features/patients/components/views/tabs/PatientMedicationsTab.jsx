@@ -26,13 +26,13 @@ export const PatientMedicationsTab = ({
             <section className={styles.PatientMedicationsTab__block}>
                 <header className={styles.PatientMedicationsTab__blockHeader}>
                     <h3 className={styles.PatientMedicationsTab__blockTitle}>
-                        <Icon name="medication" size="1.2rem" />
+                        <Icon name="PRESCRIPTION" size="lg" />
                         <span>{t('current_medication')}</span>
                     </h3>
                     <Button
                         size="sm"
                         variant="primary"
-                        icon={<Icon name="add" size="1rem" />}
+                        icon={<Icon name="ADD" size="sm" />}
                         onClick={onAddMedication}
                     >
                         {t('add_medication')}
@@ -50,7 +50,7 @@ export const PatientMedicationsTab = ({
                                     <div className={styles.PatientMedicationsTab__medCardTop}>
                                         <div className={styles.PatientMedicationsTab__medCardHeader}>
                                             <span className={styles.PatientMedicationsTab__iconPrimary}>
-                                                <Icon name="medication" size="1.3rem" />
+                                                <Icon name="PRESCRIPTION" size="lg" />
                                             </span>
                                             <div>
                                                 <div className={styles.PatientMedicationsTab__medName}>
@@ -67,7 +67,7 @@ export const PatientMedicationsTab = ({
                                             variant="ghost"
                                             size="sm-compact"
                                             title={t('edit')}
-                                            icon={<Icon name="edit" size="0.9rem" />}
+                                            icon={<Icon name="EDIT" size="xs" />}
                                             onClick={() => onEditMedication(m)}
                                         />
                                     </div>
@@ -75,24 +75,24 @@ export const PatientMedicationsTab = ({
                                     <div className={styles.PatientMedicationsTab__medTags}>
                                         {m.dose && (
                                             <span className={styles.PatientMedicationsTab__tagDose}>
-                                                💊 {m.dose}
+                                                <Icon name="PRESCRIPTION" size="xs" />{m.dose}
                                             </span>
                                         )}
                                         {m.frequency && (
                                             <span className={styles.PatientMedicationsTab__tagFreq}>
-                                                ⏱️ {m.frequency}
+                                                <Icon name="PENDING" size="xs" />{m.frequency}
                                             </span>
                                         )}
                                         {m.boxes_count > 0 && (
                                             <span className={styles.PatientMedicationsTab__tagBoxes}>
-                                                📦 {m.boxes_count} {m.boxes_count === 1 ? t('box') : t('boxes_plural')}
+                                                <Icon name="INVENTORY_2" size="xs" />{m.boxes_count} {m.boxes_count === 1 ? t('box') : t('boxes_plural')}
                                             </span>
                                         )}
                                     </div>
 
                                     {m.notes && (
                                         <div className={styles.PatientMedicationsTab__medNotes}>
-                                            📝 {m.notes}
+                                            <Icon name="NOTES" size="xs" />{m.notes}
                                         </div>
                                     )}
                                 </div>
@@ -106,7 +106,7 @@ export const PatientMedicationsTab = ({
                             <Button
                                 size="sm"
                                 variant="secondary"
-                                icon={<Icon name="add" size="1rem" />}
+                                icon={<Icon name="ADD" size="sm" />}
                                 onClick={onAddMedication}
                             >
                                 {t('add_first_medication')}
@@ -120,13 +120,13 @@ export const PatientMedicationsTab = ({
             <section className={styles.PatientMedicationsTab__block}>
                 <header className={styles.PatientMedicationsTab__blockHeader}>
                     <h3 className={styles.PatientMedicationsTab__blockTitle}>
-                        <Icon name="folder_open" size="1.2rem" />
+                        <Icon name="DOCUMENTS" size="lg" />
                         <span>{t('recent_prescriptions')}</span>
                     </h3>
                     <Button
                         size="sm"
                         variant="primary"
-                        icon={<Icon name="add" size="1rem" />}
+                        icon={<Icon name="ADD" size="sm" />}
                         onClick={onNewPrescription}
                     >
                         {t('new_prescription')}
@@ -179,7 +179,7 @@ export const PatientMedicationsTab = ({
                                                             variant="ghost"
                                                             size="sm"
                                                             title={t('copy_link')}
-                                                            icon={<Icon name="content_copy" size="1rem" />}
+                                                            icon={<Icon name="COPY" size="sm" />}
                                                             onClick={() => onCopyRxLink(r)}
                                                         />
                                                         {details.phone && (
@@ -187,14 +187,14 @@ export const PatientMedicationsTab = ({
                                                                 variant="ghost"
                                                                 size="sm"
                                                                 title={t('send_whatsapp')}
-                                                                icon={<Icon name="chat" size="1rem" />}
+                                                                icon={<Icon name="MESSAGES" size="sm" />}
                                                                 onClick={() => onSendRxWhatsapp(r)}
                                                             />
                                                         )}
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            icon={<Icon name="visibility" size="1rem" />}
+                                                            icon={<Icon name="VIEW" size="sm" />}
                                                             onClick={() => onViewPrescription(r)}
                                                         >
                                                             {t('view')}
