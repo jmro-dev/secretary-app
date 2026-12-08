@@ -58,8 +58,32 @@ Turnos: 2089 → 2022 → 1643. Resultado del cierre: 175 `completed/paid`, 1 `a
 | 46 `finance_cash_views` | Cálculos de Finanzas en la base (diagnóstico en `finanzas-diagnostico.md`): `fn_payment_channel` (medios separados; bonificado y "a cuenta" no son plata), `fn_cash_delta`, `fn_debt_state` (owed / scheduled / not_applicable / unlinked); vistas `v_cash_movements`, `v_cash_daily`, `v_cash_box` (caja sobre todo el histórico), `v_cash_pending_closures`, `v_finance_summary`, `v_debts`, `v_debt_summary`; procedimientos `sp_close_cash_day`, `sp_close_pending_days`, `sp_deliver_cash` (no deja entregar más de lo que hay), `sp_void_transaction` (anular en vez de borrar, estado `void`). No modifica datos. | **Aplicada en producción** (2026-12-07, respaldo `pre_46_2026-12-07_111740.sql.gz`): turnos y cobros sin cambios. Caja doctora 10: efectivo $290.000, transferencia $1.520.000 (coincide con el diagnóstico). Deuda real (`owed`) $705.000 (10 turnos $645.000 + 6 solicitudes $60.000) contra $8.956.000 de la tarjeta actual. **Problema:** `v_cash_pending_closures` calcula cada día por separado y lista 26 días desde enero que suman más que la caja (efectivo $810.000 vs $290.000): las entregas no siempre caen el mismo día. Propuesta 47: imputar entregas a lo más viejo primero. La app todavía no usa la 46. |
 | 47 `finance_cash_fifo` | Las entregas cubren primero lo más viejo: `v_cash_pending_closures` reparte la caja entre los últimos días sin entregar (por médico y medio, la suma de los días = la caja; un gasto posterior se paga con lo más viejo que quedó); `v_cash_box` con días pendientes según esa regla. `sp_close_cash_until(médico\|NULL, hasta, medio\|NULL, usuario)` = "entregar hasta tal día" (un movimiento por médico y medio, fechado en el día que cierra) y reemplaza a `sp_close_cash_day`, `sp_close_cash_day_quiet` y `sp_close_pending_days`. No modifica datos. Probada en local (entregas atrasadas, gasto mayor que el cobro del día, cierres parciales y totales, rollback y reaplicación). | **Aplicada en producción** (2026-12-07, respaldo `pre_47_2026-12-07_113350.sql.gz`): turnos y cobros sin cambios; días sin cerrar = caja. Doctora 10: efectivo $290.000 en 2 días (02/12 y 04/12), transferencia $1.520.000 en 6 días (27/11 a 04/12). 27/11, 30/11 y 01/12 tienen su entrega del mismo día pero figuran pendientes: esas entregas cubrieron días más viejos que habían quedado sin entregar (el total es el correcto; qué días se muestran es efecto de la regla). |
 | 48 `finance_rules` | Reglas fijas en `transactions`: CHECK de monto >= 0, estado paid/pending/void, medio conocido, tipo income/expense/withdrawal, `type = withdrawal` ⇔ `is_withdrawal = 1`; trigger `trg_transactions_keep_paid` (lo pagado no se borra, se anula). Limpieza: los pendientes con `fn_debt_state = not_applicable` (turno cancelado, suspendido, ausente sin confirmar, ya pagado o bonificado; solicitud ya pagada) pasan a `void` con "[ANULADA … por limpieza: motivo]" y quedan en `limpieza_pendientes_2026_12_07` para el rollback. No toca pendientes sin vínculo ni de turnos por venir. Requiere el PR #780 desplegado (saca el estado "Parcial"). Probada en local (reglas, trigger, procedimientos de caja y pago, rollback y reaplicación, `aplicar_48.sh`). | **Aplicada en producción** (2026-12-07, respaldo `pre_48_2026-12-07_132803.sql.gz`, PR #780 desplegado antes): 0 filas fuera de las reglas; 346 pendientes anulados ($20.552.500: 230 de turnos cancelados $13.576.500, 114 de turnos ya pagados $6.906.000, 1 suspendido $60.000, 1 solicitud ya pagada $10.000). Turnos sin cambios, caja $0 sin cambios, deuda real $705.000 sin cambios. Quedan: 16 deudas reales ($705.000), 185 de turnos por venir ($13.210.000), 25 sin vínculo ($1.335.000). |
+| 49 `appointments_out_of_hours` | Sobreturno calculado en la base (`fn_appointment_out_of_hours`: fuera de bloque, en pausa o feriado) con triggers en `appointments`, `doctor_schedules` y `active_holidays`; recalcula la marca de 90 días y futuros y la pausa negativa (en `correccion_sobreturnos_2026_12_07`); CHECK de configuración en `doctors` y `doctor_schedules`. No rechaza superposiciones. Probada en local (triggers, guardado de horario como la app, feriados, reglas, rollback, `aplicar_49.sh`). Ver sección 3b. | **Aplicada en producción** (2026-12-07, respaldo `pre_49_2026-12-07_162344.sql.gz`): 362 marcas corregidas (358 sobreturno → en horario, 4 en horario → sobreturno) y la pausa del doctor 14 de -1 a 0. Turnos, caja ($0) y deuda real ($705.000) sin cambios; marca coherente en todos los turnos de 90 días y futuros. Doctor 10: 315 turnos activos en horario y 162 sobreturnos. Falta mergear el PR #783. |
 
 Todas tienen rollback en `db/migrations/*_rollback.sql`.
+
+## 3b. Horarios y sobreturnos (revisión 2026-12-07)
+
+Revisión de solo lectura en producción (`revisar_horarios.sh`, 90 días atrás y futuro):
+- Solo el doctor 10 tiene turnos (477 activos). El doctor 14 tiene 2 bloques y ningún turno, con `break_duration = -1`.
+- `is_out_of_hours` no servía: 467 de 477 marcados como sobreturno, 309 de ellos dentro del horario; 4 fuera de horario sin marca. La mandaba la pantalla y solo se usa para mostrar y para estadísticas (no para precios).
+- Un tercio de los turnos (162) cae fuera de los bloques. Lunes: virtuales a las 07:30 y 13:30, fuera del bloque 08:30–13:30.
+- 131 pares de turnos activos se superponen (42 futuros, el más cercano a 15 minutos). Los turnos arrancan a las :00 (257), :30 (161), :15 (57) y :45 (2).
+- La migración 38 casi no molesta: 3 horarios con dos turnos en el mismo minuto, 1 activo.
+
+Reglas acordadas con el usuario:
+- La duración configurada es orientativa: los turnos se dan según disponibilidad y criterio del día. Dos o tres turnos en una hora son válidos. **La base no rechaza superposiciones.**
+- Lunes del doctor 10: 08:30–13:30 está bien. Lo que cae fuera es sobreturno.
+- Sobreturno = turno fuera de los bloques del médico (por ahora). Puede ampliarse a turnos encajados en una hora ocupada.
+
+Migración 49 (`49_appointments_out_of_hours.sql`):
+- `fn_appointment_out_of_hours`: sobreturno = fuera de bloque, en pausa o en feriado.
+- Triggers en `appointments` que fijan la marca siempre; triggers en `doctor_schedules` y `active_holidays` que la recalculan de hoy en adelante o del día del feriado.
+- Recalcula la marca de los últimos 90 días y futuros, y pasa la pausa negativa a 0; todo queda en `correccion_sobreturnos_2026_12_07`.
+- CHECK en `doctors` (duración > 0, pausa >= 0, rango de sobreturnos) y en `doctor_schedules` (día 0..6, fin > inicio).
+- Probada en local (incluido rollback). **Aplicada en producción el 2026-12-07** (ver tabla de migraciones). Falta mergear el PR #783 (la API deja de mandar la marca y muestra los rechazos de la base al guardar médicos).
+
+Pendiente para la pantalla: permitir elegir un horario libre (no solo la grilla de la duración) para dar dos o tres turnos en una hora.
 
 ## 3. Reglas de negocio acordadas (estado de pago del turno)
 
@@ -129,8 +153,8 @@ Pedir un turno no genera deuda. El precio puede cambiar hasta el día de atenci�
 
 - **Cambiar la contraseña root de MariaDB** (quedó expuesta en una conversación) y actualizar el `.env` de los dos servidores.
 - Usuario de base propio para la app en lugar de root; recrear rutinas sin `DEFINER=root@%`.
-- `event_scheduler=ON` persistente (sección 4).
-- Rama local `development`: tiene 2 commits viejos con datos de acceso al servidor; alinearla con `origin/development` después del merge. Borrar la rama local `backup/pre-limpieza-db-auditoria` cuando no haga falta (no subirla).
+- ~~`event_scheduler=ON` persistente~~: hecho el 2026-12-07. PR #782 (compose con `--event-scheduler=ON`) desplegado y `legacy-db` recreada con `scheduler_persistente.sh` (respaldo `pre_scheduler_2026-12-07_150105.sql.gz`). La base corre con `mariadbd --event-scheduler=ON`, el programador quedó en ON y la app respondió.
+- ~~Rama local `development` con commits viejos con datos de acceso~~: alineada con `origin/development` el 2026-12-07. Borrar la rama local `backup/pre-limpieza-db-auditoria` cuando no haga falta (no subirla).
 - Migración 37 (PK en `deleted_appointments`, purga de `transaction_audits`) nunca se aplicó. `deleted_appointments` ahora tiene 469 filas con ids únicos; además no admite el estado `arrived`.
 
 ## 8. Otros hallazgos abiertos
@@ -163,3 +187,6 @@ Todos piden la contraseña root al correr y no la guardan. Los que modifican pro
 | `cerrar_turnos_importados.sh` | Cierra turnos importados con fecha anterior a la importación que siguen pendiente/confirmado: confirmado o con pago → `completed/paid`; resto → `cancelled/no_charge` |
 | `aplicar_45.sh` | Vista previa: deudores que salen (solo deuda de institución), deudores que siguen con lo del paciente, deudas de institución que entran, pendientes con institución y paciente cargado. Con `ejecutar`: respaldo, aplica 45, refresca la cola y verifica que turnos y cobros no cambiaron |
 | `aplicar_42.sh` | Vista previa de los avisos que entrarían; con `ejecutar`: respaldo, aplica 42, primera carga de la cola y ofrece encender el `event_scheduler` |
+| `scheduler_persistente.sh` | Vista previa: `@@event_scheduler`, eventos y si el compose de la RPi ya tiene el flag. Con `ejecutar`: respaldo, recrea solo `legacy-db` (apagado ordenado), espera healthcheck y verifica el programador y la app |
+| `revisar_horarios.sh` | Horarios de cada médico y uso real (solo lectura); salida en `~/audit_out_secretary/horarios.txt` |
+| `aplicar_49.sh` | Vista previa: reglas de configuración y cuántas marcas de sobreturno cambiarían por médico. Con `ejecutar`: respaldo, aplica 49, verifica turnos, caja y deuda sin cambios y la marca coherente |
