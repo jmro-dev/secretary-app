@@ -114,7 +114,7 @@
     width: 36px;
     height: 36px;
     border-radius: var(--radius-sm);
-    background-color: rgb(var(--primary-rgb) / 10%);
+    background-color: rgb(var(--primary-rgb), 0.1);
     color: var(--primary-color);
 }
 

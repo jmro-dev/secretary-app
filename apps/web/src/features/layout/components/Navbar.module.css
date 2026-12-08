@@ -97,7 +97,7 @@
 
 .Navbar__actionIcon:hover {
     color: var(--text-main);
-    background: var(--bg-hover, rgb(var(--white-rgb) / 6%));
+    background: var(--bg-hover, rgb(var(--white-rgb), 0.06));
 }
 
 .Navbar__badge {
@@ -126,7 +126,7 @@
 }
 
 .Navbar__userButton:hover {
-    background: rgb(var(--gray-neutral-rgb) / 8%);
+    background: rgb(var(--gray-neutral-rgb), 0.08);
 }
 
 .Navbar__dropdownOpen .Navbar__userButton {
@@ -185,7 +185,7 @@
 
 .Navbar__dropdownTrigger:hover {
     color: var(--text-main);
-    background: rgb(var(--gray-neutral-rgb) / 8%);
+    background: rgb(var(--gray-neutral-rgb), 0.08);
 }
 
 .Navbar__dropdownOpen .Navbar__dropdownTrigger {

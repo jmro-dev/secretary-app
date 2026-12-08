@@ -75,7 +75,7 @@
 }
 
 .InsuranceFormModal__link:hover {
-    background: rgb(var(--blue-soft-rgb) / 20%);
+    background: rgb(var(--blue-soft-rgb), 0.2);
     transform: translateX(4px);
 }
 

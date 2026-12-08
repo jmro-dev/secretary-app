@@ -27,7 +27,7 @@
 }
 
 .CalendarDayCell__root:hover {
-  background: rgb(var(--gray-neutral-rgb) / 8%) !important;
+  background: rgb(var(--gray-neutral-rgb), 0.08) !important;
   border-color: var(--primary-color) !important;
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);

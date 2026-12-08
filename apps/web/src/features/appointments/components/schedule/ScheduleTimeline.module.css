@@ -70,7 +70,7 @@
     }
 
     .ScheduleTimeline__root::-webkit-scrollbar-thumb:hover {
-        background: rgb(var(--gray-neutral-rgb) / 30%);
+        background: rgb(var(--gray-neutral-rgb), 0.3);
     }
 }
 
@@ -96,7 +96,7 @@
 .ScheduleTimeline__availableCard:hover {
     border-style: solid;
     border-color: var(--primary-color);
-    background: rgb(var(--gray-neutral-rgb) / 5%);
+    background: rgb(var(--gray-neutral-rgb), 0.05);
     transform: translateX(4px);
     box-shadow: var(--shadow-sm);
 }
@@ -155,7 +155,7 @@
 
 .ScheduleTimeline__availableClosed:hover {
     transform: none;
-    background: rgb(var(--danger-rgb) / 5%);
+    background: rgb(var(--danger-rgb), 0.05);
     border-color: var(--danger);
     box-shadow: none;
 }

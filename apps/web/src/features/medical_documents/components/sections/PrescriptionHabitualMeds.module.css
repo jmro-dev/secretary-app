@@ -83,7 +83,7 @@
 }
 
 .PrescriptionHabitualMeds__rowSelected td {
-    background: rgb(var(--primary-rgb) / 10%) !important;
+    background: rgb(var(--primary-rgb), 0.1) !important;
 }
 
 .PrescriptionHabitualMeds__nameCell {

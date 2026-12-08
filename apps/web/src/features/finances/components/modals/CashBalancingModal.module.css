@@ -41,7 +41,7 @@
 
 .CashBalancingModal__select:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px rgb(var(--primary-rgb, 13 148 136) / 20%);
+    box-shadow: 0 0 0 2px rgb(var(--primary-rgb, 13, 148, 136), 0.2);
 }
 
 .CashBalancingModal__inputWithAction {
@@ -68,13 +68,13 @@
 }
 
 .CashBalancingModal__statItemNegative {
-    border-color: rgb(var(--danger-rgb) / 30%);
-    background: linear-gradient(180deg, rgb(var(--danger-rgb) / 8%) 0%, var(--card-surface-bg) 100%);
+    border-color: rgb(var(--danger-rgb), 0.3);
+    background: linear-gradient(180deg, rgb(var(--danger-rgb), 0.08) 0%, var(--card-surface-bg) 100%);
 }
 
 .CashBalancingModal__statItemPositive {
-    border-color: rgb(var(--success-rgb) / 30%);
-    background: linear-gradient(180deg, rgb(var(--success-rgb) / 8%) 0%, var(--card-surface-bg) 100%);
+    border-color: rgb(var(--success-rgb), 0.3);
+    background: linear-gradient(180deg, rgb(var(--success-rgb), 0.08) 0%, var(--card-surface-bg) 100%);
 }
 
 .CashBalancingModal__statValue {

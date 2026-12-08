@@ -118,7 +118,7 @@
 }
 
 .RentalsPage__officeItem:hover {
-    background: rgb(var(--white-rgb) / 20%);
+    background: rgb(var(--white-rgb), 0.2);
     transform: translateY(-2px);
     box-shadow: 0 8px 32px 0 var(--modal-bg-dark);
 }

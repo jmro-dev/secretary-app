@@ -20,7 +20,7 @@
 }
 
 .SearchBar__wrapper:hover {
-    border-color: rgb(var(--white-rgb) / 15%);
+    border-color: rgb(var(--white-rgb), 0.15);
     background-color: var(--card-hover-bg);
 }
 
