@@ -67,7 +67,7 @@ const RequirementDetailModal = ({
                     {isEditing ? (
                         <div className="requirements-edit">
                             <h4 className="requirements-detail__section-title">
-                                <Icon name="EDIT_NOTE" />
+                                <Icon size="xl" name="EDIT_NOTE" />
                                 {t('editing_medication') || 'Editando Medicación'}
                             </h4>
                             <MedicationEditor
@@ -103,7 +103,7 @@ const RequirementDetailModal = ({
                                 <Button variant="ghost" onClick={handleCancelEdit}>
                                     {t('cancel')}
                                 </Button>
-                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon name="SAVE" />}>
+                                <Button variant="primary" onClick={handleSaveEdit} icon={<Icon size="sm" name="SAVE" />}>
                                     {t('save_changes')}
                                 </Button>
                             </div>

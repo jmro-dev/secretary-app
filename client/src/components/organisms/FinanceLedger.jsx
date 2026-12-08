@@ -145,23 +145,23 @@ const FinanceLedger = ({
                                                         {String(row.invoice_punto_vta || 0).padStart(4, '0')}-{String(row.invoice_number).padStart(8, '0')}
                                                     </span>
                                                 ) : row.type === 'income_patient' && row.status === 'paid' && (
-                                                    <Button size="sm-compact" variant="ghost" title="Facturar" icon={<Icon name="REPORTS" />}
+                                                    <Button size="sm-compact" variant="ghost" title="Facturar" icon={<Icon size="sm" name="REPORTS" />}
                                                         onClick={() => actions.generateInvoice(row)} />
                                                 )}
                                                 {row.status === 'paid' && (
-                                                    <Button size="sm-compact" variant="ghost" title="Sincronizar con Google" icon={<Icon name="SYNC" />}
+                                                    <Button size="sm-compact" variant="ghost" title="Sincronizar con Google" icon={<Icon size="sm" name="SYNC" />}
                                                         onClick={() => actions.syncGoogle(row)} />
                                                 )}
                                                 {row.status !== 'void' && (
-                                                    <Button size="sm-compact" variant="ghost" title="Editar" icon={<Icon name="EDIT" />}
+                                                    <Button size="sm-compact" variant="ghost" title="Editar" icon={<Icon size="sm" name="EDIT" />}
                                                         onClick={() => actions.setEditingTx({ ...row })} />
                                                 )}
                                                 {row.status === 'paid' && (
                                                     <Button size="sm-compact" variant="ghost" title="Anular (queda en la historia con el motivo)"
-                                                        icon={<Icon name="CANCEL" />} onClick={() => actions.openVoid(row)} />
+                                                        icon={<Icon size="sm" name="CANCEL" />} onClick={() => actions.openVoid(row)} />
                                                 )}
                                                 {row.status === 'pending' && (
-                                                    <Button size="sm-compact" variant="ghost" title="Borrar" icon={<Icon name="DELETE" />}
+                                                    <Button size="sm-compact" variant="ghost" title="Borrar" icon={<Icon size="sm" name="DELETE" />}
                                                         onClick={() => actions.deleteTx(row)} />
                                                 )}
                                             </div>
@@ -177,7 +177,7 @@ const FinanceLedger = ({
             {totalPages > 1 && (
                 <footer className="finance-ledger__pager">
                     <Button size="sm" variant="secondary" disabled={page <= 1 || loading}
-                        icon={<Icon name="CHEVRON_LEFT" />} onClick={() => actions.setPage(page - 1)}>
+                        icon={<Icon size="sm" name="CHEVRON_LEFT" />} onClick={() => actions.setPage(page - 1)}>
                         Anterior
                     </Button>
                     <span>Página {page} de {totalPages}</span>

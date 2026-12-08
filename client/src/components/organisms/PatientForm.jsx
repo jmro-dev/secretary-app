@@ -115,7 +115,7 @@ const PatientForm = ({
                         variant="secondary"
                         type="button"
                         onClick={onCancel}
-                        icon={<Icon name="CLOSE" />}
+                        icon={<Icon size="sm" name="CLOSE" />}
                     >
                         {t('cancel')}
                     </Button>
@@ -125,7 +125,7 @@ const PatientForm = ({
                     variant="success"
                     className="w-full md:w-auto"
                     disabled={isSubmitting}
-                    icon={<Icon name="SAVE" />}
+                    icon={<Icon size="sm" name="SAVE" />}
                 >
                     {isEdit ? t('save_changes') : t('create_account')}
                 </Button>

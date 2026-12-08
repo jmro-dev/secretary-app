@@ -84,7 +84,7 @@ const RequirementsList = ({ user, hideNew = false, hideRecycle = false, hideTabs
                         isActive={activeTab === 'list'}
                         onClick={handleListTab}
                         variant="pill"
-                        icon={<Icon name="VIEW_LIST" />}
+                        icon={<Icon size="sm" name="VIEW_LIST" />}
                     >
                         {t('request_status')}
                     </TabButton>
@@ -93,7 +93,7 @@ const RequirementsList = ({ user, hideNew = false, hideRecycle = false, hideTabs
                             isActive={activeTab === 'new'}
                             onClick={handleNewTab}
                             variant="pill"
-                            icon={<Icon name="ADD_CIRCLE" />}
+                            icon={<Icon size="sm" name="ADD_CIRCLE" />}
                         >
                             {t('new_request')}
                         </TabButton>
@@ -104,7 +104,7 @@ const RequirementsList = ({ user, hideNew = false, hideRecycle = false, hideTabs
                                 isActive={activeTab === 'recycle'}
                                 onClick={handleRecycleTab}
                                 variant="pill"
-                                icon={<Icon name="DELETE" />}
+                                icon={<Icon size="sm" name="DELETE" />}
                             >
                                 {t('recycle_bin') || 'Papelera'}
                             </TabButton>

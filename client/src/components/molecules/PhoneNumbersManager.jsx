@@ -101,7 +101,7 @@ const PhoneNumbersManager = ({ phoneNumbers, onChange }) => {
                 size="sm"
                 className="phone-manager__add-btn"
                 onClick={handleAdd}
-                icon={<Icon name="ADD" />}
+                icon={<Icon size="sm" name="ADD" />}
             >
                 {t('add_phone')}
             </Button>

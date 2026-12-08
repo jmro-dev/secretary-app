@@ -75,34 +75,34 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
             <nav className="sidebar__nav">
                 <Link to="/dashboard" className={getLinkClass('/dashboard')}>
-                    <Icon name="DASHBOARD" className="sidebar__link-icon" />
+                    <Icon size="md" name="DASHBOARD" className="sidebar__link-icon" />
                     {t('dashboard')}
                 </Link>
 
                 {user.role !== 'admin' && (
                     <Link to="/appointments" className={getLinkClass('/appointments')}>
-                        <Icon name="APPOINTMENTS" className="sidebar__link-icon" />
+                        <Icon size="md" name="APPOINTMENTS" className="sidebar__link-icon" />
                         {t('appointments')}
                     </Link>
                 )}
 
                 {user.role !== 'patient' && user.role !== 'admin' && (
                     <Link to="/patients" className={getLinkClass('/patients')}>
-                        <Icon name="PATIENTS" className="sidebar__link-icon" />
+                        <Icon size="md" name="PATIENTS" className="sidebar__link-icon" />
                         {t('patients')}
                     </Link>
                 )}
 
                 {user.role === 'secretary' && (
                     <Link to="/insurances" className={getLinkClass('/insurances')}>
-                        <Icon name="INSURANCES" className="sidebar__link-icon" />
+                        <Icon size="md" name="INSURANCES" className="sidebar__link-icon" />
                         {t('insurances') || 'Obras Sociales'}
                     </Link>
                 )}
 
                 {settings.enable_office_rentals === 'true' && user.role !== 'admin' && (
                     <Link to="/rentals" className={getLinkClass('/rentals')}>
-                        <Icon name="RENTALS" className="sidebar__link-icon" />
+                        <Icon size="md" name="RENTALS" className="sidebar__link-icon" />
                         {t('office_rentals')}
                     </Link>
                 )}
@@ -110,7 +110,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                 {user.role !== 'admin' && (
                     <>
                         <Link to="/documents" className={getLinkClass('/documents')}>
-                            <Icon name="DOCUMENTS" className="sidebar__link-icon" />
+                            <Icon size="md" name="DOCUMENTS" className="sidebar__link-icon" />
                             {t('medical_documents')}
                         </Link>
                     </>
@@ -118,7 +118,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
                 {user.role === 'secretary' && (
                     <Link to="/finances" className={getLinkClass('/finances')}>
-                        <Icon name="FINANCES" className="sidebar__link-icon" />
+                        <Icon size="md" name="FINANCES" className="sidebar__link-icon" />
                         {t('finances')}
                     </Link>
                 )}
@@ -127,7 +127,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
                 {(user.role === 'secretary' || user.role === 'admin') && reviewCount !== null && (
                     <Link to="/reviews" className={getLinkClass('/reviews')}>
-                        <Icon name="FACT_CHECK" className="sidebar__link-icon" />
+                        <Icon size="md" name="FACT_CHECK" className="sidebar__link-icon" />
                         Para revisar
                         {reviewCount > 0 && <span className="sidebar__count">{reviewCount}</span>}
                     </Link>
@@ -141,7 +141,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                             onClick={() => setIsAdminOpen(!isAdminOpen)}
                         >
                             <span className="sidebar__section-title">{t('administration')}</span>
-                            <Icon
+                            <Icon size="md"
                                 name={isAdminOpen ? 'EXPAND_LESS' : 'EXPAND_MORE'}
                                 className="sidebar__section-chevron"
                             />
@@ -149,40 +149,40 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
                         <div className="sidebar__section-content">
                             <Link to="/profile" className={getLinkClass('/profile')}>
-                                <Icon name="PROFILE" className="sidebar__link-icon" />
+                                <Icon size="md" name="PROFILE" className="sidebar__link-icon" />
                                 {t('profile')}
                             </Link>
 
                             <Link to="/doctors" className={getLinkClass('/doctors')}>
-                                <Icon name="DOCTORS" className="sidebar__link-icon" />
+                                <Icon size="md" name="DOCTORS" className="sidebar__link-icon" />
                                 {t('doctors')}
                             </Link>
 
                             <Link to="/reports" className={getLinkClass('/reports')}>
-                                <Icon name="REPORTS" className="sidebar__link-icon" />
+                                <Icon size="md" name="REPORTS" className="sidebar__link-icon" />
                                 {t('reports')}
                             </Link>
 
                             <Link to="/institutions" className={getLinkClass('/institutions')}>
-                                <Icon name="INSTITUTIONS" className="sidebar__link-icon" />
+                                <Icon size="md" name="INSTITUTIONS" className="sidebar__link-icon" />
                                 {t('institutions')}
                             </Link>
 
                             {user.role === 'admin' && (
                                 <>
                                     <Link to="/admin/users" className={getLinkClass('/admin/users')}>
-                                        <Icon name="USERS" className="sidebar__link-icon" />
+                                        <Icon size="md" name="USERS" className="sidebar__link-icon" />
                                         {t('users')}
                                     </Link>
                                     <Link to="/logs" className={getLinkClass('/logs')}>
-                                        <Icon name="LOGS" className="sidebar__link-icon" />
+                                        <Icon size="md" name="LOGS" className="sidebar__link-icon" />
                                         {t('audit_logs')}
                                     </Link>
                                 </>
                             )}
 
                             <Link to="/config?tab=general" className={`sidebar__link ${location.pathname === '/config' ? 'sidebar__link--active' : ''}`}>
-                                <Icon name="CONFIG" className="sidebar__link-icon" />
+                                <Icon size="md" name="CONFIG" className="sidebar__link-icon" />
                                 {t('system_config')}
                             </Link>
                         </div>
@@ -204,7 +204,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                                         rel="noopener noreferrer"
                                         className="sidebar__link"
                                     >
-                                        <Icon name="SPREADSHEETS" className="sidebar__link-icon" />
+                                        <Icon size="md" name="SPREADSHEETS" className="sidebar__link-icon" />
                                         {t('my_spreadsheet') || 'Mi Planilla'}
                                     </a>
                                 ))
@@ -220,7 +220,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                                         className="sidebar__link"
                                         title={`Planilla de ${d.full_name}`}
                                     >
-                                        <Icon name="SPREADSHEETS" className="sidebar__link-icon" />
+                                        <Icon size="md" name="SPREADSHEETS" className="sidebar__link-icon" />
                                         {d.full_name.split(' ')[0]}
                                     </a>
                                 ))

@@ -164,7 +164,7 @@ const MedicalRequestForm = ({ doctors, onRequestCreated, initialType, initialSen
                         type="submit"
                         disabled={isSubmitting}
                         variant="primary"
-                        icon={<Icon name="SEND" />}
+                        icon={<Icon size="sm" name="SEND" />}
                     >
                         {isSubmitting ? (t('sending') || 'Enviando...') : t('send_request')}
                     </Button>

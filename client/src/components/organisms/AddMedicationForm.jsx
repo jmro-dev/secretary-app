@@ -186,14 +186,14 @@ const AddMedicationForm = ({
             )}
 
             <div className="patient-medications__form-actions">
-                <Button variant="ghost" onClick={onCancel} icon={<Icon name="CLOSE" />}>
+                <Button variant="ghost" onClick={onCancel} icon={<Icon size="sm" name="CLOSE" />}>
                     {t('cancel')}
                 </Button>
                 <Button
                     variant="success"
                     onClick={onSave}
                     disabled={pendingMedications.length === 0}
-                    icon={<Icon name="SAVE" />}
+                    icon={<Icon size="sm" name="SAVE" />}
                 >
                     {t('save_all')} {pendingMedications.length > 0 ? `(${pendingMedications.length})` : ''}
                 </Button>

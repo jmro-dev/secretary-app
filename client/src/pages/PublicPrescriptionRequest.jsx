@@ -44,7 +44,7 @@ const PublicPrescriptionRequest = () => {
                 {error && patientInfo && (
                     <div className="public-prescription__error-banner animate-fadeIn">
                         <p className="public-prescription__error-text">
-                            <Icon name="WARNING" className="mr-1" /> {error}
+                            <Icon size="sm" name="WARNING" className="mr-1" /> {error}
                         </p>
                     </div>
                 )}

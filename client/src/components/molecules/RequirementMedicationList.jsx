@@ -23,7 +23,7 @@ const RequirementMedicationList = ({
             {meds.length > 0 && (
                 <div className="medication-list">
                     <h4 className="requirements-detail__section-title">
-                        <Icon name="PRESCRIPTION" />
+                        <Icon size="xl" name="PRESCRIPTION" />
                         {t('requested_medication') || 'Medicación Solicitada'}
                     </h4>
 

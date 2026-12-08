@@ -24,7 +24,7 @@ const InstitutionTransactionsTable = ({
         <div className="inst-table-container">
             <div className="inst-table-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 className="inst-table-title">
-                    <Icon name="REQUESTS" /> {t('transaction_log')}
+                    <Icon size="xl" name="REQUESTS" /> {t('transaction_log')}
                     <Badge size="sm">{transactions.length}</Badge>
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>

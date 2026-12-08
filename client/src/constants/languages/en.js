@@ -431,7 +431,7 @@ export const en = {
     // Admin Users
     admin_console: "Admin Console",
     manage_users_subtitle: "Manage system access and recover user accounts.",
-    add_user: "+ Add User",
+    add_user: "Add User",
     search_users_placeholder: "Search by username, name or role...",
     user_header: "User",
     role_header: "Role",
@@ -787,7 +787,7 @@ export const en = {
     license_expiry: "License Expiry",
 
     // New Features i18n
-    create_new_patient: "+ Create new patient",
+    create_new_patient: "Create new patient",
     no_results_for: "No results found for",
     no_patient_history: "The patient has no scheduled appointments.",
     create_one_now: "Do you want to create one now?",

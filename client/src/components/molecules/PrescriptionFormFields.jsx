@@ -128,7 +128,7 @@ const PrescriptionFormFields = ({
                     <Button
                         type="button"
                         onClick={handleAddItem}
-                        icon={<Icon name="ADD" />}
+                        icon={<Icon size="sm" name="ADD" />}
                         disabled={!canAdd}
                     >
                         {t('add') || 'Agregar'}

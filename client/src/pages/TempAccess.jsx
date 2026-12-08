@@ -88,7 +88,7 @@ const TempAccess = () => {
                 <aside className="temp-access__download-card animate-fadeIn">
                     <div className="temp-access__download-info">
                         <h4 className="temp-access__download-title">
-                            <Icon name="SMARTPHONE" className="mr-2" />
+                            <Icon size="sm" name="SMARTPHONE" className="mr-2" />
                             {t('mobile_app')}
                         </h4>
                         <p className="temp-access__download-text">

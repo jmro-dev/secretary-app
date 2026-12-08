@@ -163,7 +163,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                         }}
                         className="appointment-card__action-btn"
                         title={t('whatsapp_reminder')}
-                        icon={<Icon name="SEND" />}
+                        icon={<Icon size="sm" name="SEND" />}
                     />
                     <Button
                         variant="ghost"
@@ -174,7 +174,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                         }}
                         className="appointment-card__action-btn"
                         title={t('whatsapp_proof')}
-                        icon={<Icon name="NEW" />}
+                        icon={<Icon size="sm" name="NEW" />}
                     />
                 </div>
             )}

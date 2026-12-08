@@ -6,6 +6,8 @@
     vertical-align: middle;
     transition: all 0.2s ease;
     text-transform: none !important;
+    /* Sin `size`, hereda el tamaño del texto (Google Fonts fija 24px por defecto) */
+    font-size: inherit;
     /* Force ligatures to work regardless of parents */
     font-family: 'Material Symbols Outlined' !important;
 }

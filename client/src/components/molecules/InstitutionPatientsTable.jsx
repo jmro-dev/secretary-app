@@ -15,7 +15,7 @@ const InstitutionPatientsTable = ({
         <div className="inst-table-container animate-fadeIn">
             <div className="inst-table-header">
                 <h3 className="inst-table-title">
-                    <Icon name="PATIENTS" /> {t('patient_list_padron')}
+                    <Icon size="xl" name="PATIENTS" /> {t('patient_list_padron')}
                     <Badge size="sm">{patients.length}</Badge>
                 </h3>
             </div>

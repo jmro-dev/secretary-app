@@ -191,7 +191,7 @@ const PatientList = ({
                                     variant="info"
                                     size="sm-compact"
                                     className="patient-table__view-btn"
-                                    icon={<Icon name="LICENSE" />}
+                                    icon={<Icon size="sm" name="LICENSE" />}
                                 >
                                     {t('view_details') || 'Ficha'}
                                 </Button>

@@ -158,7 +158,7 @@ const MedicationInputSection = ({
                 type="button"
                 variant="primary"
                 onClick={onAddItem}
-                icon={<Icon name="ADD" />}
+                icon={<Icon size="sm" name="ADD" />}
             />
         </div>
     );

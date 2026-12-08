@@ -107,7 +107,7 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                                                         doctorCuit: appt.doctor_cuit,
                                                         amount: appt.paid_amount
                                                     })}
-                                                    icon={<Icon name="PRINT" />}
+                                                    icon={<Icon size="sm" name="PRINT" />}
                                                 >
                                                     {t('invoice_print')}
                                                 </Button>
