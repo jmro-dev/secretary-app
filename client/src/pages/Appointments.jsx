@@ -19,7 +19,7 @@ import Modal from '../components/molecules/Modal';
 import PatientHistoryModal from '../components/molecules/PatientHistoryModal';
 import PatientManagerModal from '../components/molecules/PatientManagerModal';
 import PrescriptionModal from '../components/organisms/PrescriptionModal';
-import NextSlotCalendarModal from '../components/molecules/NextSlotCalendarModal';
+import NextSlotCalendarModal from '../components/organisms/NextSlotCalendarModal';
 import WhatsAppModal from '../components/molecules/WhatsAppModal';
 import AdminAuthModal from '../components/molecules/AdminAuthModal';
 import PatientHistoryView from '../components/organisms/PatientHistoryView';
