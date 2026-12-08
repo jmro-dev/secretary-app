@@ -64,7 +64,8 @@
 .calendar-grid__cell--empty {
     background: transparent;
     border: none;
-    min-height: 65px;
+    /* Same size as a day cell: a fixed 65px made the first week much taller */
+    aspect-ratio: 1 / 1;
     pointer-events: none;
     opacity: 0;
 }
