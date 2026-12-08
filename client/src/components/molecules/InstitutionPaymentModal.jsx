@@ -27,7 +27,7 @@ const InstitutionPaymentModal = ({
                         ? 'text-green-700 bg-green-50 border-green-100'
                         : 'text-blue-700 bg-blue-50 border-blue-100'
                 }`}>
-                    <Icon name={paymentData.transaction_ids?.length > 0 ? 'check_circle' : 'info'} size="1.25rem" className="mt-0.5" />
+                    <Icon name={paymentData.transaction_ids?.length > 0 ? 'CONFIRMED' : 'INFO'} size="lg" className="mt-0.5" />
                     <p>
                         {paymentData.transaction_ids?.length > 0
                             ? `Se pagarán las ${paymentData.transaction_ids.length} transacciones seleccionadas por $${Number(paymentData.amount).toLocaleString()}.`
@@ -65,7 +65,7 @@ const InstitutionPaymentModal = ({
                     <Button
                         onClick={onSubmit}
                         disabled={!paymentData.amount || Number(paymentData.amount) <= 0}
-                        icon={<Icon name="check_circle" size="1.1rem" />}
+                        icon={<Icon name="CONFIRMED" size="md" />}
                     >
                         {t('confirm_payment_btn')}
                     </Button>

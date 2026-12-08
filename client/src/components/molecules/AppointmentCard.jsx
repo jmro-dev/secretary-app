@@ -31,7 +31,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
             {/* Col 2: Info */}
             <div className="appointment-card__info">
                 <div className="appointment-card__patient-name">
-                    {appt.type === 'virtual' && <Icon name="videocam" size="1.1rem" className="mr-1" />}
+                    {appt.type === 'virtual' && <Icon name="VIRTUAL" size="md" className="mr-1" />}
                     {appt.patient_name || 'S/N'}
                 </div>
                 {appt.patient_phone && !compact && (
@@ -41,7 +41,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                         size="sm"
                         className="appointment-card__phone"
                         onClick={(e) => e.stopPropagation()}
-                        icon={<Icon name="call" size="0.9rem" />}
+                        icon={<Icon name="PHONE" size="xs" />}
                     >
                         {appt.patient_phone}
                     </Button>
@@ -53,13 +53,13 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                             className="appointment-card__phone-link"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <Icon name="call" size="0.85rem" />
+                            <Icon name="PHONE" size="xs" />
                             {appt.patient_phone}
                         </a>
                     )}
                     {!hideDoctor && (
                         <span className="appointment-card__doctor">
-                            <Icon name="person" size="1rem" className="mr-1" />
+                            <Icon name="PROFILE" size="sm" className="mr-1" />
                             {appt.doctor_name}
                         </span>
                     )}
@@ -87,7 +87,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                             <div className="appt-status__col">
                                 <div className="appt-status__text appt-status__amount--paid">
                                     <span style={{ color: 'var(--blue-600)', textTransform: 'uppercase', fontSize: '10px' }}>{t('bonified') || 'Bonificado'}</span>
-                                    <Icon name="verified" size="1rem" style={{ color: 'var(--blue-500)' }} />
+                                    <Icon name="CERTIFICATE" size="sm" tone="accent" />
                                 </div>
                             </div>
                         );
@@ -113,13 +113,13 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                     if (paid >= effectiveTotal && effectiveTotal > 0) {
                         colorModifier = 'paid';
                         amountToDisplay = paid;
-                        statusIcon = <Icon name="check_circle" size="1rem" className="appt-status__check" />;
+                        statusIcon = <Icon name="CONFIRMED" size="sm" className="appt-status__check" />;
                     } else if (!isAttended) {
                         colorModifier = 'pending';
                     } else if (pending > 0 || (!hasTransactions && cost > 0)) {
                         colorModifier = 'debt';
                         amountToDisplay = pending > 0 ? pending : cost;
-                        statusIcon = <Icon name="cancel" size="1rem" className="appt-status__check" />;
+                        statusIcon = <Icon name="CANCEL" size="sm" className="appt-status__check" />;
                     }
 
                     if (amountToDisplay === 0) return null;
@@ -138,7 +138,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                                         if (method === 'cash') iconName = 'payments';
                                         else if (method === 'transfer') iconName = 'account_balance';
                                         else iconName = 'credit_card';
-                                        return <Icon key={idx} name={iconName} size="1rem" />;
+                                        return <Icon key={idx} name={iconName} size="sm" />;
                                     })}
                                 </span>
                             )}
@@ -163,7 +163,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                         }}
                         className="appointment-card__action-btn"
                         title={t('whatsapp_reminder')}
-                        icon={<Icon name="send" />}
+                        icon={<Icon name="SEND" />}
                     />
                     <Button
                         variant="ghost"
@@ -174,7 +174,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                         }}
                         className="appointment-card__action-btn"
                         title={t('whatsapp_proof')}
-                        icon={<Icon name="auto_awesome" />}
+                        icon={<Icon name="NEW" />}
                     />
                 </div>
             )}

@@ -35,7 +35,7 @@ const ProfileEditor = ({
                 </div>
                 <div className="card mt-6">
                     <div className="section-title">
-                        <Icon name="ADMIN" size="1.2rem" className="mr-2" />
+                        <Icon name="ADMIN_PANEL_SETTINGS" size="lg" className="mr-2" />
                         {t('admin_account_msg')}
                     </div>
                     <p><strong>{t('username')}:</strong> {user.username}</p>
@@ -70,7 +70,7 @@ const ProfileEditor = ({
                     {/* LEFT COLUMN: Personal Info */}
                     <div className="card h-full">
                         <div className="section-title">
-                            <Icon name="PROFILE" size="1.2rem" className="mr-2" />
+                            <Icon name="PROFILE" size="lg" className="mr-2" />
                             {t('personal_information')}
                         </div>
 
@@ -111,7 +111,7 @@ const ProfileEditor = ({
                     {/* RIGHT COLUMN: Professional / Medical Info */}
                     <div className="card h-full">
                         <div className="section-title">
-                            <Icon name={user.role === 'doctor' ? 'DOCTOR' : 'DOCUMENTS'} size="1.2rem" className="mr-2" />
+                            <Icon name={user.role === 'DOCTOR' ? 'DOCTOR' : 'DOCUMENTS'} size="lg" className="mr-2" />
                             {user.role === 'doctor' ? t('professional_details') : t('medical_data')}
                         </div>
 

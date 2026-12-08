@@ -4,6 +4,7 @@ import { formatDate } from '../../utils/format';
 import { useModal } from '../../context/ModalContext';
 import { printInvoice } from '../../utils/printInvoice';
 import './PatientHistoryView.css';
+import Icon from '../atoms/Icon';
 
 const PatientHistoryView = ({
     patientAppointments,
@@ -26,15 +27,15 @@ const PatientHistoryView = ({
                 <h2 className="patient-history-view__title">
                     {t('results_for')}: {patientAppointments[0]?.patient_name || t('patient')}
                 </h2>
-                <Button variant="secondary" size="sm" onClick={onClose}>
-                    🔙 {t('back_to_calendar')}
+                <Button variant="secondary" size="sm" onClick={onClose} icon={<Icon name="ARROW_BACK" size="sm" />}>
+                    {t('back_to_calendar')}
                 </Button>
             </div>
 
             <div className="config-grid config-grid--2col" style={{ gap: '1.5rem' }}>
                 {/* Future Appointments */}
                 <div className="card" style={{ backgroundColor: 'var(--blue-50)', borderColor: 'var(--blue-100)' }}>
-                    <h3 className="patient-history-view__section-title" style={{ color: 'var(--blue-600)', borderColor: 'var(--blue-200)' }}>📅 {t('upcoming_appointments')}</h3>
+                    <h3 className="patient-history-view__section-title" style={{ color: 'var(--blue-600)', borderColor: 'var(--blue-200)' }}><Icon name="APPOINTMENTS" size="sm" /> {t('upcoming_appointments')}</h3>
                     {upcoming.length === 0 ? (
                         <div style={{ textAlign: 'center', padding: '2rem 0' }}>
                             <p className="patient-history-view__empty-text">{t('no_patient_history')}</p>
@@ -66,7 +67,7 @@ const PatientHistoryView = ({
                                         className="btn btn-sm btn-outline-primary w-full flex items-center justify-center gap-2 mt-1"
                                         onClick={() => handleGoToAppointment(appt.id, appt.doctor_id, appt.appointment_date, onClose)}
                                     >
-                                        ➡️ {t('go_to_appointment') || 'Ir al Turno'}
+                                        <Icon name="ARROW_FORWARD" size="sm" /> {t('go_to_appointment') || 'Ir al Turno'}
                                     </button>
                                 </div>
                             ))}
@@ -82,7 +83,7 @@ const PatientHistoryView = ({
 
                 {/* Past History */}
                 <div>
-                    <h3 className="mb-4 text-main-600 font-bold border-b pb-2">📜 {t('history')}</h3>
+                    <h3 className="mb-4 text-main-600 font-bold border-b pb-2"><Icon name="HISTORY" size="sm" /> {t('history')}</h3>
                     {past.length === 0 ? (
                         <p className="text-muted italic text-sm">{t('no_history')}</p>
                     ) : (
@@ -109,7 +110,7 @@ const PatientHistoryView = ({
                                             onClick={() => handleRepeatAppointment(searchPatientId, appt.reason)}
                                             title={t('repeat_appointment')}
                                         >
-                                            🔄 {t('repeat_appointment')}
+                                            <Icon name="SYNC" size="sm" /> {t('repeat_appointment')}
                                         </button>
 
                                         {appt.invoice_number && (
@@ -145,14 +146,14 @@ const PatientHistoryView = ({
                                                                     amount: appt.paid_amount
                                                                 })}
                                                             >
-                                                                🖨️ {t('print_invoice') || 'Imprimir Factura'}
+                                                                <Icon name="PRINT" size="sm" /> {t('print_invoice') || 'Imprimir Factura'}
                                                             </Button>
                                                         </div>
                                                     </div>
                                                 )}
                                                 title="Ver Factura Electrónica"
                                             >
-                                                🧾 {t('view_invoice') || 'Ver Factura'}
+                                                <Icon name="RECEIPT_LONG" size="sm" /> {t('view_invoice') || 'Ver Factura'}
                                             </button>
                                         )}
                                     </div>

@@ -100,7 +100,7 @@ const MedicalRequestForm = ({ doctors, onRequestCreated, initialType, initialSen
                     {patientData && reqType === 'prescription' && patientData.next_suggested_prescription_date && new Date(patientData.next_suggested_prescription_date) > new Date() && (
                         <div className={`${baseClass}__badge-wrapper`}>
                             <Badge variant="warning">
-                                <Icon name="warning" size="1rem" />
+                                <Icon name="WARNING" size="sm" />
                                 {t('patient_has_valid_until') || 'Cobertura sugerida hasta'}: {formatDate(patientData.next_suggested_prescription_date)}
                             </Badge>
                         </div>
@@ -164,7 +164,7 @@ const MedicalRequestForm = ({ doctors, onRequestCreated, initialType, initialSen
                         type="submit"
                         disabled={isSubmitting}
                         variant="primary"
-                        icon={<Icon name="send" />}
+                        icon={<Icon name="SEND" />}
                     >
                         {isSubmitting ? (t('sending') || 'Enviando...') : t('send_request')}
                     </Button>

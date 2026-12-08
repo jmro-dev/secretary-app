@@ -35,7 +35,7 @@ const PrescriptionItemsList = ({ items, handleRemoveItem, t, readOnly = false })
                             variant="ghost"
                             size="sm-compact"
                             onClick={() => handleRemoveItem(idx)}
-                            icon={<Icon name="CLOSE" size="1.2rem" />}
+                            icon={<Icon name="CLOSE" size="lg" />}
                         />
                     )}
                 </div>

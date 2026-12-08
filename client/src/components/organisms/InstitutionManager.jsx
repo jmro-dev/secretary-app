@@ -37,14 +37,14 @@ const InstitutionManager = ({
                     <TabButton
                         isActive={activeTab === 'list'}
                         onClick={() => setActiveTab('list')}
-                        icon={<Icon name="view_list" size="1rem" />}
+                        icon={<Icon name="VIEW_LIST" size="sm" />}
                     >
                         {t('list') || 'Lista'}
                     </TabButton>
                     <TabButton
                         isActive={activeTab === 'finances'}
                         onClick={() => setActiveTab('finances')}
-                        icon={<Icon name="analytics" size="1rem" />}
+                        icon={<Icon name="STATS" size="sm" />}
                     >
                         {t('finances') || 'Finanzas'}
                     </TabButton>
@@ -59,7 +59,7 @@ const InstitutionManager = ({
                             className="btn btn-primary btn-sm flex items-center gap-2"
                             onClick={() => handleOpenFormModal()}
                         >
-                            <Icon name="add" size="1.1rem" />
+                            <Icon name="ADD" size="md" />
                             {t('new_institution') || 'Nueva Institución'}
                         </button>
                     </div>

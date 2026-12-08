@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../atoms/Button';
 import './ChatWindow.css';
+import Icon from '../atoms/Icon';
 
 const ChatWindow = ({
     selectedConvo,
@@ -26,7 +27,7 @@ const ChatWindow = ({
     if (!selectedConvo) {
         return (
             <div className="chat-main chat-main--empty">
-                <div className="chat-main__empty-icon">💬</div>
+                <div className="chat-main__empty-icon"><Icon name="CHAT" size="hero" /></div>
                 <h2 className="chat-main__empty-title">Tus Mensajes</h2>
                 <p className="chat-main__empty-text">Selecciona una conversación de la lista para empezar a chatear o busca un contacto para iniciar un nuevo chat.</p>
             </div>
@@ -54,7 +55,7 @@ const ChatWindow = ({
                     </div>
                 ) : thread.length === 0 ? (
                     <div className="chat-messages--empty">
-                        <div className="chat-messages__empty-icon">👋</div>
+                        <div className="chat-messages__empty-icon"><Icon name="WAVING_HAND" size="hero" /></div>
                         <p>¡Dile hola!</p>
                     </div>
                 ) : (
@@ -87,7 +88,7 @@ const ChatWindow = ({
                     disabled={sending || !messageText.trim()}
                     variant="primary"
                 >
-                    {sending ? <div className="loading-spinner"></div> : '➤'}
+                    {sending ? <div className="loading-spinner"></div> : '<Icon name="SEND" size="sm" /> '}
                 </Button>
             </form>
         </div>

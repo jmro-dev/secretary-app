@@ -112,7 +112,7 @@ const HistoricalWithdrawalModal = ({ isOpen, onClose, doctors, onConfirm, t }) =
                     <Button type="button" variant="secondary" onClick={onClose}>
                         {t('cancel')}
                     </Button>
-                    <Button type="submit" variant="primary" icon={<Icon name="save" />}>
+                    <Button type="submit" variant="primary" icon={<Icon name="SAVE" />}>
                         {t('save_withdrawal') || "Registrar Retiro"}
                     </Button>
                 </div>

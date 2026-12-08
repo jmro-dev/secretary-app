@@ -3,6 +3,7 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import { iconRecipe } from './eslint-rules/icon-recipe.js'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -22,7 +23,12 @@ export default defineConfig([
         sourceType: 'module',
       },
     },
+    plugins: {
+      local: { rules: { 'icon-recipe': iconRecipe } },
+    },
     rules: {
+      // Receta única de íconos (eslint-rules/icon-recipe.js).
+      'local/icon-recipe': 'error',
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },

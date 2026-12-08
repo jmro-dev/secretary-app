@@ -137,7 +137,7 @@ const FinanceLedger = ({
                                             <div className="finance-ledger__actions">
                                                 {row.proof_file && (
                                                     <a className="finance-ledger__link" href={row.proof_file} target="_blank" rel="noreferrer" title="Ver comprobante">
-                                                        <Icon name="DOCUMENTS" size="1.1rem" />
+                                                        <Icon name="DOCUMENTS" size="md" />
                                                     </a>
                                                 )}
                                                 {row.invoice_number ? (

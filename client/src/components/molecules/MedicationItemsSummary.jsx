@@ -23,7 +23,7 @@ const MedicationItemsSummary = ({ items, onRemove, baseClass, t }) => {
                         variant="ghost"
                         size="sm-compact"
                         onClick={() => onRemove(idx)}
-                        icon={<Icon name="close" size="1rem" className="text-danger" />}
+                        icon={<Icon name="CLOSE" size="sm" className="text-danger" />}
                     />
                 </li>
             ))}

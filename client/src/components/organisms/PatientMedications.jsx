@@ -70,7 +70,7 @@ const PatientMedications = ({ patientId, patientName }) => {
             <section className="details-block details-block--medications">
                 <header className="details-block__header">
                     <h3 className="details-block__title">
-                        <Icon name="medication" size="1.2rem" />
+                        <Icon name="PRESCRIPTION" size="lg" />
                         {t('patient_current_meds') || 'Medicación Habitual / Crónicos'}
                     </h3>
                     {!isAdding && (
@@ -78,7 +78,7 @@ const PatientMedications = ({ patientId, patientName }) => {
                             size="sm"
                             variant="secondary"
                             onClick={() => setIsAdding(true)}
-                            icon={<Icon name="settings" size="1rem" />}
+                            icon={<Icon name="CONFIG" size="sm" />}
                         >
                             {t('configure') || 'Configurar'}
                         </Button>

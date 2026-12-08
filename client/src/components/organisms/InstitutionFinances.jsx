@@ -7,6 +7,8 @@ import InstitutionTransactionsTable from '../molecules/InstitutionTransactionsTa
 import InstitutionPatientsTable from '../molecules/InstitutionPatientsTable';
 import InstitutionPaymentModal from '../molecules/InstitutionPaymentModal';
 import './InstitutionFinances.css';
+import Icon from '../atoms/Icon';
+import IconBadge from '../molecules/IconBadge';
 
 /**
  * InstitutionFinances Organism.
@@ -92,7 +94,7 @@ const InstitutionFinances = ({ institutions, selectedInstId, viewMode, setViewMo
         return (
             <div className="inst-finances">
                 <div style={{ color: 'var(--text-muted)', padding: '4rem', textAlign: 'center' }}>
-                    <span style={{ fontSize: '2.5rem' }}>🏥</span>
+                    <IconBadge icon="LOCAL_HOSPITAL" size="lg" shape="square" />
                     <p style={{ marginTop: '1rem', fontWeight: 600 }}>Seleccioná una institución del panel izquierdo</p>
                 </div>
             </div>
@@ -108,13 +110,13 @@ const InstitutionFinances = ({ institutions, selectedInstId, viewMode, setViewMo
                         className={`inst-finances__toggle-btn ${viewMode === 'transactions' ? 'inst-finances__toggle-btn--active' : ''}`}
                         onClick={() => setViewMode('transactions')}
                     >
-                        📊 {t('finances')}
+                        <Icon name="STATS" size="sm" /> {t('finances')}
                     </button>
                     <button
                         className={`inst-finances__toggle-btn ${viewMode === 'patients' ? 'inst-finances__toggle-btn--active' : ''}`}
                         onClick={() => setViewMode('patients')}
                     >
-                        👥 {t('patients')}
+                        <Icon name="PATIENTS" size="sm" /> {t('patients')}
                     </button>
                 </div>
             </div>

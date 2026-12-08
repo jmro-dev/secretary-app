@@ -17,7 +17,7 @@ const DashboardSidebar = ({ stats, newPatientStats, reminders, user, t }) => {
             {stats && (
                 <section className="dashboard-sidebar__section">
                     <h4 className="dashboard-sidebar__title">
-                        <Icon name="analytics" size="1rem" />
+                        <Icon name="STATS" size="sm" />
                         {t('general_stats') || 'Estadísticas Generales'}
                     </h4>
                     <div className="dashboard-sidebar__grid">
@@ -53,7 +53,7 @@ const DashboardSidebar = ({ stats, newPatientStats, reminders, user, t }) => {
             {newPatientStats && (
                 <section className="dashboard-sidebar__section">
                     <h4 className="dashboard-sidebar__title">
-                        <Icon name="auto_awesome" size="1rem" />
+                        <Icon name="NEW" size="sm" />
                         {t('new_patients_stat')}
                     </h4>
                     <div className="dashboard-sidebar__grid">

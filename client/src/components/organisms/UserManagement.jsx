@@ -11,6 +11,7 @@ import Modal from '../molecules/Modal';
 // Organisms
 import UserTable from './UserTable';
 import UserForm from './UserForm';
+import Icon from '../atoms/Icon';
 
 const UserManagement = ({ excludeRoles = [], role = null, title, subtitle }) => {
     const { t } = useLanguage();
@@ -98,7 +99,7 @@ const UserManagement = ({ excludeRoles = [], role = null, title, subtitle }) => 
             <section className="action-bar">
                 <div className="action-bar__search">
                     <div className="search-box__wrapper">
-                        <span className="search-box__icon">🔍</span>
+                        <span className="search-box__icon"><Icon name="SEARCH" size="lg" /></span>
                         <input
                             type="text"
                             placeholder={t('search_users_placeholder')}
@@ -109,9 +110,9 @@ const UserManagement = ({ excludeRoles = [], role = null, title, subtitle }) => 
                     </div>
                 </div>
                 <div className="action-bar__tools">
-                    <Button variant="ghost" onClick={loadData}>🔄</Button>
-                    <Button variant="primary" onClick={() => openModal('CREATE')}>
-                        ✨ {t('new') || 'Nuevo'}
+                    <Button variant="ghost" onClick={loadData} icon={<Icon name="SYNC" size="sm" />} />
+                    <Button variant="primary" onClick={() => openModal('CREATE')} icon={<Icon name="ADD" size="sm" />}>
+                        {t('new') || 'Nuevo'}
                     </Button>
                 </div>
             </section>

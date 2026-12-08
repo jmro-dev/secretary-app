@@ -8,7 +8,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
         <section className="details-block details-block--info">
             <header className="details-block__header">
                 <h3 className="details-block__title">
-                    <Icon name="PROFILE" size="1.2rem" />
+                    <Icon name="PROFILE" size="lg" />
                     {t('patient_info')}
                 </h3>
             </header>
@@ -58,7 +58,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
                                         variant="link"
                                         size="sm"
                                         className="patient-details__map-link"
-                                        icon={<Icon name="map" size="0.9rem" />}
+                                        icon={<Icon name="MAP" size="xs" />}
                                     >
                                         {t('view_on_map')}
                                     </Button>
@@ -78,7 +78,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
                                                     variant="phone"
                                                     size="sm"
                                                     className="patient-details__contact-link"
-                                                    icon={<Icon name="call" size="0.9rem" />}
+                                                    icon={<Icon name="PHONE" size="xs" />}
                                                 >
                                                     {p.phone_number}
                                                 </Button>
@@ -92,7 +92,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
                                                 variant="phone"
                                                 size="sm"
                                                 className="patient-details__contact-link"
-                                                icon={<Icon name="call" size="0.9rem" />}
+                                                icon={<Icon name="PHONE" size="xs" />}
                                             >
                                                 {details.phone}
                                             </Button>
@@ -105,7 +105,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
                                                 variant="link"
                                                 size="sm"
                                                 className="patient-details__contact-link patient-details__contact-link--email"
-                                                icon={<Icon name="mail" size="0.9rem" />}
+                                                icon={<Icon name="MAIL" size="xs" />}
                                             >
                                                 {details.email}
                                             </Button>
@@ -144,7 +144,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
                                                         size="xs"
                                                         variant="whatsapp"
                                                         className="date-indicator__action"
-                                                        icon={<Icon name="chat" size="0.8rem" />}
+                                                        icon={<Icon name="CHAT" size="xs" />}
                                                         onClick={() => {
                                                             const phone = details.phoneNumbers?.find(p => p.is_primary)?.phone_number || details.phone;
                                                             if (!phone) return alert(t('no_phone_available'));
@@ -168,7 +168,7 @@ const PatientInfoBlock = ({ details, t, onGeneratePrescriptionLink }) => {
                                                         size="xs"
                                                         variant="ghost"
                                                         className="date-indicator__action"
-                                                        icon={<Icon name="description" size="0.8rem" />}
+                                                        icon={<Icon name="DESCRIPTION" size="xs" />}
                                                         onClick={() => onGeneratePrescriptionLink(details.id)}
                                                     >
                                                         {t('send_link')}

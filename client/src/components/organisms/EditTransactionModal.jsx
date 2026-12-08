@@ -7,6 +7,7 @@ import CurrencyInput from '../atoms/CurrencyInput';
 import FormGroup from '../molecules/FormGroup';
 import { getPaymentMethods } from '../../constants/transactionOptions';
 import './EditTransactionModal.css';
+import Icon from '../atoms/Icon';
 
 const EditTransactionModal = ({
     isOpen,
@@ -87,10 +88,10 @@ const EditTransactionModal = ({
                             onChange={e => handleChange('transaction_date', e.target.value)}
                         />
                         <p className="edit-transaction-form__warning">
-                            <span>⚠️</span> {t('date_browser_warning') || 'El formato (Día/Mes o Mes/Día) depende de su navegador. Por favor verifique el nombre del mes al seleccionar.'}
+                            <Icon name="WARNING" size="sm" tone="warning" /> {t('date_browser_warning') || 'El formato (Día/Mes o Mes/Día) depende de su navegador. Por favor verifique el nombre del mes al seleccionar.'}
                         </p>
                         <p className="edit-transaction-form__warning">
-                            <span>⚠️</span> {t('date_order_warning') || 'Cuidado: Cambiar la fecha puede afectar el orden cronológico de la caja.'}
+                            <Icon name="WARNING" size="sm" tone="warning" /> {t('date_order_warning') || 'Cuidado: Cambiar la fecha puede afectar el orden cronológico de la caja.'}
                         </p>
                     </FormGroup>
                 )}

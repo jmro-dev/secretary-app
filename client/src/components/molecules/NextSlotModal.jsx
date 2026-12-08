@@ -50,7 +50,7 @@ const NextSlotModal = ({
             onClose={onClose}
             title={
                 <div className="flex items-center gap-2">
-                    <Icon name="search" size="1.2rem" />
+                    <Icon name="SEARCH" size="lg" />
                     {t('search_free_slots')}
                 </div>
             }
@@ -60,7 +60,7 @@ const NextSlotModal = ({
                 {/* Info Banner */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 mx-2">
                     <div className="flex items-center gap-2">
-                        <Icon name="info" size="1.1rem" className="text-blue-600" />
+                        <Icon name="INFO" size="md" className="text-blue-600" />
                         <p className="text-xs font-semibold text-blue-800">
                             {t('search_limit_3_months')}
                         </p>
@@ -76,7 +76,7 @@ const NextSlotModal = ({
                             onChange={(e) => onToggleOutOfHours(e.target.checked)}
                         />
                         <span className="text-sm font-bold text-amber-800 flex items-center gap-1">
-                            <Icon name="lock_open" size="1rem" />
+                            <Icon name="LOCK_OPEN" size="sm" />
                             {t('include_overtime_short')}
                         </span>
                     </label>
@@ -112,7 +112,7 @@ const NextSlotModal = ({
                                                 <tr className="bg-slate-900 border-y border-slate-800">
                                                     <td colSpan="2" className="px-5 py-2 text-center text-white">
                                                         <div className="flex items-center justify-center gap-2">
-                                                            <Icon name="calendar_today" size="0.9rem" />
+                                                            <Icon name="TODAY" size="xs" />
                                                             <span className="text-[10px] font-black uppercase tracking-[0.2em]">
                                                                 {monthLabel}
                                                             </span>
@@ -124,7 +124,7 @@ const NextSlotModal = ({
                                                 <tr className="bg-slate-100">
                                                     <td colSpan="2" className="px-5 py-2 border-b border-slate-200">
                                                         <div className="flex items-center gap-2">
-                                                            <Icon name="event" size="1rem" className="text-main-700" />
+                                                            <Icon name="EVENT" size="sm" className="text-main-700" />
                                                             <span className="text-[11px] font-black text-main-700 uppercase tracking-widest">
                                                                 {slot.dayName}
                                                             </span>
@@ -169,7 +169,7 @@ const NextSlotModal = ({
                                                             }}
                                                             title={t('share_whatsapp')}
                                                         >
-                                                            <Icon name="chat" size="1.2rem" />
+                                                            <Icon name="CHAT" size="lg" />
                                                         </button>
                                                         <button
                                                             className={`px-5 py-2.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95 ${slot.is_out_of_hours ? 'bg-amber-600 text-white hover:bg-amber-700' : 'bg-slate-900 text-white hover:bg-black'}`}
@@ -196,7 +196,7 @@ const NextSlotModal = ({
                             onClick={() => setSlotsPage(p => Math.max(0, p - 1))}
                             disabled={slotsPage === 0}
                         >
-                            <Icon name="chevron_left" size="1.1rem" />
+                            <Icon name="CHEVRON_LEFT" size="md" />
                             {t('previous_month') || 'Anterior'}
                         </button>
                         <span className="text-xs font-bold text-slate-500">{t('page_x').replace('{page}', slotsPage + 1)}</span>
@@ -206,7 +206,7 @@ const NextSlotModal = ({
                             disabled={slotsPage >= slotPages.length - 1}
                         >
                             {t('next_month') || 'Siguiente'}
-                            <Icon name="chevron_right" size="1.1rem" />
+                            <Icon name="CHEVRON_RIGHT" size="md" />
                         </button>
                     </div>
                 )}
@@ -217,7 +217,7 @@ const NextSlotModal = ({
                             className="flex-1 btn btn-secondary py-5 flex flex-col items-center gap-1 rounded-2xl border-2 hover:bg-slate-50 transition-all font-bold"
                             onClick={onPrevGroup}
                         >
-                            <Icon name="chevron_left" size="1.2rem" />
+                            <Icon name="CHEVRON_LEFT" size="lg" />
                             <span className="text-xs uppercase tracking-widest text-muted">{t('previous_month') || 'Anteriores'}</span>
                         </button>
                     )}
@@ -226,7 +226,7 @@ const NextSlotModal = ({
                             className="flex-[2] btn btn-secondary py-5 flex flex-col items-center gap-1 rounded-2xl border-2 border-dashed border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-all group"
                             onClick={onNextGroup}
                         >
-                            <Icon name="search" size="1.2rem" className="text-blue-600 group-hover:scale-125 transition-transform" />
+                            <Icon name="SEARCH" size="lg" className="text-blue-600 group-hover:scale-125 transition-transform" />
                             <span className="text-xs uppercase tracking-widest font-black text-blue-600">{t('explore_more_dates')}</span>
                         </button>
                     )}

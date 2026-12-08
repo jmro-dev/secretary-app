@@ -1,0 +1,38 @@
+/* IconBadge: ícono en caja tintada */
+
+.icon-badge {
+    --icon-badge-color: currentColor;
+    --icon-badge-size: var(--icon-box-md);
+    --icon-badge-square-radius: var(--radius-lg);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-badge-size);
+    height: var(--icon-badge-size);
+    background-color: color-mix(in srgb, var(--icon-badge-color) var(--icon-tint), transparent);
+    color: var(--icon-badge-color);
+}
+
+/* Formas */
+.icon-badge--circle { border-radius: 50%; }
+.icon-badge--square { border-radius: var(--icon-badge-square-radius); }
+
+/* Tamaños */
+.icon-badge--sm {
+    --icon-badge-size: var(--icon-box-sm);
+    --icon-badge-square-radius: var(--radius-sm);
+}
+.icon-badge--md { --icon-badge-size: var(--icon-box-md); }
+.icon-badge--lg { --icon-badge-size: var(--icon-box-lg); }
+.icon-badge--xl { --icon-badge-size: var(--icon-box-xl); }
+
+/* Tonos */
+.icon-badge--tone-muted { --icon-badge-color: var(--icon-tone-muted); }
+.icon-badge--tone-primary { --icon-badge-color: var(--icon-tone-primary); }
+.icon-badge--tone-accent { --icon-badge-color: var(--icon-tone-accent); }
+.icon-badge--tone-success { --icon-badge-color: var(--icon-tone-success); }
+.icon-badge--tone-warning { --icon-badge-color: var(--icon-tone-warning); }
+.icon-badge--tone-danger { --icon-badge-color: var(--icon-tone-danger); }
+.icon-badge--tone-info { --icon-badge-color: var(--icon-tone-info); }

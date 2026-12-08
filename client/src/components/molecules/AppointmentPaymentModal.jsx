@@ -7,6 +7,7 @@ import { getPaymentMethods } from '../../constants/transactionOptions';
 import { financeService } from '../../services/financeService';
 import { getApiErrorMessage } from '../../utils/apiError';
 import './AppointmentPaymentModal.css';
+import Icon from '../atoms/Icon';
 
 const money = (v) => `$${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 }).format(Number(v) || 0)}`;
 
@@ -110,7 +111,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
                             <Select value={line.method} onChange={(e) => updateLine(i, 'method', e.target.value)} options={paymentMethods} />
                         </div>
                         {lines.length > 1 && (
-                            <Button variant="secondary" size="sm" onClick={() => removeLine(i)} aria-label="Quitar este pago">✕</Button>
+                            <Button variant="secondary" size="sm" onClick={() => removeLine(i)} aria-label="Quitar este pago" icon={<Icon name="CLOSE" size="sm" />} />
                         )}
                     </div>
                 ))}

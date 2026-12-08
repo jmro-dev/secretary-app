@@ -32,7 +32,7 @@ const DocumentsSidebar = ({
                             onClick={() => handleTabChange(tab.id)}
                         >
                             <span className="medical-documents__tab-icon">
-                                <Icon name={tab.icon} size="1.2rem" />
+                                <Icon name={tab.icon} size="lg" />
                             </span>
                             {tab.label}
                         </TabButton>
@@ -42,7 +42,7 @@ const DocumentsSidebar = ({
 
             <div className="dashboard-card">
                 <h3 className="dashboard-card__title">
-                    <Icon name="search" size="1.2rem" />
+                    <Icon name="SEARCH" size="lg" />
                     {t('search') || 'Buscar'}
                 </h3>
                 <SearchBar
@@ -54,13 +54,13 @@ const DocumentsSidebar = ({
 
             {activeTab === 'requests' && requestsSubTab === 'list' && (
                 <div className="dashboard-card">
-                    <h3 className="dashboard-card__title">🛠️ {t('actions') || 'Acciones'}</h3>
+                    <h3 className="dashboard-card__title"><Icon name="BUILD" size="sm" /> {t('actions') || 'Acciones'}</h3>
                     <div className="config-flex--column config-flex--gap-3">
                         <Button
                             variant="secondary"
                             size="sm"
                             onClick={handleExportJSON}
-                            icon={<Icon name="save" size="1rem" />}
+                            icon={<Icon name="SAVE" size="sm" />}
                             className="w-full justify-start"
                         >
                             {t('export_json')}
@@ -69,7 +69,7 @@ const DocumentsSidebar = ({
                             variant="secondary"
                             size="sm"
                             onClick={handlePrintPrescriptions}
-                            icon={<Icon name="PRINT" size="1rem" />}
+                            icon={<Icon name="PRINT" size="sm" />}
                             className="w-full justify-start"
                         >
                             {t('print_backup')}
@@ -80,14 +80,14 @@ const DocumentsSidebar = ({
 
             {['prescriptions', 'licenses', 'certificates'].includes(activeTab) && (
                 <div className="dashboard-card">
-                    <h3 className="dashboard-card__title">🛠️ {t('actions') || 'Acciones'}</h3>
+                    <h3 className="dashboard-card__title"><Icon name="BUILD" size="sm" /> {t('actions') || 'Acciones'}</h3>
                     <div className="config-flex--column config-flex--gap-3">
                         {activeTab === 'prescriptions' && (
                             <Button
                                 variant="secondary"
                                 size="sm"
                                 onClick={handleExportJSON}
-                                icon={<Icon name="save" size="1rem" />}
+                                icon={<Icon name="SAVE" size="sm" />}
                                 className="w-full justify-start"
                             >
                                 {t('export_json')}
@@ -97,7 +97,7 @@ const DocumentsSidebar = ({
                             variant="secondary"
                             size="sm"
                             onClick={handlePrintPrescriptions}
-                            icon={<Icon name="PRINT" size="1rem" />}
+                            icon={<Icon name="PRINT" size="sm" />}
                             className="w-full justify-start"
                         >
                             {t('print_backup')}

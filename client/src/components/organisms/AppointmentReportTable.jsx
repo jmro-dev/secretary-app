@@ -3,6 +3,7 @@ import React from 'react';
 import { parseDate } from '../../utils/dateUtils';
 import Badge from '../atoms/Badge';
 import './AppointmentReportTable.css';
+import Icon from '../atoms/Icon';
 
 const AppointmentReportTable = ({ data, t }) => {
     const list = Array.isArray(data?.appointments) ? data.appointments : (Array.isArray(data) ? data : []);
@@ -76,8 +77,8 @@ const AppointmentReportTable = ({ data, t }) => {
                             <tr key={idx} className={`appointment-report__row ${day.is_weekend ? 'appointment-report__row--weekend' : ''} ${day.is_holiday ? 'appointment-report__row--holiday' : ''}`}>
                                 <td>
                                     {day.date}
-                                    {day.is_holiday && <span className="appointment-report__tag-small">🎈</span>}
-                                    {day.is_weekend && !day.is_holiday && <span className="appointment-report__tag-small">📅</span>}
+                                    {day.is_holiday && <span className="appointment-report__tag-small"><Icon name="CELEBRATION" size="xs" /></span>}
+                                    {day.is_weekend && !day.is_holiday && <span className="appointment-report__tag-small"><Icon name="APPOINTMENTS" size="xs" /></span>}
                                     <span className="appointment-report__day-name"> {getDayOfWeek(day.date)}</span>
                                 </td>
                                 <td className="text-right">$ {day.cash.toLocaleString()}</td>
@@ -130,8 +131,8 @@ const AppointmentReportTable = ({ data, t }) => {
                             <React.Fragment key={idx}>
                                 <tr className={`appointment-report__day-header ${dayGroup.is_weekend ? 'appointment-report__day-header--weekend' : ''} ${dayGroup.is_holiday ? 'appointment-report__day-header--holiday' : ''}`}>
                                     <td colSpan="7">
-                                        📅 {dayGroup.date}
-                                        {dayGroup.is_holiday && <span className="appointment-report__holiday-tag">🎈 {dayGroup.holiday_description}</span>}
+                                        <Icon name="APPOINTMENTS" size="sm" /> {dayGroup.date}
+                                        {dayGroup.is_holiday && <span className="appointment-report__holiday-tag"><Icon name="CELEBRATION" size="sm" /> {dayGroup.holiday_description}</span>}
                                         {dayGroup.is_weekend && !dayGroup.is_holiday && <span style={{ marginLeft: '8px', fontSize: '0.7em', opacity: 0.7 }}>({t('weekend_short') || 'Finde'})</span>}
                                     </td>
                                 </tr>

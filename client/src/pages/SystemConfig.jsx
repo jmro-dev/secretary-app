@@ -122,21 +122,21 @@ const renderContent = (activeTab, controller) => {
                     />
                     <div className="dashboard-card mt-8">
                         <div className="flex items-center gap-2 mb-4">
-                            <Icon name="description" size="1.2rem" className="text-primary" />
+                            <Icon name="DESCRIPTION" size="lg" className="text-primary" />
                             <h3 className="text-lg font-bold text-slate-800">Documentación y Ayuda</h3>
                         </div>
                         <div className="flex flex-wrap gap-4">
                             <Button
                                 variant="outline"
                                 onClick={() => window.open('/docs/MANUAL_OPERACIONES.html', '_blank')}
-                                icon={<Icon name="assessment" size="1.1rem" />}
+                                icon={<Icon name="REPORTS" size="md" />}
                             >
                                 Ver Manual de Operaciones
                             </Button>
                             <Button
                                 variant="ghost"
                                 onClick={() => window.open('/docs/GUIA_CONFIGURACION_GENERAL.md', '_blank')}
-                                icon={<Icon name="settings" size="1.1rem" />}
+                                icon={<Icon name="CONFIG" size="md" />}
                             >
                                 Guía de Configuración
                             </Button>
@@ -192,7 +192,7 @@ const renderContent = (activeTab, controller) => {
                     <h2 className="settings-content-title">{t('data_management_title') || 'Datos y Seguridad'}</h2>
                     <div className="dashboard-card">
                         <div className="flex items-center gap-2 mb-4">
-                            <Icon name="payments" size="1.2rem" className="text-primary" />
+                            <Icon name="FINANCES" size="lg" className="text-primary" />
                             <h3 className="text-lg font-bold text-slate-800">
                                 {t('data_management_title') || 'Gestión de Datos y Copias de Seguridad'}
                             </h3>

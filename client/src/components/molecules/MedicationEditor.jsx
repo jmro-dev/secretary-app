@@ -56,7 +56,7 @@ const MedicationEditor = ({
                             size="sm-compact"
                             onClick={() => onRemoveMed(idx)}
                             title={t('remove') || "Eliminar"}
-                            icon={<Icon name="delete" size="1rem" color="var(--error)" />}
+                            icon={<Icon name="DELETE" size="sm" tone="danger" />}
                         />
                     </div>
                 ))}
@@ -98,7 +98,7 @@ const MedicationEditor = ({
                     onClick={onAddMed}
                     disabled={!newMed.name.trim()}
                     className={`${baseClass}__add-btn`}
-                    icon={<Icon name="add" size="1rem" />}
+                    icon={<Icon name="ADD" size="sm" />}
                 >
                     {t('add_to_list') || 'Agregar a la lista'}
                 </Button>

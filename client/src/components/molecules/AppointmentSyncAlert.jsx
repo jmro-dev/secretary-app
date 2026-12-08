@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../atoms/Icon';
 
 /**
  * AppointmentSyncAlert Molecule.
@@ -9,7 +10,7 @@ const AppointmentSyncAlert = ({ info }) => {
 
     return (
         <div className="reference-box">
-            <span className="reference-box__label">📄 Información Original (Referencia)</span>
+            <span className="reference-box__label"><Icon name="DESCRIPTION" size="sm" /> Información Original (Referencia)</span>
             <div className="reference-box__content">
                 {info}
             </div>

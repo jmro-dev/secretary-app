@@ -32,7 +32,7 @@ const PublicPrescriptionRequest = () => {
             <div className="public-prescription__container">
                 <header className="public-prescription__header">
                     <div className="public-prescription__icon-wrapper">
-                        <Icon name="PRESCRIPTION" size="2rem" />
+                        <Icon name="PRESCRIPTION" size="xl" />
                     </div>
                     <h1 className="public-prescription__title">Solicitud de Recetas</h1>
                     <p className="public-prescription__subtitle">
@@ -53,7 +53,7 @@ const PublicPrescriptionRequest = () => {
                 {patientInfo?.recentMeds?.length > 0 && (
                     <section className="public-prescription__section">
                         <h2 className="public-prescription__section-title">
-                            <Icon name="HISTORY" size="1.2rem" className="mr-2" />
+                            <Icon name="HISTORY" size="lg" className="mr-2" />
                             Medicación Reciente
                         </h2>
                         <div className="med-chip-grid">
@@ -75,7 +75,7 @@ const PublicPrescriptionRequest = () => {
                 {selectedMeds.length > 0 && (
                     <section className="public-prescription__section animate-fadeIn">
                         <h2 className="public-prescription__section-title">
-                            <Icon name="CHECK" size="1.2rem" className="mr-2" />
+                            <Icon name="CHECK" size="lg" className="mr-2" />
                             Seleccionados ({selectedMeds.length})
                         </h2>
                         <ul className="selected-list list-none">
@@ -87,7 +87,7 @@ const PublicPrescriptionRequest = () => {
                                         className="selected-item__remove"
                                         title="Quitar"
                                     >
-                                        ✕
+                                        <Icon name="CLOSE" size="sm" /> 
                                     </button>
                                 </li>
                             ))}
@@ -98,7 +98,7 @@ const PublicPrescriptionRequest = () => {
                 {/* Search Section */}
                 <section className="public-prescription__section">
                     <h2 className="public-prescription__section-title">
-                        <Icon name="SEARCH" size="1.2rem" className="mr-2" />
+                        <Icon name="SEARCH" size="lg" className="mr-2" />
                         Buscar otra medicación
                     </h2>
                     <div className="search-wrapper">
@@ -136,7 +136,7 @@ const PublicPrescriptionRequest = () => {
                                 variant="secondary"
                                 size="sm"
                                 onClick={handleAddManualMed}
-                                icon={<Icon name="ADD" size="1rem" />}
+                                icon={<Icon name="ADD" size="sm" />}
                             >
                                 Agregar "{searchTerm}"
                             </Button>
@@ -147,7 +147,7 @@ const PublicPrescriptionRequest = () => {
                 {/* Notes Section */}
                 <section className="public-prescription__section">
                     <h2 className="public-prescription__section-title">
-                        <Icon name="NOTES" size="1.2rem" className="mr-2" />
+                        <Icon name="NOTES" size="lg" className="mr-2" />
                         Notas (Opcional)
                     </h2>
                     <textarea
@@ -167,7 +167,7 @@ const PublicPrescriptionRequest = () => {
                         className="w-full btn--submit"
                         disabled={selectedMeds.length === 0 || loading}
                         onClick={handleSubmit}
-                        icon={<Icon name="SEND" size="1.2rem" />}
+                        icon={<Icon name="SEND" size="lg" />}
                     >
                         {loading ? 'Enviando...' : 'Enviar Solicitud'}
                     </Button>

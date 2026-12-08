@@ -31,7 +31,7 @@ const AppointmentMedicalPanel = ({
     return (
         <div className={baseClass}>
             <h4 className={`${baseClass}__title`}>
-                <Icon name="medical_services" size="1.1rem" />
+                <Icon name="DOCTORS" size="md" />
                 {t('medical_panel') || 'Panel Médico'}
             </h4>
             <div className={`${baseClass}__actions`}>
@@ -41,7 +41,7 @@ const AppointmentMedicalPanel = ({
                         size="sm"
                         className={`${baseClass}__action`}
                         onClick={() => onHistory(appt)}
-                        icon={<Icon name="history" size="1rem" />}
+                        icon={<Icon name="HISTORY" size="sm" />}
                     >
                         {t('view_history') || 'Ver H. Clínica'}
                     </Button>
@@ -52,7 +52,7 @@ const AppointmentMedicalPanel = ({
                         size="sm"
                         className={`${baseClass}__action`}
                         onClick={() => onPrescribe(appt)}
-                        icon={<Icon name="medication" size="1rem" />}
+                        icon={<Icon name="PRESCRIPTION" size="sm" />}
                     >
                         {t('prescribe') || 'Recetar'}
                     </Button>
@@ -68,7 +68,7 @@ const AppointmentMedicalPanel = ({
                                 onClose();
                             }
                         }}
-                        icon={<Icon name="check_circle" size="1rem" />}
+                        icon={<Icon name="CONFIRMED" size="sm" />}
                     >
                         {t('attended') || 'Atendido'}
                     </Button>
@@ -87,7 +87,7 @@ const AppointmentMedicalPanel = ({
                     size="sm"
                     className={`${baseClass}__save-btn`}
                     onClick={onSaveNote}
-                    icon={<Icon name="save" size="1.1rem" />}
+                    icon={<Icon name="SAVE" size="md" />}
                 />
             </div>
         </div>

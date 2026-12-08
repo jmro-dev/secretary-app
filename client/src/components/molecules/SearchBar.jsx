@@ -1,5 +1,6 @@
 import React from 'react';
 import './SearchBar.css';
+import Icon from '../atoms/Icon';
 
 /**
  * SearchBar molecule.
@@ -9,7 +10,7 @@ const SearchBar = ({ value, onChange, placeholder, className = '' }) => {
     return (
         <div className={`search-box ${className}`}>
             <div className="search-box__wrapper">
-                <span className="search-box__icon">🔍</span>
+                <span className="search-box__icon"><Icon name="SEARCH" size="lg" /></span>
                 <input
                     type="text"
                     placeholder={placeholder || "Buscar..."}

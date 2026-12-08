@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../atoms/Button';
 import Input from '../atoms/Input';
+import Icon from '../atoms/Icon';
 
 /**
  * ScheduleTimeBlock Molecule.
@@ -57,7 +58,7 @@ const ScheduleTimeBlock = ({
                         checked={block.force_hour_alignment === 1}
                         onChange={(e) => onChange(block.originalIndex, 'force_hour_alignment', e.target.checked ? 1 : 0)}
                     />
-                    <span className="time-block__alignment-text">🕒 Coord. :00</span>
+                    <span className="time-block__alignment-text"><Icon name="SCHEDULE" size="sm" /> Coord. :00</span>
                 </label>
             </div>
 
@@ -67,7 +68,7 @@ const ScheduleTimeBlock = ({
                 onClick={onRemove}
                 className="time-block__remove"
                 title="Eliminar franja"
-                icon="🗑️"
+                icon={<Icon name="DELETE" size="sm" />}
             />
         </div>
     );

@@ -71,7 +71,7 @@ const Login = () => {
                             variant="outline"
                             size="sm"
                             className="w-full"
-                            icon={<Icon name="DOWNLOAD" size="1.1rem" />}
+                            icon={<Icon name="DOWNLOAD" size="md" />}
                             onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
                         >
                             {t('download_apk')}

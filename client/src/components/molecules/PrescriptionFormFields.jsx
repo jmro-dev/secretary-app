@@ -139,7 +139,7 @@ const PrescriptionFormFields = ({
             {/* Days supply preview */}
             {daysSupply !== null && (
                 <div className="prescription-modal__supply-preview">
-                    <Icon name="NOTIFICATIONS" size="1rem" />
+                    <Icon name="NOTIFICATIONS" size="sm" />
                     <span>
                         {t('supply_prefix') || 'Abastece'} <strong>~{daysSupply} {t('days') || 'días'}</strong>
                         {refillDateStr && (

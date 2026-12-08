@@ -51,17 +51,17 @@ const FloatingChat = () => {
     const renderTicks = (status) => {
         if (status === 0) return (
             <div className="floating-chat__ticks">
-                <Icon name="check" size="0.75rem" className="floating-chat__tick--grey" />
+                <Icon name="CHECK" size="xs" className="floating-chat__tick--grey" />
             </div>
         );
         if (status === 1) return (
             <div className="floating-chat__ticks">
-                <Icon name="done_all" size="0.75rem" className="floating-chat__tick--grey" />
+                <Icon name="DONE_ALL" size="xs" className="floating-chat__tick--grey" />
             </div>
         );
         if (status === 2) return (
             <div className="floating-chat__ticks">
-                <Icon name="done_all" size="0.75rem" className="floating-chat__tick--blue" />
+                <Icon name="DONE_ALL" size="xs" className="floating-chat__tick--blue" />
             </div>
         );
         return null;
@@ -79,12 +79,12 @@ const FloatingChat = () => {
                         <h4 className={`${baseClass}__title`}>
                             {selectedConvo ? (
                                 <span className={`${baseClass}__back`} onClick={(e) => { e.stopPropagation(); backToList(); }}>
-                                    <Icon name="arrow_back" size="1.1rem" />
+                                    <Icon name="ARROW_BACK" size="md" />
                                     {selectedConvo.other_display_name}
                                 </span>
                             ) : (
                                 <>
-                                    <Icon name="chat" size="1.1rem" />
+                                    <Icon name="CHAT" size="md" />
                                     Mensajes
                                     {unreadCount > 0 && <span className={`${baseClass}__badge`}>{unreadCount}</span>}
                                 </>
@@ -95,7 +95,7 @@ const FloatingChat = () => {
                                 variant="ghost"
                                 size="sm-compact"
                                 onClick={closeChat}
-                                icon={<Icon name="remove" size="1.1rem" />}
+                                icon={<Icon name="REMOVE" size="md" />}
                             />
                         </div>
                     </div>
@@ -129,7 +129,7 @@ const FloatingChat = () => {
                 </div>
             ) : (
                 <div className={`${baseClass}__minimized`} onClick={toggleChat}>
-                    <Icon name="chat" size="1.1rem" />
+                    <Icon name="CHAT" size="md" />
                     <span>Mensajes</span>
                     {unreadCount > 0 && <span className={`${baseClass}__badge`}>{unreadCount}</span>}
                 </div>

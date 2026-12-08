@@ -32,7 +32,7 @@ const MainLayout = ({ children, wide = false }) => {
                     aria-label={t('open_menu')}
                     aria-expanded={menuOpen}
                 >
-                    <Icon name="menu" size="1.6rem" />
+                    <Icon name="MENU" size="xl" />
                 </button>
                 <span className="mobile-topbar__title">{t('app_name')}</span>
             </header>

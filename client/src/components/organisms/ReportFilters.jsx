@@ -41,7 +41,7 @@ const ReportFilters = ({
                         onClick={() => onStepMonth(-1)}
                         className="report-filters__step-btn"
                     >
-                        <Icon name="ARROW_BACK" size="1.2rem" />
+                        <Icon name="ARROW_BACK" size="lg" />
                     </Button>
                     <Select
                         value={month}
@@ -55,7 +55,7 @@ const ReportFilters = ({
                         onClick={() => onStepMonth(1)}
                         className="report-filters__step-btn"
                     >
-                        <Icon name="ARROW_FORWARD" size="1.2rem" />
+                        <Icon name="ARROW_FORWARD" size="lg" />
                     </Button>
                 </div>
             </div>
@@ -69,7 +69,7 @@ const ReportFilters = ({
                         onClick={() => onStepYear(-1)}
                         className="report-filters__step-btn"
                     >
-                        <Icon name="ARROW_BACK" size="1.2rem" />
+                        <Icon name="ARROW_BACK" size="lg" />
                     </Button>
                     <Input
                         type="number"
@@ -85,7 +85,7 @@ const ReportFilters = ({
                         onClick={() => onStepYear(1)}
                         className="report-filters__step-btn"
                     >
-                        <Icon name="ARROW_FORWARD" size="1.2rem" />
+                        <Icon name="ARROW_FORWARD" size="lg" />
                     </Button>
                 </div>
             </div>
@@ -123,7 +123,7 @@ const ReportFilters = ({
                             onClick={onDownload}
                             className="report-filters__btn"
                         >
-                            <Icon name="DOCUMENTS" size="1.1rem" className="mr-1" />
+                            <Icon name="DOCUMENTS" size="md" className="mr-1" />
                             {t('download_json') || 'JSON'}
                         </Button>
                         <Button
@@ -131,7 +131,7 @@ const ReportFilters = ({
                             onClick={onPrint}
                             className="report-filters__btn"
                         >
-                            <Icon name="FINANCES" size="1.1rem" className="mr-1" />
+                            <Icon name="FINANCES" size="md" className="mr-1" />
                             {t('print') || 'Imprimir'}
                         </Button>
                     </>

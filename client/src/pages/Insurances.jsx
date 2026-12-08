@@ -42,7 +42,7 @@ const Insurances = () => {
 
                 <div className="dashboard-nav-bar dashboard-nav-bar--centered animate-fadeIn">
                     <div className="flex items-center gap-2 text-sm font-medium text-muted">
-                        <Icon name="monitor_heart" size="1.2rem" />
+                        <Icon name="INSURANCES" size="lg" />
                         {filteredInsurances.length} {t('insurances_count') || 'Obras sociales activas'}
                     </div>
                 </div>
@@ -54,7 +54,7 @@ const Insurances = () => {
                         <aside className="dashboard-sidebar">
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="search" size="1.2rem" />
+                                    <Icon name="SEARCH" size="lg" />
                                     {t('search') || 'Buscar'}
                                 </h3>
                                 <SearchBar
@@ -66,7 +66,7 @@ const Insurances = () => {
 
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="build" size="1.2rem" />
+                                    <Icon name="BUILD" size="lg" />
                                     {t('actions') || 'Acciones'}
                                 </h3>
                                 <div className="flex flex-col gap-3">
@@ -74,7 +74,7 @@ const Insurances = () => {
                                         variant="primary"
                                         className="justify-start w-full"
                                         onClick={handleOpenCreate}
-                                        icon={<Icon name="add" size="1.1rem" />}
+                                        icon={<Icon name="ADD" size="md" />}
                                     >
                                         {t('new_insurance') || 'Nueva Obra Social'}
                                     </Button>

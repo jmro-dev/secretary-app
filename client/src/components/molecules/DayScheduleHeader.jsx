@@ -33,7 +33,7 @@ const DayScheduleHeader = ({
                         size="sm-compact"
                         onClick={onPrevDay}
                         title={t('prev_day')}
-                        icon={<Icon name="chevron_left" size="1.25rem" />}
+                        icon={<Icon name="CHEVRON_LEFT" size="lg" />}
                     />
                     <h3 className="day-schedule__title">
                         {formatDate(date, { weekday: true, monthName: true, hideYear: true })}
@@ -43,7 +43,7 @@ const DayScheduleHeader = ({
                         size="sm-compact"
                         onClick={onNextDay}
                         title={t('next_day')}
-                        icon={<Icon name="chevron_right" size="1.25rem" />}
+                        icon={<Icon name="CHEVRON_RIGHT" size="lg" />}
                     />
                     <Button
                         variant="ghost"
@@ -69,7 +69,7 @@ const DayScheduleHeader = ({
 
             {holiday && (
                 <span className="day-schedule__holiday-badge">
-                    <Icon name="event_busy" size="1rem" /> {holiday.description}
+                    <Icon name="EVENT_BUSY" size="sm" /> {holiday.description}
                 </span>
             )}
 
@@ -93,7 +93,7 @@ const DayScheduleHeader = ({
                     onClick={onPrint}
                     className="day-schedule__print-btn"
                     title={t('print_list_tooltip')}
-                    icon={<Icon name="print" size="1rem" />}
+                    icon={<Icon name="PRINT" size="sm" />}
                 >
                     {t('print')}
                 </Button>

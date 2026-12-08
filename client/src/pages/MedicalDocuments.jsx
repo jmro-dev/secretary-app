@@ -108,7 +108,7 @@ const MedicalDocuments = () => {
                                         onClick={() => handleTabChange(tab.id)}
                                     >
                                         <span className="medical-documents__tab-icon">
-                                            <Icon name={tab.icon} size="1.2rem" />
+                                            <Icon name={tab.icon} size="lg" />
                                         </span>
                                         {tab.label}
                                     </TabButton>
@@ -118,7 +118,7 @@ const MedicalDocuments = () => {
 
                         <div className="dashboard-card">
                             <h3 className="dashboard-card__title">
-                                <Icon name="search" size="1.2rem" />
+                                <Icon name="SEARCH" size="lg" />
                                 {t('search') || 'Buscar'}
                             </h3>
                             <SearchBar
@@ -130,14 +130,14 @@ const MedicalDocuments = () => {
 
                         {(['requests', 'prescriptions', 'licenses', 'certificates'].includes(activeTab)) && (
                             <div className="dashboard-card">
-                                <h3 className="dashboard-card__title">🛠️ {t('actions') || 'Acciones'}</h3>
+                                <h3 className="dashboard-card__title"><Icon name="BUILD" size="sm" /> {t('actions') || 'Acciones'}</h3>
                                 <div className="config-flex--column config-flex--gap-3">
                                     {(activeTab === 'prescriptions' || (activeTab === 'requests' && requestsSubTab === 'list')) && (
                                         <Button
                                             variant="secondary"
                                             size="sm"
                                             onClick={controller.handleExportJSON}
-                                            icon={<Icon name="save" size="1rem" />}
+                                            icon={<Icon name="SAVE" size="sm" />}
                                             className="w-full justify-start"
                                         >
                                             {t('export_json')}
@@ -147,7 +147,7 @@ const MedicalDocuments = () => {
                                         variant="secondary"
                                         size="sm"
                                         onClick={controller.handlePrintPrescriptions}
-                                        icon={<Icon name="PRINT" size="1rem" />}
+                                        icon={<Icon name="PRINT" size="sm" />}
                                         className="w-full justify-start"
                                     >
                                         {t('print_backup')}
@@ -171,7 +171,7 @@ const MedicalDocuments = () => {
                                         <TabButton
                                             isActive={requestsSubTab === 'new'}
                                             onClick={() => handleSubTabChange('new')}
-                                            icon={<Icon name="add" size="1rem" />}
+                                            icon={<Icon name="ADD" size="sm" />}
                                         >
                                             {t('new_request')}
                                         </TabButton>

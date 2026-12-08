@@ -2,6 +2,7 @@ import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import MedicationInput from './MedicationInput';
 import './PrescriptionSection.css';
+import Icon from '../atoms/Icon';
 
 /**
  * PrescriptionSection Molecule
@@ -52,7 +53,7 @@ const PrescriptionSection = ({
                             rel="noopener noreferrer"
                             className="prescription-section__whatsapp-link"
                         >
-                            <span className="prescription-section__whatsapp-icon">📱</span>
+                            <span className="prescription-section__whatsapp-icon"><Icon name="SMARTPHONE" size="md" /></span>
                             {t('send_via_whatsapp') || 'Enviar pedido por WhatsApp'}
                         </a>
                     ) : (

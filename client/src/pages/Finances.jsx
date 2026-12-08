@@ -52,8 +52,8 @@ const Finances = () => {
                     </div>
                     <div className="finances-page__toolbar">
                         <Select value={c.doctorId} options={doctorOptions} onChange={e => c.selectDoctor(e.target.value)} />
-                        <Button variant="secondary" icon={<Icon name="SYNC" size="1.1rem" />} onClick={actions.reloadAll} title="Actualizar" />
-                        <Button variant="primary" icon={<Icon name="ADD" size="1.1rem" />} onClick={actions.openNewTx}>
+                        <Button variant="secondary" icon={<Icon name="SYNC" size="md" />} onClick={actions.reloadAll} title="Actualizar" />
+                        <Button variant="primary" icon={<Icon name="ADD" size="md" />} onClick={actions.openNewTx}>
                             Nuevo movimiento
                         </Button>
                     </div>

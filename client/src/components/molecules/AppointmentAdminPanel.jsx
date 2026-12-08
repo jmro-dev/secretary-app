@@ -55,7 +55,7 @@ const AppointmentAdminPanel = ({
                             variant="primary"
                             className={`${baseClass}__action`}
                             onClick={() => { onPay(appt); onClose(); }}
-                            icon={<Icon name="payments" size="1rem" />}
+                            icon={<Icon name="FINANCES" size="sm" />}
                         >
                             {t('pay')}
                         </Button>
@@ -64,7 +64,7 @@ const AppointmentAdminPanel = ({
                             outline
                             className={`${baseClass}__action`}
                             onClick={() => { onBonify(appt); onClose(); }}
-                            icon={<Icon name="card_giftcard" size="1rem" />}
+                            icon={<Icon name="CARD_GIFTCARD" size="sm" />}
                         >
                             {t('bonify') || 'Bonificar'}
                         </Button>
@@ -85,7 +85,7 @@ const AppointmentAdminPanel = ({
                                     className={`${baseClass}__action`}
                                     onClick={() => { onUpdateStatus(appt.id, 'confirmed'); onClose(); }}
                                     tooltip="Confirmar asistencia (Restaurar)"
-                                    icon={<Icon name="check_circle" size="1rem" />}
+                                    icon={<Icon name="CONFIRMED" size="sm" />}
                                 >
                                     {t('confirm')}
                                 </Button>
@@ -97,7 +97,7 @@ const AppointmentAdminPanel = ({
                                     variant="secondary"
                                     className={`${baseClass}__action`}
                                     onClick={() => { onUpdateStatus(appt.id, 'arrived'); onClose(); }}
-                                    icon={<Icon name="meeting_room" size="1rem" />}
+                                    icon={<Icon name="ARRIVED" size="sm" />}
                                 >
                                     {t('patient_arrived') || 'En Sala'}
                                 </Button>
@@ -110,7 +110,7 @@ const AppointmentAdminPanel = ({
                                     className={`${baseClass}__action`}
                                     onClick={() => { onUpdateStatus(appt.id, 'completed'); onClose(); }}
                                     tooltip="Marcar como atendido"
-                                    icon={<Icon name="task_alt" size="1rem" />}
+                                    icon={<Icon name="COMPLETED" size="sm" />}
                                 >
                                     {t('attended') || 'Atendido'}
                                 </Button>
@@ -129,7 +129,7 @@ const AppointmentAdminPanel = ({
                                 className={`${baseClass}__action`}
                                 onClick={() => { onHardEdit(appt); onClose(); }}
                                 tooltip="Editar detalles del turno"
-                                icon={<Icon name="edit" size="1rem" />}
+                                icon={<Icon name="EDIT" size="sm" />}
                             >
                                 {t('edit') || 'Editar'}
                             </Button>
@@ -141,7 +141,7 @@ const AppointmentAdminPanel = ({
                                     className={`${baseClass}__action`}
                                     onClick={() => { onReschedule(appt); onClose(); }}
                                     tooltip="Reprogramar fecha/hora"
-                                    icon={<Icon name="calendar_month" size="1rem" />}
+                                    icon={<Icon name="APPOINTMENTS" size="sm" />}
                                 >
                                     {t('reschedule')}
                                 </Button>
@@ -154,7 +154,7 @@ const AppointmentAdminPanel = ({
                                     className={`${baseClass}__action`}
                                     onClick={() => { onUpdateType(appt.id, 'virtual'); onClose(); }}
                                     tooltip="Cambiar tipo a Videollamada"
-                                    icon={<Icon name="videocam" size="1rem" />}
+                                    icon={<Icon name="VIRTUAL" size="sm" />}
                                 >
                                     {t('pass_to_video') || 'Pasar a Video'}
                                 </Button>
@@ -173,7 +173,7 @@ const AppointmentAdminPanel = ({
                                     className={`${baseClass}__action`}
                                     onClick={() => { onUpdateStatus(appt.id, 'suspended'); onClose(); }}
                                     tooltip="Suspendido por la oficina. Cancela momentáneamente sin afectar reputación."
-                                    icon={<Icon name="pause_circle" size="1rem" />}
+                                    icon={<Icon name="PAUSE_CIRCLE" size="sm" />}
                                 >
                                     {t('suspend')}
                                 </Button>
@@ -186,7 +186,7 @@ const AppointmentAdminPanel = ({
                                     className={`${baseClass}__action`}
                                     onClick={() => { onUpdateStatus(appt.id, 'absent'); onClose(); }}
                                     tooltip="El paciente faltó sin aviso. BAJA reputación (-1)."
-                                    icon={<Icon name="block" size="1rem" />}
+                                    icon={<Icon name="REJECT" size="sm" />}
                                 >
                                     {t('absent')}
                                 </Button>
@@ -206,7 +206,7 @@ const AppointmentAdminPanel = ({
                             className={`${baseClass}__action`}
                             onClick={() => { onCancel(appt.id, note); onClose(); }}
                             tooltip="Queda en historial como 'Cancelado'. No afecta reputación."
-                            icon={<Icon name="cancel" size="1rem" />}
+                            icon={<Icon name="CANCEL" size="sm" />}
                         >
                             {t('cancel')}
                         </Button>
@@ -215,7 +215,7 @@ const AppointmentAdminPanel = ({
                             className={`${baseClass}__action`}
                             onClick={() => { onDelete(appt.id, appt.status); onClose(); }}
                             tooltip="Borra permanentemente (Solo errores de carga). No afecta reputación."
-                            icon={<Icon name="delete_forever" size="1rem" />}
+                            icon={<Icon name="DELETE_FOREVER" size="sm" />}
                         >
                             {t('delete_error')}
                         </Button>

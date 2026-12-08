@@ -52,7 +52,7 @@ const ReportsDashboard = ({
                 <aside className="dashboard-sidebar">
                     <div className="dashboard-card">
                         <h3 className="dashboard-card__title">
-                            <Icon name="filter_list" size="1.2rem" />
+                            <Icon name="FILTER_LIST" size="lg" />
                             {t('filters') || 'Filtros'}
                         </h3>
                         <ReportFilters

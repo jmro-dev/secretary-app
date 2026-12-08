@@ -64,7 +64,7 @@ const PatientDetailsView = ({
                             size="sm" 
                             variant="ghost" 
                             onClick={() => setIsCleanView(true)} 
-                            icon={<Icon name="print" size="1rem" />}
+                            icon={<Icon name="PRINT" size="sm" />}
                             className="no-print"
                         >
                             {t('print') || 'Imprimir'}
@@ -74,12 +74,12 @@ const PatientDetailsView = ({
                                 size="sm"
                                 variant={details.is_new_patient ? 'primary' : 'secondary'}
                                 onClick={() => onToggleNew(details.id)}
-                                icon={details.is_new_patient ? <Icon name="NEW" size="1rem" /> : <Icon name="PROFILE" size="1rem" />}
+                                icon={details.is_new_patient ? <Icon name="NEW" size="sm" /> : <Icon name="PROFILE" size="sm" />}
                             >
                                 {details.is_new_patient ? t('new_patient') : t('existing_patient')}
                             </Button>
                         )}
-                        <Button size="sm" variant="secondary" onClick={onEdit} icon={<Icon name="EDIT" size="1rem" />}>
+                        <Button size="sm" variant="secondary" onClick={onEdit} icon={<Icon name="EDIT" size="sm" />}>
                             {t('edit_info')}
                         </Button>
                     </div>

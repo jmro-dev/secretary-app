@@ -38,7 +38,7 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                             size="md"
                             className={`${baseClass}__phone-link`}
                             onClick={(e) => e.stopPropagation()}
-                            icon={<Icon name="call" size="0.9rem" />}
+                            icon={<Icon name="PHONE" size="xs" />}
                         >
                             {appt.patient_phone}
                         </Button>
@@ -49,7 +49,7 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                                 className={`${baseClass}__icon-btn`}
                                 onClick={handleCopyPhone}
                                 title={t('copy_phone')}
-                                icon={<Icon name="content_copy" size="1rem" />}
+                                icon={<Icon name="COPY" size="sm" />}
                             />
                             {appt.status !== 'completed' && (
                                 <>
@@ -59,7 +59,7 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                                         className={`${baseClass}__icon-btn ${baseClass}__icon-btn--whatsapp`}
                                         onClick={() => onWhatsApp(appt, 'reminder')}
                                         title={t('whatsapp_reminder')}
-                                        icon={<Icon name="send" size="1rem" />} // No brand icons in Material Symbols usually, using send
+                                        icon={<Icon name="SEND" size="sm" />} // No brand icons in Material Symbols usually, using send
                                     />
                                     <Button
                                         variant="accent"
@@ -67,7 +67,7 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                                         className={`${baseClass}__icon-btn ${baseClass}__icon-btn--magic`}
                                         onClick={() => onWhatsApp(appt, 'confirmation')}
                                         title={t('whatsapp_proof')}
-                                        icon={<Icon name="auto_awesome" size="1rem" />}
+                                        icon={<Icon name="NEW" size="sm" />}
                                     />
                                 </>
                             )}
@@ -107,14 +107,14 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
                                                         doctorCuit: appt.doctor_cuit,
                                                         amount: appt.paid_amount
                                                     })}
-                                                    icon={<Icon name="print" />}
+                                                    icon={<Icon name="PRINT" />}
                                                 >
                                                     {t('invoice_print')}
                                                 </Button>
                                             </div>
                                         </div>
                                     )}
-                                    icon={<Icon name="receipt" size="1rem" />}
+                                    icon={<Icon name="RECEIPT" size="sm" />}
                                 />
                             )}
                         </div>

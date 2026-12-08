@@ -34,7 +34,7 @@ const Requests = () => {
                     <aside className="dashboard-sidebar">
                         <div className="dashboard-card">
                             <h3 className="dashboard-card__title">
-                                <Icon name="build" size="1.2rem" />
+                                <Icon name="BUILD" size="lg" />
                                 {t('actions') || 'Acciones'}
                             </h3>
                             <div className="flex flex-col gap-3">
@@ -42,7 +42,7 @@ const Requests = () => {
                                     variant="outline"
                                     className="justify-start w-full"
                                     onClick={() => window.location.reload()}
-                                    icon={<Icon name="sync" size="1.1rem" />}
+                                    icon={<Icon name="SYNC" size="md" />}
                                 >
                                     {t('refresh') || 'Actualizar'}
                                 </Button>
@@ -51,7 +51,7 @@ const Requests = () => {
 
                         <div className="dashboard-card">
                             <h3 className="dashboard-card__title">
-                                <Icon name="info" size="1.2rem" />
+                                <Icon name="INFO" size="lg" />
                                 {t('information') || 'Información'}
                             </h3>
                             <p className="text-xs text-slate-500 leading-relaxed">

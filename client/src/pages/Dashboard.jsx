@@ -109,7 +109,7 @@ const Dashboard = () => {
                                             variant="ghost"
                                             active={activeTab === 'requirements'}
                                             onClick={() => setActiveTab('requirements')}
-                                            icon={<Icon name="description" size="1.2rem" />}
+                                            icon={<Icon name="DESCRIPTION" size="lg" />}
                                             className="px-6"
                                         >
                                             {t('ongoing_requirements')}
@@ -121,7 +121,7 @@ const Dashboard = () => {
                                             variant="ghost"
                                             active={activeTab === 'reminders'}
                                             onClick={() => setActiveTab('reminders')}
-                                            icon={<Icon name="notifications" size="1.2rem" />}
+                                            icon={<Icon name="NOTIFICATIONS" size="lg" />}
                                             className="px-6"
                                         >
                                             {t('reminders')}
@@ -138,7 +138,7 @@ const Dashboard = () => {
                                     <div className="dashboard-requirements">
                                         <div className="dashboard-requirements__header">
                                             <h3 className="dashboard-requirements__title">
-                                                <Icon name="description" size="1.2rem" />
+                                                <Icon name="DESCRIPTION" size="lg" />
                                                 {t('pending_requests')}
                                             </h3>
                                         </div>

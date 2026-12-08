@@ -68,7 +68,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                 <h2 className="sidebar__title">{t('app_name')}</h2>
                 {onClose && (
                     <button type="button" className="sidebar__close-btn" onClick={onClose} aria-label={t('close_menu')}>
-                        <Icon name="close" size="1.4rem" />
+                        <Icon name="CLOSE" size="xl" />
                     </button>
                 )}
             </header>
@@ -127,7 +127,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
                 {(user.role === 'secretary' || user.role === 'admin') && reviewCount !== null && (
                     <Link to="/reviews" className={getLinkClass('/reviews')}>
-                        <Icon name="fact_check" className="sidebar__link-icon" />
+                        <Icon name="FACT_CHECK" className="sidebar__link-icon" />
                         Para revisar
                         {reviewCount > 0 && <span className="sidebar__count">{reviewCount}</span>}
                     </Link>
@@ -182,7 +182,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                             )}
 
                             <Link to="/config?tab=general" className={`sidebar__link ${location.pathname === '/config' ? 'sidebar__link--active' : ''}`}>
-                                <Icon name="SETTINGS" className="sidebar__link-icon" />
+                                <Icon name="CONFIG" className="sidebar__link-icon" />
                                 {t('system_config')}
                             </Link>
                         </div>
@@ -248,7 +248,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                         onClick={logout}
                         className="sidebar-user__logout"
                         title={t('sign_out')}
-                        icon={<Icon name="logout" size="1.25rem" />}
+                        icon={<Icon name="LOGOUT" size="lg" />}
                     />
                 </div>
             </footer>

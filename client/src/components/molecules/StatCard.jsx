@@ -1,5 +1,8 @@
 import React from 'react';
-import Icon from '../atoms/Icon';
+import IconBadge from './IconBadge';
+
+/** Tono del ícono según la variante de la tarjeta. */
+const ICON_TONE = { default: 'accent', accent: 'primary', dark: 'primary' };
 import './StatCard.css';
 
 /**
@@ -21,9 +24,12 @@ const StatCard = ({
     return (
         <div className={`${baseClass} ${variantClass} ${sizeClass} ${className}`}>
             <div className={`${baseClass}__header`}>
-                <div className={`${baseClass}__icon-wrapper`}>
-                    <Icon name={icon} size="1.25rem" />
-                </div>
+                <IconBadge
+                    icon={icon}
+                    size={size === 'sm' ? 'sm' : 'md'}
+                    shape="square"
+                    tone={ICON_TONE[variant] || 'accent'}
+                />
                 <span className={`${baseClass}__label`}>{label}</span>
             </div>
             <div className={`${baseClass}__value`}>

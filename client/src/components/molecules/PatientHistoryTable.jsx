@@ -8,7 +8,7 @@ const PatientHistoryTable = ({ details, t, onPayDebt }) => {
         <section className="details-block details-block--history">
             <header className="details-block__header">
                 <h3 className="details-block__title">
-                    <Icon name="calendar_month" size="1.2rem" />
+                    <Icon name="APPOINTMENTS" size="lg" />
                     {t('appointment_history')}
                 </h3>
             </header>
@@ -56,7 +56,7 @@ const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                                             variant="ghost"
                                                             className="patient-details__pay-btn-mini"
                                                             onClick={() => onPayDebt(null, details.id, app.pending_amount)}
-                                                            icon={<Icon name="payments" size="0.8rem" />}
+                                                            icon={<Icon name="FINANCES" size="xs" />}
                                                         >
                                                             {t('pay')}
                                                         </Button>
@@ -69,7 +69,7 @@ const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                                 {app.reason}
                                                 {app.cancellation_reason && (
                                                     <div className="patient-details__cancel-reason">
-                                                        <Icon name="block" size="0.8rem" className="mr-1" />
+                                                        <Icon name="REJECT" size="xs" className="mr-1" />
                                                         {app.cancellation_reason}
                                                     </div>
                                                 )}

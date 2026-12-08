@@ -88,12 +88,12 @@ const Reviews = () => {
                     <Loading variant="centered" text={t('loading') || 'Cargando...'} />
                 ) : !available ? (
                     <div className="reviews-empty">
-                        <Icon name="info" size="2rem" />
+                        <Icon name="INFO" size="xl" />
                         <p>La cola de revisión todavía no está activada en la base de datos.</p>
                     </div>
                 ) : items.length === 0 ? (
                     <div className="reviews-empty">
-                        <Icon name="task_alt" size="2rem" />
+                        <Icon name="COMPLETED" size="xl" />
                         <p>No hay nada para revisar.</p>
                     </div>
                 ) : (
@@ -124,7 +124,7 @@ const Reviews = () => {
                                         ) : item.kind === 'payment_status' ? (
                                             <span className="reviews-item__change">
                                                 Pago: {label(item.current_value)}
-                                                <Icon name="arrow_forward" size="1rem" />
+                                                <Icon name="ARROW_FORWARD" size="sm" />
                                                 <strong>{label(item.suggested_value)}</strong>
                                             </span>
                                         ) : (
@@ -144,11 +144,11 @@ const Reviews = () => {
                                     {item.kind === 'institution_debt' && item.institution_id && (
                                         <Button size="sm" variant="secondary"
                                             onClick={() => navigate('/institutions', { state: { institutionId: item.institution_id } })}>
-                                            <Icon name="account_balance" size="1rem" /> Cobrar a la institución
+                                            <Icon name="INSTITUTIONS" size="sm" /> Cobrar a la institución
                                         </Button>
                                     )}
                                     <Button size="sm" variant="primary" onClick={() => openAppointment(item)}>
-                                        <Icon name="open_in_new" size="1rem" /> Ver turno
+                                        <Icon name="OPEN_IN_NEW" size="sm" /> Ver turno
                                     </Button>
                                 </div>
                             </li>

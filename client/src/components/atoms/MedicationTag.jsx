@@ -19,7 +19,7 @@ const MedicationTag = ({ label, onRemove, className = '' }) => {
                 size="sm-compact"
                 onClick={onRemove}
                 className="medication-tag__remove-btn"
-                icon={<Icon name="close" size="1.1rem" />}
+                icon={<Icon name="CLOSE" size="md" />}
             />
         </span>
     );

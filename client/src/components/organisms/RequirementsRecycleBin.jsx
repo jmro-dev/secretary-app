@@ -7,7 +7,7 @@ const RequirementsRecycleBin = ({ recycleRequests, handleRestore, t }) => {
     if (recycleRequests.length === 0) {
         return (
             <div className="requirements-list__empty">
-                <Icon name="delete_sweep" size="3rem" />
+                <Icon name="DELETE_SWEEP" size="hero" />
                 <p>{t('recycle_empty') || 'No hay elementos en la papelera.'}</p>
             </div>
         );
@@ -38,7 +38,7 @@ const RequirementsRecycleBin = ({ recycleRequests, handleRestore, t }) => {
                                         size="sm"
                                         variant="secondary"
                                         onClick={() => handleRestore(item)}
-                                        icon={<Icon name="restore" size="1rem" />}
+                                        icon={<Icon name="RESTORE" size="sm" />}
                                     >
                                         {t('restore') || 'Restaurar'}
                                     </Button>

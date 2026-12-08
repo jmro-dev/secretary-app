@@ -84,7 +84,7 @@ const OfficeRentals = () => {
 
                 <div className="dashboard-nav-bar animate-fadeIn">
                     <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
-                        <Icon name="domain" size="1.2rem" />
+                        <Icon name="RENTALS" size="lg" />
                         {consultorios.length} {t('offices_count') || 'Consultorios disponibles'}
                     </div>
                 </div>
@@ -98,7 +98,7 @@ const OfficeRentals = () => {
                             {user.role === 'doctor' && (
                                 <div className="dashboard-card">
                                     <h3 className="dashboard-card__title">
-                                        <Icon name="calendar_month" size="1.2rem" />
+                                        <Icon name="APPOINTMENTS" size="lg" />
                                         {t('book_office') || 'Nueva Reserva'}
                                     </h3>
                                     <form onSubmit={handleRent} className="flex flex-col gap-4 mt-2">
@@ -135,7 +135,7 @@ const OfficeRentals = () => {
                             {/* Available Offices List */}
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="meeting_room" size="1.2rem" />
+                                    <Icon name="ARRIVED" size="lg" />
                                     {t('available_offices') || 'Espacios Disponibles'}
                                 </h3>
                                 <div className="flex flex-col gap-3">
@@ -196,7 +196,7 @@ const OfficeRentals = () => {
                             {(user.role === 'secretary' || user.role === 'admin') && (
                                 <div className="dashboard-card">
                                     <div className="py-20 text-center">
-                                        <Icon name="payments" size="3rem" className="text-slate-200 mb-4 mx-auto" />
+                                        <Icon name="FINANCES" size="hero" className="text-slate-200 mb-4 mx-auto" />
                                         <h3 className="text-slate-400 font-medium">Panel de Gestión de Alquileres</h3>
                                         <p className="text-slate-400 text-sm max-w-xs mx-auto mt-2 italic">
                                             Próximamente podrá ver el resumen de alquileres de todos los médicos.

@@ -9,7 +9,7 @@ const MedicationHistory = ({ recentRequests, t, onRepeat }) => {
         <section className="details-block details-block--medications">
             <header className="details-block__header">
                 <h3 className="details-block__title">
-                    <Icon name="HISTORY" size="1.2rem" />
+                    <Icon name="HISTORY" size="lg" />
                     {t('recent_prescriptions') || 'Historial de Recetas'}
                 </h3>
             </header>
@@ -17,7 +17,7 @@ const MedicationHistory = ({ recentRequests, t, onRepeat }) => {
             <div className="details-block__content">
                 {recentRequests.length === 0 ? (
                     <div className="patient-medications__empty-state">
-                        <Icon name="DOCUMENTS" size="2rem" />
+                        <Icon name="DOCUMENTS" size="xl" />
                         <p>{t('no_history') || 'No se han generado recetas para este paciente.'}</p>
                     </div>
                 ) : (
@@ -58,7 +58,7 @@ const MedicationHistory = ({ recentRequests, t, onRepeat }) => {
                                                 title={t('repeat_prescription') || 'Repetir Receta'}
                                                 onClick={() => onRepeat && onRepeat(req)}
                                             >
-                                                <Icon name="HISTORY" size="1.2rem" />
+                                                <Icon name="HISTORY" size="lg" />
                                             </button>
                                         </td>
                                     </tr>

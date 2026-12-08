@@ -1,5 +1,6 @@
 import React from 'react';
 import './CalendarHeader.css';
+import Icon from '../atoms/Icon';
 
 const CalendarHeader = ({ month, year, onPrevMonth, onNextMonth }) => {
   return (
@@ -9,7 +10,7 @@ const CalendarHeader = ({ month, year, onPrevMonth, onNextMonth }) => {
         onClick={onPrevMonth}
         aria-label="Previous month"
       >
-        ⬅️
+        <Icon name="CHEVRON_LEFT" size="md" />
       </button>
 
       <h3 className="calendar-header__title">
@@ -21,7 +22,7 @@ const CalendarHeader = ({ month, year, onPrevMonth, onNextMonth }) => {
         onClick={onNextMonth}
         aria-label="Next month"
       >
-        ➡️
+        <Icon name="CHEVRON_RIGHT" size="md" />
       </button>
     </div>
   );

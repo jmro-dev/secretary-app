@@ -4,6 +4,7 @@ import Button from '../atoms/Button';
 import { useLanguage } from '../../context/LanguageContext';
 import { formatDate, formatTime } from '../../utils/dateUtils';
 import './PatientRecycleBin.css'; // Architecture compliant
+import Icon from '../atoms/Icon';
 
 const PatientRecycleBin = ({
     recycleItems = [],
@@ -25,7 +26,7 @@ const PatientRecycleBin = ({
     if (!recycleItems || recycleItems.length === 0) {
         return (
             <div className="patient-recycle-bin__empty-state">
-                <div className="patient-recycle-bin__empty-icon">🗑️</div>
+                <div className="patient-recycle-bin__empty-icon"><Icon name="DELETE" size="hero" /></div>
                 <p className="text-muted font-medium">{t('recycle_bin_empty') || 'La papelera está vacía.'}</p>
                 <p className="text-sm text-gray-400 mt-2">Los pacientes eliminados aparecerán aquí por 30 días.</p>
             </div>
@@ -65,14 +66,14 @@ const PatientRecycleBin = ({
                                     <div className="flex flex-col gap-1 text-sm text-slate-600">
                                         {item.phone ? (
                                             <div className="flex items-center gap-2">
-                                                <span className="opacity-70">📱</span> {item.phone}
+                                                <span className="opacity-70"><Icon name="SMARTPHONE" size="xs" /></span> {item.phone}
                                             </div>
                                         ) : (
                                             <span className="italic text-slate-400">Sin teléfono</span>
                                         )}
                                         {item.email ? (
                                             <div className="flex items-center gap-2">
-                                                <span className="opacity-70">✉️</span> {item.email}
+                                                <span className="opacity-70"><Icon name="MAIL" size="xs" /></span> {item.email}
                                             </div>
                                         ) : null}
                                     </div>
@@ -94,8 +95,9 @@ const PatientRecycleBin = ({
                                         className="text-green-600 border-green-200 hover:bg-green-50 hover:border-green-300 font-bold"
                                         onClick={() => onRestore && onRestore(item.id)}
                                         title={t('restore') || 'Restaurar'}
+                                        icon={<Icon name="RESTORE" size="sm" />}
                                     >
-                                        ♻️ {t('restore') || 'Restaurar'}
+                                        {t('restore') || 'Restaurar'}
                                     </Button>
                                 </td>
                             </tr>
@@ -104,7 +106,7 @@ const PatientRecycleBin = ({
                 </table>
             </div>
             <div className="mt-4 text-center text-xs text-gray-400">
-                <p>⚠️ Los pacientes eliminados permanentemente no se pueden recuperar.</p>
+                <p><Icon name="WARNING" size="sm" tone="warning" /> Los pacientes eliminados permanentemente no se pueden recuperar.</p>
             </div>
         </div>
     );

@@ -98,7 +98,7 @@ const TempAccess = () => {
                     <Button
                         variant="secondary"
                         className="temp-access__download-button"
-                        icon={<Icon name="DOWNLOAD" size="1.1rem" />}
+                        icon={<Icon name="DOWNLOAD" size="md" />}
                         onClick={() => window.open('/uploads/secretary-app.apk', '_blank')}
                     >
                         {t('download_apk')}

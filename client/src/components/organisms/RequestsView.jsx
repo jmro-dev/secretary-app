@@ -34,7 +34,7 @@ const RequestsView = ({
                 <TabButton
                     isActive={requestsSubTab === 'new'}
                     onClick={() => handleSubTabChange('new')}
-                    icon={<Icon name="add" size="1rem" />}
+                    icon={<Icon name="ADD" size="sm" />}
                 >
                     {t('new_request')}
                 </TabButton>

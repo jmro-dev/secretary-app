@@ -45,7 +45,7 @@ const RepositoryView = ({
                     <div className="medical-documents__table-container">
                         {files.filter(filterItem).length === 0 ? (
                             <div className="medical-documents__empty-repository">
-                                <Icon name="folder_open" size="3rem" className="medical-documents__empty-icon" />
+                                <Icon name="DOCUMENTS" size="hero" className="medical-documents__empty-icon" />
                                 {t('no_files')}
                             </div>
                         ) : (
@@ -62,7 +62,7 @@ const RepositoryView = ({
                                         <tr key={f.id} className="hover:bg-slate-50 cursor-pointer" onClick={() => window.open(f.file_url, '_blank')}>
                                             <td className="pl-6 py-4">
                                                 <div className="config-flex">
-                                                    <Icon name="folder_open" size="1.2rem" className="medical-documents__file-icon" />
+                                                    <Icon name="DOCUMENTS" size="lg" className="medical-documents__file-icon" />
                                                     <span className="medical-documents__file-name">{f.description || f.file_name}</span>
                                                 </div>
                                             </td>
@@ -76,7 +76,7 @@ const RepositoryView = ({
                                                         size="sm-compact"
                                                         className="text-danger"
                                                         onClick={(e) => { e.stopPropagation(); openDeleteFileModal(f); }}
-                                                        icon={<Icon name="delete" size="1rem" />}
+                                                        icon={<Icon name="DELETE" size="sm" />}
                                                     />
                                                 )}
                                             </td>

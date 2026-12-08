@@ -79,4 +79,64 @@ export const ICONS = {
     CHEVRON_LEFT: 'chevron_left',
     CHEVRON_RIGHT: 'chevron_right',
     DOWNLOAD: 'file_download',
+
+    // Resto de glifos en uso (migración a receta única)
+    BEACH_ACCESS: 'beach_access',
+    BOLT: 'bolt',
+    BUILD: 'build',
+    BUSINESS: 'business',
+    CARD_GIFTCARD: 'card_giftcard',
+    CASH: 'cash',
+    CREDIT_CARD: 'credit_card',
+    DESCRIPTION: 'description',
+    DOCTOR: 'doctor',
+    ERROR: 'error',
+    EVENT: 'event',
+    EVENT_BUSY: 'event_busy',
+    FACT_CHECK: 'fact_check',
+    FILTER_LIST: 'filter_list',
+    HELP: 'help',
+    INBOX: 'inbox',
+    LINK: 'link',
+    LOCATION_ON: 'location_on',
+    LOCK: 'lock',
+    LOCK_OPEN: 'lock_open',
+    MENU: 'menu',
+    OPEN_IN_NEW: 'open_in_new',
+    PAUSE_CIRCLE: 'pause_circle',
+    PENDING_ACTIONS: 'pending_actions',
+    POWER: 'power',
+    QR_CODE: 'qr_code',
+    RECEIPT: 'receipt',
+    REMOVE: 'remove',
+    STAR: 'star',
+    STAR_OUTLINE: 'star_outline',
+    TRANSFER: 'transfer',
+    UNDO: 'undo',
+    UPLOAD: 'upload',
+    ADMIN_PANEL_SETTINGS: 'admin_panel_settings',
+    // Íconos que reemplazan emojis
+    LINK_OFF: 'link_off',
+    RESTART_ALT: 'restart_alt',
+    SCIENCE: 'science',
+    MENU_BOOK: 'menu_book',
+    EVENT_REPEAT: 'event_repeat',
+    SCHEDULE: 'schedule',
+    SEND_TO_MOBILE: 'send_to_mobile',
+    CELEBRATION: 'celebration',
+    RECEIPT_LONG: 'receipt_long',
+    KEY: 'key',
+    WAVING_HAND: 'waving_hand',
+    LOCAL_HOSPITAL: 'local_hospital',
 };
+
+/**
+ * Escala única de tamaños de ícono. Cada valor mapea a un token CSS
+ * `--icon-size-<size>` en styles/variables.css.
+ */
+export const ICON_SIZES = ['xs', 'sm', 'md', 'lg', 'xl', 'hero'];
+
+/**
+ * Tonos semánticos de ícono. `inherit` toma el color del texto que lo rodea.
+ */
+export const ICON_TONES = ['inherit', 'muted', 'primary', 'accent', 'success', 'warning', 'danger', 'info'];

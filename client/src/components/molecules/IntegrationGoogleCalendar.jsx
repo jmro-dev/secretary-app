@@ -4,6 +4,7 @@ import StatusIndicator from '../atoms/StatusIndicator';
 import ConfigToggle from '../molecules/ConfigToggle';
 import ConfigField from '../molecules/ConfigField';
 import Alert from '../atoms/Alert';
+import Icon from '../atoms/Icon';
 
 /**
  * IntegrationGoogleCalendar Molecule.
@@ -25,7 +26,7 @@ const IntegrationGoogleCalendar = ({
     return (
         <div className="config-section">
             <div className="config-section__header">
-                <span className="config-section__icon">📅</span>
+                <span className="config-section__icon"><Icon name="APPOINTMENTS" size="lg" /></span>
                 <h2 className="config-section__title">Integración con Google Calendar</h2>
             </div>
 
@@ -43,7 +44,7 @@ const IntegrationGoogleCalendar = ({
                             <div className="config-flex config-flex--column" style={{ alignItems: 'flex-end', gap: '0.5rem' }}>
                                 <ConfigToggle
                                     id="google-sync-toggle"
-                                    label={settings.google_sync_enabled === 'false' ? '⏸️ Sincronización PAUSADA' : '✅ Sincronización ACTIVA'}
+                                    label={settings.google_sync_enabled === 'false' ? 'Sincronización PAUSADA' : 'Sincronización ACTIVA'}
                                     checked={settings.google_sync_enabled !== 'false'}
                                     onChange={(val) => updateSetting('google_sync_enabled', val ? 'true' : 'false')}
                                 />
@@ -57,11 +58,11 @@ const IntegrationGoogleCalendar = ({
                     {!googleUnlinked ? (
                         <div className="config-group__items">
                             <div className="config-actions">
-                                <Button variant="secondary" onClick={onRefreshToken}>
-                                    🔄 Refrescar Enlace
+                                <Button variant="secondary" onClick={onRefreshToken} icon={<Icon name="SYNC" size="sm" />}>
+                                    Refrescar Enlace
                                 </Button>
-                                <Button variant="danger" onClick={onDisconnectGoogle}>
-                                    ❌ Desconectar Cuenta
+                                <Button variant="danger" onClick={onDisconnectGoogle} icon={<Icon name="LINK_OFF" size="sm" />}>
+                                    Desconectar Cuenta
                                 </Button>
                             </div>
 
@@ -75,8 +76,9 @@ const IntegrationGoogleCalendar = ({
                                     onClick={onRetryGoogle}
                                     disabled={loading}
                                     style={{ marginTop: '0.5rem' }}
+                                    icon={<Icon name="BOLT" size="sm" />}
                                 >
-                                    ⚡ Reintentar Elementos Fallidos
+                                    Reintentar Elementos Fallidos
                                 </Button>
                             </Alert>
 

@@ -100,7 +100,7 @@ const Patients = () => {
                                     <TabButton
                                         isActive={activeTab === 'list'}
                                         onClick={() => setActiveTab('list')}
-                                        icon={<Icon name="groups" size="1.1rem" />}
+                                        icon={<Icon name="PATIENTS" size="md" />}
                                     >
                                         {t('active_list')}
                                     </TabButton>
@@ -108,7 +108,7 @@ const Patients = () => {
                                         <TabButton
                                             isActive={activeTab === 'recycle'}
                                             onClick={() => { setActiveTab('recycle'); fetchRecycleBin(); }}
-                                            icon={<Icon name="delete" size="1.1rem" />}
+                                            icon={<Icon name="DELETE" size="md" />}
                                         >
                                             {t('recycle_bin')}
                                             {recycleItems.length > 0 && <Badge variant="count" size="sm">{recycleItems.length}</Badge>}
@@ -119,7 +119,7 @@ const Patients = () => {
 
                             <div className="dashboard-card">
                                 <h3 className="dashboard-card__title">
-                                    <Icon name="search" size="1.2rem" />
+                                    <Icon name="SEARCH" size="lg" />
                                     {t('search')}
                                 </h3>
                                 <div className="patients-sidebar__search">
@@ -137,7 +137,7 @@ const Patients = () => {
                             {(user.role === 'admin' || user.role === 'secretary') && activeTab === 'list' && (
                                 <div className="dashboard-card">
                                     <h3 className="dashboard-card__title">
-                                        <Icon name="build" size="1.2rem" />
+                                        <Icon name="BUILD" size="lg" />
                                         {t('actions')}
                                     </h3>
                                     <div className="patients-sidebar__tools">
@@ -145,7 +145,7 @@ const Patients = () => {
                                             variant="primary"
                                             className="w-full justify-start"
                                             onClick={handleNewClick}
-                                            icon={<Icon name="add" size="1.1rem" />}
+                                            icon={<Icon name="ADD" size="md" />}
                                         >
                                             {t('new_patient_btn')}
                                         </Button>

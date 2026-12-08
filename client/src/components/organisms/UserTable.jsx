@@ -3,6 +3,7 @@ import Badge from '../atoms/Badge';
 import Button from '../atoms/Button';
 import { useLanguage } from '../../context/LanguageContext';
 import './UserTable.css';
+import Icon from '../atoms/Icon';
 
 const UserTable = ({ users, onEdit, onReset, onDelete }) => {
     const { t } = useLanguage();
@@ -43,10 +44,10 @@ const UserTable = ({ users, onEdit, onReset, onDelete }) => {
                             </td>
                             <td className="user-table__cell">
                                 <div className="user-table__actions">
-                                    <Button variant="secondary" size="sm" onClick={() => onEdit(u)} title={t('edit')}>✏️</Button>
-                                    <Button variant="secondary" size="sm" onClick={() => onReset(u)} title={t('reset_pwd')}>🔑</Button>
+                                    <Button variant="secondary" size="sm" onClick={() => onEdit(u)} title={t('edit')}><Icon name="EDIT" size="sm" /> </Button>
+                                    <Button variant="secondary" size="sm" onClick={() => onReset(u)} title={t('reset_pwd')}><Icon name="KEY" size="sm" /> </Button>
                                     {u.role !== 'admin' && (
-                                        <Button variant="outline-danger" size="sm" onClick={() => onDelete(u)} title={t('delete')}>🗑️</Button>
+                                        <Button variant="outline-danger" size="sm" onClick={() => onDelete(u)} title={t('delete')}><Icon name="DELETE" size="sm" /> </Button>
                                     )}
                                 </div>
                             </td>

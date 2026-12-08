@@ -45,7 +45,7 @@ const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemin
                                 </div>
                                 {med.next_refill_date && (
                                     <div className={`patient-medications__refill-info ${new Date(med.next_refill_date) <= new Date(new Date().setDate(new Date().getDate() + 2)) ? 'patient-medications__refill-info--urgent' : ''}`}>
-                                        <Icon name="today" size="0.8rem" />
+                                        <Icon name="TODAY" size="xs" />
                                         {t('next_refill_date')}: {formatDate(med.next_refill_date)}
                                         <span className="patient-medications__mode-badge ml-2">
                                             ({med.reminder_mode === 'calculation' ? t('by_calculation') || 'Cálculo' :
@@ -65,7 +65,7 @@ const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemin
                                             size="sm-compact"
                                             title={t('remind_refill') || 'Recordar Renovación'}
                                             onClick={() => onRemindRefill(med)}
-                                            icon={<Icon name="chat" size="1.1rem" />}
+                                            icon={<Icon name="CHAT" size="md" />}
                                         />
                                     )}
                                     <Button
@@ -74,7 +74,7 @@ const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemin
                                         className="hover-danger"
                                         onClick={() => onDiscontinue(med.id)}
                                         title={t('discontinue')}
-                                        icon={<Icon name="close" size="1.1rem" />}
+                                        icon={<Icon name="CLOSE" size="md" />}
                                     />
                                 </div>
                             </td>
