@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import Modal from './Modal';
+import Modal from '../molecules/Modal';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import { useLanguage } from '../../context/LanguageContext';
-import '../organisms/Calendar.css';
+import '../atoms/CalendarDayCell.css';
+import './Calendar.css';
 import '../molecules/CalendarHeader.css';
 import '../molecules/DayHeaders.css';
 import './NextSlotCalendarModal.css';
@@ -25,6 +26,7 @@ const NextSlotCalendarModal = ({
     const [currentMonth, setCurrentMonth] = useState(new Date());
     const [viewMode, setViewMode] = useState('calendar'); // 'calendar' or 'list'
     const [hasInitialized, setHasInitialized] = useState(false);
+    const [openedFromList, setOpenedFromList] = useState(false);
 
     const monthNames = t('months_array') || ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
     const dayNames = t('days_short_array') || ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
@@ -92,10 +94,34 @@ const NextSlotCalendarModal = ({
         setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1));
     };
 
-    const handleDateClick = (dateStr) => {
+    const handleDateClick = (dateStr, fromList = false) => {
         if (slotsByDate[dateStr]) {
             setSelectedDate(dateStr);
+            setOpenedFromList(fromList);
             setViewMode('list');
+        }
+    };
+
+    const showCalendar = () => setViewMode('calendar');
+
+    const showUpcomingList = () => {
+        setSelectedDate(null);
+        setViewMode('list');
+    };
+
+    // Next time it opens, start again from the calendar
+    const handleClose = () => {
+        setSelectedDate(null);
+        setOpenedFromList(false);
+        setViewMode('calendar');
+        onClose();
+    };
+
+    const handleBack = () => {
+        if (openedFromList) {
+            setSelectedDate(null);
+        } else {
+            showCalendar();
         }
     };
 
@@ -146,7 +172,7 @@ const NextSlotCalendarModal = ({
                     checked={includeOutOfHours}
                     onChange={(e) => onToggleOutOfHours(e.target.checked)}
                 />
-                <span className="calendar-slot-controls__label flex items-center gap-1">
+                <span className="calendar-slot-controls__label">
                     <Icon name="lock_open" size="1rem" />
                     {t('include_overtime')}
                 </span>
@@ -154,15 +180,19 @@ const NextSlotCalendarModal = ({
 
             <div className="calendar-slot-controls__toggle-group">
                 <button
+                    type="button"
+                    aria-pressed={viewMode === 'calendar'}
                     className={`calendar-slot-controls__toggle-btn ${viewMode === 'calendar' ? 'calendar-slot-controls__toggle-btn--active' : ''}`}
-                    onClick={() => setViewMode('calendar')}
+                    onClick={showCalendar}
                 >
                     <Icon name="calendar_today" size="1rem" />
                     {t('calendar')}
                 </button>
                 <button
+                    type="button"
+                    aria-pressed={viewMode === 'list'}
                     className={`calendar-slot-controls__toggle-btn ${viewMode === 'list' ? 'calendar-slot-controls__toggle-btn--active' : ''}`}
-                    onClick={() => setViewMode('list')}
+                    onClick={showUpcomingList}
                 >
                     <Icon name="list" size="1rem" />
                     {t('list')}
@@ -193,26 +223,34 @@ const NextSlotCalendarModal = ({
 
             <div className="calendar-grid__body">
                 {calendarDays.map((dayData, idx) => {
-                    if (!dayData) return <div key={`empty-${idx}`} className="calendar-day-cell calendar-day-cell--other-month"></div>;
+                    if (!dayData) return <div key={`empty-${idx}`} className="calendar-day-cell calendar-slot__day calendar-slot__day--blank"></div>;
 
                     const { day, dateStr, isToday, slots } = dayData;
                     const isPast = dateStr < todayIso;
                     const hasSlots = slots && slots.total > 0;
 
-                    let cellClasses = 'calendar-day-cell';
-                    if (isPast) cellClasses += ' calendar-day-cell--disabled';
-                    if (hasSlots) cellClasses += ' calendar-day-cell--interactive';
-                    if (isToday) cellClasses += ' calendar-day-cell--today';
+                    const cellClasses = [
+                        'calendar-day-cell',
+                        'calendar-slot__day',
+                        hasSlots && 'calendar-day-cell--interactive',
+                        hasSlots && (slots.inHours > 0 ? 'calendar-slot__day--free' : 'calendar-slot__day--extra-only'),
+                        !hasSlots && 'calendar-slot__day--unavailable',
+                        isPast && 'calendar-slot__day--past',
+                        isToday && 'calendar-day-cell--today'
+                    ].filter(Boolean).join(' ');
 
                     return (
                         <div
                             key={dateStr}
                             className={cellClasses}
                             onClick={() => hasSlots && handleDateClick(dateStr)}
+                            role={hasSlots ? 'button' : undefined}
+                            tabIndex={hasSlots ? 0 : undefined}
+                            onKeyDown={hasSlots ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleDateClick(dateStr); } } : undefined}
                         >
                             <div className="calendar-day-cell__date">
                                 <span className="calendar-day-cell__number">{day}</span>
-                                {isToday && <span className="calendar-day-cell__today-marker">HOY</span>}
+                                {isToday && <span className="calendar-day-cell__today-marker">{t('today')}</span>}
                             </div>
 
                             {hasSlots && (
@@ -250,7 +288,7 @@ const NextSlotCalendarModal = ({
                 </div>
                 <div className="calendar-slot__legend-item">
                     <div className="calendar-slot__legend-box calendar-slot__legend-box--break"></div>
-                    <span>{t('breaks_special_slots') || 'Ext. / Receso'}</span>
+                    <span>{t('breaks_special_slots')}</span>
                 </div>
             </div>
 
@@ -270,14 +308,55 @@ const NextSlotCalendarModal = ({
         </div>
     );
 
-    const renderListView = () => {
-        if (!selectedDate || selectedSlots.length === 0) {
+    // Without a chosen day, the list shows the upcoming days that have room.
+    const renderUpcomingDays = () => {
+        const upcoming = (nextSlotData?.results || [])
+            .filter(d => d.date >= todayIso && d.slots.length > 0);
+
+        if (upcoming.length === 0) {
             return (
                 <div className="calendar-empty">
-                    <p className="font-bold text-lg">{t('select_date_to_view')}</p>
-                    <Button onClick={() => setViewMode('calendar')} variant="secondary" className="mt-4">{t('view_calendar')}</Button>
+                    <p className="calendar-empty__text">{t('no_slots_available')}</p>
                 </div>
             );
+        }
+
+        return (
+            <div className="slots-list">
+                <div className="slots-list__header">
+                    <h3 className="slots-list__title">{t('upcoming_free_days')}</h3>
+                </div>
+                <ul className="slots-list__body slots-days">
+                    {upcoming.map(d => {
+                        const info = slotsByDate[d.date];
+                        const firstSlot = d.slots.find(s => !s.is_out_of_hours && !s.is_break) || d.slots[0];
+                        return (
+                            <li key={d.date}>
+                                <button
+                                    type="button"
+                                    className="slots-days__row"
+                                    onClick={() => handleDateClick(d.date, true)}
+                                >
+                                    <span className="slots-days__name">{d.dayName}</span>
+                                    <span className="slots-days__counts">
+                                        {info.inHours > 0 && <span className="calendar-slot__badge calendar-slot__badge--normal">{info.inHours}</span>}
+                                        {info.outHours > 0 && <span className="calendar-slot__badge calendar-slot__badge--extra">{info.outHours}</span>}
+                                        {info.breakSlotsCount > 0 && <span className="calendar-slot__badge calendar-slot__badge--break">{info.breakSlotsCount}</span>}
+                                        <span className="slots-days__first">{t('from_time')} {firstSlot.time}</span>
+                                        <Icon name="chevron_right" size="1.1rem" />
+                                    </span>
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        );
+    };
+
+    const renderListView = () => {
+        if (!selectedDate || selectedSlots.length === 0) {
+            return renderUpcomingDays();
         }
 
         const normalSlots = selectedSlots.filter(s => !s.is_out_of_hours && !s.is_break);
@@ -310,9 +389,8 @@ const NextSlotCalendarModal = ({
                                             <span className={`slots-list__time slots-list__time--${type}`}>
                                                 {slot.time}
                                             </span>
-                                            {type === 'before' && <span className="slots-list__tag-extra">EXTRA</span>}
-                                            {type === 'after' && <span className="slots-list__tag-extra">EXTRA</span>}
-                                            {type === 'break' && <span className="slots-list__tag-break">EXT</span>}
+                                            {(type === 'before' || type === 'after') && <span className="slots-list__tag-extra">{t('slot_tag_extra')}</span>}
+                                            {type === 'break' && <span className="slots-list__tag-break">{t('slot_tag_break')}</span>}
                                         </div>
                                     </td>
                                     <td className="slots-list__cell slots-list__cell--actions">
@@ -345,11 +423,11 @@ const NextSlotCalendarModal = ({
             <div className="slots-list">
                 <div className="slots-list__header">
                     <h3 className="slots-list__title">
-                        {slotsByDate[selectedDate]?.dayName} - {new Date(selectedDate + 'T12:00:00').toLocaleDateString()}
+                        {slotsByDate[selectedDate]?.dayName || new Date(selectedDate + 'T12:00:00').toLocaleDateString()}
                     </h3>
-                    <button onClick={() => setViewMode('calendar')} className="slots-list__back-btn flex items-center gap-1">
+                    <button type="button" onClick={handleBack} className="slots-list__back-btn">
                         <Icon name="arrow_back" size="1.1rem" />
-                        {t('back_to_calendar')}
+                        {openedFromList ? t('back_to_list') : t('back_to_calendar')}
                     </button>
                 </div>
                 <div className="slots-list__body">
@@ -365,7 +443,7 @@ const NextSlotCalendarModal = ({
     return (
         <Modal
             isOpen={isOpen}
-            onClose={onClose}
+            onClose={handleClose}
             title={
                 <div className="flex items-center gap-2">
                     <Icon name="search" size="1.2rem" />
@@ -396,8 +474,10 @@ const NextSlotCalendarModal = ({
                 </div>
 
                 <div className="calendar-slot-modal__footer">
-                    <span className="calendar-slot-modal__hint">{t('click_day_to_view')}</span>
-                    <Button variant="secondary" outline size="sm" onClick={onClose}>{t('close')}</Button>
+                    <span className="calendar-slot-modal__hint">
+                        {viewMode === 'calendar' && nextSlotData?.results?.length > 0 ? t('click_day_to_view') : ''}
+                    </span>
+                    <Button variant="secondary" outline size="sm" onClick={handleClose}>{t('close')}</Button>
                 </div>
             </div>
         </Modal>

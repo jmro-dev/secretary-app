@@ -6,6 +6,59 @@
     gap: 1rem;
 }
 
+/* Same height for calendar and list, so the modal does not jump between views */
+.calendar-slot-modal__content {
+    min-height: 31rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-slot-modal__content > * {
+    flex: 1;
+}
+
+/* Day cells: shorter than the main calendar so the month fits without scrolling */
+.calendar-slot-modal .calendar-slot__day {
+    aspect-ratio: auto;
+    height: 3.75rem;
+}
+
+/* Day state wins over the weekend column tint */
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--free {
+    background-color: var(--green-50);
+    border-color: var(--green-300);
+}
+
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--extra-only {
+    background-color: var(--amber-50);
+    border-color: var(--amber-300);
+}
+
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--unavailable {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+}
+
+.calendar-slot__day--unavailable .calendar-day-cell__number {
+    color: var(--gray-400);
+}
+
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--blank {
+    background: transparent;
+    border-color: transparent;
+}
+
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--past {
+    opacity: 0.5;
+}
+
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--free:hover,
+.calendar-slot-modal .calendar-grid__body > .calendar-slot__day--extra-only:hover,
+.calendar-slot__day:focus-visible {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
 .calendar-slot-controls {
     display: flex;
     justify-content: space-between;
@@ -16,8 +69,15 @@
     border: 1px solid var(--gray-200);
 }
 
-.calendar-slot-controls__checkbox {
+.calendar-slot-controls__checkbox,
+.calendar-slot-controls__label,
+.calendar-slot-controls__toggle-btn {
     display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.calendar-slot-controls__checkbox {
     align-items: center;
     gap: 0.5rem;
     cursor: pointer;
@@ -28,7 +88,7 @@
 
 .calendar-slot-controls__toggle-group {
     display: flex;
-    background-color: white;
+    background-color: var(--white);
     padding: 0.2rem;
     border-radius: 0.5rem;
     border: 1px solid var(--gray-200);
@@ -47,8 +107,8 @@
 }
 
 .calendar-slot-controls__toggle-btn--active {
-    background-color: var(--blue-600);
-    color: white;
+    background-color: var(--accent-color);
+    color: var(--white);
     box-shadow: var(--shadow-sm);
 }
 
@@ -144,7 +204,7 @@
 
 /* List View (Slots) */
 .slots-list {
-    background-color: white;
+    background-color: var(--white);
     border-radius: var(--radius);
     border: 1px solid var(--border-color);
     overflow: hidden;
@@ -154,8 +214,9 @@
 }
 
 .slots-list__header {
-    background-color: var(--blue-700);
-    color: white;
+    background-color: var(--gray-50);
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
     padding: 0.75rem 1.25rem;
     display: flex;
     justify-content: space-between;
@@ -168,20 +229,83 @@
     margin: 0;
 }
 
+.slots-list__title::first-letter {
+    text-transform: uppercase;
+}
+
 .slots-list__back-btn {
     font-size: 0.75rem;
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
     cursor: pointer;
     padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
+}
+
+.slots-list__back-btn:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
 }
 
 .slots-list__body {
-    max-height: 400px;
+    max-height: 26rem;
     overflow-y: auto;
+}
+
+/* Upcoming days (list view without a chosen day) */
+.slots-days {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.slots-days__row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--gray-100);
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-main);
+}
+
+.slots-days__row:hover,
+.slots-days__row:focus-visible {
+    background-color: var(--gray-50);
+    outline: none;
+}
+
+.slots-days__name {
+    font-weight: 700;
+}
+
+.slots-days__name::first-letter {
+    text-transform: uppercase;
+}
+
+.slots-days__counts {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+}
+
+.slots-days__first {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin-left: 0.25rem;
+    white-space: nowrap;
 }
 
 .slots-list__section-header {
@@ -303,10 +427,23 @@
 }
 
 .calendar-slot-modal__hint {
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.8125rem;
     color: var(--text-muted);
-    font-style: italic;
+}
+
+@media (max-width: 640px) {
+    .calendar-slot-modal__content {
+        min-height: 0;
+    }
+
+    .calendar-slot-modal .calendar-slot__day {
+        height: 3rem;
+    }
+
+    .calendar-slot-controls {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
 }
 
 .calendar-slot__load-more {
