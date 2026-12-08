@@ -139,7 +139,7 @@
     cursor: pointer;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 768px) {
     .finance-cash__channel {
         grid-template-columns: 1fr 1fr;
     }

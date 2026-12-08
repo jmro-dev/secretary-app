@@ -3,7 +3,7 @@
     bottom: 0;
     right: 1.25rem;
     width: 320px;
-    z-index: 9999;
+    z-index: var(--z-floating-chat);
     display: flex;
     flex-direction: column-reverse;
     align-items: flex-end;

@@ -189,6 +189,24 @@
     --space-lg: 1.5rem;
     --space-xl: 2rem;
     --space-3xl: 4rem;
+    /* Cortes de pantalla (las variables CSS no se pueden usar en @media; usar estos valores):
+       480px celular chico, 640px celular, 768px tablet / menú lateral plegable,
+       1024px notebook chica, 1280px notebook, 1400px modo compacto (layout.css), 1600px pantalla grande. */
+    /* Capas (z-index). Los valores chicos (1, 2, 10) dentro de un componente quedan locales.
+       Orden: barra lateral < sugerencias < listas desplegables < tooltip < chat flotante
+       < menú en celular < modales < pantalla completa (impresión) < carga < avisos. */
+    --z-sidebar: 50;
+    --z-nudge: 900;
+    --z-dropdown: 1000;
+    --z-tooltip: 1100;
+    --z-floating-chat: 1500;
+    --z-menu-backdrop: 1990;
+    --z-menu: 1995;
+    --z-modal: 2000;
+    --z-fullscreen: 3000;
+    --z-loading: 4000;
+    --z-toast: 5000;
+    --z-dev-watermark: 9000;
     /* UI Tokens */
     --radius: 1rem;
     --radius-sm: 0.5rem;

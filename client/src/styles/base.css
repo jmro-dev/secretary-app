@@ -36,7 +36,7 @@ body.dev-mode::before {
     font-weight: 900;
     color: rgba(25, 135, 84, 0.2); /* Darker green, semi-transparent overlay */
     -webkit-text-stroke: 1.5px rgba(150, 150, 150, 0.4); /* Soft grey border */
-    z-index: 999999; /* Overlays on top of cards and tables */
+    z-index: var(--z-dev-watermark);
     pointer-events: none;
     white-space: nowrap;
 }
@@ -50,7 +50,7 @@ body.dev-mode::after {
     color: white;
     padding: 8px 16px;
     border-radius: 8px;
-    z-index: 99999;
+    z-index: var(--z-dev-watermark);
     font-weight: bold;
     font-size: 0.9rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);

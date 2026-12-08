@@ -74,7 +74,7 @@
     line-height: 1;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .calendar-slot__badge {
         width: 14px;
         height: 14px;

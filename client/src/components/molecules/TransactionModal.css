@@ -38,7 +38,7 @@
 
 .transaction-modal__results {
     position: absolute;
-    z-index: 100;
+    z-index: var(--z-dropdown);
     width: 100%;
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
