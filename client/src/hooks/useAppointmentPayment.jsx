@@ -3,6 +3,7 @@ import AppointmentPaymentModal from '../components/molecules/AppointmentPaymentM
 import { financeService } from '../services/financeService';
 import { getApiErrorMessage } from '../utils/apiError';
 import { useModal } from '../context/ModalContext';
+import { formatMoney } from '../utils/format';
 
 /**
  * "Pagar" desde un turno (migración 45).
@@ -30,7 +31,7 @@ export const useAppointmentPayment = ({ fallback, onPaid, t }) => {
             return;
         }
         if (balance.paid_amount > 0 || balance.bonified) {
-            const paid = `$${new Intl.NumberFormat('es-AR').format(balance.paid_amount)}`;
+            const paid = formatMoney(balance.paid_amount);
             const msg = balance.bonified
                 ? 'Este turno está bonificado. ¿Registrar un cobro nuevo igual?'
                 : `El paciente no debe nada de este turno (ya pagó ${paid}). ¿Registrar un cobro nuevo igual?`;

@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useConfig } from '../context/ConfigContext';
 import { useAuth } from '../context/AuthContext';
 import { capitalizeFirst } from '../utils/stringUtils';
+import { formatMoney } from '../utils/format';
 
 /**
  * Hook to manage the appointment booking lifecycle.
@@ -63,8 +64,6 @@ export const useAppointmentBooking = (doctors) => {
 
     // --- PRIVATE UTILS ---
 
-    const formatCurrency = (val) =>
-        new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(val);
 
     const getBookingContext = useCallback(() => {
         if (!selectedPatientData || !date) return null;
@@ -75,12 +74,12 @@ export const useAppointmentBooking = (doctors) => {
 
         return {
             patient_name: selectedPatientData.full_name,
-            date: apptDateObj.toLocaleDateString(),
+            date: apptDateObj.toLocaleDateString('es-AR'),
             time: apptDateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             doctor_name: doctor?.full_name || 'Doctor',
             appointment_type: isVirtual ? 'VIRTUAL' : 'PRESENCIAL',
             appointment_location: isVirtual ? 'Virtual (Cima Salud)' : (settings.clinic_address || 'Montiel 1255'),
-            price: formatCurrency(isVirtual ? (doctor?.virtual_consultation_price || 0) : (doctor?.consultation_price || 0)),
+            price: formatMoney(isVirtual ? (doctor?.virtual_consultation_price || 0) : (doctor?.consultation_price || 0)),
             secretary_name: user?.name || 'Secretaría'
         };
     }, [selectedPatientData, date, doctors, selectedDoctor, type, settings.clinic_address, user?.name]);

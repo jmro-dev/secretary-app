@@ -52,7 +52,7 @@ const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return '';
         const d = new Date(dateStr);
-        return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return d.toLocaleDateString('es-AR') + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     };
 
     if (!isOpen) return null;
@@ -178,7 +178,7 @@ const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
                                             {history.licenses.map(l => (
                                                 <div key={l.id} className={`${baseClass}__record ${baseClass}__record--lic`}>
                                                     <div className={`${baseClass}__record-header`}>
-                                                        <span>Desde: {new Date(l.start_date).toLocaleDateString()}</span>
+                                                        <span>Desde: {new Date(l.start_date).toLocaleDateString('es-AR')}</span>
                                                         <span>{l.days_duration} {t('days') || 'Días'}</span>
                                                     </div>
                                                     <div className="mt-1 italic">{l.diagnosis}</div>

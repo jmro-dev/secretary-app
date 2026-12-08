@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatNumber } from '../../utils/format';
 
 /**
  * CurrencyInput Atom follows Atomic Design & BEM.
@@ -32,11 +33,7 @@ const CurrencyInput = ({
 
     const format = (val) => {
         if (!val && val !== 0) return '';
-        return new Intl.NumberFormat('es-AR', {
-            style: 'decimal',
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0
-        }).format(Number(val));
+        return formatNumber(val);
     };
 
     const handleChange = (e) => {

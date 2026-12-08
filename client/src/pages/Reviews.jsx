@@ -8,7 +8,7 @@ import Loading from '../components/atoms/Loading';
 import api from '../api/axios';
 import { useLanguage } from '../context/LanguageContext';
 import { useMessage } from '../context/MessageContext';
-import { formatDate } from '../utils/format';
+import { formatDate, formatMoney } from '../utils/format';
 import { getApiErrorMessage } from '../utils/apiError';
 import { appointmentLinkState } from '../utils/reviewLinks';
 import './Reviews.css';
@@ -113,13 +113,13 @@ const Reviews = () => {
                                         <Badge variant={item.status}>{t(item.status) || item.status}</Badge>
                                         {item.kind === 'debt' ? (
                                             <span className="reviews-item__change reviews-item__change--debt">
-                                                Debe <strong>${item.pending_amount.toLocaleString()}</strong>
-                                                {item.paid_amount > 0 && <span className="reviews-item__muted"> (pagó ${item.paid_amount.toLocaleString()})</span>}
+                                                Debe <strong>{formatMoney(item.pending_amount)}</strong>
+                                                {item.paid_amount > 0 && <span className="reviews-item__muted"> (pagó {formatMoney(item.paid_amount)})</span>}
                                             </span>
                                         ) : item.kind === 'institution_debt' ? (
                                             <span className="reviews-item__change reviews-item__change--debt">
-                                                {item.institution_name || 'La institución'} debe <strong>${item.institution_pending_amount.toLocaleString()}</strong>
-                                                {item.institution_paid_amount > 0 && <span className="reviews-item__muted"> (pagó ${item.institution_paid_amount.toLocaleString()})</span>}
+                                                {item.institution_name || 'La institución'} debe <strong>{formatMoney(item.institution_pending_amount)}</strong>
+                                                {item.institution_paid_amount > 0 && <span className="reviews-item__muted"> (pagó {formatMoney(item.institution_paid_amount)})</span>}
                                             </span>
                                         ) : item.kind === 'payment_status' ? (
                                             <span className="reviews-item__change">
@@ -135,7 +135,7 @@ const Reviews = () => {
                                     </div>
                                     {item.kind === 'payment_status' && (item.paid_amount > 0 || item.pending_amount > 0) && (
                                         <div className="reviews-item__muted">
-                                            Cobrado ${item.paid_amount.toLocaleString()} · Pendiente ${item.pending_amount.toLocaleString()}
+                                            Cobrado {formatMoney(item.paid_amount)} · Pendiente {formatMoney(item.pending_amount)}
                                         </div>
                                     )}
                                 </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import Badge from '../atoms/Badge';
 import Icon from '../atoms/Icon';
+import { formatMoney } from '../../utils/format';
 
 /**
  * InstitutionTransactionsTable Molecule.
@@ -119,7 +120,7 @@ const InstitutionTransactionsTable = ({
                                             </Badge>
                                         ) : '-'}
                                     </td>
-                                    <td className="text-right font-mono font-bold">${tr.amount}</td>
+                                    <td className="text-right font-mono font-bold">{formatMoney(tr.amount)}</td>
                                     <td className="text-center">
                                         <Badge variant={tr.payment_status === 'paid' ? 'green' : 'red'}>
                                             {t(tr.payment_status)}

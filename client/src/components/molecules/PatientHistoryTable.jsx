@@ -2,6 +2,7 @@ import React from 'react';
 import Icon from '../atoms/Icon';
 import Button from '../atoms/Button';
 import { formatDate, formatTime } from '../../utils/dateUtils';
+import { formatMoney } from '../../utils/format';
 
 const PatientHistoryTable = ({ details, t, onPayDebt }) => {
     return (
@@ -44,11 +45,11 @@ const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                             </span>
                                         </td>
                                         <td className="patient-details__history-cell text-success patient-details__table-cell-bold">
-                                            {Number(app.paid_amount) > 0 ? `$${app.paid_amount}` : '-'}
+                                            {Number(app.paid_amount) > 0 ? formatMoney(app.paid_amount) : '-'}
                                         </td>
                                         <td className="patient-details__history-cell">
                                             <div className={`patient-details__table-cell-bold ${Number(app.pending_amount) > 0 ? 'text-danger' : 'text-muted'}`}>
-                                                {Number(app.pending_amount) > 0 ? `$${app.pending_amount}` : '$0'}
+                                                {Number(app.pending_amount) > 0 ? formatMoney(app.pending_amount) : formatMoney(0)}
                                                 {Number(app.pending_amount) > 0 && (
                                                     <div className="patient-details__pay-action">
                                                         <Button

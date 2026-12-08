@@ -162,7 +162,7 @@ export const useDashboardController = () => {
                 patientDni: appt.patient_dni,
                 patientUserId: appt.patient_user_id,
                 doctorId: appt.doctor_id,
-                description: `Payment for appointment on ${new Date(appt.appointment_date).toLocaleDateString()}`,
+                description: `Payment for appointment on ${new Date(appt.appointment_date).toLocaleDateString('es-AR')}`,
                 apptId: appt.id
             },
             apptId: appt.id
@@ -227,7 +227,7 @@ export const useDashboardController = () => {
             }
         }
 
-        const dateStr = new Date(appt.appointment_date).toLocaleDateString();
+        const dateStr = new Date(appt.appointment_date).toLocaleDateString('es-AR');
         const timeStr = new Date(appt.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
         let message = '';
 

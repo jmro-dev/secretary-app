@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { formatDateTimeLong } from '../utils/dateUtils';
 
 export const useAppointmentUIHandlers = ({
     selectedDate,
@@ -42,7 +43,7 @@ export const useAppointmentUIHandlers = ({
             const offset = newDate.getTimezoneOffset() * 60000;
             const localISOTime = (new Date(newDate - offset)).toISOString().slice(0, 16);
 
-            if (await confirm(t('confirm_reschedule_to').replace('{date}', new Date(localISOTime).toLocaleString()))) {
+            if (await confirm(t('confirm_reschedule_to').replace('{date}', formatDateTimeLong(localISOTime)))) {
                 // This will be handled by the parent component
                 exitRescheduleMode();
             }
@@ -90,7 +91,7 @@ export const useAppointmentUIHandlers = ({
                 patientName: appt.patient_name || appt.full_name,
                 // Sin monto: el formulario pide el precio con la institución del turno.
                 institutionId: appt.institution_id ?? null,
-                description: `Turno - ${appt.patient_name || appt.full_name} - ${appt.appointment_date ? new Date(appt.appointment_date).toLocaleDateString() : 'Sin Fecha'}`,
+                description: `Turno - ${appt.patient_name || appt.full_name} - ${appt.appointment_date ? new Date(appt.appointment_date).toLocaleDateString('es-AR') : 'Sin Fecha'}`,
                 doctorId: appt.doctor_id,
                 appointment_id: appt.id,
                 // Convertir patient_id a user_id para la tabla transactions

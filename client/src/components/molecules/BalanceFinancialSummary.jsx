@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatMoney } from '../../utils/format';
 
 /**
  * BalanceFinancialSummary Molecule.
@@ -22,28 +23,28 @@ const BalanceFinancialSummary = ({
             <div className="balance-view__summary-item">
                 <span>Total Turnos:</span>
                 <span className="balance-view__amount balance-view__amount--positive">
-                    $ {totalAppts.toLocaleString()}
+                    {formatMoney(totalAppts)}
                 </span>
             </div>
 
             <div className="balance-view__summary-item">
                 <span>Total Recetas:</span>
                 <span className="balance-view__amount balance-view__amount--positive">
-                    $ {totalPres.toLocaleString()}
+                    {formatMoney(totalPres)}
                 </span>
             </div>
 
             <div className="balance-view__summary-item">
                 <span>Total Licencias:</span>
                 <span className="balance-view__amount balance-view__amount--positive">
-                    $ {totalLicenses.toLocaleString()}
+                    {formatMoney(totalLicenses)}
                 </span>
             </div>
 
             <div className="balance-view__summary-item">
                 <span>Total Certificados:</span>
                 <span className="balance-view__amount balance-view__amount--positive">
-                    $ {totalCertificates.toLocaleString()}
+                    {formatMoney(totalCertificates)}
                 </span>
             </div>
 
@@ -51,24 +52,24 @@ const BalanceFinancialSummary = ({
                 <div className="balance-view__summary-item">
                     <span>Otros Ingresos / Cobro Deudas:</span>
                     <span className="balance-view__amount balance-view__amount--positive">
-                        $ {otherOrPastIncome.toLocaleString()}
+                        {formatMoney(otherOrPastIncome)}
                     </span>
                 </div>
             )}
 
             <div className="balance-view__summary-item balance-view__summary-item--subtotal">
                 <span>SUBTOTAL INGRESOS:</span>
-                <span>$ {totalIncome.toLocaleString()}</span>
+                <span>{formatMoney(totalIncome)}</span>
             </div>
 
             <div className="balance-view__summary-item balance-view__summary-item--withdrawals">
                 <span>(+) Retiros Doctora:</span>
-                <span>$ {totalWithdrawals.toLocaleString()}</span>
+                <span>{formatMoney(totalWithdrawals)}</span>
             </div>
 
             <div className="balance-view__summary-item balance-view__summary-item--net">
                 <span>RESULTADO NETO:</span>
-                <span>$ {netTotal.toLocaleString()}</span>
+                <span>{formatMoney(netTotal)}</span>
             </div>
         </section>
     );

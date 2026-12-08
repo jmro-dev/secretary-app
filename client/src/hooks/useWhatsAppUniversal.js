@@ -3,6 +3,7 @@ import { useConfig } from '../context/ConfigContext';
 import { useAuth } from '../context/AuthContext';
 import { copyToClipboard } from '../utils/clipboardUtils';
 import api from '../api/axios';
+import { formatMoney } from '../utils/format';
 
 export const useWhatsAppUniversal = (doctors) => {
     const { showMessage } = useMessage();
@@ -53,7 +54,7 @@ export const useWhatsAppUniversal = (doctors) => {
             const metaParamsOrder = settings.meta_reminder_params_order;
 
             if (settings.meta_phone_number_id && metaTemplateName && metaParamsOrder) {
-                const dateStr = new Date(appt.appointment_date).toLocaleDateString();
+                const dateStr = new Date(appt.appointment_date).toLocaleDateString('es-AR');
                 const timeStr = new Date(appt.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
                 const isVirtual = appt.type === 'virtual';
 
@@ -69,7 +70,7 @@ export const useWhatsAppUniversal = (doctors) => {
                     doctor_name: doctorName,
                     appointment_type: isVirtual ? 'VIRTUAL' : 'PRESENCIAL',
                     appointment_location: address,
-                    price: new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(consultationPrice),
+                    price: formatMoney(consultationPrice),
                     secretary_name: user.name || 'Secretaría',
                     cbu: doctor?.cbu || '',
                     alias: doctor?.alias || '',
@@ -83,7 +84,7 @@ export const useWhatsAppUniversal = (doctors) => {
             }
         }
 
-        const dateStr = new Date(appt.appointment_date).toLocaleDateString();
+        const dateStr = new Date(appt.appointment_date).toLocaleDateString('es-AR');
         const timeStr = new Date(appt.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
         const doctor = doctors.find(d => Number(d.id) === Number(appt.doctor_id));
         const isVirtual = appt.type === 'virtual';
@@ -119,7 +120,7 @@ export const useWhatsAppUniversal = (doctors) => {
             .replace(/{doctor_name}/g, appt.doctor_name)
             .replace(/{appointment_type}/g, isVirtual ? 'VIRTUAL' : 'PRESENCIAL')
             .replace(/{appointment_location}/g, address)
-            .replace(/{price}/g, new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(apptPrice))
+            .replace(/{price}/g, formatMoney(apptPrice))
             .replace(/{secretary_name}/g, user.name || 'Secretaria')
             .replace(/{cbu}/g, doctor?.cbu || '')
             .replace(/{alias}/g, doctor?.alias || '')
