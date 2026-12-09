@@ -23,6 +23,11 @@ const CurrencyInput = ({
 
     const combinedClassName = `${baseClass} ${variantClass} ${sizeClass} ${className}`.trim();
 
+    const format = (val) => {
+        if (!val && val !== 0) return '';
+        return formatNumber(val);
+    };
+
     useEffect(() => {
         if (value !== undefined && value !== null) {
             setDisplayValue(format(value));
@@ -30,11 +35,6 @@ const CurrencyInput = ({
             setDisplayValue('');
         }
     }, [value]);
-
-    const format = (val) => {
-        if (!val && val !== 0) return '';
-        return formatNumber(val);
-    };
 
     const handleChange = (e) => {
         const inputVal = e.target.value;

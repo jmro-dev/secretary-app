@@ -106,8 +106,12 @@ export const useAppointmentsPageController = () => {
         }
     }, [viewDoctorId, selectedDoctor]);
 
+    // Tipo por defecto del turno (presencial / virtual) según el horario del médico elegido ese día.
+    // Una sola consulta por cambio, y si el médico o la fecha cambian antes de que llegue la respuesta,
+    // la respuesta vieja se descarta (antes se pedía dos veces y una respuesta vieja podía pisar el tipo).
     useEffect(() => {
         if (!selectedDoctor || !booking.date) return;
+        let stale = false;
         const updateType = async () => {
             try {
                 let relevantSchedule = doctorSchedule;
@@ -115,21 +119,23 @@ export const useAppointmentsPageController = () => {
                     const res = await api.get(`/schedules/${selectedDoctor}`);
                     relevantSchedule = res.data;
                 }
-                if (!relevantSchedule?.length) return;
+                if (stale || !relevantSchedule?.length) return;
                 const dateObj = new Date(booking.date.includes('T') ? booking.date : booking.date.replace(' ', 'T'));
                 const config = relevantSchedule.find(s => s.day_of_week === dateObj.getDay());
                 setType(config?.default_type || 'consultation');
             } catch (err) { console.error(err); }
         };
         updateType();
-        updateType();
-    }, [selectedDoctor, booking.date, doctorSchedule]);
+        return () => { stale = true; };
+    }, [selectedDoctor, booking.date, doctorSchedule, viewDoctorId, setType]);
 
     // Fetch Calendar Stats (Slots Count)
+    const statsYear = selectedDate.getFullYear();
+    const statsMonth = selectedDate.getMonth() + 1;
     useEffect(() => {
         if (!viewDoctorId) return;
-        const year = selectedDate.getFullYear();
-        const month = selectedDate.getMonth() + 1;
+        const year = statsYear;
+        const month = statsMonth;
 
         const fetchStats = async () => {
             try {
@@ -138,7 +144,7 @@ export const useAppointmentsPageController = () => {
             } catch (e) { console.error("Stats fetch error:", e); }
         };
         fetchStats();
-    }, [viewDoctorId, selectedDate.getMonth(), selectedDate.getFullYear(), appointments.length]);
+    }, [viewDoctorId, statsMonth, statsYear, appointments.length]);
 
     const rescheduleAppt = location.state?.rescheduleAppt;
     const syncAppt = location.state?.syncAppt;
