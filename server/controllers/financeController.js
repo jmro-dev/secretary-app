@@ -300,6 +300,14 @@ const sendCashError = (res, err, context, fallback) => {
     res.status(statusCode).json({ error: statusCode >= 500 ? fallback : err.message });
 };
 
+exports.getCashReminder = async (req, res) => {
+    try {
+        res.json(await cashService.getReminder());
+    } catch (err) {
+        sendCashError(res, err, 'getCashReminder', 'No se pudo leer el aviso de caja.');
+    }
+};
+
 exports.getCashBox = async (req, res) => {
     try {
         res.json(await cashService.getCashBox(req.query.doctor_id));

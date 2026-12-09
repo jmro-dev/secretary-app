@@ -38,6 +38,7 @@ router.get('/stats', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE), finan
 // Caja, cierres, resumen y movimientos: cálculos en la base (migraciones 46 y 47)
 const manageFinance = [verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE)];
 router.get('/cash', ...manageFinance, financeController.getCashBox);
+router.get('/cash/reminder', ...manageFinance, financeController.getCashReminder);
 router.get('/summary', ...manageFinance, financeController.getSummary);
 router.get('/ledger', ...manageFinance, financeController.getLedger);
 router.post('/cash/close', ...manageFinance, financeController.closeCashUntil);

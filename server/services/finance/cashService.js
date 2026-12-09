@@ -78,6 +78,28 @@ async function inTransaction(fn) {
 
 class CashService {
     // Caja actual y días sin cerrar, por médico y medio.
+    // Aviso de entrega de caja (migración 62): por médico, lo que hay para entregar y si ya pasó el
+    // corte del día sin ninguna entrega registrada hoy (due). La base decide; la app solo pregunta.
+    async getReminder() {
+        const rows = await pool.query(
+            `SELECT doctor_id, doctor_name, cash_amount, other_amount, total, cutoff_at, due,
+                    fn_local_today() AS today
+               FROM v_cash_reminder ORDER BY doctor_name`);
+        const todayRow = rows[0] ? rows[0].today : (await pool.query('SELECT fn_local_today() AS today'))[0].today;
+        return {
+            today: day(todayRow),
+            doctors: rows.map(r => ({
+                doctor_id: r.doctor_id,
+                doctor_name: r.doctor_name,
+                cash_amount: num(r.cash_amount),
+                other_amount: num(r.other_amount),
+                total: num(r.total),
+                cutoff_at: r.cutoff_at,
+                due: Number(r.due) === 1
+            }))
+        };
+    }
+
     async getCashBox(doctorIdRaw) {
         const doctorId = parseDoctorId(doctorIdRaw);
         const where = doctorId ? 'WHERE doctor_id = ?' : 'WHERE doctor_id IS NOT NULL';

@@ -46,6 +46,8 @@ export const financeService = {
     },
 
     // Finanzas: caja, días sin cerrar, resumen y movimientos (calculados en la base).
+    // Aviso de entrega de caja a las 13 hs (migración 62).
+    getCashReminder: async () => (await api.get('/finances/cash/reminder')).data,
     getCashBox: async (doctorId) => (await api.get('/finances/cash', { params: { doctor_id: doctorId || undefined } })).data,
     getSummary: async (doctorId) => (await api.get('/finances/summary', { params: { doctor_id: doctorId || undefined } })).data,
     getLedger: async (params) => (await api.get('/finances/ledger', { params })).data,
