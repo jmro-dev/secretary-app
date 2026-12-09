@@ -2,6 +2,7 @@ const userRepository = require('../../repositories/userRepository');
 const userAccountService = require('../../services/UserAccountService');
 const { logAction } = require('../../utils/audit');
 const bcrypt = require('bcrypt');
+const { dbRuleMessage } = require('../../utils/dbRuleMessage');
 
 /**
  * UserAccountController
@@ -41,6 +42,8 @@ exports.createUser = async (req, res) => {
         logAction(req, 'ADMIN_CREATE_USER', `Created user ${req.body.username} (${req.body.role})`);
         res.status(201).json({ message: "User created", userId });
     } catch (err) {
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).send(ruleMsg);
         console.error("Create User Error:", err);
         res.status(500).send("Server Error: " + err.message);
     }
@@ -53,6 +56,8 @@ exports.updateUser = async (req, res) => {
         logAction(req, 'ADMIN_UPDATE_USER', `Updated user ${id}`);
         res.json({ message: "User updated" });
     } catch (err) {
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).send(ruleMsg);
         console.error("Update User Error:", err);
         res.status(500).send("Server Error: " + err.message);
     }
