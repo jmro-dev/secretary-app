@@ -15,7 +15,8 @@ const { ValidationError, NotFoundError } = require('../../utils/errors');
  */
 
 const CHANNELS = ['cash', 'transfer', 'debit', 'credit', 'mercadopago'];
-const STATUSES = ['paid', 'pending', 'void'];
+// 'future' = pendientes de turnos que no llegaron o pedidos sin hacer (fn_debt_state 'scheduled').
+const STATUSES = ['paid', 'pending', 'void', 'future'];
 const KINDS = ['income', 'expense', 'delivery'];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -226,7 +227,15 @@ class CashService {
         if (from) { where.push('t.transaction_date >= ?'); params.push(`${from} 00:00:00`); }
         if (to) { where.push('t.transaction_date < DATE_ADD(?, INTERVAL 1 DAY)'); params.push(to); }
         if (ch) { where.push('fn_payment_channel(t.method) = ?'); params.push(ch); }
-        if (status) { where.push('t.status = ?'); params.push(status); }
+        // Lo "a futuro" no es plata de hoy: va en su propio filtro y no se mezcla con los movimientos.
+        if (status === 'future') {
+            where.push("t.status = 'pending' AND fn_debt_state(t.appointment_id, t.request_id, t.rental_id) = 'scheduled'");
+        } else {
+            if (status) { where.push('t.status = ?'); params.push(status); }
+            if (status !== 'paid' && status !== 'void') {
+                where.push("NOT (t.status = 'pending' AND fn_debt_state(t.appointment_id, t.request_id, t.rental_id) = 'scheduled')");
+            }
+        }
         if (kind === 'delivery') where.push("(COALESCE(t.is_withdrawal, 0) = 1 OR t.type = 'withdrawal')");
         if (kind === 'income') where.push("(COALESCE(t.is_withdrawal, 0) = 0 AND t.type LIKE 'income%')");
         if (kind === 'expense') where.push("(COALESCE(t.is_withdrawal, 0) = 0 AND t.type LIKE 'expense%')");
