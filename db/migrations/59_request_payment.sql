@@ -6,7 +6,8 @@
 --   1. fn_request_patient_pending(pedido): lo que debe el paciente por el pedido.
 --   2. sp_pay_request_debt(pedido, monto, medio, prefijo): imputa el pago a esas deudas (la más vieja
 --      primero; si alcanza para parte, el resto queda pendiente) y rechaza si supera lo que se debe.
---   3. sp_sync_request_payment_status: ya no cuenta los movimientos ANULADOS (antes un pedido cuya
+--   3. sp_sync_request_payment_status: respeta un pedido bonificado a mano mientras no tenga deuda (y
+--      uno "pagado" sin ningún movimiento, datos viejos); ya no cuenta los movimientos ANULADOS (antes un pedido cuya
 --      deuda se anuló podía figurar "pagado" o "bonificado") y guarda el medio del último pago. El
 --      servidor lo usa en vez de calcular el estado por su cuenta.
 
@@ -23,6 +24,11 @@ BEGIN
     DECLARE v_pending DECIMAL(15,2) DEFAULT 0;
     DECLARE v_bonified INT DEFAULT 0;
     DECLARE v_status VARCHAR(20);
+    DECLARE v_current VARCHAR(20);
+    DECLARE v_void_rows INT DEFAULT 0;
+
+    SELECT payment_status INTO v_current FROM medical_requests WHERE id = p_request_id;
+    SELECT COUNT(*) INTO v_void_rows FROM transactions WHERE request_id = p_request_id AND status = 'void';
 
     SELECT COUNT(*),
            COALESCE(SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END), 0),
@@ -32,7 +38,13 @@ BEGIN
       FROM transactions
      WHERE request_id = p_request_id AND status <> 'void';
 
-    IF v_total_rows = 0 THEN
+    IF v_current = 'bonified' AND v_pending = 0 THEN
+        -- Bonificado a mano (muchos sin ningún movimiento): se respeta mientras no haya deuda.
+        SET v_status = 'bonified';
+    ELSEIF v_total_rows = 0 AND v_void_rows = 0 AND v_current = 'paid' THEN
+        -- Pagado sin movimientos (datos viejos): no hay nada que recalcular.
+        SET v_status = 'paid';
+    ELSEIF v_total_rows = 0 THEN
         SET v_status = 'pending', v_pending = 0;
     ELSEIF v_bonified = v_total_rows THEN
         SET v_status = 'bonified', v_pending = 0;
