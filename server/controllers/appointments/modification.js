@@ -47,15 +47,6 @@ exports.updateStatus = async (req, res) => {
     }
 };
 
-exports.updatePaymentStatus = async (req, res) => {
-    try {
-        await modificationService.updatePaymentStatus(req.params.id, req.body.status, req.user.user_id);
-        res.json({ message: "Payment status updated" });
-    } catch (err) {
-        handleError(res, err, 'updatePaymentStatus');
-    }
-};
-
 exports.updateType = async (req, res) => {
     try {
         const result = await modificationService.updateType(req.params.id, req.body.type, req.user.user_id, req.user.role);
