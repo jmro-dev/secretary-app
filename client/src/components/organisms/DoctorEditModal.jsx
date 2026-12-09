@@ -122,13 +122,6 @@ const DoctorEditModal = ({
                                         onChange={e => onChangeData({ appointment_duration: e.target.value })}
                                     />
                                 </FormGroup>
-                                <FormGroup label="Descanso (min)">
-                                    <Input
-                                        type="number"
-                                        value={data.break_duration}
-                                        onChange={e => onChangeData({ break_duration: e.target.value })}
-                                    />
-                                </FormGroup>
                             </div>
 
                             <div className="doctor-edit-modal__overturn-section">
@@ -158,7 +151,7 @@ const DoctorEditModal = ({
                                         onChange={val => onChangeData({ force_hour_alignment: val })}
                                     />
                                     <p className="doctor-edit-modal__overturn-help">
-                                        {t('force_hour_alignment_help') || "Si un turno arranca 8:15, el siguiente será clavado a las 9:00, luego 10:00, etc."}
+                                        {t('force_hour_alignment_help') || "Solo para los sobreturnos: si uno arranca 8:15, el siguiente se corre a las 9:00, luego 10:00. Los bloques de horario tienen su propia casilla \"Coord. :00\"."}
                                     </p>
                                 </div>
                             </div>

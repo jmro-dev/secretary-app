@@ -868,8 +868,8 @@ export const es = {
     overturn_start_label: "Inicio Sobreturnos",
     overturn_end_label: "Fin Sobreturnos",
     overturn_help_text: "* Este rango define cuándo se buscan turnos al activar 'Ver fuera de horario'.",
-    force_hour_alignment_label: "Coordinar con minuto cero (:00)",
-    force_hour_alignment_help: "Si un turno arranca 8:15, el siguiente será clavado a las 9:00, luego 10:00, etc.",
+    force_hour_alignment_label: "Sobreturnos en hora en punto (:00)",
+    force_hour_alignment_help: "Solo para los sobreturnos: si uno arranca 8:15, el siguiente se corre a las 9:00, luego 10:00. Los bloques de horario tienen su propia casilla \"Coord. :00\".",
 
     // New Features i18n
     create_new_patient: "Crear nuevo paciente",
