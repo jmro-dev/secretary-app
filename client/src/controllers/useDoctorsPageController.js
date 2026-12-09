@@ -163,10 +163,8 @@ export const useDoctorsPageController = () => {
                 });
                 showMessage(t('doctor_created') || "Doctor creado exitosamente", "success");
             } else {
-                await Promise.all([
-                    api.put(`/users/doctors/${data.id}`, data),
-                    api.put(`/schedules/${data.id}`, { schedule })
-                ]);
+                // Datos y horarios juntos: el servidor los guarda en una sola transacción
+                await api.put(`/users/doctors/${data.id}`, { ...data, schedule });
                 showMessage(t('doctor_updated') || "Doctor actualizado exitosamente", "success");
             }
             setModalState(prev => ({ ...prev, isOpen: false }));

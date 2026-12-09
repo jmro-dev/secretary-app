@@ -1,6 +1,8 @@
 const doctorRepository = require('../repositories/doctorRepository');
 const phoneRepository = require('../repositories/phoneRepository');
 const { ROLES } = require('../constants/roles');
+const scheduleRepository = require('../repositories/scheduleRepository');
+const { pool } = require('../db');
 
 /**
  * DoctorService
@@ -26,23 +28,42 @@ class DoctorService {
      */
     async updateDoctor(user, id, updates) {
         await this._checkPermissions(user, id);
-        const { phoneNumbers } = updates || {};
+        const { phoneNumbers, schedule } = updates || {};
         const doctorUpdates = {};
         for (const [key, value] of Object.entries(updates || {})) {
             if (doctorRepository.UPDATABLE_COLUMNS.has(key)) doctorUpdates[key] = value;
         }
 
-        // 1. Update doctor profile
-        if (Object.keys(doctorUpdates).length > 0) {
-            await doctorRepository.updateById(id, doctorUpdates);
-        }
+        // Datos, teléfonos y horarios en UNA transacción: si algo falla (ej.: dos bloques que se pisan,
+        // migración 56), no queda nada a medias.
+        const conn = await pool.getConnection();
+        try {
+            await conn.beginTransaction();
 
-        // 2. Handle Phone Numbers
-        if (phoneNumbers !== undefined) {
-            const primaryPhone = await phoneRepository.syncPhones('doctor', id, phoneNumbers);
-            if (primaryPhone) {
-                await doctorRepository.updateById(id, { phone: primaryPhone });
+            if (Object.keys(doctorUpdates).length > 0) {
+                await doctorRepository.updateById(id, doctorUpdates, conn);
             }
+
+            if (phoneNumbers !== undefined) {
+                const primaryPhone = await phoneRepository.syncPhones('doctor', id, phoneNumbers, conn);
+                if (primaryPhone) {
+                    await doctorRepository.updateById(id, { phone: primaryPhone }, conn);
+                }
+            }
+
+            if (Array.isArray(schedule)) {
+                await scheduleRepository.deleteByDoctor(id, conn);
+                for (const item of schedule) {
+                    await scheduleRepository.create({ ...item, doctor_id: id }, conn);
+                }
+            }
+
+            await conn.commit();
+        } catch (err) {
+            await conn.rollback();
+            throw err;
+        } finally {
+            conn.release();
         }
     }
 
