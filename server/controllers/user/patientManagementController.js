@@ -1,4 +1,5 @@
 const patientService = require('../../services/patientService');
+const { dbRuleMessage } = require('../../utils/dbRuleMessage');
 const { logCRUD } = require('../../utils/audit');
 
 /**
@@ -33,6 +34,8 @@ exports.updatePatientDetails = async (req, res) => {
         logCRUD(req, 'UPDATE_PATIENT_DETAILS', 'patient', req.params.id, oldData, newData);
         res.send("Patient updated successfully");
     } catch (err) {
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).send(ruleMsg);
         console.error(err);
         res.status(500).send("Server Error");
     }

@@ -1,5 +1,6 @@
 const loginLimiter = require('../middleware/loginLimiter');
 const authService = require('../services/authService');
+const { dbRuleMessage } = require('../utils/dbRuleMessage');
 
 /**
  * register
@@ -17,6 +18,8 @@ exports.register = async (req, res) => {
     } catch (err) {
         console.error("Register Error:", err);
         if (err.message === 'Invalid role') return res.status(403).send('Solo se pueden registrar pacientes');
+        const ruleMsg = dbRuleMessage(err);
+        if (ruleMsg) return res.status(400).send(ruleMsg);
         res.status(err.message === 'User already exists' ? 409 : 400).send(err.message);
     }
 };
