@@ -1,21 +1,24 @@
 const { pool } = require('../db');
 const { logAction } = require('../utils/audit');
 const bcrypt = require('bcrypt');
+const crypto = require('crypto');
 
 /**
  * RestoreService
- * Handles restoration of items from the Recycle Bin.
+ * Restaura lo que está en la papelera (recycle_bin), en una sola transacción: o vuelve todo o nada.
+ * Las copias pueden ser viejas: cada fila se inserta solo con las columnas que la tabla tiene hoy.
  */
 class RestoreService {
     async restoreItem(req, id) {
         const conn = await pool.getConnection();
         try {
             const rows = await conn.query("SELECT * FROM recycle_bin WHERE id = ?", [id]);
-            if (rows.length === 0) throw new Error("Item not found in recycle bin");
+            if (rows.length === 0) throw new Error("No está en la papelera.");
 
             const item = rows[0];
             const data = JSON.parse(item.data);
             const { entity_type } = item;
+            this._columns = new Map();
 
             await conn.beginTransaction();
 
@@ -33,7 +36,7 @@ class RestoreService {
                     await this._restoreMedicalRequest(conn, data);
                     break;
                 default:
-                    throw new Error(`Unsupported entity type: ${entity_type}`);
+                    throw new Error(`No se puede restaurar un elemento de tipo ${entity_type}.`);
             }
 
             await conn.query("DELETE FROM recycle_bin WHERE id = ?", [id]);
@@ -49,139 +52,128 @@ class RestoreService {
         }
     }
 
+    // --- helpers ---
+
+    async _tableColumns(conn, table) {
+        if (!this._columns.has(table)) {
+            const cols = await conn.query(
+                "SELECT COLUMN_NAME AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND EXTRA NOT LIKE '%GENERATED%'",
+                [table]);
+            this._columns.set(table, new Set(cols.map(r => r.c)));
+        }
+        return this._columns.get(table);
+    }
+
+    // Inserta una fila de la copia con las columnas que existen hoy; overrides pisa valores.
+    async _insertRow(conn, table, row, overrides = {}) {
+        const cols = await this._tableColumns(conn, table);
+        const data = { ...row, ...overrides };
+        const keys = Object.keys(data).filter(k => cols.has(k));
+        if (keys.length === 0) return null;
+        const res = await conn.query(
+            `INSERT INTO \`${table}\` (${keys.map(k => `\`${k}\``).join(', ')}) VALUES (${keys.map(() => '?').join(', ')})`,
+            keys.map(k => this._value(data[k])));
+        return res.insertId;
+    }
+
+    // Las fechas de la copia vienen como texto ISO en UTC (JSON.stringify de un Date): se vuelven a
+    // Date para que el driver las guarde en la hora local, igual que cuando se leyeron.
+    _value(v) {
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(v)) {
+            return new Date(v);
+        }
+        // Columnas SET (ej.: services de la cobertura) llegan como lista
+        if (Array.isArray(v)) return v.join(',');
+        if (v !== null && typeof v === 'object') return JSON.stringify(v);
+        return v;
+    }
+
+    async _exists(conn, table, id) {
+        const rows = await conn.query(`SELECT 1 FROM \`${table}\` WHERE id = ?`, [id]);
+        return rows.length > 0;
+    }
+
+    // Usuario nuevo con clave al azar (nadie la conoce: se entra con los accesos de siempre o se la
+    // resetea desde Usuarios). Si el nombre ya está tomado, se le agrega un sufijo.
+    async _createUser(conn, username, role) {
+        let name = String(username || `restaurado_${role}_${Date.now()}`);
+        const taken = await conn.query("SELECT 1 FROM users WHERE username = ?", [name]);
+        if (taken.length > 0) name = `${name}_restaurado_${Date.now()}`;
+        const hash = await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10);
+        const res = await conn.query("INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)", [name, hash, role]);
+        return res.insertId;
+    }
+
+    // --- tipos ---
+
     async _restorePatient(conn, data) {
-        const { profile, appointments, files, medical_requests, assigned_doctors } = data;
-        const username = profile.email || profile.dni || `restored_patient_${Date.now()}`;
-        const passwordHash = await bcrypt.hash('123456', 10);
-
-        const [uRes] = await conn.query(
-            "INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'patient')",
-            [username, passwordHash]
-        );
-        const newUserId = uRes.insertId;
-
-        await conn.query(`
-            INSERT INTO patients (
-                id, user_id, first_name, last_name, full_name, dob, phone, email,
-                medical_history, dni, affiliate_number, insurance_id, institution_id, 
-                tariff_percent, tariff_override, behavior_rating, is_new_patient,
-                visit_interval_days, prescription_interval_days, next_suggested_visit_date, 
-                next_suggested_prescription_date, license_expiry_date,
-                street_name, street_number, floor, apartment, city, province, country
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `, [
-            profile.id, newUserId, profile.first_name, profile.last_name, profile.full_name,
-            profile.dob, profile.phone, profile.email,
-            profile.medical_history, profile.dni, profile.affiliate_number,
-            profile.insurance_id, profile.institution_id,
-            profile.tariff_percent, profile.tariff_override,
-            profile.behavior_rating, profile.is_new_patient,
-            profile.visit_interval_days, profile.prescription_interval_days,
-            profile.next_suggested_visit_date, profile.next_suggested_prescription_date,
-            profile.license_expiry_date,
-            profile.street_name, profile.street_number, profile.floor, profile.apartment,
-            profile.city, profile.country
-        ]);
-
-        if (assigned_doctors?.length) {
-            for (const pd of assigned_doctors) {
-                const [dCheck] = await conn.query("SELECT id FROM doctors WHERE id = ?", [pd.doctor_id]);
-                if (dCheck.length > 0) {
-                    await conn.query("INSERT IGNORE INTO patient_doctors (patient_id, doctor_id) VALUES (?, ?)", [profile.id, pd.doctor_id]);
-                }
-            }
+        const { profile, appointments, files, medical_requests, assigned_doctors, coverages, phones, medications } = data;
+        if (await this._exists(conn, 'patients', profile.id)) {
+            throw new Error(`El paciente ${profile.full_name} ya existe (id ${profile.id}): no hay nada que restaurar.`);
         }
 
-        if (files?.length) {
-            for (const f of files) {
-                let uploader = f.uploaded_by;
-                const [uCheck] = await conn.query("SELECT id FROM users WHERE id = ?", [uploader]);
-                if (uCheck.length === 0) uploader = newUserId;
+        const username = data.user?.username || profile.email || profile.dni;
+        const newUserId = await this._createUser(conn, username, 'patient');
+        await this._insertRow(conn, 'patients', profile, { user_id: newUserId });
 
-                await conn.query(`
-                    INSERT INTO patient_files (id, patient_id, uploaded_by, file_name, file_url, file_type, description, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                 `, [f.id, profile.id, uploader, f.file_name, f.file_url, f.file_type, f.description, f.created_at]);
+        for (const pd of assigned_doctors || []) {
+            if (await this._exists(conn, 'doctors', pd.doctor_id)) {
+                await conn.query("INSERT IGNORE INTO patient_doctors (patient_id, doctor_id) VALUES (?, ?)", [profile.id, pd.doctor_id]);
             }
         }
-
-        if (appointments?.length) {
-            for (const app of appointments) {
-                const [dCheck] = await conn.query("SELECT id FROM doctors WHERE id = ?", [app.doctor_id]);
-                if (dCheck.length === 0) continue;
-
-                await conn.query(`
-                    INSERT INTO appointments (
-                        id, patient_id, doctor_id, consultorio_id, appointment_date, reason, status, 
-                        cancellation_reason, cost, is_paid, payment_status, google_event_id, 
-                        is_out_of_hours, type, created_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                `, [
-                    app.id, profile.id, app.doctor_id, app.consultorio_id, app.appointment_date,
-                    app.reason, app.status, app.cancellation_reason, app.cost, app.is_paid,
-                    app.payment_status, app.google_event_id, app.is_out_of_hours, app.type, app.created_at
-                ]);
-            }
+        for (const ph of phones || []) {
+            await this._insertRow(conn, 'phone_numbers', ph);
         }
-
-        if (medical_requests?.length) {
-            for (const req of medical_requests) {
-                await conn.query(`
-                    INSERT INTO medical_requests (
-                        id, type, patient_id, doctor_id, requires_doctor_approval, secretary_id, 
-                        status, request_note, doctor_note, created_at, updated_at, payment_status, 
-                        debt_amount, completed_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                 `, [
-                    req.id, req.type, profile.id, req.doctor_id, req.requires_doctor_approval,
-                    req.secretary_id, req.status, req.request_note, req.doctor_note,
-                    req.created_at, req.updated_at, req.payment_status, req.debt_amount, req.completed_at
-                ]);
-            }
+        for (const f of files || []) {
+            const uploader = (await this._exists(conn, 'users', f.uploaded_by)) ? f.uploaded_by : newUserId;
+            await this._insertRow(conn, 'patient_files', f, { patient_id: profile.id, uploaded_by: uploader });
+        }
+        for (const m of medications || []) {
+            const addedBy = m.added_by && (await this._exists(conn, 'users', m.added_by)) ? m.added_by : null;
+            await this._insertRow(conn, 'patient_medications', m, { patient_id: profile.id, added_by: addedBy });
+        }
+        for (const c of coverages || []) {
+            const createdBy = c.created_by && (await this._exists(conn, 'users', c.created_by)) ? c.created_by : null;
+            await this._insertRow(conn, 'patient_coverages', c, { patient_id: profile.id, created_by: createdBy });
+        }
+        for (const app of appointments || []) {
+            if (!(await this._exists(conn, 'doctors', app.doctor_id))) continue;
+            await this._insertRow(conn, 'appointments', app, { patient_id: profile.id });
+        }
+        for (const r of medical_requests || []) {
+            if (r.doctor_id && !(await this._exists(conn, 'doctors', r.doctor_id))) continue;
+            const secretary = r.secretary_id && (await this._exists(conn, 'users', r.secretary_id)) ? r.secretary_id : null;
+            await this._insertRow(conn, 'medical_requests', r, { patient_id: profile.id, secretary_id: secretary });
         }
     }
 
     async _restoreDoctor(conn, data) {
         const { profile } = data;
-        const passwordHash = await bcrypt.hash('123456', 10);
-        const username = profile.full_name.replace(/\s+/g, '.').toLowerCase();
-        const [uRes] = await conn.query("INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'doctor')", [username, passwordHash]);
-        await conn.query(`INSERT INTO doctors (id, user_id, full_name, specialty, phone) VALUES (?, ?, ?, ?, ?)`,
-            [profile.id, uRes.insertId, profile.full_name, profile.specialty, profile.phone]);
+        if (await this._exists(conn, 'doctors', profile.id)) throw new Error(`El médico ${profile.full_name} ya existe.`);
+        const userId = await this._createUser(conn, String(profile.full_name || '').replace(/\s+/g, '.').toLowerCase(), 'doctor');
+        await this._insertRow(conn, 'doctors', profile, { user_id: userId });
     }
 
     async _restoreSecretary(conn, data) {
         const { profile } = data;
-        const passwordHash = await bcrypt.hash('123456', 10);
-        const username = profile.full_name.replace(/\s+/g, '.').toLowerCase();
-        const [uRes] = await conn.query("INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'secretary')", [username, passwordHash]);
-        await conn.query(`INSERT INTO secretaries (id, user_id, full_name, phone) VALUES (?, ?, ?, ?)`,
-            [profile.id, uRes.insertId, profile.full_name, profile.phone]);
+        if (await this._exists(conn, 'secretaries', profile.id)) throw new Error(`${profile.full_name} ya existe.`);
+        const userId = await this._createUser(conn, String(profile.full_name || '').replace(/\s+/g, '.').toLowerCase(), 'secretary');
+        await this._insertRow(conn, 'secretaries', profile, { user_id: userId });
     }
 
     async _restoreMedicalRequest(conn, reqData) {
-        const [pCheck] = await conn.query("SELECT id FROM patients WHERE id = ?", [reqData.patient_id]);
-        if (pCheck.length === 0) throw new Error(`Patient ID ${reqData.patient_id} not found.`);
-
-        if (reqData.doctor_id) {
-            const [dCheck] = await conn.query("SELECT id FROM doctors WHERE id = ?", [reqData.doctor_id]);
-            if (dCheck.length === 0) throw new Error(`Doctor ID ${reqData.doctor_id} not found.`);
+        if (!(await this._exists(conn, 'patients', reqData.patient_id))) {
+            throw new Error(`El paciente ${reqData.patient_id} ya no existe: restaurá primero al paciente.`);
         }
-
-        await conn.query(`
-            INSERT INTO medical_requests (
-                id, type, patient_id, doctor_id, requires_doctor_approval, secretary_id, 
-                status, request_note, doctor_note, secretary_note, created_at, updated_at, payment_status, 
-                debt_amount, completed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `, [
-            reqData.id, reqData.type, reqData.patient_id, reqData.doctor_id, reqData.requires_doctor_approval,
-            reqData.secretary_id, reqData.status, reqData.request_note, reqData.doctor_note, reqData.secretary_note,
-            reqData.created_at, reqData.updated_at, reqData.payment_status, reqData.debt_amount, reqData.completed_at
-        ]);
+        if (reqData.doctor_id && !(await this._exists(conn, 'doctors', reqData.doctor_id))) {
+            throw new Error(`El médico ${reqData.doctor_id} ya no existe.`);
+        }
+        if (await this._exists(conn, 'medical_requests', reqData.id)) throw new Error('El pedido ya existe.');
+        const secretary = reqData.secretary_id && (await this._exists(conn, 'users', reqData.secretary_id)) ? reqData.secretary_id : null;
+        await this._insertRow(conn, 'medical_requests', reqData, { secretary_id: secretary });
 
         if (reqData.payment_status === 'debt' && reqData.debt_amount > 0) {
-            const [pUser] = await conn.query("SELECT user_id FROM patients WHERE id = ?", [reqData.patient_id]);
+            const pUser = await conn.query("SELECT user_id FROM patients WHERE id = ?", [reqData.patient_id]);
             if (pUser.length > 0) {
                 await conn.query(
                     "INSERT INTO transactions (type, amount, description, related_user_id, doctor_id, method, status, transaction_date, request_id) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?)",

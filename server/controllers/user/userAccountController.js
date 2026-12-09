@@ -65,6 +65,8 @@ exports.deleteUser = async (req, res) => {
         logAction(req, 'DELETE_USER', `Deleted User ID: ${id}`);
         res.json({ message: "User deleted successfully" });
     } catch (err) {
+        // Regla de la base (ej.: paciente con historia de plata): mensaje claro, no error del servidor
+        if (err.sqlState === '45000') return res.status(400).send(err.text || err.message);
         console.error("Delete User Error:", err);
         res.status(500).send("Server Error: " + err.message);
     }
