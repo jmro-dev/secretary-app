@@ -18,7 +18,7 @@ Una base que ya existe no se toca.
 ## Producción
 
 Las migraciones se aplican a mano, una por vez, con su script de respaldo y confirmación.
-Producción tiene aplicadas de la 38 a la 54.
+Producción tiene aplicadas de la 38 a la 55.
 
 - La 37 nunca se aplicó: la reemplazó la 51 y no está acá.
 - La 51 agrega la PK de `deleted_appointments` (el esquema base no la trae). Usa `IF NOT EXISTS`

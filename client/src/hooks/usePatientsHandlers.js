@@ -219,7 +219,9 @@ export const usePatientsHandlers = ({
             fetchRecycleBin();
         } catch (err) {
             console.error(err);
-            showMessage(t('restore_failed') || 'Error al restaurar paciente', 'error');
+            // El servidor explica el motivo (ej.: el paciente ya existe)
+            const reason = err.response?.data?.message?.replace(/^Failed to restore item: /, '');
+            showMessage(reason || t('restore_failed') || 'Error al restaurar paciente', 'error');
         }
     }, [t, showMessage, fetchPatients, fetchRecycleBin]);
 
