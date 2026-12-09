@@ -12,7 +12,7 @@ import './DoctorScheduleSettings.css';
  * DoctorScheduleSettings Organism.
  * Provides a specialized interface for configuring a doctor's weekly work schedule.
  */
-const DoctorScheduleSettings = ({ doctorId, schedule = [], setSchedule, loading }) => {
+const DoctorScheduleSettings = ({ schedule = [], setSchedule, loading }) => {
     const { t } = useLanguage();
     const [focusedIndex, setFocusedIndex] = useState(null);
 

@@ -7,18 +7,8 @@ export const useAppointmentUIHandlers = ({
     setDate,
     setSelectedDoctor,
     setShowForm,
-    setBonified,
-    setSelectedInstitution,
-    setReason,
-    setSyncReferenceInfo,
-    setSyncingZombieId,
     setActionModal,
     setPrescribeModal,
-    setAuthModalOpen,
-    setRetryAction,
-    setShowNextSlotModal,
-    setWhatsappModal,
-    setEditPatientModalOpen,
     setPaymentModal,
     setHistoryModal,
     exitRescheduleMode,
@@ -28,8 +18,7 @@ export const useAppointmentUIHandlers = ({
     user,
     confirm,
     showMessage,
-    t,
-    doctors
+    t
 }) => {
 
     const handleDateSelect = useCallback((date) => setSelectedDate(date), [setSelectedDate]);

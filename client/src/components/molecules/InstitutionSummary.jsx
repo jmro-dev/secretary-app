@@ -9,10 +9,7 @@ import { formatMoney } from '../../utils/format';
  */
 const InstitutionSummary = ({
     report,
-    showPendingOnly,
-    setShowPendingOnly,
     selectedAmount = 0,
-    onPayClick,
     t
 }) => {
     if (!report) return null;

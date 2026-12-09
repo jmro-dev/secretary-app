@@ -5,7 +5,6 @@ import { useAuth } from '../context/AuthContext';
 import { useModal } from '../context/ModalContext';
 import { useMessage } from '../context/MessageContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useUsers } from '../hooks/useUsers';
 import { getApiErrorMessage } from '../utils/apiError';
 
 export const useDoctorsPageController = () => {
@@ -13,7 +12,6 @@ export const useDoctorsPageController = () => {
     const { user: currentUser } = useAuth();
     const { showMessage } = useMessage();
     const { confirm } = useModal();
-    const { fetchUsers, updateUser, isSubmitting: isUpdating } = useUsers();
 
     const [doctors, setDoctors] = useState([]);
     const [loading, setLoading] = useState(true);

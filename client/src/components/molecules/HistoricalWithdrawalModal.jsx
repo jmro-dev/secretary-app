@@ -38,11 +38,6 @@ const HistoricalWithdrawalModal = ({ isOpen, onClose, doctors, onConfirm, t }) =
         });
     };
 
-    const doctorOptions = doctors.map(d => ({
-        value: d.id,
-        label: d.full_name
-    }));
-
     return (
         <Modal
             isOpen={isOpen}

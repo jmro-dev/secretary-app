@@ -23,13 +23,11 @@ import Reviews from './pages/Reviews';
 
 import FloatingChat from './components/organisms/FloatingChat';
 import { useAuth } from './context/AuthContext';
-import { useLanguage } from './context/LanguageContext';
 import Button from './components/atoms/Button';
 import Icon from './components/atoms/Icon';
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  const { t } = useLanguage();
 
   if (loading) return <div className="flex items-center justify-center h-screen text-2xl">Cargando aplicación...</div>;
   if (!user) return <Navigate to="/login" />;

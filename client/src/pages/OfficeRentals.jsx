@@ -50,7 +50,7 @@ const OfficeRentals = () => {
     const handleRent = async (e) => {
         e.preventDefault();
         try {
-            const res = await api.post('/consultorios/rent', {
+            await api.post('/consultorios/rent', {
                 consultorio_id: selectedOffice,
                 rental_date: date,
                 start_time: startTime,

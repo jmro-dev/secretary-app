@@ -27,7 +27,6 @@ const PrescriptionForm = ({
     patientMeds,
     medicationItems,
     setMedicationItems,
-    baseClass,
     // Prop-drilled state from useMedicalRequest
     tempMed, setTempMed,
     tempDose, setTempDose,

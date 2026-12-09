@@ -5,7 +5,7 @@ import Icon from '../atoms/Icon';
  * AppointmentTypeSelector Molecule.
  * Toggle buttons to switch between consultation types (e.g., Presencial/Virtual).
  */
-const AppointmentTypeSelector = ({ type, onChange, t }) => {
+const AppointmentTypeSelector = ({ type, onChange }) => {
     return (
         <div className="input-group">
             <label className="form-label">Tipo de Turno</label>

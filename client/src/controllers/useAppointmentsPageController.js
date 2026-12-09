@@ -54,7 +54,7 @@ export const useAppointmentsPageController = () => {
     const { holidays, addHoliday, deleteHoliday } = useHolidays();
 
     const patientSearch = usePatientSearch();
-    const { searchTerm, setSearchTerm, searchPatientId, setSearchPatientId, appointments, setAppointments, patientAppointments, patientApptLoading, fetchAppointments } = patientSearch;
+    const { searchTerm, searchPatientId, setSearchPatientId, appointments, patientAppointments, patientApptLoading, fetchAppointments } = patientSearch;
 
     const { doctorSchedule, syncDayToGoogle } = useGoogleEvents(viewDoctorId, selectedDate, user.role);
     const { handleWhatsAppUniversal } = useWhatsAppUniversal(doctors);
@@ -64,13 +64,13 @@ export const useAppointmentsPageController = () => {
         selectedDoctor, setSelectedDoctor, setDate, setReason, setType,
         setShowForm, setBonified, setSelectedInstitution,
         setSyncingZombieId, setSyncReferenceInfo, bookAppointment,
-        selectedPatientData, setSelectedPatientData, setSelectedPatient,
+        selectedPatientData, setSelectedPatient,
         whatsappModal, setWhatsappModal
     } = booking;
 
     const nextSlot = useNextFreeSlot(viewDoctorId || selectedDoctor);
     const {
-        fetchNextFreeSlots, setSlotHistory, nextSlotData, showModal: showNextSlotModal, setShowModal: setShowNextSlotModal
+        fetchNextFreeSlots, setSlotHistory, showModal: showNextSlotModal, setShowModal: setShowNextSlotModal
     } = nextSlot;
 
     // --- Effects ---

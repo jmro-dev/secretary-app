@@ -13,7 +13,6 @@ import './MedicationList.css';
 const MedicationList = ({
     medications = [],
     onRemove,
-    emptyMessage = 'No medications added yet',
     className = ''
 }) => {
     if (medications.length === 0) {

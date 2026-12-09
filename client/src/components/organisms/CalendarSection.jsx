@@ -17,7 +17,6 @@ const CalendarSection = ({
     onAddHoliday,
     showOutOfHours,
     // New props for moved header
-    viewDoctorId,
     onSearchPatientId,
     searchPatientId,
     onCreatePatient,

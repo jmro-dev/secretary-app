@@ -5,7 +5,7 @@ import { formatMoney } from '../../utils/format';
  * BalanceDebtsTable Molecule.
  * Displays a list of pending debts from patients.
  */
-const BalanceDebtsTable = ({ debts = [], totalDebt, t }) => {
+const BalanceDebtsTable = ({ debts = [], totalDebt }) => {
     return (
         <section className="balance-view__card balance-view__card--debts">
             <h3 className="balance-view__card-title">Deudas Pendientes</h3>

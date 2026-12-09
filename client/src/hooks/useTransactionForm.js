@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useModal } from '../context/ModalContext';
-import { useAuth } from '../context/AuthContext';
 import { financeService } from '../services/financeService';
 import { userService } from '../services/userService';
 import { getServiceTypes } from '../constants/transactionOptions';
@@ -12,7 +11,6 @@ import { formatMoney } from '../utils/format';
 export const useTransactionForm = (isOpen, initialData, requestId, onSuccess, onClose) => {
     const { t } = useLanguage();
     const { alert } = useModal();
-    const { user } = useAuth();
 
     // --- State ---
     const [formData, setFormData] = useState({

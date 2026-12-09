@@ -8,8 +8,6 @@ const CalendarDayIndicator = ({
   freeInCount,
   freeOutCount,
   isHoliday,
-  holidayDescription = '',
-  variant = 'normal',
   showOutOfHours = false,
   t
 }) => {

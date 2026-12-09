@@ -13,7 +13,7 @@ import UserTable from './UserTable';
 import UserForm from './UserForm';
 import Icon from '../atoms/Icon';
 
-const UserManagement = ({ excludeRoles = [], role = null, title, subtitle }) => {
+const UserManagement = ({ excludeRoles = [], role = null }) => {
     const { t } = useLanguage();
     const {
         fetchUsers,

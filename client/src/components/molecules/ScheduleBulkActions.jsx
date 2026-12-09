@@ -5,7 +5,7 @@ import Button from '../atoms/Button';
  * ScheduleBulkActions Molecule.
  * Handles applying a specific time range to multiple days at once.
  */
-const ScheduleBulkActions = ({ bulkStart, setBulkStart, bulkEnd, setBulkEnd, onApplyBulk, t }) => {
+const ScheduleBulkActions = ({ bulkStart, setBulkStart, bulkEnd, setBulkEnd, onApplyBulk }) => {
     return (
         <div className="schedule-bulk">
             <h4 className="schedule-bulk__title">Aplicar a múltiples días (Sobrescribe horarios)</h4>

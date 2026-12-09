@@ -5,7 +5,7 @@ import { formatMoney } from '../../utils/format';
  * BalanceCashFlowTable Molecule.
  * Displays daily cash rendering details and totals.
  */
-const BalanceCashFlowTable = ({ appointments = [], t }) => {
+const BalanceCashFlowTable = ({ appointments = [] }) => {
     // Filter days up to today
     const filteredDays = appointments.filter(day => {
         const [d, m, y] = day.date.split('/');

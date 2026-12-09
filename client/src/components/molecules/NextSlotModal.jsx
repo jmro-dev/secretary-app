@@ -98,7 +98,7 @@ const NextSlotModal = ({
                             </thead>
                             <tbody className="divide-y divide-slate-50">
                                 {currentSlots.map((slot, index) => {
-                                    const [y, m, d] = slot.dayDate.split('-');
+                                    const [y, m] = slot.dayDate.split('-');
                                     const isToday = slot.dayDate === todayIso;
                                     const monthLabel = `${monthNames[parseInt(m) - 1]} ${y}`;
 

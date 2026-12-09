@@ -28,20 +28,10 @@ export const useMedicalDocumentsHandlers = ({
     selectedPrescription,
     selectedLicense,
     selectedRequest,
-    actionModal,
-    actionNote,
-    paymentModal,
-    searchTerm,
-    activeTab,
-    requestsSubTab,
 
     // Setters
     setReqNote,
     setSendToDoctor,
-    setFiles,
-    setRequests,
-    setPrescriptions,
-    setLicenses,
     setFileDesc,
     setFilePatient,
     setSelectedFile,
@@ -272,7 +262,7 @@ export const useMedicalDocumentsHandlers = ({
         if (item._origin === 'prescription') {
             setSelectedPrescription(item);
             let parsedItems = [];
-            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch { }
+            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch { /* datos viejos sin formato: se ignoran */ }
             setEditData({
                 medications: item.medications || '',
                 instructions: item.instructions || '',
@@ -290,7 +280,7 @@ export const useMedicalDocumentsHandlers = ({
         } else if (item._origin === 'request') {
             setSelectedRequest(item);
             let parsedItems = [];
-            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch { }
+            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch { /* datos viejos sin formato: se ignoran */ }
             setRequestEditData({
                 request_note: item.request_note || '',
                 doctor_note: item.doctor_note || '',

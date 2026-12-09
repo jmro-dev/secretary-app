@@ -21,7 +21,7 @@ export const useDashboardController = () => {
     const [stats, setStats] = useState(null);
     const [newPatientStats, setNewPatientStats] = useState(null);
     const [reminders, setReminders] = useState([]);
-    const [loadingReminders, setLoadingReminders] = useState(true);
+    const [, setLoadingReminders] = useState(true);
     const [pendingReqCount, setPendingReqCount] = useState(0);
     const [activeTab, setActiveTab] = useState('requirements');
 
@@ -132,7 +132,7 @@ export const useDashboardController = () => {
         }
     };
 
-    const handleDelete = async (id, status) => {
+    const handleDelete = async (id) => {
         await deleteAppointment(id, actionModal.appt, {
             onUpdate: () => {
                 refreshDashboard();

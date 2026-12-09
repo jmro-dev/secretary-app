@@ -1,7 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDayScheduleHandlers } from '../../hooks/useDayScheduleHandlers';
-import { useConfig } from '../../context/ConfigContext';
 import { isSameDay, isPast } from '../../utils/dateUtils';
 
 // Molecules
@@ -19,7 +18,6 @@ const DaySchedule = ({
     holidays = [], showOutOfHours, setShowOutOfHours
 }) => {
     const { t } = useLanguage();
-    const { settings } = useConfig();
     const [showCancelled, setShowCancelled] = React.useState(false);
 
     const {

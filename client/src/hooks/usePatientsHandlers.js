@@ -6,7 +6,6 @@ export const usePatientsHandlers = ({
     // Contexts/External
     t,
     showMessage,
-    confirm,
     deleteUser,
     settings,
 
@@ -22,10 +21,8 @@ export const usePatientsHandlers = ({
     setEditModal,
     setDebtModal,
     setQrModal,
-    setShowCreate,
     fetchPatients,
     fetchRecycleBin,
-    handleViewDetails, // Needed for recursive updates (like debt payment)
 }) => {
 
     const handleViewDetailsAction = useCallback(async (id) => {

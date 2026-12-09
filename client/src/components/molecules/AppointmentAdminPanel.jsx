@@ -9,7 +9,6 @@ import './AppointmentAdminPanel.css';
  */
 const AppointmentAdminPanel = ({
     appt,
-    user,
     isGoogle,
     canUnrestricted,
     t,

@@ -211,11 +211,9 @@ const renderContent = (activeTab, controller) => {
 const SystemConfig = () => {
     const controller = useSystemConfigController();
     const {
-        user,
         activeTab,
         qrModal,
-        setQrModal,
-        t
+        setQrModal
     } = controller;
 
     return (

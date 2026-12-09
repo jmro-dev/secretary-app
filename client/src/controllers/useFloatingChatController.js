@@ -22,7 +22,7 @@ export const useFloatingChatController = (user, showMessage) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [recipients, setRecipients] = useState([]);
     const [isOtherTyping, setIsOtherTyping] = useState(false);
-    const [permissionGranted, setPermissionGranted] = useState(false);
+    const [, setPermissionGranted] = useState(false);
 
     const scrollRef = useRef(null);
     const typingTimeoutRef = useRef(null);

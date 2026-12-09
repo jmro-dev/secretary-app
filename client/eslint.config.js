@@ -32,7 +32,7 @@ export default defineConfig([
       'local/icon-recipe': 'error',
       // Plata y números en un solo formateador (eslint-rules/money-format.js).
       'local/money-format': 'error',
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', ignoreRestSiblings: true }],
     },
   },
 ])
