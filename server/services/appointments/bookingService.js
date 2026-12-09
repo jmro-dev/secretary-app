@@ -1,8 +1,7 @@
 const appointmentRepository = require('../../repositories/appointmentRepository');
 const patientRepository = require('../../repositories/patientRepository');
-const transactionRepository = require('../../repositories/transactionRepository');
 const appointmentEvents = require('../../events/appointmentEvents');
-const { calculatePrice } = require('../../utils/priceCalculator');
+const pricingService = require('../finance/pricingService');
 const { pool } = require('../../db');
 const { ConflictError, NotFoundError, ValidationError } = require('../../utils/errors');
 
@@ -58,7 +57,7 @@ class BookingService {
 
             let paymentStatus = 'pending';
             if (!data.bonified) {
-                paymentStatus = await this.generateDebt(appointmentId, data.doctor_id, patient_id, data.type, finalInstitutionId, patientData, conn);
+                paymentStatus = await this.generateDebt(appointmentId, data.institution_id !== 'none', conn);
             }
 
             await conn.commit();
@@ -104,41 +103,11 @@ class BookingService {
         await appointmentRepository.delete(oldAppt.id, conn);
     }
 
-    async generateDebt(appointmentId, doctorId, patientId, type, institutionId, patientData, conn) {
-        const serviceType = type === 'virtual' ? 'virtual_consultation' : 'consultation';
-        const priceInfo = await calculatePrice(conn, doctorId, patientId, serviceType, institutionId);
-
-        const patientShare = priceInfo.price;
-        const basePrice = priceInfo.basePrice || patientShare;
-        const institutionDebt = institutionId ? Math.max(0, basePrice - patientShare) : 0;
-
-        if (patientShare > 0) {
-            await transactionRepository.create({
-                type: 'income_patient',
-                amount: patientShare,
-                description: `${type === 'virtual' ? 'Virtual' : 'Presencial'} Share: ${patientData.full_name}`,
-                related_user_id: patientData.user_id,
-                doctor_id: doctorId,
-                method: 'on_account',
-                status: 'pending',
-                transaction_date: new Date(),
-                appointment_id: appointmentId
-            }, conn);
-        }
-        if (institutionDebt > 0 && institutionId) {
-            await transactionRepository.create({
-                type: 'income_patient',
-                amount: institutionDebt,
-                description: `${type === 'virtual' ? 'Virtual' : 'Presencial'} Institution Share: ${patientData.full_name}`,
-                doctor_id: doctorId,
-                institution_id: institutionId,
-                method: 'on_account',
-                status: 'pending',
-                transaction_date: new Date(),
-                appointment_id: appointmentId
-            }, conn);
-        }
-
+    // Las deudas las genera la base (sp_generate_appointment_debt, migración 53): precio del médico o
+    // convenido, reparto entre coberturas del paciente y paciente, y saldo adelantado del pagador.
+    // "Sin institución" en el turno = sin cobertura.
+    async generateDebt(appointmentId, useCoverage, conn) {
+        await pricingService.generateAppointmentDebt(conn, appointmentId, useCoverage);
         // El estado de pago lo fija la base al registrar los cobros (triggers de transactions).
         return 'pending';
     }
