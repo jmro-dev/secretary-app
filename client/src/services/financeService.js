@@ -1,10 +1,12 @@
 import api from '../api/axios';
 
 export const financeService = {
-    // institutionId: undefined = la institución del paciente; null = sin institución.
-    getPricing: async (doctorId, patientId, serviceType, institutionId) => {
+    // Cotización (la calcula la base). Con appointmentId manda el turno: su reparto real o su fecha.
+    // Sin turno: institutionId null = sin cobertura; otro valor o undefined = coberturas del paciente.
+    getPricing: async (doctorId, patientId, serviceType, institutionId, appointmentId) => {
         const params = { doctor_id: doctorId, patient_id: patientId, service_type: serviceType };
-        if (institutionId !== undefined) params.institution_id = institutionId === null ? 'none' : institutionId;
+        if (appointmentId) params.appointment_id = appointmentId;
+        else if (institutionId !== undefined) params.institution_id = institutionId === null ? 'none' : institutionId;
         const response = await api.get(`/finances/pricing`, { params });
         return response.data;
     },

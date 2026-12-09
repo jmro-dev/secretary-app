@@ -329,6 +329,41 @@ class FinanceService {
         return { ...q, explanation: pricingService.explain(q) };
     }
 
+    // Cotización de un turno: si ya tiene cobros, el reparto real (paciente y cada pagador); si no,
+    // lo que calcularía la base con la fecha y el tipo del turno.
+    async getAppointmentPricing(appointmentId) {
+        const appts = await pool.query(
+            "SELECT patient_id, doctor_id, type, DATE(appointment_date) AS d FROM appointments WHERE id = ?", [appointmentId]);
+        const a = appts[0];
+        if (!a) { const e = new Error('Turno no encontrado'); e.status = 404; throw e; }
+        const rows = await pool.query(
+            `SELECT t.coverage_id, t.institution_id, COALESCE(i.name, ins.name) AS name, SUM(t.amount) AS amount,
+                    (t.institution_id IS NULL AND t.coverage_id IS NULL) AS is_patient
+               FROM transactions t
+               LEFT JOIN patient_coverages c ON c.id = t.coverage_id
+               LEFT JOIN institutions i ON i.id = COALESCE(t.institution_id, c.institution_id)
+               LEFT JOIN insurances ins ON ins.id = c.insurance_id
+              WHERE t.appointment_id = ? AND t.status IN ('paid', 'pending') AND COALESCE(t.is_withdrawal, 0) = 0
+                AND COALESCE(t.method, '') <> 'bonified'
+              GROUP BY t.coverage_id, t.institution_id, is_patient`, [appointmentId]);
+        let q;
+        if (rows.length) {
+            const payers = rows.filter(r => !Number(r.is_patient)).map(r => ({
+                coverageId: r.coverage_id, institutionId: r.institution_id, insuranceId: null,
+                name: r.name, amount: Number(r.amount)
+            }));
+            const patientShare = rows.filter(r => Number(r.is_patient)).reduce((s, r) => s + Number(r.amount), 0);
+            const coverageShare = payers.reduce((s, p) => s + p.amount, 0);
+            q = { price: patientShare + coverageShare, patientShare, coverageShare, payers };
+        } else {
+            q = await pricingService.quote(pool, {
+                doctorId: a.doctor_id, patientId: a.patient_id,
+                service: a.type === 'virtual' ? 'virtual_consultation' : 'consultation', date: a.d
+            });
+        }
+        return { ...q, explanation: pricingService.explain(q) };
+    }
+
     async markAsBonified(id, type, conn) {
         const connection = conn || await pool.getConnection();
         try {

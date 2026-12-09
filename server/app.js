@@ -86,6 +86,7 @@ app.use('/api/institutions', institutionRoutes);
 app.use('/api/schedules', require('./routes/scheduleRoutes'));
 app.use('/api/billing', require('./routes/billingRoutes'));
 app.use('/api/reviews', require('./routes/reviewRoutes'));
+app.use('/api/coverages', require('./routes/coverageRoutes'));
 app.use('/uploads', express.static('uploads'));
 
 app.get('/api/debug/dump-appointments', async (req, res) => {

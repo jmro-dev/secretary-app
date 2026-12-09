@@ -178,3 +178,8 @@
         flex-direction: column-reverse;
     }
 }
+.patient-form__hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--gray-500);
+}

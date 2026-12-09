@@ -39,15 +39,19 @@ const dbRuleMessage = (err) => {
 
 exports.getPricing = async (req, res) => {
     try {
-        const { doctor_id, patient_id, service_type } = req.query;
-        if (!doctor_id) return res.status(400).send("Doctor ID required");
+        const { doctor_id, patient_id, service_type, appointment_id } = req.query;
+        if (!doctor_id && !appointment_id) return res.status(400).send("Doctor ID required");
         // institution_id: sin el parámetro = la del paciente; 'none' o '' = sin institución.
         let institutionId;
         if (req.query.institution_id !== undefined) {
             const raw = String(req.query.institution_id);
             institutionId = (raw === '' || raw === 'none' || raw === 'null') ? null : Number(raw);
         }
-        const result = await financeService.getPricing(doctor_id, patient_id, service_type, institutionId);
+        // Desde un turno (consulta presencial o virtual) manda el turno: su reparto real o su fecha.
+        const fromAppointment = appointment_id && (!service_type || ['consultation', 'virtual_consultation'].includes(service_type));
+        const result = fromAppointment
+            ? await financeService.getAppointmentPricing(appointment_id)
+            : await financeService.getPricing(doctor_id, patient_id, service_type, institutionId);
         // price = lo que paga el paciente (lo que el formulario propone cobrar); total = precio del servicio.
         res.json({
             price: result.patientShare.toFixed(2),
@@ -57,6 +61,7 @@ exports.getPricing = async (req, res) => {
             explanation: result.explanation
         });
     } catch (err) {
+        if (err.status === 404) return res.status(404).json({ error: err.message });
         console.error(err);
         res.status(500).send("Server Error");
     }

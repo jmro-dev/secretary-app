@@ -3,6 +3,7 @@ import Modal from '../molecules/Modal';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import { formatMoney } from '../../utils/format';
+import { getPaymentMethods } from '../../constants/transactionOptions';
 
 /**
  * InstitutionPaymentModal Molecule.
@@ -53,10 +54,8 @@ const InstitutionPaymentModal = ({
                         value={paymentData.method}
                         onChange={e => setPaymentData({ ...paymentData, method: e.target.value })}
                     >
-                        <option value="transfer">{t('transfer')}</option>
-                        <option value="cash">{t('cash')}</option>
-                        <option value="check">Cheque</option>
-                        <option value="other">{t('other') || 'Otro'}</option>
+                        {/* Solo los medios que acepta la base (migración 48) */}
+                        {getPaymentMethods(t).map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
                     </select>
                 </div>
                 <div className="modal-footer modal-footer--right mt-6">
