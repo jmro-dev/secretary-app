@@ -13,8 +13,11 @@ class RetrievalService {
         };
 
         if (role === 'patient') {
+            // Un paciente ve solo sus turnos; sin ficha de paciente no ve ninguno (antes veía todos).
             const patient = await patientRepository.findByUserId(user_id);
-            if (patient) filters.patient_id = patient.id;
+            if (!patient) return [];
+            filters.patient_id = patient.id;
+            filters.search = undefined;
         } else if (role === 'doctor') {
             const doctor = await doctorRepository.findByUserId(user_id);
             if (doctor) filters.doctor_id = doctor.id;
