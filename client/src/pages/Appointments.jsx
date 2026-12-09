@@ -24,7 +24,6 @@ import WhatsAppModal from '../components/molecules/WhatsAppModal';
 import AdminAuthModal from '../components/molecules/AdminAuthModal';
 import PatientHistoryView from '../components/organisms/PatientHistoryView';
 import UpcomingAppointmentsView from '../components/organisms/UpcomingAppointmentsView';
-import TransactionModal from '../components/molecules/TransactionModal';
 
 import './Appointments.css';
 
@@ -51,7 +50,6 @@ const Appointments = () => {
         patientAppointments, patientApptLoading,
 
         // Modals State
-        paymentModal, setPaymentModal,
         actionModal, setActionModal,
         historyModal, setHistoryModal,
         prescribeModal, setPrescribeModal,
@@ -72,10 +70,9 @@ const Appointments = () => {
         exitRescheduleMode,
     } = controller;
 
-    // "Pagar": cobra lo que debe el paciente del turno; si no debe nada, el modal de cobro de siempre.
+    // "Pagar": cobra lo que debe el paciente del turno (la base controla el monto).
     const appointmentPayment = useAppointmentPayment({
         t,
-        fallback: handlers.handleOpenPayment,
         onPaid: (after) => {
             handlers.fetchAppointments();
             setActionModal(prev => (prev.appt && after && prev.appt.id === after.id)
@@ -294,15 +291,6 @@ const Appointments = () => {
             />
 
             {appointmentPayment.paymentModal}
-
-            <TransactionModal
-                isOpen={paymentModal.open}
-                onClose={() => setPaymentModal({ ...paymentModal, open: false })}
-                initialData={paymentModal.initialData}
-                onSuccess={async () => {
-                    handlers.fetchAppointments();
-                }}
-            />
         </MainLayout >
     );
 };

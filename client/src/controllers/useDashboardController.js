@@ -150,25 +150,6 @@ export const useDashboardController = () => {
         });
     };
 
-    const handleOpenPayment = (appt) => {
-        setPaymentModal({
-            open: true,
-            initialData: {
-                type: 'income_patient',
-                // Sin monto: el formulario pide el precio con la institución del turno.
-                institutionId: appt.institution_id ?? null,
-                patientId: appt.patient_id,
-                patientName: appt.patient_name,
-                patientDni: appt.patient_dni,
-                patientUserId: appt.patient_user_id,
-                doctorId: appt.doctor_id,
-                description: `Payment for appointment on ${new Date(appt.appointment_date).toLocaleDateString('es-AR')}`,
-                apptId: appt.id
-            },
-            apptId: appt.id
-        });
-        setActionModal({ ...actionModal, open: false });
-    };
 
     const handleOpenHistory = (appt) => {
         setHistoryModal({
@@ -374,7 +355,6 @@ export const useDashboardController = () => {
         handleCancel,
         handleWhatsApp,
         handlePrescriptionSubmit,
-        handleOpenPayment,
         handleOpenHistory,
         handleOpenPrescribe,
         handleOpenReschedule,

@@ -70,6 +70,11 @@ exports.getPricing = async (req, res) => {
 exports.createTransaction = async (req, res) => {
     try {
         const data = { ...req.body };
+        // Los cobros de un turno van por "Pagar" en el turno (la base controla que no se cobre de más
+        // ni dos veces). Este camino borraba la deuda y registraba cualquier monto.
+        if (data.appointment_id) {
+            return res.status(400).json({ error: 'Los cobros de un turno se registran con "Pagar" en el turno.' });
+        }
         if (req.file) data.proof_file = `/uploads/${req.file.filename}`;
         if (data.payments && typeof data.payments === 'string') {
             try { data.payments = JSON.parse(data.payments); } catch (e) { }
@@ -178,6 +183,16 @@ exports.getAppointmentBalance = async (req, res) => {
         res.json(await financeService.getAppointmentBalance(req.params.id));
     } catch (err) {
         sendError(res, err, 'getAppointmentBalance');
+    }
+};
+
+exports.generateAppointmentDebt = async (req, res) => {
+    try {
+        const balance = await financeService.generateAppointmentDebt(req.params.id);
+        logAction(req, 'FINANCE_APPOINTMENT_DEBT', `Cobro generado para el turno ${req.params.id}: ${balance.pending_amount}`);
+        res.json(balance);
+    } catch (err) {
+        sendError(res, err, 'generateAppointmentDebt');
     }
 };
 

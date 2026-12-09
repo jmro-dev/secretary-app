@@ -30,6 +30,7 @@ router.post('/pay-institution-debt', verifyToken, financeController.payInstituti
 // "Pagar" desde el turno: saldo del paciente y pago (migración 45)
 router.get('/appointments/:id/balance', verifyToken, financeController.getAppointmentBalance);
 router.post('/appointments/:id/pay', verifyToken, financeController.payAppointment);
+router.post('/appointments/:id/generate-debt', verifyToken, authorize(ACCESS_LEVELS.STAFF), financeController.generateAppointmentDebt);
 router.get('/stats', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE), financeController.getStats);
 // Caja, cierres, resumen y movimientos: cálculos en la base (migraciones 46 y 47)
 const manageFinance = [verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE)];

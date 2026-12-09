@@ -9,7 +9,6 @@ export const useAppointmentUIHandlers = ({
     setShowForm,
     setActionModal,
     setPrescribeModal,
-    setPaymentModal,
     setHistoryModal,
     exitRescheduleMode,
     viewDoctorId,
@@ -71,24 +70,6 @@ export const useAppointmentUIHandlers = ({
         setSelectedDoctor, setDate, setShowForm
     ]);
 
-    const handleOpenPayment = useCallback((appt) => {
-        setPaymentModal({
-            open: true,
-            initialData: {
-                type: 'income_patient',
-                patientId: appt.patient_id,
-                patientName: appt.patient_name || appt.full_name,
-                // Sin monto: el formulario pide el precio con la institución del turno.
-                institutionId: appt.institution_id ?? null,
-                description: `Turno - ${appt.patient_name || appt.full_name} - ${appt.appointment_date ? new Date(appt.appointment_date).toLocaleDateString('es-AR') : 'Sin Fecha'}`,
-                doctorId: appt.doctor_id,
-                appointment_id: appt.id,
-                // Convertir patient_id a user_id para la tabla transactions
-                related_user_id: appt.patient_user_id,
-                patientUserId: appt.patient_user_id
-            }
-        });
-    }, [setPaymentModal]);
 
     const handleOpenHistory = useCallback((patientId, patientName) => {
         setHistoryModal({
@@ -112,7 +93,6 @@ export const useAppointmentUIHandlers = ({
     return {
         handleDateSelect,
         handleSlotClick,
-        handleOpenPayment,
         handleOpenHistory,
         handleOpenPrescribe
     };

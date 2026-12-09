@@ -5,23 +5,32 @@ import { getApiErrorMessage } from '../utils/apiError';
 import { useModal } from '../context/ModalContext';
 import { formatMoney } from '../utils/format';
 
+const hasCharges = (b) =>
+    b.paid_amount > 0 || b.pending_amount > 0 || b.institution_paid_amount > 0 || b.institution_pending_amount > 0;
+
 /**
- * "Pagar" desde un turno (migración 45).
- * - Si el paciente debe algo del turno: modal de cobro de esa deuda (no propone el precio de lista
- *   ni toca la parte de la institución).
- * - Si ya pagó todo: avisa cuánto pagó y pregunta antes de registrar otro cobro.
- * - Si el turno no tiene cobros: sigue con el modal de cobro de siempre (fallback).
+ * "Pagar" desde un turno. Todo cobro de un turno pasa por la base (migraciones 45 y 53), que no deja
+ * cobrar más de lo que se debe ni dos veces:
+ * - Si el paciente debe algo del turno: modal de cobro de esa deuda.
+ * - Si ya pagó todo o está bonificado: lo avisa y no registra nada.
+ * - Si el turno no tiene ningún cobro generado (turnos viejos): ofrece generarlo con el precio del
+ *   médico (la base lo calcula, con la cobertura si el turno tiene institución) y sigue con el cobro.
  * Devuelve { openPayment, paymentModal }: paymentModal se renderiza en la página.
  */
-export const useAppointmentPayment = ({ fallback, onPaid, t }) => {
+export const useAppointmentPayment = ({ onPaid, t }) => {
     const { alert, confirm } = useModal();
     const [state, setState] = useState({ open: false, balance: null });
 
     const openPayment = useCallback(async (appt) => {
-        if (!appt?.id) return fallback(appt);
+        if (!appt?.id) return;
         let balance;
         try {
             balance = await financeService.getAppointmentBalance(appt.id);
+            if (balance.pending_amount <= 0 && !balance.bonified && !hasCharges(balance)) {
+                const ok = await confirm('Este turno no tiene el cobro generado. ¿Generarlo con el precio del médico y cobrar?');
+                if (!ok) return;
+                balance = await financeService.generateAppointmentDebt(appt.id);
+            }
         } catch (err) {
             await alert(getApiErrorMessage(err, 'No se pudo consultar el saldo del turno. Probá de nuevo.'));
             return;
@@ -30,15 +39,15 @@ export const useAppointmentPayment = ({ fallback, onPaid, t }) => {
             setState({ open: true, balance });
             return;
         }
-        if (balance.paid_amount > 0 || balance.bonified) {
-            const paid = formatMoney(balance.paid_amount);
-            const msg = balance.bonified
-                ? 'Este turno está bonificado. ¿Registrar un cobro nuevo igual?'
-                : `El paciente no debe nada de este turno (ya pagó ${paid}). ¿Registrar un cobro nuevo igual?`;
-            if (!(await confirm(msg))) return;
+        if (balance.bonified) {
+            await alert('Este turno está bonificado: el paciente no tiene nada que pagar.');
+        } else if (balance.paid_amount > 0) {
+            await alert(`El paciente no debe nada de este turno (ya pagó ${formatMoney(balance.paid_amount)}).`);
+        } else {
+            await alert('El paciente no tiene nada que pagar de este turno (lo cubre la institución o el turno no tiene precio).');
         }
-        fallback(appt);
-    }, [fallback, alert, confirm]);
+        onPaid && onPaid(balance);
+    }, [alert, confirm, onPaid]);
 
     const close = useCallback(() => setState(prev => ({ ...prev, open: false })), []);
 
