@@ -9,7 +9,7 @@ import DashboardReminders from '../components/organisms/DashboardReminders';
 import AppointmentActionModal from '../components/organisms/AppointmentActionModal';
 import PrescriptionModal from '../components/organisms/PrescriptionModal';
 import PatientHistoryModal from '../components/molecules/PatientHistoryModal';
-import TransactionModal from '../components/molecules/TransactionModal';
+import RequestPaymentModal from '../components/molecules/RequestPaymentModal';
 import MainLayout from '../components/templates/MainLayout';
 import Loading from '../components/atoms/Loading';
 import { useAppointmentPayment } from '../hooks/useAppointmentPayment';
@@ -197,14 +197,13 @@ const Dashboard = () => {
 
                 {appointmentPayment.paymentModal}
 
-                <TransactionModal
+                {/* "Cobrar" de un pedido: la base controla el monto (migración 59) */}
+                <RequestPaymentModal
                     isOpen={paymentModal.open}
-                    onClose={() => setPaymentModal({ ...paymentModal, open: false })}
-                    initialData={paymentModal.initialData}
-                    requestId={paymentModal.reqId || paymentModal.initialData?.reqId}
-                    onSuccess={async () => {
-                        refreshDashboard();
-                    }}
+                    onClose={() => setPaymentModal(prev => ({ ...prev, open: false }))}
+                    requestId={paymentModal.reqId}
+                    onPaid={() => refreshDashboard()}
+                    t={t}
                 />
             </div>
         </MainLayout>

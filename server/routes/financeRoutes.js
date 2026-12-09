@@ -31,6 +31,9 @@ router.post('/pay-institution-debt', verifyToken, financeController.payInstituti
 router.get('/appointments/:id/balance', verifyToken, financeController.getAppointmentBalance);
 router.post('/appointments/:id/pay', verifyToken, financeController.payAppointment);
 router.post('/appointments/:id/generate-debt', verifyToken, authorize(ACCESS_LEVELS.STAFF), financeController.generateAppointmentDebt);
+router.get('/requests/:id/balance', verifyToken, authorize(ACCESS_LEVELS.STAFF), financeController.getRequestBalance);
+router.post('/requests/:id/pay', verifyToken, authorize(ACCESS_LEVELS.STAFF), financeController.payRequest);
+router.post('/requests/:id/generate-debt', verifyToken, authorize(ACCESS_LEVELS.STAFF), financeController.generateRequestDebt);
 router.get('/stats', verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE), financeController.getStats);
 // Caja, cierres, resumen y movimientos: cálculos en la base (migraciones 46 y 47)
 const manageFinance = [verifyToken, authorize(ACCESS_LEVELS.MANAGE_FINANCE)];
