@@ -4,6 +4,9 @@ const { ROLES } = require('../constants/roles');
 const scheduleRepository = require('../repositories/scheduleRepository');
 const { pool } = require('../db');
 
+const PRICE_COLUMNS = ['consultation_price', 'virtual_consultation_price', 'prescription_price',
+    'medical_license_price', 'certificate_price'];
+
 /**
  * DoctorService
  * Business logic for doctor management.
@@ -42,6 +45,11 @@ class DoctorService {
 
             if (Object.keys(doctorUpdates).length > 0) {
                 await doctorRepository.updateById(id, doctorUpdates, conn);
+                // Se cobra el precio del día de la atención: si cambió algún precio, la base recalcula los
+                // turnos futuros y pedidos sin hacer que no tengan pagos (migración 60).
+                if (Object.keys(doctorUpdates).some(k => PRICE_COLUMNS.includes(k))) {
+                    await conn.query('CALL sp_reprice_future(?, 0)', [id]);
+                }
             }
 
             if (phoneNumbers !== undefined) {

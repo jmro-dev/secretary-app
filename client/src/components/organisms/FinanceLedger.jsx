@@ -12,9 +12,10 @@ import './FinanceLedger.css';
  * Lo cobrado no se borra: se anula (queda en la lista con el motivo). Borrar queda para lo pendiente.
  */
 const STATUS_OPTIONS = [
-    { value: 'all', label: 'Todos los estados' },
+    { value: 'all', label: 'Todos (menos lo a futuro)' },
     { value: 'paid', label: 'Cobrado / entregado' },
     { value: 'pending', label: 'Pendiente' },
+    { value: 'future', label: 'A futuro (turnos y pedidos que no llegaron)' },
     { value: 'void', label: 'Anulado' }
 ];
 

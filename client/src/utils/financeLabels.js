@@ -27,7 +27,7 @@ export const statusLabel = (row) => {
     if (row.status === 'pending') {
         switch (row.debt_state) {
             case 'owed': return 'Debe';
-            case 'scheduled': return 'Turno por venir';
+            case 'scheduled': return row.request_id ? 'Pedido sin hacer' : 'Turno por venir';
             case 'not_applicable': return 'No corresponde';
             case 'unlinked': return 'Pendiente sin turno';
             default: return 'Pendiente';
