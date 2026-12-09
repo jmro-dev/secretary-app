@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import FormGroup from '../molecules/FormGroup';
 import Input from '../atoms/Input';
 import Select from '../atoms/Select';
 import Button from '../atoms/Button';
 import PhoneNumbersManager from '../molecules/PhoneNumbersManager';
 import { useLanguage } from '../../context/LanguageContext';
-import api from '../../api/axios';
 import { capitalizeWords } from '../../utils/stringUtils';
 import './UserForm.css';
 

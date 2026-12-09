@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import MessageTemplateEditor from '../molecules/MessageTemplateEditor';
 import Icon from '../atoms/Icon';
 import Button from '../atoms/Button';

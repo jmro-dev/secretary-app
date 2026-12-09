@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Card from '../atoms/Card';
 import Button from '../atoms/Button';
 import { useLanguage } from '../../context/LanguageContext';

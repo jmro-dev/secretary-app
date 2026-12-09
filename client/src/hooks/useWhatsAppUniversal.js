@@ -147,7 +147,7 @@ export const useWhatsAppUniversal = (doctors) => {
                 // Fallback to Web if App doesn't open (simple timeout heuristic)
                 setTimeout(() => window.open(webUrl, '_blank'), 2500);
             }
-        } catch (err) {
+        } catch {
             showMessage("Error al procesar WhatsApp", "error");
         }
     };

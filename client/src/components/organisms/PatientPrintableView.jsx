@@ -71,7 +71,7 @@ const PatientPrintableView = ({
                         </ul>
                     );
                 }
-            } catch (e) { /* fallback */ }
+            } catch { /* fallback */ }
         }
         
         const lines = cleanStr.split(/[\r\n]+/).filter(l => l.trim().length > 0);

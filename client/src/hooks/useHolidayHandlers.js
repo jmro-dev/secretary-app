@@ -12,7 +12,7 @@ export const useHolidayHandlers = ({
         try {
             await addHolidayAction(holidayData);
             showMessage(t('holiday_add_success'), 'success');
-        } catch (error) {
+        } catch {
             showMessage(t('holiday_add_error'), 'error');
         }
     }, [addHolidayAction, showMessage, t]);
@@ -22,7 +22,7 @@ export const useHolidayHandlers = ({
         try {
             await deleteHolidayAction(id);
             showMessage(t('holiday_delete_success'), 'success');
-        } catch (error) {
+        } catch {
             showMessage(t('holiday_delete_error'), 'error');
         }
     }, [deleteHolidayAction, confirm, showMessage, t]);

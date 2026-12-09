@@ -197,7 +197,7 @@ export const useFinancesPageController = () => {
         try {
             await api.post(`/google/sync-transaction/${row.id}`);
             showMessage('Sincronizado con Google.', 'success');
-        } catch (err) {
+        } catch {
             showMessage('No se pudo sincronizar con Google.', 'error');
         }
     };
