@@ -38,8 +38,10 @@ export const financeService = {
         return response.data;
     },
 
-    payAppointment: async (appointmentId, payments) => {
-        const response = await api.post(`/finances/appointments/${appointmentId}/pay`, { payments });
+    // paidOn (opcional, 'AAAA-MM-DD'): el día en que se cobró, si se olvidó registrarlo ese día.
+    payAppointment: async (appointmentId, payments, paidOn) => {
+        const response = await api.post(`/finances/appointments/${appointmentId}/pay`,
+            paidOn ? { payments, paid_on: paidOn } : { payments });
         return response.data;
     },
 
