@@ -1,3 +1,4 @@
+const loginLimiter = require('../middleware/loginLimiter');
 const authService = require('../services/authService');
 
 /**
@@ -27,8 +28,10 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
     try {
         const result = await authService.login(req, req.body);
+        loginLimiter.recordSuccess(req, req.body?.username);
         res.status(200).json(result);
     } catch (err) {
+        if (err.message === 'Invalid Credentials') loginLimiter.recordFailure(req, req.body?.username);
         console.error("Login Error:", err);
         res.status(err.message === 'Invalid Credentials' ? 400 : 500).send(err.message);
     }

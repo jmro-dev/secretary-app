@@ -21,6 +21,11 @@ const { initScheduler } = require('./utils/scheduler');
 
 const app = express();
 
+// La app está detrás de proxies (túnel de Cloudflare y el nginx del cliente, en redes privadas de
+// Docker). Se confía solo en direcciones privadas/locales: req.ip es la IP real del visitante (para la
+// auditoría y el límite de login) y un X-Forwarded-For inventado desde afuera no se cree.
+app.set('trust proxy', 'loopback, linklocal, uniquelocal');
+
 // Professional HTTP Logging
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
