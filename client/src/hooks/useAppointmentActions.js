@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import api from '../api/axios';
 
 export const useAppointmentActions = ({
     user,
@@ -23,7 +22,7 @@ export const useAppointmentActions = ({
                 fetchAppointments();
             }
             return result;
-        } catch (error) {
+        } catch {
             showMessage(t('reschedule_error'), 'error');
             return { success: false };
         }
@@ -34,7 +33,7 @@ export const useAppointmentActions = ({
         try {
             await updateStatus(appt.id, 'cancelled');
             showMessage(t('cancel_success'), 'success');
-        } catch (error) {
+        } catch {
             showMessage(t('cancel_error'), 'error');
         }
     }, [confirm, updateStatus, showMessage, t]);
@@ -44,7 +43,7 @@ export const useAppointmentActions = ({
         try {
             await deleteAppointment(appt.id);
             showMessage(t('delete_success'), 'success');
-        } catch (error) {
+        } catch {
             showMessage(t('delete_error'), 'error');
         }
     }, [confirm, deleteAppointment, showMessage, t]);
@@ -53,7 +52,7 @@ export const useAppointmentActions = ({
         try {
             await updateStatus(apptId, newStatus);
             showMessage(t('status_update_success'), 'success');
-        } catch (error) {
+        } catch {
             showMessage(t('status_update_error'), 'error');
         }
     }, [updateStatus, showMessage, t]);
@@ -62,7 +61,7 @@ export const useAppointmentActions = ({
         try {
             // updateAppointment ya muestra el resultado (o el aviso de precio no recalculado)
             await updateAppointment(apptId, { type: newType });
-        } catch (error) {
+        } catch {
             showMessage(t('type_update_error'), 'error');
         }
     }, [updateAppointment, showMessage, t]);

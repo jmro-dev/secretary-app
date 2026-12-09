@@ -1,6 +1,5 @@
 import React from 'react';
 import Icon from '../atoms/Icon';
-import { useLanguage } from '../../context/LanguageContext';
 import { formatDate } from '../../utils/dateUtils';
 import Badge from '../atoms/Badge';
 

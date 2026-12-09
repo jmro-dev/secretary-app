@@ -79,7 +79,7 @@ const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = []
                 if (!h.date) return false;
                 try {
                     return isSameDay(new Date(h.date), currentDay);
-                } catch (e) {
+                } catch {
                     return false;
                 }
             });

@@ -99,7 +99,7 @@ export const useMedicalDocumentsHandlers = ({
             setIsEditing(false);
             fetchRequests();
             showMessage(t('status_updated'), 'success');
-        } catch (err) {
+        } catch {
             showMessage(t('update_failed'), 'error');
         }
     }, [t, showMessage, fetchRequests, setActionModal, setSelectedRequest, setIsEditing]);
@@ -119,7 +119,7 @@ export const useMedicalDocumentsHandlers = ({
             setFileDesc('');
             setSelectedFile(null);
             fetchFiles();
-        } catch (err) {
+        } catch {
             showMessage(t('upload_failed'), 'error');
         }
     }, [selectedFile, filePatient, fileDesc, t, showMessage, fetchFiles, setFileDesc, setSelectedFile]);
@@ -247,7 +247,7 @@ export const useMedicalDocumentsHandlers = ({
             link.click();
             link.remove();
             showMessage(t('export_success') || 'Exportación exitosa', 'success');
-        } catch (err) {
+        } catch {
             showMessage(t('export_failed') || 'Error al exportar', 'error');
         }
     }, [t, showMessage]);
@@ -259,7 +259,7 @@ export const useMedicalDocumentsHandlers = ({
             setTimeout(() => {
                 window.print();
             }, 500);
-        } catch (err) {
+        } catch {
             showMessage(t('print_error') || 'Error al preparar impresión', 'error');
         }
     }, [t, showMessage]);
@@ -272,7 +272,7 @@ export const useMedicalDocumentsHandlers = ({
         if (item._origin === 'prescription') {
             setSelectedPrescription(item);
             let parsedItems = [];
-            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch (e) { }
+            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch { }
             setEditData({
                 medications: item.medications || '',
                 instructions: item.instructions || '',
@@ -290,7 +290,7 @@ export const useMedicalDocumentsHandlers = ({
         } else if (item._origin === 'request') {
             setSelectedRequest(item);
             let parsedItems = [];
-            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch (e) { }
+            try { if (item.raw_medication_data) parsedItems = JSON.parse(item.raw_medication_data); } catch { }
             setRequestEditData({
                 request_note: item.request_note || '',
                 doctor_note: item.doctor_note || '',

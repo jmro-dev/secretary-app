@@ -224,7 +224,7 @@ export const useAppointmentsHandlers = ({
             });
             setPrescribeModal({ open: false, apptId: null, patientName: '', medications: '', instructions: '', items: [] });
             showMessage(t('prescription_saved') || 'Receta guardada', 'success');
-        } catch (error) {
+        } catch {
             showMessage(t('prescription_error') || 'Error al guardar receta', 'error');
         }
     };

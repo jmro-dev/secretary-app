@@ -17,7 +17,7 @@ export const useGoogleEvents = (viewDoctorId, selectedDate, userRole) => {
             try {
                 const res = await api.get(`/schedules/${viewDoctorId}`);
                 setDoctorSchedule(res.data);
-            } catch (err) {
+            } catch {
                 // Schedule fetch failed silently or handled by UI
             }
         };

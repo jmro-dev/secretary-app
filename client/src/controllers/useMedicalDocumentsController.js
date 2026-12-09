@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext';
 import { useMessage } from '../context/MessageContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useModal } from '../context/ModalContext';
-import { isToday } from '../utils/time';
 import { usePermissions } from '../hooks/usePermissions';
 import { useMedicalDocumentsHandlers } from '../hooks/useMedicalDocumentsHandlers';
 
