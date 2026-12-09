@@ -12,8 +12,7 @@ const ScheduleTimeBlock = ({
     onFocus,
     onBlur,
     onChange,
-    onRemove,
-    t
+    onRemove
 }) => {
     return (
         <div className="time-block">

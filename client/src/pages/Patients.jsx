@@ -53,7 +53,6 @@ const Patients = () => {
         handleOpenDebtModal,
         handleDebtAmountChange,
         handleDebtMethodChange,
-        handlePayDebt,
         handleCycleRating,
         handleToggleNew,
         handleGenerateQR,

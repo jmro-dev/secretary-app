@@ -6,7 +6,7 @@ import Icon from '../atoms/Icon';
  * MedicationItemsSummary Molecule.
  * Displays a summary list of medications added to a request or prescription.
  */
-const MedicationItemsSummary = ({ items, onRemove, baseClass, t }) => {
+const MedicationItemsSummary = ({ items, onRemove, baseClass }) => {
     if (!items || items.length === 0) return null;
 
     return (

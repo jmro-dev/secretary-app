@@ -7,7 +7,7 @@ import { useModal } from '../context/ModalContext';
 export const useUsers = () => {
     const { showMessage } = useMessage();
     const { t } = useLanguage();
-    const { confirm, doubleConfirm } = useModal();
+    const { doubleConfirm } = useModal();
     const [loading, setLoading] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -131,8 +131,6 @@ export const useUsers = () => {
 
 
 export const useDoctors = () => {
-    const { loading: userLoading } = useUsers(); // Keep useUsers for compat or just remove if not needed? 
-    // Actually we can just implement the fetch logic here.
     const [doctors, setDoctors] = useState([]);
     const [loading, setLoading] = useState(false);
     const [hasFetched, setHasFetched] = useState(false);

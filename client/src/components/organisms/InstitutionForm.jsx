@@ -4,7 +4,7 @@ import PhoneNumbersManager from '../molecules/PhoneNumbersManager';
 import { useLanguage } from '../../context/LanguageContext';
 import { capitalizeWords } from '../../utils/stringUtils';
 
-const InstitutionForm = ({ formData, onChange, onSubmit, onCancel, isEditing, isSubmitting = false }) => {
+const InstitutionForm = ({ formData, onChange, onSubmit, onCancel, isSubmitting = false }) => {
     const { t } = useLanguage();
 
     return (

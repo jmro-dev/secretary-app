@@ -9,7 +9,7 @@ export const useProfileController = () => {
     const { t } = useLanguage();
     const { showMessage } = useMessage();
 
-    const [profile, setProfile] = useState(null);
+    const [, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
 
     // Form State

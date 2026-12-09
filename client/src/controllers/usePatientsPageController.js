@@ -45,7 +45,6 @@ export const usePatientsPageController = () => {
     const [debtModal, setDebtModal] = useState({ open: false, params: { patientId: null, amount: '', method: 'cash' } });
     const [prescribeModal, setPrescribeModal] = useState({ open: false, data: { apptId: null, patientId: null, patientName: '', medications: '', instructions: '' } });
     const [qrModal, setQrModal] = useState({ open: false, url: '', expiry: null, patientName: '', patientPhone: '' });
-    const [showRatingInfo, setShowRatingInfo] = useState(false);
 
     // --- FETCH DATA ---
     const fetchPatients = useCallback(async () => {

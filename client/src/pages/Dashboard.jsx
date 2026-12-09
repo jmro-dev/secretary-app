@@ -22,7 +22,7 @@ import './Dashboard.css';
 const Dashboard = () => {
     const controller = useDashboardController();
     const {
-        user, t, settings,
+        user, t, 
         stats, newPatientStats, reminders, pendingReqCount, activeTab, setActiveTab,
         actionModal, setActionModal,
         historyModal, setHistoryModal,

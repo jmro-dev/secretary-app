@@ -16,7 +16,7 @@ import './Sidebar.css';
  */
 const Sidebar = ({ isOpen = false, onClose }) => {
     const { user, logout } = useAuth();
-    const { t, toggleLanguage } = useLanguage();
+    const { t } = useLanguage();
     const { settings } = useConfig();
     const location = useLocation();
     const [doctors, setDoctors] = useState([]);

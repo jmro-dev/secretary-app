@@ -13,8 +13,7 @@ const BalanceFinancialSummary = ({
     otherOrPastIncome,
     totalIncome,
     totalWithdrawals,
-    netTotal,
-    t
+    netTotal
 }) => {
     return (
         <section className="balance-view__card balance-view__card--summary">

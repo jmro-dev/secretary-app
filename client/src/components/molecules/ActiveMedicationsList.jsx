@@ -4,7 +4,7 @@ import Button from '../atoms/Button';
 import { formatDate } from '../../utils/dateUtils';
 import Badge from '../atoms/Badge';
 
-const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemindRefill, settings, user, patientName }) => {
+const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemindRefill }) => {
     if (loading) {
         return <div className="text-center p-4 text-slate-400">Cargando...</div>;
     }

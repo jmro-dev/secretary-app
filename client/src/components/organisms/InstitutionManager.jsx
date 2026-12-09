@@ -8,7 +8,6 @@ import TabButton from '../atoms/TabButton';
 
 const InstitutionManager = ({
     institutions,
-    loading,
     activeTab,
     setActiveTab,
     isFormModalOpen,

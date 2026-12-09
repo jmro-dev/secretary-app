@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import { useMessage } from '../context/MessageContext';
@@ -14,7 +13,6 @@ export const useMedicalDocumentsController = () => {
     const { showMessage } = useMessage();
     const { t } = useLanguage();
     const { confirm, doubleConfirm } = useModal();
-    const location = useLocation();
     const { canDeletePrescription, canDeleteLicense, canDeleteFile, canDeleteRequest } = usePermissions();
 
     // --- State ---
@@ -139,7 +137,7 @@ export const useMedicalDocumentsController = () => {
         }
     }, [selectedDoctor]);
 
-    const [printData, setPrintData] = useState([]);
+    const [printData] = useState([]);
 
     // --- Handlers Hook ---
     // --- Handlers Hook ---

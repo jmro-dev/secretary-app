@@ -1,15 +1,13 @@
 import React from 'react';
 import StatCard from '../molecules/StatCard';
 import Icon from '../atoms/Icon';
-import { useNavigate } from 'react-router-dom';
 import './DashboardSidebar.css';
 
 /**
  * DashboardSidebar Organism.
  * Displays stats and reminders using a BEM structure.
  */
-const DashboardSidebar = ({ stats, newPatientStats, reminders, user, t }) => {
-    const navigate = useNavigate();
+const DashboardSidebar = ({ stats, newPatientStats, t }) => {
 
     return (
         <aside className="dashboard-sidebar">

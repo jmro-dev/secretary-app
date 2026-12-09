@@ -4,7 +4,6 @@ import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
-import { useMessage } from '../../context/MessageContext';
 import { useModal } from '../../context/ModalContext';
 import { useConfig } from '../../context/ConfigContext';
 import { usePermissions } from '../../hooks/usePermissions';
@@ -29,12 +28,10 @@ const AppointmentActionModal = ({
     onUpdateType,
     onHardEdit,
     onBonify,
-    onSaveNote,
-    fetchAppointments
+    onSaveNote
 }) => {
     const { t } = useLanguage();
     const { user } = useAuth();
-    const { showMessage } = useMessage();
     const { confirm } = useModal();
     const { settings } = useConfig();
     const permissions = usePermissions();

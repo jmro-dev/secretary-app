@@ -1,6 +1,5 @@
 
 import React, { useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAppointmentsPageController } from '../controllers/useAppointmentsPageController';
 import Button from '../components/atoms/Button';
 import Icon from '../components/atoms/Icon';
@@ -33,7 +32,6 @@ import Loading from '../components/atoms/Loading';
 import { useAppointmentPayment } from '../hooks/useAppointmentPayment';
 
 const Appointments = () => {
-    const navigate = useNavigate();
     const controller = useAppointmentsPageController();
     const {
         t, user,

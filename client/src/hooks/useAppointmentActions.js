@@ -1,17 +1,13 @@
 import { useCallback } from 'react';
 
 export const useAppointmentActions = ({
-    user,
     t,
     showMessage,
     confirm,
-    navigate,
     updateStatus,
     updateAppointment,
     deleteAppointment,
     rescheduleAppointment,
-    bookAppointment,
-    savePrescription,
     fetchAppointments
 }) => {
 
