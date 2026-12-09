@@ -60,8 +60,8 @@ export const useAppointmentActions = ({
 
     const handleTypeUpdate = useCallback(async (apptId, newType) => {
         try {
+            // updateAppointment ya muestra el resultado (o el aviso de precio no recalculado)
             await updateAppointment(apptId, { type: newType });
-            showMessage(t('type_update_success'), 'success');
         } catch (error) {
             showMessage(t('type_update_error'), 'error');
         }

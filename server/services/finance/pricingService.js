@@ -48,4 +48,12 @@ async function annulAppointmentCoverage(conn, appointmentId) {
     await conn.query('CALL sp_annul_appointment_coverage(?)', [appointmentId]);
 }
 
-module.exports = { quote, explain, generateAppointmentDebt, annulAppointmentCoverage, SERVICES };
+// Cambió el tipo o el médico del turno: la base vuelve a generar sus deudas si nada cobrado lo impide.
+// Devuelve 'recalculado', 'sin_cobros', 'cancelado', 'con_pagos' o 'no_existe' (sp_reprice_appointment).
+async function repriceAppointment(conn, appointmentId) {
+    await conn.query('CALL sp_reprice_appointment(?, @reprice_result)', [appointmentId]);
+    const rows = await conn.query('SELECT @reprice_result AS result');
+    return rows[0]?.result || null;
+}
+
+module.exports = { quote, explain, generateAppointmentDebt, annulAppointmentCoverage, repriceAppointment, SERVICES };

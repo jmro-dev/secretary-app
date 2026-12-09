@@ -20,12 +20,17 @@ exports.deleteAppointment = async (req, res) => {
     }
 };
 
+// Aviso cuando el turno cambió de precio pero ya tenía pagos del paciente: la base no lo tocó.
+const priceNote = (result) => (result?.repriced === 'con_pagos'
+    ? 'El turno ya tenía pagos: su precio no se recalculó. Revisá el cobro a mano.'
+    : null);
+
 exports.updateAppointment = async (req, res) => {
     try {
         const { adminPassword, ...updates } = req.body;
-        await modificationService.updateAppointment(req.params.id, updates, req.user.user_id, req.user.role, adminPassword);
+        const result = await modificationService.updateAppointment(req.params.id, updates, req.user.user_id, req.user.role, adminPassword);
         logAction(req, 'UPDATE_APPOINTMENT', `Updated appointment ID ${req.params.id}`);
-        res.json({ message: "Appointment updated" });
+        res.json({ message: "Appointment updated", repriced: result?.repriced ?? null, price_note: priceNote(result) });
     } catch (err) {
         handleError(res, err, 'updateAppointment');
     }
@@ -53,8 +58,8 @@ exports.updatePaymentStatus = async (req, res) => {
 
 exports.updateType = async (req, res) => {
     try {
-        await modificationService.updateType(req.params.id, req.body.type, req.user.user_id);
-        res.json({ message: "Type updated" });
+        const result = await modificationService.updateType(req.params.id, req.body.type, req.user.user_id, req.user.role);
+        res.json({ message: "Type updated", repriced: result?.repriced ?? null, price_note: priceNote(result) });
     } catch (err) {
         handleError(res, err, 'updateType');
     }

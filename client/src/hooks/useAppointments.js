@@ -170,8 +170,10 @@ export const useAppointments = () => {
     const updateAppointment = async (id, data, onUpdate) => {
         try {
             setIsSubmitting(true);
-            await api.put(`/appointments/${id}`, data);
-            showMessage(t('appointment_updated') || 'Turno actualizado', 'success');
+            const res = await api.put(`/appointments/${id}`, data);
+            // Cambió el tipo o el médico y el turno ya tenía pagos: la base no recalculó el precio.
+            if (res.data?.price_note) showMessage(res.data.price_note, 'info');
+            else showMessage(t('appointment_updated') || 'Turno actualizado', 'success');
             if (onUpdate) onUpdate();
             return { success: true };
         } catch (err) {

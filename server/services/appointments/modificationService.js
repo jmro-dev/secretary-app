@@ -117,18 +117,28 @@ class ModificationService {
                 if (updates.payment_status) delete updates.payment_status;
             }
 
+            // Otro tipo (presencial / virtual) u otro médico es otro precio: la base recalcula las deudas.
+            const repriceNeeded = (updates.type && updates.type !== appt.type)
+                || (updates.doctor_id && Number(updates.doctor_id) !== Number(appt.doctor_id));
+
+            let repriced = null;
             if (Object.keys(updates).length > 0) {
                 await appointmentRepository.update(id, updates, conn);
+                if (repriceNeeded) repriced = await pricingService.repriceAppointment(conn, id);
             }
             await conn.commit();
             await this._syncUpdateToGoogle(id, updates, userId);
-            return true;
+            return { repriced };
         } catch (err) {
             await conn.rollback();
             throw err;
         } finally {
             conn.release();
         }
+    }
+
+    async updateType(id, type, userId, role) {
+        return this.updateAppointment(id, { type }, userId, role);
     }
 
     async bulkUpdateType(dayOfWeek, type, doctorId, fromDate, toDate, userId, userRole) {
@@ -139,12 +149,15 @@ class ModificationService {
                 const rows = await conn.query("SELECT id FROM doctors WHERE user_id = ?", [userId]);
                 if (rows.length === 0 || rows[0].id != doctorId) throw new Error("Unauthorized");
             }
-            let sql = "UPDATE appointments SET type = ? WHERE DAYOFWEEK(appointment_date) = ?";
-            let params = [type, Number(dayOfWeek) + 1];
-            if (doctorId) { sql += " AND doctor_id = ?"; params.push(doctorId); }
-            if (fromDate) { sql += " AND appointment_date >= ?"; params.push(fromDate); }
-            if (toDate) { sql += " AND appointment_date <= ?"; params.push(toDate); }
-            const res = await conn.query(sql, params);
+            let where = " WHERE DAYOFWEEK(appointment_date) = ? AND type <> ?";
+            let params = [Number(dayOfWeek) + 1, type];
+            if (doctorId) { where += " AND doctor_id = ?"; params.push(doctorId); }
+            if (fromDate) { where += " AND appointment_date >= ?"; params.push(fromDate); }
+            if (toDate) { where += " AND appointment_date <= ?"; params.push(toDate); }
+            const changed = await conn.query("SELECT id FROM appointments" + where + " FOR UPDATE", params);
+            const res = await conn.query("UPDATE appointments SET type = ?" + where, [type, ...params]);
+            // Cada turno con su precio nuevo; los que ya tienen pagos del paciente quedan como estaban.
+            for (const row of changed) await pricingService.repriceAppointment(conn, row.id);
             await conn.commit();
             return res.affectedRows;
         } catch (err) {
