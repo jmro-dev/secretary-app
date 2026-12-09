@@ -11,7 +11,6 @@ router.get('/', verifyToken, appointmentController.getAppointments);
 router.post('/', verifyToken, validate(schemas.createAppointment), appointmentController.createAppointment);
 router.put('/:id', verifyToken, appointmentController.updateAppointment);
 router.put('/:id/status', verifyToken, validate(schemas.updateStatus), appointmentController.updateStatus);
-router.patch('/:id/payment', verifyToken, validate(schemas.updatePayment), appointmentController.updatePaymentStatus);
 router.patch('/:id/type', verifyToken, appointmentController.updateType);
 router.post('/bulk-update-type', verifyToken, appointmentController.bulkUpdateType);
 router.delete('/:id', verifyToken, appointmentController.deleteAppointment);

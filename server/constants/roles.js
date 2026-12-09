@@ -21,7 +21,10 @@ const ACCESS_LEVELS = {
     MANAGE_INTEGRATIONS: [ROLES.ADMIN, ROLES.SECRETARY, ROLES.DOCTOR],
 
     // Finance (Transactions, Stats)
-    MANAGE_FINANCE: [ROLES.ADMIN, ROLES.SECRETARY]
+    MANAGE_FINANCE: [ROLES.ADMIN, ROLES.SECRETARY],
+
+    // Personal del consultorio (no pacientes): listados de médicos y pacientes, recordatorios, estadísticas
+    STAFF: [ROLES.ADMIN, ROLES.SECRETARY, ROLES.DOCTOR]
 };
 
 module.exports = { ROLES, ACCESS_LEVELS };

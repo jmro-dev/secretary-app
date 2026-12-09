@@ -9,9 +9,6 @@ const schemas = {
     updateStatus: {
         status: { required: true, enum: ['pending', 'confirmed', 'completed', 'cancelled', 'suspended', 'absent', 'rescheduled', 'arrived'] },
         reason: { required: false }
-    },
-    updatePayment: {
-        status: { required: true, enum: ['pending', 'debt', 'paid', 'partial', 'no_charge'] }
     }
 };
 
