@@ -1,5 +1,5 @@
 import React from 'react';
-import TransactionModal from '../molecules/TransactionModal';
+import RequestPaymentModal from '../molecules/RequestPaymentModal';
 
 // Molecules
 import StatusActionModal from '../molecules/StatusActionModal';
@@ -57,12 +57,13 @@ const MedicalActionModals = ({
             />
 
             {/* Payment Modal */}
-            <TransactionModal
+            {/* "Cobrar" de un pedido: la base controla el monto (migración 59) */}
+            <RequestPaymentModal
                 isOpen={paymentModal.open}
                 onClose={closePaymentModal}
-                initialData={paymentModal.initialData}
                 requestId={paymentModal.reqId}
-                onSuccess={fetchRequests}
+                onPaid={fetchRequests}
+                t={t}
             />
 
             {/* Delete File Modal */}

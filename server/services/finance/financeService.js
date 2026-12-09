@@ -43,10 +43,6 @@ class FinanceService {
                 console.log(`[FinanceService] Deleting patient pending for Appointment: ${data.appointment_id}`);
                 await transactionRepository.deletePatientPendingByAppointment(data.appointment_id, conn);
             }
-            if (data.request_id) {
-                console.log(`[FinanceService] Deleting pending for Request: ${data.request_id}`);
-                await transactionRepository.deletePendingByRequest(data.request_id, conn);
-            }
 
             let lastInsertId;
 
@@ -304,27 +300,90 @@ class FinanceService {
         await connection.query('CALL sp_sync_appointment_payment_status(?)', [appointmentId]);
     }
 
+    // El estado de pago del pedido lo calcula la base (migración 59: sin contar anulados).
     async syncRequestPaymentStatus(requestId, conn) {
-        console.log(`[FinanceService] syncRequestPaymentStatus for Request: ${requestId}`);
-        const { totalPaid, totalPending, hasPaid, hasPending } = await transactionRepository.getRequestPaymentSummary(requestId, conn);
-        console.log(`[FinanceService] Summary for ${requestId}: Paid=${totalPaid}, Pending=${totalPending}, hasPaid=${hasPaid}, hasPending=${hasPending}`);
+        await (conn || pool).query('CALL sp_sync_request_payment_status(?)', [requestId]);
+    }
 
-        let finalStatus = (hasPaid && hasPending) ? 'partial' : (hasPaid ? 'paid' : (hasPending ? 'debt' : 'pending'));
-        console.log(`[FinanceService] Updating Request ${requestId} status to: ${finalStatus}`);
-
-        const paidTransactions = await conn.query(
-            "SELECT method FROM transactions WHERE request_id = ? AND status = 'paid' ORDER BY transaction_date DESC LIMIT 1",
+    // ---- Cobro de pedidos (recetas, licencias, certificados) por la base: migración 59 ----
+    async getRequestBalance(requestId, conn) {
+        const connection = conn || pool;
+        const rows = await connection.query(
+            `SELECT r.id, r.type, r.status, r.payment_status, r.created_at,
+                    r.patient_id, p.full_name AS patient_name, r.doctor_id, d.full_name AS doctor_name,
+                    fn_request_patient_pending(r.id) AS pending_amount,
+                    (SELECT COALESCE(SUM(t.amount), 0) FROM transactions t
+                      WHERE t.request_id = r.id AND t.status = 'paid') AS paid_amount,
+                    (SELECT COUNT(*) FROM transactions t
+                      WHERE t.request_id = r.id AND t.status <> 'void') AS charges
+               FROM medical_requests r
+               JOIN patients p ON p.id = r.patient_id
+               JOIN doctors d ON d.id = r.doctor_id
+              WHERE r.id = ?`,
             [requestId]
         );
-        const lastMethod = paidTransactions[0]?.method;
-
-        const updates = {
-            payment_status: finalStatus,
-            debt_amount: totalPending
+        const r = rows[0];
+        if (!r) throw new NotFoundError('El pedido no existe.');
+        const num = v => Number(v || 0);
+        return {
+            ...r,
+            bonified: r.payment_status === 'bonified' ? 1 : 0,
+            pending_amount: num(r.pending_amount),
+            paid_amount: num(r.paid_amount),
+            charges: num(r.charges)
         };
-        if (lastMethod) updates.payment_method = lastMethod;
+    }
 
-        await medicalRequestRepository.update(requestId, updates, conn);
+    // Pedido sin ningún cobro generado (por ejemplo, todavía no se hizo): la base cotiza el precio
+    // del médico para ese tipo de pedido (con la cobertura del paciente) y queda como deuda.
+    async generateRequestDebt(requestId, userId) {
+        const medicalRequestService = require('../medical/MedicalRequestService');
+        const conn = await pool.getConnection();
+        try {
+            await conn.beginTransaction();
+            const [req] = await conn.query('SELECT id, status FROM medical_requests WHERE id = ? FOR UPDATE', [requestId]);
+            if (!req) throw new NotFoundError('El pedido no existe.');
+            if (req.status === 'rejected') throw new ValidationError('El pedido está rechazado: no se le genera cobro.');
+            const [cnt] = await conn.query("SELECT COUNT(*) AS n FROM transactions WHERE request_id = ? AND status <> 'void'", [requestId]);
+            if (Number(cnt.n) > 0) throw new ValidationError('El pedido ya tiene cobros generados.');
+            await medicalRequestService.generateRequestDebt(conn, requestId, userId);
+            await this.syncRequestPaymentStatus(requestId, conn);
+            await conn.commit();
+        } catch (err) {
+            await conn.rollback();
+            throw toValidationError(err);
+        } finally {
+            conn.release();
+        }
+        return this.getRequestBalance(requestId);
+    }
+
+    // Pago de lo que debe el paciente por un pedido: la base imputa cada medio de pago y rechaza si
+    // supera lo que debe (sp_pay_request_debt). Todo en una transacción.
+    async payRequest(requestId, payments) {
+        const lines = normalizePayments(payments);
+        const conn = await pool.getConnection();
+        try {
+            await conn.beginTransaction();
+            const total = lines.reduce((acc, l) => acc + l.amount, 0);
+            const [due] = await conn.query('SELECT fn_request_patient_pending(?) AS pending', [requestId]);
+            const pending = Number(due && due.pending) || 0;
+            if (lines.length > 1 && pending > 0 && total > pending) {
+                const fmt = v => `$${v.toLocaleString('es-AR', { maximumFractionDigits: 2 })}`;
+                throw new ValidationError(`El total (${fmt(total)}) supera lo que debe el paciente (${fmt(pending)}).`);
+            }
+            for (const line of lines) {
+                await conn.query('CALL sp_pay_request_debt(?, ?, ?, ?)',
+                    [requestId, line.amount, line.method, lines.length > 1 ? `Pago del pedido [${line.method.toUpperCase()}]` : 'Pago del pedido']);
+            }
+            await conn.commit();
+        } catch (err) {
+            await conn.rollback();
+            throw toValidationError(err);
+        } finally {
+            conn.release();
+        }
+        return this.getRequestBalance(requestId);
     }
 
     async closeCashBox(data) {

@@ -126,21 +126,7 @@ const MedicalRequestList = ({
                                                     <Button
                                                         variant="ghost"
                                                         size="sm-compact"
-                                                        onClick={() => setPaymentModal({
-                                                            open: true,
-                                                            initialData: {
-                                                                type: 'income_patient',
-                                                                amount: r.resolved_debt_amount || r.debt_amount,
-                                                                description: `${t('request')}: ${t(r.type) || r.type} - ${r.patient_name}`,
-                                                                patientId: r.patient_id,
-                                                                patientUserId: r.patient_user_id,
-                                                                patientName: r.patient_name,
-                                                                doctorId: r.doctor_id,
-                                                                method: r.payment_method,
-                                                                serviceType: r.type === 'license' ? 'medical_license' : (r.type === 'prescription' ? 'prescription' : 'certificate')
-                                                            },
-                                                            reqId: r.id
-                                                        })}
+                                                        onClick={() => setPaymentModal({ open: true, reqId: r.id })}
                                                         title="Cobrar"
                                                         icon={<Icon name="FINANCES" size="sm" />}
                                                     />

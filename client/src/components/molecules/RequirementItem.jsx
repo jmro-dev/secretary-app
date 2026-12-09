@@ -20,7 +20,7 @@ const RequirementItem = ({
     setPaymentModal,
     t
 }) => {
-    const { id, type, created_at, patient_name, doctor_name, secretary_name, status, payment_status, debt_amount, payment_method, patient_id, patient_user_id, doctor_id } = request;
+    const { id, type, created_at, patient_name, doctor_name, secretary_name, status, payment_status } = request;
 
     return (
         <tr className="requirement-item">
@@ -73,21 +73,7 @@ const RequirementItem = ({
                         <Button
                             variant="ghost"
                             size="sm-compact"
-                            onClick={() => setPaymentModal({
-                                open: true,
-                                initialData: {
-                                    type: 'income_patient',
-                                    amount: request.resolved_debt_amount || debt_amount,
-                                    description: `Solicitud: ${typeLabel} - ${patient_name}`,
-                                    patientId: patient_id,
-                                    patientUserId: patient_user_id,
-                                    patientName: patient_name,
-                                    doctorId: doctor_id,
-                                    method: payment_method || 'cash',
-                                    serviceType: type === 'license' ? 'medical_license' : (type === 'prescription' ? 'prescription' : 'certificate')
-                                },
-                                reqId: id
-                            })}
+                            onClick={() => setPaymentModal({ open: true, reqId: id })}
                             title={t('pay') || 'Cobrar'}
                             icon={<Icon name="FINANCES" size="sm" />}
                         />

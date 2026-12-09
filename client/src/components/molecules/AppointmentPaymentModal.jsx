@@ -11,13 +11,17 @@ import './AppointmentPaymentModal.css';
 import Icon from '../atoms/Icon';
 
 
+const REQUEST_TYPES = { prescription: 'Receta', license: 'Licencia', certificate: 'Certificado' };
+
 /**
- * Cobro de lo que debe el PACIENTE por un turno (migración 45).
+ * Cobro de lo que debe el PACIENTE por un turno (migración 45) o, con kind="request", por un pedido
+ * (receta, licencia, certificado; migración 59).
  * Muestra cuánto debe y cuánto pagó; la parte de la institución se informa aparte y se cobra
  * desde Instituciones. Un pago puede tener varios medios; la base imputa cada uno y rechaza
  * si el total supera lo que debe.
  */
-const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
+const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = 'appointment' }) => {
+    const isRequest = kind === 'request';
     const paymentMethods = getPaymentMethods(t);
     const pending = Number(balance?.pending_amount || 0);
     const [lines, setLines] = useState([{ amount: pending, method: 'cash' }]);
@@ -51,7 +55,8 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
         setSaving(true);
         setError('');
         try {
-            const after = await financeService.payAppointment(balance.id, lines.map(l => ({
+            const pay = isRequest ? financeService.payRequest : financeService.payAppointment;
+            const after = await pay(balance.id, lines.map(l => ({
                 amount: Number(l.amount), method: l.method
             })));
             onPaid && onPaid(after);
@@ -61,14 +66,14 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
         }
     };
 
-    const hasInstitution = !!balance.institution_id &&
+    const hasInstitution = !isRequest && !!balance.institution_id &&
         (Number(balance.institution_pending_amount) > 0 || Number(balance.institution_paid_amount) > 0);
 
     return (
         <Modal
             isOpen={isOpen}
             onClose={onClose}
-            title="Cobrar turno"
+            title={isRequest ? 'Cobrar pedido' : 'Cobrar turno'}
             footer={
                 <>
                     <Button variant="secondary" onClick={onClose} disabled={saving}>{t('cancel') || 'Cancelar'}</Button>
@@ -82,7 +87,11 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t }) => {
                 <div className="appointment-payment-modal__header">
                     <strong>{balance.patient_name || 'Paciente'}</strong>
                     <span className="appointment-payment-modal__muted">
-                        {balance.appointment_date ? new Date(balance.appointment_date).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : ''}
+                        {isRequest ? `${REQUEST_TYPES[balance.type] || 'Pedido'} · ` : ''}
+                        {(() => {
+                            const date = isRequest ? balance.created_at : balance.appointment_date;
+                            return date ? new Date(date).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+                        })()}
                         {balance.doctor_name ? ` · ${balance.doctor_name}` : ''}
                     </span>
                 </div>

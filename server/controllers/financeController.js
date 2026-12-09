@@ -75,6 +75,10 @@ exports.createTransaction = async (req, res) => {
         if (data.appointment_id) {
             return res.status(400).json({ error: 'Los cobros de un turno se registran con "Pagar" en el turno.' });
         }
+        // Igual con los pedidos: se cobran con "Cobrar" en el pedido (migración 59).
+        if (data.request_id) {
+            return res.status(400).json({ error: 'Los cobros de un pedido se registran con "Cobrar" en el pedido.' });
+        }
         if (req.file) data.proof_file = `/uploads/${req.file.filename}`;
         if (data.payments && typeof data.payments === 'string') {
             try { data.payments = JSON.parse(data.payments); } catch (e) { }
@@ -204,6 +208,35 @@ exports.payAppointment = async (req, res) => {
         res.json(balance);
     } catch (err) {
         sendError(res, err, 'payAppointment');
+    }
+};
+
+exports.getRequestBalance = async (req, res) => {
+    try {
+        res.json(await financeService.getRequestBalance(req.params.id));
+    } catch (err) {
+        sendError(res, err, 'getRequestBalance');
+    }
+};
+
+exports.generateRequestDebt = async (req, res) => {
+    try {
+        const balance = await financeService.generateRequestDebt(req.params.id, req.user?.user_id);
+        logAction(req, 'FINANCE_REQUEST_DEBT', `Cobro generado para el pedido ${req.params.id}: ${balance.pending_amount}`);
+        res.json(balance);
+    } catch (err) {
+        sendError(res, err, 'generateRequestDebt');
+    }
+};
+
+exports.payRequest = async (req, res) => {
+    try {
+        const balance = await financeService.payRequest(req.params.id, (req.body || {}).payments);
+        const total = ((req.body || {}).payments || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
+        logAction(req, 'FINANCE_REQUEST_PAYMENT', `Pago del pedido ${req.params.id}: $${total}`);
+        res.json(balance);
+    } catch (err) {
+        sendError(res, err, 'payRequest');
     }
 };
 

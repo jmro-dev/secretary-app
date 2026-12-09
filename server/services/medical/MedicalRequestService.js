@@ -90,10 +90,14 @@ class MedicalRequestService {
 
             await medicalRequestRepository.update(id, updates, conn);
 
+            const financeService = require('../finance/financeService');
             if (status === 'completed' && reqInfo.payment_status === 'pending') {
                 await this.generateRequestDebt(conn, id, user_id);
-                // Sync status to reflect the new debt
-                const financeService = require('../finance/financeService');
+                await financeService.syncRequestPaymentStatus(id, conn);
+            }
+            // Pedido rechazado: no se cobra. Se borra lo que quedaba pendiente (lo pagado no se toca).
+            if (status === 'rejected') {
+                await transactionRepository.deletePendingByRequestId(id, conn);
                 await financeService.syncRequestPaymentStatus(id, conn);
             }
 
@@ -195,7 +199,13 @@ class MedicalRequestService {
         if (!reqInfo) return;
 
         const q = await pricingService.quote(conn, { doctorId: reqInfo.doctor_id, patientId: reqInfo.patient_id, service: reqInfo.type });
-        const pricing = { price: q.patientShare };
+        // Solo lo que falta: si ya hay pagos o deuda del pedido (p. ej. se cobró por adelantado o se
+        // regenera la deuda después de un pago parcial) no se vuelve a cobrar el precio entero.
+        const [already] = await conn.query(
+            "SELECT COALESCE(SUM(amount), 0) AS total FROM transactions WHERE request_id = ? AND status IN ('paid', 'pending')",
+            [requestId]
+        );
+        const pricing = { price: Math.round((Number(q.patientShare) - Number(already.total)) * 100) / 100 };
 
         if (pricing.price > 0) {
             await transactionRepository.create({

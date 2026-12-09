@@ -23,6 +23,21 @@ export const financeService = {
         return response.data;
     },
 
+    getRequestBalance: async (requestId) => {
+        const response = await api.get(`/finances/requests/${requestId}/balance`);
+        return response.data;
+    },
+
+    generateRequestDebt: async (requestId) => {
+        const response = await api.post(`/finances/requests/${requestId}/generate-debt`);
+        return response.data;
+    },
+
+    payRequest: async (requestId, payments) => {
+        const response = await api.post(`/finances/requests/${requestId}/pay`, { payments });
+        return response.data;
+    },
+
     payAppointment: async (appointmentId, payments) => {
         const response = await api.post(`/finances/appointments/${appointmentId}/pay`, { payments });
         return response.data;
