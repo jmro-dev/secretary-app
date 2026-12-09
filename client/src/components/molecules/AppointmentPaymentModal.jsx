@@ -13,12 +13,21 @@ import Icon from '../atoms/Icon';
 
 const REQUEST_TYPES = { prescription: 'Receta', license: 'Licencia', certificate: 'Certificado' };
 
+// Día local 'AAAA-MM-DD' de una fecha (o null).
+const dayKey = (value) => {
+    if (!value) return null;
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString('sv-SE');
+};
+
 /**
  * Cobro de lo que debe el PACIENTE por un turno (migración 45) o, con kind="request", por un pedido
  * (receta, licencia, certificado; migración 59).
  * Muestra cuánto debe y cuánto pagó; la parte de la institución se informa aparte y se cobra
  * desde Instituciones. Un pago puede tener varios medios; la base imputa cada uno y rechaza
  * si el total supera lo que debe.
+ * Turno de un día anterior: se puede elegir que se cobró el día del turno (se olvidó registrarlo);
+ * el cobro queda en ese día (migración 61).
  */
 const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = 'appointment' }) => {
     const isRequest = kind === 'request';
@@ -27,17 +36,22 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = '
     const [lines, setLines] = useState([{ amount: pending, method: 'cash' }]);
     const [error, setError] = useState('');
     const [saving, setSaving] = useState(false);
+    const [paidOnTurnDay, setPaidOnTurnDay] = useState(false);
 
     useEffect(() => {
         if (isOpen) {
             setLines([{ amount: pending, method: 'cash' }]);
             setError('');
             setSaving(false);
+            setPaidOnTurnDay(false);
         }
     }, [isOpen, balance?.id, pending]);
 
     if (!balance) return null;
 
+    const turnDay = !isRequest ? dayKey(balance.appointment_date) : null;
+    const isPastTurn = !!turnDay && turnDay < dayKey(new Date());
+    const turnDayLabel = turnDay ? turnDay.split('-').reverse().join('/') : '';
     const total = lines.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
     const remaining = Math.round((pending - total) * 100) / 100;
     const updateLine = (i, field, value) =>
@@ -55,10 +69,10 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = '
         setSaving(true);
         setError('');
         try {
-            const pay = isRequest ? financeService.payRequest : financeService.payAppointment;
-            const after = await pay(balance.id, lines.map(l => ({
-                amount: Number(l.amount), method: l.method
-            })));
+            const payload = lines.map(l => ({ amount: Number(l.amount), method: l.method }));
+            const after = isRequest
+                ? await financeService.payRequest(balance.id, payload)
+                : await financeService.payAppointment(balance.id, payload, isPastTurn && paidOnTurnDay ? turnDay : null);
             onPaid && onPaid(after);
         } catch (err) {
             setError(getApiErrorMessage(err, 'No se pudo registrar el pago. Probá de nuevo.'));
@@ -124,6 +138,25 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = '
                         )}
                     </div>
                 ))}
+
+                {isPastTurn && (
+                    <div className="appointment-payment-modal__field">
+                        <label className="appointment-payment-modal__label">¿Cuándo se cobró?</label>
+                        <Select
+                            value={paidOnTurnDay ? 'turn' : 'today'}
+                            onChange={(e) => setPaidOnTurnDay(e.target.value === 'turn')}
+                            options={[
+                                { value: 'today', label: 'Hoy' },
+                                { value: 'turn', label: `El día del turno (${turnDayLabel}), se olvidó registrar` }
+                            ]}
+                        />
+                        {paidOnTurnDay && (
+                            <span className="appointment-payment-modal__muted">
+                                Queda en la caja del {turnDayLabel}. Si ese día ya se entregó, figura como pendiente de entregar de ese día.
+                            </span>
+                        )}
+                    </div>
+                )}
 
                 <div className="appointment-payment-modal__actions">
                     <Button variant="secondary" size="sm" onClick={addLine} disabled={remaining <= 0}>+ Otro medio de pago</Button>

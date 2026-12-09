@@ -3,6 +3,7 @@ const { formatLocalSQL } = require('../utils/dateUtils');
 const statsService = require('../services/finance/statsService');
 const financeService = require('../services/finance/financeService');
 const transactionRepository = require('../repositories/transactionRepository');
+const { pool } = require('../db');
 
 /**
  * financeController
@@ -202,9 +203,11 @@ exports.generateAppointmentDebt = async (req, res) => {
 
 exports.payAppointment = async (req, res) => {
     try {
-        const balance = await financeService.payAppointment(req.params.id, (req.body || {}).payments);
-        const total = ((req.body || {}).payments || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
-        logAction(req, 'FINANCE_APPOINTMENT_PAYMENT', `Pago del turno ${req.params.id}: $${total}`);
+        const body = req.body || {};
+        const balance = await financeService.payAppointment(req.params.id, body.payments, body.paid_on);
+        const total = (body.payments || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
+        logAction(req, 'FINANCE_APPOINTMENT_PAYMENT',
+            `Pago del turno ${req.params.id}: $${total}${body.paid_on ? ` (cobrado el ${body.paid_on})` : ''}`);
         res.json(balance);
     } catch (err) {
         sendError(res, err, 'payAppointment');
@@ -247,12 +250,17 @@ exports.updateTransaction = async (req, res) => {
         const oldTx = await transactionRepository.findById(id);
         if (!oldTx) return res.status(404).send("Transaction not found");
 
+        // La edición pasa por la base (migración 61): recalcula el estado de pago y, si el cobro ya se
+        // había entregado y el cambio deja entregado de más (monto menor, anulado, otro medio u otra
+        // fecha), baja la entrega en lo mismo. Lo que no se manda queda como estaba.
         const finalDate = formatLocalSQL(transaction_date) || formatLocalSQL(oldTx.transaction_date);
-        await transactionRepository.update(id, { amount, description, method, status, transaction_date: finalDate });
-
-        if (oldTx.appointment_id) await financeService.syncAppointmentPaymentStatus(oldTx.appointment_id, req.user?.user_id);
-        if (oldTx.request_id) await financeService.syncRequestPaymentStatus(oldTx.request_id);
-        logAction(req, 'FINANCE_UPDATE', `Updated transaction ${id}`);
+        const orNull = v => (v === undefined || v === '' ? null : v);
+        const result = await pool.query('CALL sp_update_transaction(?, ?, ?, ?, ?, ?)', [
+            Number(id), amount == null || amount === '' ? null : Number(amount), orNull(description),
+            orNull(method), orNull(status), finalDate
+        ]);
+        const adjusted = Number(result?.[0]?.[0]?.cash_adjusted) || 0;
+        logAction(req, 'FINANCE_UPDATE', `Updated transaction ${id}${adjusted ? ` (entrega de caja bajada $${adjusted})` : ''}`);
         res.json({ message: 'Transaction updated successfully' });
     } catch (err) {
         const ruleMsg = dbRuleMessage(err);

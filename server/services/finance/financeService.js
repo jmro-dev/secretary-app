@@ -264,8 +264,14 @@ class FinanceService {
         return this.getAppointmentBalance(appointmentId);
     }
 
-    async payAppointment(appointmentId, payments) {
+    // paidOn (opcional, 'AAAA-MM-DD'): el día en que se cobró de verdad, para un cobro que se olvidó
+    // registrar ese día (migración 61). Sin fecha = hoy. La base valida que no sea futura ni muy vieja.
+    async payAppointment(appointmentId, payments, paidOn) {
         const lines = normalizePayments(payments);
+        if (paidOn != null && paidOn !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(String(paidOn))) {
+            throw new ValidationError('La fecha del cobro no es válida.');
+        }
+        const paidOnDate = paidOn ? String(paidOn) : null;
         const conn = await pool.getConnection();
         try {
             await conn.beginTransaction();
@@ -278,8 +284,9 @@ class FinanceService {
                 throw new ValidationError(`El total (${fmt(total)}) supera lo que debe el paciente (${fmt(pending)}).`);
             }
             for (const line of lines) {
-                await conn.query('CALL sp_pay_appointment_debt(?, ?, ?, ?)',
-                    [appointmentId, line.amount, line.method, lines.length > 1 ? `Pago del turno [${line.method.toUpperCase()}]` : 'Pago del turno']);
+                await conn.query('CALL sp_pay_appointment_debt_on(?, ?, ?, ?, ?)',
+                    [appointmentId, line.amount, line.method,
+                        lines.length > 1 ? `Pago del turno [${line.method.toUpperCase()}]` : 'Pago del turno', paidOnDate]);
             }
             await conn.commit();
         } catch (err) {
