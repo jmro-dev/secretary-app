@@ -110,6 +110,7 @@ export const useDoctorsPageController = () => {
             id: doc.id,
             specialty: doc.specialty || '',
             cbu: doc.cbu || '',
+            alias: doc.alias || '',
             bio: doc.bio || '',
             office_number: doc.office_number || '',
             rental_type: doc.rental_type || 'monthly',
@@ -154,8 +155,10 @@ export const useDoctorsPageController = () => {
         const { type, data, schedule } = modalState;
         try {
             if (type === 'CREATE') {
-                const res = await api.post('/users', {
+                // Alta de médico: la misma ruta que la pantalla Usuarios (POST /api/users no existe)
+                await api.post('/users/admin/users', {
                     ...data,
+                    role: 'doctor',
                     fullName: data.full_name, // Backend expects fullName
                 });
                 showMessage(t('doctor_created') || "Doctor creado exitosamente", "success");

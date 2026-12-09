@@ -212,7 +212,8 @@ export const usePatientsHandlers = ({
 
     const handleRestorePatient = useCallback(async (id) => {
         try {
-            await api.post(`/users/patients/${id}/restore`);
+            // id = elemento de la papelera; la restauración vive en /logs/restore (la otra ruta no existe)
+            await api.post(`/logs/restore/${id}`);
             showMessage(t('patient_restored') || 'Paciente restaurado', 'success');
             fetchPatients();
             fetchRecycleBin();
