@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Sidebar from '../organisms/Sidebar';
 import ReviewNudge from '../molecules/ReviewNudge';
+import CashDeliveryReminder from '../molecules/CashDeliveryReminder';
 import Icon from '../atoms/Icon';
 import { useLanguage } from '../../context/LanguageContext';
 import './MainLayout.css';
@@ -42,6 +43,7 @@ const MainLayout = ({ children, wide = false }) => {
                 {children}
             </main>
             <ReviewNudge />
+            <CashDeliveryReminder />
         </div>
     );
 };

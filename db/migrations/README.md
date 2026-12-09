@@ -18,7 +18,7 @@ Una base que ya existe no se toca.
 ## Producción
 
 Las migraciones se aplican a mano, una por vez, con su script de respaldo y confirmación.
-Producción tiene aplicadas de la 38 a la 60 (la 61 se aplica con el PR de entregas que se ajustan solas, cobros registrados tarde y precio del día).
+Producción tiene aplicadas de la 38 a la 61 (la 62 se aplica con el PR del aviso de entrega de caja a las 13 hs).
 
 - La 37 nunca se aplicó: la reemplazó la 51 y no está acá.
 - La 51 agrega la PK de `deleted_appointments` (el esquema base no la trae). Usa `IF NOT EXISTS`
