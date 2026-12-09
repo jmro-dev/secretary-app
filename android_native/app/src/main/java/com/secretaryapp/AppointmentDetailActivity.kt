@@ -52,7 +52,6 @@ class AppointmentDetailActivity : AppCompatActivity() {
         val btnAbsent = findViewById<Button>(R.id.btnMarkAbsent)
         val btnCancelled = findViewById<Button>(R.id.btnMarkCancelled)
         val btnRescheduled = findViewById<Button>(R.id.btnMarkRescheduled)
-        val btnPaid = findViewById<Button>(R.id.btnMarkPaid)
 
         // Get Data
         val id = intent.getIntExtra("appt_id", 0)
@@ -60,7 +59,6 @@ class AppointmentDetailActivity : AppCompatActivity() {
         val date = intent.getStringExtra("date")
         val reason = intent.getStringExtra("reason")
         val status = intent.getStringExtra("status")
-        val paymentStatus = intent.getStringExtra("payment_status")
 
         appointmentId = id
         currentReason = reason
@@ -105,15 +103,12 @@ class AppointmentDetailActivity : AppCompatActivity() {
         btnAbsent.setOnClickListener { updateStatus("absent") }
         btnCancelled.setOnClickListener { updateStatus("cancelled") }
         btnRescheduled.setOnClickListener { updateStatus("rescheduled") }
-        
-        // Secretary: Pay
-        btnPaid.setOnClickListener { updatePayment("paid") }
 
         // Update visibility based on status
-        updateButtonVisibility(status, paymentStatus)
+        updateButtonVisibility(status)
     }
 
-    private fun updateButtonVisibility(status: String?, paymentStatus: String?) {
+    private fun updateButtonVisibility(status: String?) {
         if (status == null) return
         
         val btnConfirm = findViewById<Button>(R.id.btnMarkConfirmed)
@@ -122,7 +117,6 @@ class AppointmentDetailActivity : AppCompatActivity() {
         val btnAbsent = findViewById<Button>(R.id.btnMarkAbsent)
         val btnCancelled = findViewById<Button>(R.id.btnMarkCancelled)
         val btnRescheduled = findViewById<Button>(R.id.btnMarkRescheduled)
-        val btnPaid = findViewById<Button>(R.id.btnMarkPaid)
         
         if (status == "completed" || status == "cancelled" || status == "absent") {
             btnConfirm.visibility = View.GONE
@@ -148,10 +142,6 @@ class AppointmentDetailActivity : AppCompatActivity() {
             if (status == "confirmed") {
                  btnConfirm.visibility = View.GONE
             }
-        }
-
-        if (paymentStatus == "paid") {
-            btnPaid.visibility = View.GONE
         }
     }
 
@@ -195,23 +185,6 @@ class AppointmentDetailActivity : AppCompatActivity() {
         }
     }
 
-    private fun updatePayment(status: String) {
-        val authToken = SessionManager.authToken ?: return
-        CoroutineScope(Dispatchers.IO).launch {
-             try {
-                val response = RetrofitClient.instance.updatePayment(authToken, appointmentId, 
-                     com.secretaryapp.api.UpdatePaymentRequest(status))
-                withContext(Dispatchers.Main) {
-                    if (response.isSuccessful) {
-                        Toast.makeText(applicationContext, "Payment Updated", Toast.LENGTH_SHORT).show()
-                        finish() // Return to list
-                    } else Toast.makeText(applicationContext, "Error: ${response.code()}", Toast.LENGTH_SHORT).show()
-                }
-            } catch(e: Exception) {
-               withContext(Dispatchers.Main) { Toast.makeText(applicationContext, "Err: ${e.message}", Toast.LENGTH_SHORT).show() }
-            }
-        }
-    }
     private fun setupDoctorRecyclerViews() {
         val rvFiles = findViewById<RecyclerView>(R.id.rvPatientFiles)
         val rvHistory = findViewById<RecyclerView>(R.id.rvAppointmentHistory)

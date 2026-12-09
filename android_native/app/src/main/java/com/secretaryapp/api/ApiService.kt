@@ -32,8 +32,6 @@ interface ApiService {
     @PUT("appointments/{id}/status")
     suspend fun updateStatus(@Header("Authorization") token: String, @Path("id") id: Int, @Body body: UpdateStatusRequest): Response<Void>
     
-    @PUT("appointments/{id}/payment")
-    suspend fun updatePayment(@Header("Authorization") token: String, @Path("id") id: Int, @Body body: UpdatePaymentRequest): Response<Void>
     
     // File endpoints
     @Multipart
@@ -109,7 +107,6 @@ interface ApiService {
 
 data class UpdateReasonRequest(val reason: String, val appointment_date: String)
 data class UpdateStatusRequest(val status: String)
-data class UpdatePaymentRequest(val status: String)
 
 data class LoginRequest(
     val username: String,

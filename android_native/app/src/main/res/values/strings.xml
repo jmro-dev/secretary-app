@@ -18,7 +18,6 @@
     <string name="status_absent">Ausente</string>
     <string name="status_cancel">Cancelar Turno</string>
     <string name="status_reschedule">Reprogramar</string>
-    <string name="status_paid">Marcar Pagado</string>
     <string name="msg_login_success">¡Bienvenido!</string>
     <string name="msg_login_fail">Error de acceso</string>
 
