@@ -1,6 +1,6 @@
 const { pool } = require('../../db');
 const { logAction } = require('../../utils/audit');
-const { calculatePrice } = require('../../utils/priceCalculator');
+const pricingService = require('../finance/pricingService');
 const { saveToRecycleBin } = require('../../utils/recycleBin');
 const medicalRequestRepository = require('../../repositories/medicalRequestRepository');
 const patientRepository = require('../../repositories/patientRepository');
@@ -194,7 +194,8 @@ class MedicalRequestService {
         const reqInfo = await medicalRequestRepository.findDetailedById(requestId, conn);
         if (!reqInfo) return;
 
-        const pricing = await calculatePrice(conn, reqInfo.doctor_id, reqInfo.patient_id, reqInfo.type);
+        const q = await pricingService.quote(conn, { doctorId: reqInfo.doctor_id, patientId: reqInfo.patient_id, service: reqInfo.type });
+        const pricing = { price: q.patientShare };
 
         if (pricing.price > 0) {
             await transactionRepository.create({

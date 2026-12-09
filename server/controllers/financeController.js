@@ -48,7 +48,14 @@ exports.getPricing = async (req, res) => {
             institutionId = (raw === '' || raw === 'none' || raw === 'null') ? null : Number(raw);
         }
         const result = await financeService.getPricing(doctor_id, patient_id, service_type, institutionId);
-        res.json({ price: result.price.toFixed(2), explanation: result.explanation });
+        // price = lo que paga el paciente (lo que el formulario propone cobrar); total = precio del servicio.
+        res.json({
+            price: result.patientShare.toFixed(2),
+            total: result.price.toFixed(2),
+            coverage_share: result.coverageShare.toFixed(2),
+            payers: result.payers,
+            explanation: result.explanation
+        });
     } catch (err) {
         console.error(err);
         res.status(500).send("Server Error");

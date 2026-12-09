@@ -1,5 +1,5 @@
 const { pool } = require('../../db');
-const { calculatePrice } = require('../../utils/priceCalculator');
+const pricingService = require('../finance/pricingService');
 const crypto = require('crypto');
 const prescriptionRequestTokenRepository = require('../../repositories/prescriptionRequestTokenRepository');
 const appointmentRepository = require('../../repositories/appointmentRepository');
@@ -113,7 +113,8 @@ class PublicMedicalService {
 
             // Generate debt
             try {
-                const priceInfo = await calculatePrice(conn, finalDoctorId, tokenData.patient_id, 'prescription');
+                const q = await pricingService.quote(conn, { doctorId: finalDoctorId, patientId: tokenData.patient_id, service: 'prescription' });
+                const priceInfo = { price: q.patientShare };
                 if (priceInfo && priceInfo.price > 0) {
                     const pat = await patientRepository.findById(tokenData.patient_id, conn);
                     if (pat) {

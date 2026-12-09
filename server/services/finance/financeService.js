@@ -5,7 +5,7 @@ const medicalRequestRepository = require('../../repositories/medicalRequestRepos
 const prescriptionRepository = require('../../repositories/prescriptionRepository');
 const { pool } = require('../../db');
 const { formatLocalSQL, nowLocalSQL } = require('../../utils/dateUtils');
-const { calculatePrice } = require('../../utils/priceCalculator');
+const pricingService = require('./pricingService');
 const { ValidationError, NotFoundError } = require('../../utils/errors');
 
 // Los procedimientos de pago (migración 45) rechazan con SQLSTATE 45000 y un mensaje en español.
@@ -320,9 +320,13 @@ class FinanceService {
         });
     }
 
-    // institutionId: id = esa institución; null = sin institución; undefined = la del paciente.
+    // Cotización desde la base. institutionId null = "sin institución" (sin cobertura); cualquier otro
+    // valor = las coberturas vigentes del paciente (las decide la base, no la institución elegida).
     async getPricing(doctorId, patientId, serviceType, institutionId) {
-        return await calculatePrice(pool, doctorId, patientId, serviceType, institutionId);
+        const q = await pricingService.quote(pool, {
+            doctorId, patientId, service: serviceType, useCoverage: institutionId !== null
+        });
+        return { ...q, explanation: pricingService.explain(q) };
     }
 
     async markAsBonified(id, type, conn) {

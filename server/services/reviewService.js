@@ -66,7 +66,7 @@ async function listOpen({ kind } = {}) {
                LEFT JOIN patients p ON p.id = a.patient_id
                LEFT JOIN doctors d ON d.id = a.doctor_id
                LEFT JOIN transactions t ON t.appointment_id = a.id AND t.type = 'income_patient'
-                                     AND t.institution_id IS NULL
+                                     AND t.institution_id IS NULL AND t.coverage_id IS NULL
                LEFT JOIN (SELECT ti.appointment_id,
                                  MIN(ti.institution_id) AS institution_id,
                                  MIN(i.name) AS institution_name,
@@ -74,7 +74,7 @@ async function listOpen({ kind } = {}) {
                                  SUM(CASE WHEN ti.status = 'pending' THEN ti.amount ELSE 0 END) AS institution_pending_amount
                             FROM transactions ti
                             LEFT JOIN institutions i ON i.id = ti.institution_id
-                           WHERE ti.institution_id IS NOT NULL AND COALESCE(ti.is_withdrawal, 0) = 0
+                           WHERE (ti.institution_id IS NOT NULL OR ti.coverage_id IS NOT NULL) AND COALESCE(ti.is_withdrawal, 0) = 0
                            GROUP BY ti.appointment_id) vi ON vi.appointment_id = a.id
               WHERE r.resolved_at IS NULL AND r.entity_type = 'appointment'
                 AND (? IS NULL OR r.kind = ?)

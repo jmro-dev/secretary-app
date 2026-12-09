@@ -97,14 +97,6 @@ class DoctorRepository {
         return rows[0] || null;
     }
 
-    async findPrices(doctorId, conn = pool) {
-        const rows = await conn.query(
-            "SELECT consultation_price, prescription_price, medical_license_price, virtual_consultation_price, certificate_price FROM doctors WHERE id = ?",
-            [doctorId]
-        );
-        return rows[0] || null;
-    }
-
     /**
      * Get doctor schedules
      */

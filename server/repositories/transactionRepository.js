@@ -55,12 +55,12 @@ class TransactionRepository {
         }
     }
 
-    // Solo la parte del paciente (sin institution_id): la de la institución no se toca desde el turno.
+    // Solo la parte del paciente (sin institution_id ni coverage_id): la de los pagadores no se toca desde el turno.
     async deletePatientPendingByAppointment(appointmentId, conn) {
         const connection = conn || await pool.getConnection();
         try {
             await connection.query(
-                "DELETE FROM transactions WHERE appointment_id = ? AND status = 'pending' AND institution_id IS NULL",
+                "DELETE FROM transactions WHERE appointment_id = ? AND status = 'pending' AND institution_id IS NULL AND coverage_id IS NULL",
                 [appointmentId]
             );
         } finally {

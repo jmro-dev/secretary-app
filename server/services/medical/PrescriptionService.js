@@ -1,6 +1,6 @@
 const { pool } = require('../../db');
 const { logAction } = require('../../utils/audit');
-const { calculatePrice } = require('../../utils/priceCalculator');
+const pricingService = require('../finance/pricingService');
 const medicationService = require('./MedicationService');
 const financeService = require('../finance/financeService');
 const prescriptionRepository = require('../../repositories/prescriptionRepository');
@@ -126,7 +126,7 @@ class PrescriptionService {
         const pat = await patientRepository.findById(patientId, conn);
         if (!pat) return;
 
-        const { price } = await calculatePrice(conn, doctorId, patientId, 'prescription');
+        const { patientShare: price } = await pricingService.quote(conn, { doctorId, patientId, service: 'prescription' });
         if (price > 0 && !bonified) {
             await financeService.createTransaction({
                 type: 'income_patient', amount: 0, debt_amount: price,

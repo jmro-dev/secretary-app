@@ -1,6 +1,6 @@
 const { pool } = require('../../db');
 const { logAction } = require('../../utils/audit');
-const { calculatePrice } = require('../../utils/priceCalculator');
+const pricingService = require('../finance/pricingService');
 const financeService = require('../finance/financeService');
 const licenseRepository = require('../../repositories/licenseRepository');
 const appointmentRepository = require('../../repositories/appointmentRepository');
@@ -94,7 +94,7 @@ class LicenseService {
     // --- Private Helpers ---
 
     async _handleFinancials(conn, apptId, doctorId, patientId, days, patientUserId, userId) {
-        const { price } = await calculatePrice(conn, doctorId, patientId, 'medical_license');
+        const { patientShare: price } = await pricingService.quote(conn, { doctorId, patientId, service: 'medical_license' });
         if (price > 0) {
             await financeService.createTransaction({
                 type: 'income_patient', amount: 0, debt_amount: price,

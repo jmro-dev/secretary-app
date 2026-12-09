@@ -1,4 +1,5 @@
 const appointmentRepository = require('../../repositories/appointmentRepository');
+const pricingService = require('../finance/pricingService');
 const googleSyncService = require('./googleSyncService');
 const financeService = require('../finance/financeService');
 const helper = require('./appointmentHelper');
@@ -168,6 +169,9 @@ class ModificationService {
         if (status === 'absent') {
             await conn.query("UPDATE patients SET behavior_rating = GREATEST(0, behavior_rating - 1) WHERE id = ?", [appt.patient_id]);
         }
+        // Parte de los pagadores: se anula en la base (lo pagado por adelantado vuelve al saldo de la
+        // cobertura). Después se borra lo que quede pendiente (la parte del paciente).
+        await pricingService.annulAppointmentCoverage(conn, appt.id);
         await conn.query("DELETE FROM transactions WHERE appointment_id = ? AND status = 'pending'", [appt.id]);
     }
 
