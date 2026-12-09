@@ -18,6 +18,11 @@ export const financeService = {
     },
 
     // Pago de lo que debe el paciente por el turno: payments = [{ amount, method }].
+    generateAppointmentDebt: async (appointmentId) => {
+        const response = await api.post(`/finances/appointments/${appointmentId}/generate-debt`);
+        return response.data;
+    },
+
     payAppointment: async (appointmentId, payments) => {
         const response = await api.post(`/finances/appointments/${appointmentId}/pay`, { payments });
         return response.data;

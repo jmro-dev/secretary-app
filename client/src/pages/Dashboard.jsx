@@ -35,7 +35,6 @@ const Dashboard = () => {
         handleCancel,
         handleWhatsApp,
         handlePrescriptionSubmit,
-        handleOpenPayment,
         handleOpenHistory,
         handleOpenPrescribe,
         handleOpenReschedule,
@@ -49,10 +48,9 @@ const Dashboard = () => {
         navigate
     } = controller;
 
-    // "Pagar": cobra lo que debe el paciente del turno; si no debe nada, el modal de cobro de siempre.
+    // "Pagar": cobra lo que debe el paciente del turno (la base controla el monto).
     const appointmentPayment = useAppointmentPayment({
         t,
-        fallback: handleOpenPayment,
         onPaid: (after) => {
             refreshDashboard();
             setActionModal(prev => (prev.appt && after && prev.appt.id === after.id)
@@ -202,10 +200,7 @@ const Dashboard = () => {
                 <TransactionModal
                     isOpen={paymentModal.open}
                     onClose={() => setPaymentModal({ ...paymentModal, open: false })}
-                    initialData={{
-                        ...paymentModal.initialData,
-                        appointment_id: paymentModal.apptId || paymentModal.initialData?.apptId
-                    }}
+                    initialData={paymentModal.initialData}
                     requestId={paymentModal.reqId || paymentModal.initialData?.reqId}
                     onSuccess={async () => {
                         refreshDashboard();

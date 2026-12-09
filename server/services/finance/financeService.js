@@ -245,6 +245,29 @@ class FinanceService {
 
     // Pago de lo que debe el paciente por un turno. La base imputa cada medio de pago a los
     // pendientes del paciente (sp_pay_appointment_debt, migración 45); todo en una transacción.
+    // Turno sin ningún cobro generado (turnos viejos o de antes de la migración 53): la base genera la
+    // deuda con el precio del médico o el convenido y el reparto con la cobertura, y después se cobra
+    // con payAppointment. Usa la cobertura si el turno tiene institución.
+    async generateAppointmentDebt(appointmentId) {
+        const conn = await pool.getConnection();
+        try {
+            await conn.beginTransaction();
+            const [appt] = await conn.query('SELECT id, status, institution_id FROM appointments WHERE id = ? FOR UPDATE', [appointmentId]);
+            if (!appt) throw new NotFoundError('El turno no existe.');
+            if (['cancelled', 'suspended'].includes(appt.status)) {
+                throw new ValidationError('El turno está cancelado o suspendido: no se le genera cobro.');
+            }
+            await pricingService.generateAppointmentDebt(conn, appointmentId, appt.institution_id != null);
+            await conn.commit();
+        } catch (err) {
+            await conn.rollback();
+            throw toValidationError(err);
+        } finally {
+            conn.release();
+        }
+        return this.getAppointmentBalance(appointmentId);
+    }
+
     async payAppointment(appointmentId, payments) {
         const lines = normalizePayments(payments);
         const conn = await pool.getConnection();

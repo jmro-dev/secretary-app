@@ -468,7 +468,6 @@ export const useAppointmentsHandlers = ({
         return await addHolidayAction(date, description);
     };
 
-    const handleOpenPayment = uiHandlers.handleOpenPayment;
     const handleOpenHistory = uiHandlers.handleOpenHistory;
     const handleOpenPrescribe = uiHandlers.handleOpenPrescribe;
     const handleDeleteHoliday = holidayHandlers.handleDeleteHoliday;
@@ -511,7 +510,6 @@ export const useAppointmentsHandlers = ({
         handleBonify,
         handleAddHoliday,
         handleDeleteHoliday,
-        handleOpenPayment,
         handleOpenHistory,
         handleOpenPrescribe,
         handleOpenReschedule,
