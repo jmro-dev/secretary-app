@@ -107,6 +107,10 @@ class ModificationService {
                 updates.appointment_date = newDate;
             }
 
+            // Quién paga lo fija la base al generar las deudas (sp_generate_appointment_debt): editar el
+            // turno no lo cambia ('none' además no es un id válido de institución).
+            delete updates.institution_id;
+
             if (updates.bonified === 1 || updates.bonified === true || updates.bonified === 'true') {
                 await financeService.markAsBonified(id, 'appointment', conn);
                 delete updates.bonified;

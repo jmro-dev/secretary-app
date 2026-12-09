@@ -57,8 +57,6 @@ export const usePatientFormController = ({
         license_expiry_date: ''
     });
 
-    const [coveredByInstitution, setCoveredByInstitution] = useState(false);
-
     // Initial Load of Resources
     useEffect(() => {
         const fetchResources = async () => {
@@ -99,10 +97,6 @@ export const usePatientFormController = ({
                         : initialValues.assignedDoctors)
                     : []
             }));
-
-            if (initialValues.institution_id) {
-                setCoveredByInstitution(true);
-            }
         }
     }, [initialValues]);
 
@@ -164,13 +158,6 @@ export const usePatientFormController = ({
 
         handlePhoneChange: (newPhones) => {
             setFormData(prev => ({ ...prev, phoneNumbers: newPhones }));
-        },
-
-        handleInstitutionToggle: (checked) => {
-            setCoveredByInstitution(checked);
-            if (!checked) {
-                setFormData(prev => ({ ...prev, institution_id: '' }));
-            }
         },
 
         handleSubmit: async (e) => {
@@ -261,7 +248,6 @@ export const usePatientFormController = ({
         insurances,
         doctors,
         institutions,
-        coveredByInstitution,
         loadingData,
         isSubmitting,
         t,

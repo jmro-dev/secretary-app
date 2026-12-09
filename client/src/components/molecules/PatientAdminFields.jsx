@@ -29,6 +29,7 @@ const PatientAdminFields = ({ formData, doctors, handleDoctorToggle, handleManua
             <div className="patient-form__row">
                 <div className="patient-form__group">
                     <label className="patient-form__label">{t('tariff_adjustment') || 'Tariff Adjustment (%)'}</label>
+                    <span className="patient-form__hint">Solo como particular (sin cobertura vigente).</span>
                     <input
                         type="number"
                         name="tariff_percent"
@@ -40,6 +41,7 @@ const PatientAdminFields = ({ formData, doctors, handleDoctorToggle, handleManua
                 </div>
                 <div className="patient-form__group">
                     <label className="patient-form__label">{t('tariff_override') || 'Tariff Override ($)'}</label>
+                    <span className="patient-form__hint">Consulta presencial como particular.</span>
                     <CurrencyInput
                         className="patient-form__field"
                         value={formData.tariff_override}

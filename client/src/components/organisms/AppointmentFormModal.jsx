@@ -29,7 +29,6 @@ const AppointmentFormModal = ({
     reason,
     bonified,
     selectedInstitution,
-    institutions,
     syncReferenceInfo,
     onOpenEditPatient,
     missingData,
@@ -117,26 +116,18 @@ const AppointmentFormModal = ({
                 </div>
 
                 <div className="input-group">
-                    <label className="form-label">Obra Social / Institución</label>
+                    <label className="form-label">Quién paga</label>
                     <select
                         className="form-control"
-                        value={selectedInstitution}
+                        value={selectedInstitution === 'none' ? 'none' : ''}
                         onChange={e => handleInstitutionChange(e.target.value)}
                     >
-                        <option value="">
-                            {selectedPatientData
-                                ? `Institución del Paciente (${selectedPatientData.institution_name || 'Ninguna'})`
-                                : 'Institución del Paciente'}
-                        </option>
-                        <option value="none">Particular / Sin Institución</option>
-                        {institutions.map(inst => (
-                            <option key={inst.id} value={inst.id}>
-                                {inst.name}
-                            </option>
-                        ))}
+                        <option value="">Según las coberturas del paciente</option>
+                        <option value="none">Particular (sin cobertura)</option>
                     </select>
                     <span className="appointment-form-modal__help-text">
-                        Si seleccionas "Institución del Paciente", se usará la que tenga configurada en su perfil.
+                        Las coberturas (institución u obra social, cuánto pagan y por cuántos turnos) se cargan en la
+                        ficha del paciente. Sin cobertura vigente paga como particular.
                     </span>
                 </div>
 

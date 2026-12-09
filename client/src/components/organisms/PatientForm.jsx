@@ -7,8 +7,8 @@ import PatientIdentityFields from '../molecules/PatientIdentityFields';
 import PatientAccountFields from '../molecules/PatientAccountFields';
 import PatientContactFields from '../molecules/PatientContactFields';
 import PatientAddressFields from '../molecules/PatientAddressFields';
-import PatientInstitutionFields from '../molecules/PatientInstitutionFields';
 import PatientAdminFields from '../molecules/PatientAdminFields';
+import PatientCoverages from './PatientCoverages';
 
 import './PatientForm.css';
 
@@ -27,7 +27,6 @@ const PatientForm = ({
         insurances,
         doctors,
         institutions,
-        coveredByInstitution,
         isSubmitting,
         t,
         handlers
@@ -38,7 +37,6 @@ const PatientForm = ({
         handleManualValueChange,
         handleDoctorToggle,
         handlePhoneChange,
-        handleInstitutionToggle,
         handleSubmit
     } = handlers;
 
@@ -72,14 +70,15 @@ const PatientForm = ({
                 t={t}
             />
 
-            <PatientInstitutionFields
-                coveredByInstitution={coveredByInstitution}
-                handleInstitutionToggle={handleInstitutionToggle}
-                formData={formData}
-                handleChange={handleChange}
-                institutions={institutions}
-                t={t}
-            />
+            {/* Quién paga por el paciente: coberturas (migración 52). Se cargan con el paciente ya creado. */}
+            {isEdit && formData.id ? (
+                <PatientCoverages patientId={formData.id} doctors={doctors} institutions={institutions} />
+            ) : (
+                <p className="patient-form__hint">
+                    Si una institución u obra social paga por este paciente, cargá la cobertura después de crearlo
+                    (Editar paciente → Coberturas).
+                </p>
+            )}
 
             <PatientAddressFields
                 formData={formData}
