@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import CalendarDayCell from '../atoms/CalendarDayCell';
 import CalendarHeader from '../molecules/CalendarHeader';
 import DayHeaders from '../molecules/DayHeaders';
@@ -6,16 +6,19 @@ import { useLanguage } from '../../context/LanguageContext';
 import { isPastDay, isSameDay } from '../../utils/dateUtils';
 import './Calendar.css';
 
-const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = [], calendarStats = {}, hideNavigation = false, showOutOfHours = false }) => {
+const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = [], calendarStats = {}, hideNavigation = false, showOutOfHours = false, variant = 'compact' }) => {
     const [viewDate, setViewDate] = useState(new Date(selectedDate || new Date()));
     const { t } = useLanguage();
 
-    // Sync viewDate when selectedDate changes (e.g. from parent or next/prev navigation)
-    useEffect(() => {
+    // Sync viewDate when selectedDate changes (e.g. from parent or next/prev navigation).
+    // Se ajusta durante el render (patrón recomendado por React) en vez de en un efecto.
+    const [syncedSelectedDate, setSyncedSelectedDate] = useState(selectedDate);
+    if (selectedDate !== syncedSelectedDate) {
+        setSyncedSelectedDate(selectedDate);
         if (selectedDate) {
             setViewDate(new Date(selectedDate));
         }
-    }, [selectedDate]);
+    }
 
     const getDaysInMonth = (date) => {
         const year = date.getFullYear();
@@ -35,6 +38,26 @@ const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = []
         'July', 'August', 'September', 'October', 'November', 'December'
     ];
     const daysOfWeek = t('days_short_array') || ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    // Textos con respaldo en castellano si falta la clave
+    const tr = (key, fallback) => {
+        const value = t(key);
+        return value && value !== key ? value : fallback;
+    };
+
+    // Para lectores de pantalla: "miércoles, 9 de diciembre, hoy, Libres en horario: 8, Ocupados en horario: 4"
+    const buildDayLabel = (date, { isToday, holiday, freeIn, bookedIn, freeOut, bookedOut }) => {
+        const parts = [date.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })];
+        if (isToday) parts.push(tr('view_today', 'Hoy').toLowerCase());
+        if (holiday) parts.push(`${tr('holiday', 'Feriado')}${holiday.description ? `: ${holiday.description}` : ''}`);
+        if (freeIn !== undefined) parts.push(`${tr('cal_legend_free', 'Libres en horario')}: ${freeIn}`);
+        parts.push(`${tr('cal_legend_booked', 'Ocupados en horario')}: ${bookedIn}`);
+        if (showOutOfHours) {
+            if (freeOut !== undefined) parts.push(`${tr('cal_legend_free_extra', 'Libres fuera de horario')}: ${freeOut}`);
+            parts.push(`${tr('cal_legend_booked_extra', 'Sobreturnos')}: ${bookedOut}`);
+        }
+        return parts.join(', ');
+    };
 
     const handlePrevMonth = () => {
         const newDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
@@ -95,6 +118,16 @@ const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = []
                     isPast={isPast}
                     isHoliday={!!isHolidayObj}
                     holidayDescription={isHolidayObj ? isHolidayObj.description : ''}
+                    weekday={currentDay.getDay()}
+                    variant={variant}
+                    ariaLabel={buildDayLabel(currentDay, {
+                        isToday,
+                        holiday: isHolidayObj,
+                        freeIn: dayStats.freeIn,
+                        bookedIn: bookedInCount,
+                        freeOut: dayStats.freeOut,
+                        bookedOut: bookedOutCount
+                    })}
                     appointmentCount={count}
                     bookedInCount={bookedInCount}
                     bookedOutCount={bookedOutCount}
@@ -119,13 +152,15 @@ const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = []
     };
 
     return (
-        <div className="calendar-grid">
+        <div className={`calendar-grid calendar-grid--${variant}`}>
             {!hideNavigation && (
                 <CalendarHeader
                     month={months[viewDate.getMonth()]}
                     year={viewDate.getFullYear()}
                     onPrevMonth={handlePrevMonth}
                     onNextMonth={handleNextMonth}
+                    prevLabel={tr('previous_month', 'Mes anterior')}
+                    nextLabel={tr('next_month', 'Mes siguiente')}
                 />
             )}
             {hideNavigation && (
@@ -141,6 +176,19 @@ const Calendar = ({ selectedDate, onDateSelect, appointments = [], holidays = []
                     {renderDays()}
                 </div>
             </div>
+
+            {/* Qué significa cada color de los contadores */}
+            <ul className="calendar-legend" aria-label={tr('cal_legend_title', 'Referencias')}>
+                <li className="calendar-legend__item calendar-legend__item--free">{tr('cal_legend_free', 'Libres en horario')}</li>
+                <li className="calendar-legend__item calendar-legend__item--booked">{tr('cal_legend_booked', 'Ocupados en horario')}</li>
+                {showOutOfHours && (
+                    <>
+                        <li className="calendar-legend__item calendar-legend__item--free-extra">{tr('cal_legend_free_extra', 'Libres fuera de horario')}</li>
+                        <li className="calendar-legend__item calendar-legend__item--booked-extra">{tr('cal_legend_booked_extra', 'Sobreturnos')}</li>
+                    </>
+                )}
+                <li className="calendar-legend__item calendar-legend__item--holiday">{tr('holiday', 'Feriado')}</li>
+            </ul>
         </div>
     );
 };

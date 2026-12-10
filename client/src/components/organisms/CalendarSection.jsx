@@ -34,6 +34,7 @@ const CalendarSection = ({
                         calendarStats={calendarStats}
                         holidays={holidays}
                         showOutOfHours={showOutOfHours}
+                        variant={activeTab === 'monthly' ? 'month' : 'compact'}
                     />
 
                     {activeTab === 'calendar' && (

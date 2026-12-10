@@ -16,29 +16,6 @@
     gap: 0.25rem;
 }
 
-/* sidebar compact override for Calendar cells with relative scales */
-.calendar-section .calendar-day-cell__number {
-    font-size: 0.75rem; /* Reduced to fit sidebar width */
-}
-
-.calendar-section .calendar-day-indicator .calendar-day-indicator__appointment-badge {
-    font-size: 0.65rem; 
-    min-width: 0.8rem;
-    min-height: 0.8rem;
-    padding: 0;
-}
-
-.calendar-section .calendar-day-indicator__grid,
-.calendar-section .calendar-day-indicator__row {
-    gap: 1.5px; /* Compacter grid space */
-}
-
-.calendar-section .calendar-day-cell__today-marker,
-.calendar-section .calendar-day-cell__holiday-marker {
-    font-size: 0.55rem;
-    padding: 1px 2px;
-}
-
 .holiday-card {
     height: auto;
     animation: fadeIn 0.3s ease-out;
