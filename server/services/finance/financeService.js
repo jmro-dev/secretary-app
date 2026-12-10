@@ -317,6 +317,7 @@ class FinanceService {
         const connection = conn || pool;
         const rows = await connection.query(
             `SELECT r.id, r.type, r.status, r.payment_status, r.created_at,
+                    DATE_FORMAT(fn_request_day(r.id), '%Y-%m-%d') AS request_day,
                     r.patient_id, p.full_name AS patient_name, r.doctor_id, d.full_name AS doctor_name,
                     fn_request_patient_pending(r.id) AS pending_amount,
                     (SELECT COALESCE(SUM(t.amount), 0) FROM transactions t
@@ -366,9 +367,14 @@ class FinanceService {
     }
 
     // Pago de lo que debe el paciente por un pedido: la base imputa cada medio de pago y rechaza si
-    // supera lo que debe (sp_pay_request_debt). Todo en una transacción.
-    async payRequest(requestId, payments) {
+    // supera lo que debe (sp_pay_request_debt_on). Todo en una transacción.
+    // paidOn ('AAAA-MM-DD' u omitido = hoy): el día en que se cobró, si se olvidó registrarlo (migración 63).
+    async payRequest(requestId, payments, paidOn) {
         const lines = normalizePayments(payments);
+        if (paidOn != null && paidOn !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(String(paidOn))) {
+            throw new ValidationError('La fecha del cobro no es válida.');
+        }
+        const paidOnDate = paidOn ? String(paidOn) : null;
         const conn = await pool.getConnection();
         try {
             await conn.beginTransaction();
@@ -380,8 +386,8 @@ class FinanceService {
                 throw new ValidationError(`El total (${fmt(total)}) supera lo que debe el paciente (${fmt(pending)}).`);
             }
             for (const line of lines) {
-                await conn.query('CALL sp_pay_request_debt(?, ?, ?, ?)',
-                    [requestId, line.amount, line.method, lines.length > 1 ? `Pago del pedido [${line.method.toUpperCase()}]` : 'Pago del pedido']);
+                await conn.query('CALL sp_pay_request_debt_on(?, ?, ?, ?, ?)',
+                    [requestId, line.amount, line.method, lines.length > 1 ? `Pago del pedido [${line.method.toUpperCase()}]` : 'Pago del pedido', paidOnDate]);
             }
             await conn.commit();
         } catch (err) {

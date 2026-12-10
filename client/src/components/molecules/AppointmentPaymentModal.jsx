@@ -27,7 +27,7 @@ const dayKey = (value) => {
  * desde Instituciones. Un pago puede tener varios medios; la base imputa cada uno y rechaza
  * si el total supera lo que debe.
  * Turno de un día anterior: se puede elegir que se cobró el día del turno (se olvidó registrarlo);
- * el cobro queda en ese día (migración 61).
+ * el cobro queda en ese día (migración 61). Lo mismo para un pedido de un día anterior (migración 63).
  */
 const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = 'appointment' }) => {
     const isRequest = kind === 'request';
@@ -49,7 +49,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = '
 
     if (!balance) return null;
 
-    const turnDay = !isRequest ? dayKey(balance.appointment_date) : null;
+    const turnDay = isRequest ? (balance.request_day || null) : dayKey(balance.appointment_date);
     const isPastTurn = !!turnDay && turnDay < dayKey(new Date());
     const turnDayLabel = turnDay ? turnDay.split('-').reverse().join('/') : '';
     const total = lines.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
@@ -71,7 +71,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = '
         try {
             const payload = lines.map(l => ({ amount: Number(l.amount), method: l.method }));
             const after = isRequest
-                ? await financeService.payRequest(balance.id, payload)
+                ? await financeService.payRequest(balance.id, payload, isPastTurn && paidOnTurnDay ? turnDay : null)
                 : await financeService.payAppointment(balance.id, payload, isPastTurn && paidOnTurnDay ? turnDay : null);
             onPaid && onPaid(after);
         } catch (err) {
@@ -147,7 +147,7 @@ const AppointmentPaymentModal = ({ isOpen, onClose, balance, onPaid, t, kind = '
                             onChange={(e) => setPaidOnTurnDay(e.target.value === 'turn')}
                             options={[
                                 { value: 'today', label: 'Hoy' },
-                                { value: 'turn', label: `El día del turno (${turnDayLabel}), se olvidó registrar` }
+                                { value: 'turn', label: `El día del ${isRequest ? 'pedido' : 'turno'} (${turnDayLabel}), se olvidó registrar` }
                             ]}
                         />
                         {paidOnTurnDay && (
