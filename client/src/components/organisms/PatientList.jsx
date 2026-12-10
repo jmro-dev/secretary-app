@@ -68,7 +68,7 @@ const PatientList = ({
                             <td></td>
                             <td></td>
                             <td>
-                                <Badge variant="warning">{formatMoney(inst.total_debt)}</Badge>
+                                <Badge variant="danger">{formatMoney(inst.total_debt)}</Badge>
                             </td>
                             <td className="patient-table__actions">
                                 <Button
@@ -101,7 +101,7 @@ const PatientList = ({
                                     <strong className="patient-table__name">
                                         {p.full_name}
                                     </strong>
-                                    {p.is_new_patient === 1 && <Badge variant="blue" size="sm">NEW</Badge>}
+                                    {p.is_new_patient === 1 && <Badge variant="info" size="sm">Nuevo</Badge>}
                                 </div>
                             </td>
                             <td>

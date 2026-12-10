@@ -1,4 +1,5 @@
 import React from 'react';
+import Badge from '../atoms/Badge';
 
 /**
  * ChatConversationItem Molecule.
@@ -28,7 +29,7 @@ const ChatConversationItem = ({
                     {isContact ? 'Iniciar chat ahora' : convo.message}
                 </span>
             </div>
-            {unreadCount > 0 && <span className="floating-chat__badge">{unreadCount}</span>}
+            <Badge variant="count" size="sm">{unreadCount}</Badge>
         </div>
     );
 };

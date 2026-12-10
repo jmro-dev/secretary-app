@@ -147,15 +147,11 @@ const AppointmentReportTable = ({ data, t }) => {
                                         <td className="appointment-report__cell-patient">{appt.nombre}</td>
                                         <td className="appointment-report__cell-time">{appt.hora}</td>
                                         <td>
-                                            <Badge variant={appt.asistencia} size="sm">
-                                                {t(appt.asistencia) || appt.asistencia}
-                                            </Badge>
+                                            <Badge domain="appointment" status={appt.asistencia} size="sm" />
                                         </td>
                                         <td>
                                             <div className="appointment-report__payment-info">
-                                                <Badge variant={appt.pago} size="sm">
-                                                    {t(appt.pago) || appt.pago}
-                                                </Badge>
+                                                <Badge domain="payment" status={appt.pago} size="sm" />
                                                 {appt.metodos_pago && (
                                                     <span className="appointment-report__methods">
                                                         {appt.metodos_pago}

@@ -47,9 +47,7 @@ const RequirementItem = ({
                 </span>
             </td>
             <td className="requirement-item__cell">
-                <Badge variant={status}>
-                    {t(status) || status}
-                </Badge>
+                <Badge domain="request" status={status} />
             </td>
             <td className="requirement-item__cell">
                 <div className="requirement-item__actions">

@@ -170,35 +170,6 @@
     color: var(--blue-700);
 }
 
-.finance-ledger__status {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
-.finance-ledger__status--ok {
-    background: var(--green-50);
-    color: var(--green-700);
-}
-
-.finance-ledger__status--danger {
-    background: var(--red-50);
-    color: var(--red-700);
-}
-
-.finance-ledger__status--warning {
-    background: var(--amber-50);
-    color: var(--amber-700);
-}
-
-.finance-ledger__status--muted {
-    background: var(--gray-100);
-    color: var(--gray-600);
-}
-
 .finance-ledger__num {
     text-align: right !important;
     font-variant-numeric: tabular-nums;

@@ -110,7 +110,7 @@ const Reviews = () => {
                                         </span>
                                     </div>
                                     <div className="reviews-item__badges">
-                                        <Badge variant={item.status}>{t(item.status) || item.status}</Badge>
+                                        <Badge domain="appointment" status={item.status} />
                                         {item.kind === 'debt' ? (
                                             <span className="reviews-item__change reviews-item__change--debt">
                                                 Debe <strong>{formatMoney(item.pending_amount)}</strong>

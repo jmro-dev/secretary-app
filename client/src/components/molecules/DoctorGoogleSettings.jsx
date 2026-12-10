@@ -19,8 +19,8 @@ const DoctorGoogleSettings = ({
                     <h4 className="doctor-google-settings__title">Google Integration</h4>
                     <p className="doctor-google-settings__subtitle">Sincroniza calendar y contactos.</p>
                 </div>
-                <Badge variant={connected ? 'success' : 'secondary'}>
-                    {connected ? '● CONECTADO' : '○ DESCONECTADO'}
+                <Badge variant={connected ? 'success' : 'neutral'} dot>
+                    {connected ? 'Conectado' : 'Desconectado'}
                 </Badge>
             </div>
 

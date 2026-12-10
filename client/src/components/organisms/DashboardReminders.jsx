@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Badge from '../atoms/Badge';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import TabButton from '../atoms/TabButton';
@@ -74,7 +75,7 @@ const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMarkNotifi
                         variant="pill"
                     >
                         {t('pending') || 'Pendientes'}
-                        <span className="dashboard-reminders__count">{pendingTasks.length}</span>
+                        {pendingTasks.length > 0 && <Badge variant="neutral" size="sm" className="ml-2">{pendingTasks.length}</Badge>}
                     </TabButton>
                     <TabButton
                         isActive={activeSection === 'notified'}
@@ -82,7 +83,7 @@ const DashboardReminders = ({ reminders, t, onWhatsApp, onComplete, onMarkNotifi
                         variant="pill"
                     >
                         {t('notified') || 'Avisados'}
-                        <span className="dashboard-reminders__count">{notifiedTasks.length}</span>
+                        {notifiedTasks.length > 0 && <Badge variant="neutral" size="sm" className="ml-2">{notifiedTasks.length}</Badge>}
                     </TabButton>
                 </div>
             </div>

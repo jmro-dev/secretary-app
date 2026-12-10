@@ -39,9 +39,7 @@ const InsuranceList = ({ insurances, onEdit, onDelete, hasFilter }) => {
                             <div className="insurance-card__info">
                                 <h3 className="insurance-card__name">{ins.name}</h3>
                                 <p className="insurance-card__cuit">CUIT: {ins.cuit || 'N/A'}</p>
-                                <Badge variant={ins.status === 'active' ? 'green' : 'gray'} className="insurance-card__badge">
-                                    {t(ins.status || 'active')}
-                                </Badge>
+                                <Badge domain="entity" status={ins.status || 'active'} className="insurance-card__badge" />
                             </div>
                         </div>
 

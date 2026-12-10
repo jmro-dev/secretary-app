@@ -87,7 +87,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                         return (
                             <div className="appt-status__col">
                                 <div className="appt-status__text appt-status__amount--paid">
-                                    <span style={{ color: 'var(--blue-600)', textTransform: 'uppercase', fontSize: '10px' }}>{t('bonified') || 'Bonificado'}</span>
+                                    <Badge domain="payment" status="bonified" size="sm" />
                                     <Icon name="CERTIFICATE" size="sm" tone="accent" />
                                 </div>
                             </div>
@@ -147,9 +147,7 @@ const AppointmentCard = ({ appt, onClick, showActions = false, onWhatsAppAction,
                     );
                 })()}
 
-                <Badge variant={appt.status} size="sm" className="appointment-card__status-chip">
-                    {t(appt.status) || appt.status}
-                </Badge>
+                <Badge domain="appointment" status={appt.status} size="sm" className="appointment-card__status-chip" />
             </div>
 
             {/* Col 4: Actions (Optional) */}

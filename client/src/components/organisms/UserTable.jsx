@@ -27,9 +27,7 @@ const UserTable = ({ users, onEdit, onReset, onDelete }) => {
                                 <div className="user-table__dni">DNI: {u.dni || '-'}</div>
                             </td>
                             <td className="user-table__cell">
-                                <Badge variant={u.role}>
-                                    {t(u.role) || u.role}
-                                </Badge>
+                                <Badge domain="role" status={u.role} />
                             </td>
                             <td className="user-table__cell">
                                 <div className="user-table__full-name">{u.full_name || '-'}</div>
@@ -37,7 +35,7 @@ const UserTable = ({ users, onEdit, onReset, onDelete }) => {
                                     {u.phoneNumbers && u.phoneNumbers.length > 0 ? (
                                         <>
                                             {u.phoneNumbers.find(p => p.is_primary)?.phone_number || u.phoneNumbers[0].phone_number}
-                                            {u.phoneNumbers.length > 1 && <Badge variant="blue" className="text-[10px] px-1">+{u.phoneNumbers.length - 1}</Badge>}
+                                            {u.phoneNumbers.length > 1 && <Badge variant="neutral" size="sm">+{u.phoneNumbers.length - 1}</Badge>}
                                         </>
                                     ) : (u.phone || '-')}
                                 </div>

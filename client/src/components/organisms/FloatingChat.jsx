@@ -1,4 +1,5 @@
 import { useAuth } from '../../context/AuthContext';
+import Badge from '../atoms/Badge';
 import { useMessage } from '../../context/MessageContext';
 import { useFloatingChatController } from '../../controllers/useFloatingChatController';
 import Icon from '../atoms/Icon';
@@ -86,7 +87,7 @@ const FloatingChat = () => {
                                 <>
                                     <Icon name="CHAT" size="md" />
                                     Mensajes
-                                    {unreadCount > 0 && <span className={`${baseClass}__badge`}>{unreadCount}</span>}
+                                    <Badge variant="count" size="sm">{unreadCount}</Badge>
                                 </>
                             )}
                         </h4>
@@ -131,7 +132,7 @@ const FloatingChat = () => {
                 <div className={`${baseClass}__minimized`} onClick={toggleChat}>
                     <Icon name="CHAT" size="md" />
                     <span>Mensajes</span>
-                    {unreadCount > 0 && <span className={`${baseClass}__badge`}>{unreadCount}</span>}
+                    <Badge variant="count" size="sm">{unreadCount}</Badge>
                 </div>
             )}
         </div>

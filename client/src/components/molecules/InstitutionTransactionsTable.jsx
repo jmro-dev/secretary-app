@@ -109,9 +109,7 @@ const InstitutionTransactionsTable = ({
                                     </td>
                                     <td>{tr.doctor_name || 'N/A'}</td>
                                     <td className="text-center">
-                                        <Badge variant={tr.appointment_status === 'completed' ? 'green' : 'gray'}>
-                                            {t(tr.appointment_status) || tr.appointment_status}
-                                        </Badge>
+                                        <Badge domain="appointment" status={tr.appointment_status} />
                                     </td>
                                     <td className="text-center">
                                         {isPending ? (
@@ -122,9 +120,7 @@ const InstitutionTransactionsTable = ({
                                     </td>
                                     <td className="text-right font-mono font-bold">{formatMoney(tr.amount)}</td>
                                     <td className="text-center">
-                                        <Badge variant={tr.payment_status === 'paid' ? 'green' : 'red'}>
-                                            {t(tr.payment_status)}
-                                        </Badge>
+                                        <Badge domain="payment" status={tr.payment_status} />
                                     </td>
                                 </tr>
                             );

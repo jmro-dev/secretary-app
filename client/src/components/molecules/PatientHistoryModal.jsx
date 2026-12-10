@@ -97,7 +97,7 @@ const PatientHistoryModal = ({ isOpen, onClose, patientId, patientName }) => {
                                         <div key={appt.id} className={`${baseClass}__item ${appt.status === 'cancelled' ? baseClass + '__item--cancelled' : ''}`}>
                                             <div className={`${baseClass}__item-header`}>
                                                 <span className={`${baseClass}__date`}>{formatDate(appt.appointment_date)}</span>
-                                                <Badge variant={appt.status}>{t(appt.status) || appt.status}</Badge>
+                                                <Badge domain="appointment" status={appt.status} />
                                             </div>
                                             <div className={`${baseClass}__doctor`}>
                                                 Dr. {appt.doctor_name}

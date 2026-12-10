@@ -47,9 +47,7 @@ const MedicationHistory = ({ recentRequests, t, onRepeat }) => {
                                             </div>
                                         </td>
                                         <td className="patient-medications__table-cell">
-                                            <span className={`patient-medications__status-tag status-${req.status === 'completed' ? 'completed' : 'pending'}`}>
-                                                {req.status === 'completed' ? t('delivered') || 'Entregado' : t('pending') || 'Pendiente'}
-                                            </span>
+                                            <Badge domain="request" status={req.status === 'completed' ? 'completed' : 'pending'} size="sm" />
                                         </td>
                                         <td className="patient-medications__table-cell">
                                             <button

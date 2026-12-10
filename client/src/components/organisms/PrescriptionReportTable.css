@@ -58,23 +58,6 @@
     color: var(--text-secondary);
 }
 
-.prescription-report__badge {
-    padding: 0.25rem 0.75rem;
-    border-radius: 2rem;
-    font-size: 0.65rem;
-    font-weight: 800;
-}
-
-.prescription-report__badge--paid {
-    background: var(--green-100);
-    color: var(--green-700);
-}
-
-.prescription-report__badge--debt {
-    background: var(--red-100);
-    color: var(--red-700);
-}
-
 .prescription-report__date-header {
     background: var(--purple-700);
     color: white;
