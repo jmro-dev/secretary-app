@@ -1,7 +1,6 @@
 .calendar-day-indicator {
     display: flex;
     flex-direction: column;
-    gap: 3px;
     margin-top: auto;
     width: 100%;
 }
@@ -9,45 +8,34 @@
 .calendar-day-indicator__grid {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 1px;
     width: 100%;
 }
 
 .calendar-day-indicator__row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3px;
+    gap: 1px;
 }
 
+/* Fila fuera de horario apagada: ocupa su lugar para que la celda no salte */
 .calendar-day-indicator__row--hidden {
-    opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
 }
 
-/* Increased specificity without !important */
+/* Especificidad extra sin !important */
 .calendar-day-indicator .calendar-day-indicator__appointment-badge {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: center;
-    min-width: 16px;
-    min-height: 16px;
-    padding: 1px 2px;
-    border-radius: 6px;
-    font-size: 0.8rem;
+    gap: 0.25em;
+    min-width: 0;
+    padding: 0;
+    font-size: 0.6875rem;
     font-weight: 800;
-    line-height: 1;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
 }
-
-@media (max-width: 768px) {
-
-    .calendar-day-indicator .calendar-day-indicator__appointment-badge {
-        min-width: 14px;
-        min-height: 14px;
-        font-size: 0.7rem;
-        padding: 0;
-    }
-}
-
 
 .calendar-day-indicator__appointment-badge--free-normal {
     color: var(--green-700);
@@ -65,7 +53,34 @@
     color: var(--indigo-700);
 }
 
-
+/* Un cero no se esconde del todo: tenue, pero se distingue de "sin dato" */
 .calendar-day-indicator__appointment-badge--zero {
-    opacity: 0.2;
+    opacity: 0.35;
+}
+
+/* ---- Vista Mensual: número + texto, alineados a la izquierda ---- */
+
+.calendar-day-indicator--labeled .calendar-day-indicator__grid {
+    gap: 2px;
+}
+
+.calendar-day-indicator--labeled .calendar-day-indicator__row {
+    gap: 4px;
+}
+
+.calendar-day-indicator.calendar-day-indicator--labeled .calendar-day-indicator__appointment-badge {
+    justify-content: flex-start;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    background: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.calendar-day-indicator__label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

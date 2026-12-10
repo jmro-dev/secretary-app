@@ -1,11 +1,17 @@
+/* CalendarDayCell (BEM)
+   El alto lo da el contenido (número + dos filas de contadores), no un
+   cuadrado: en la barra lateral las celdas miden ~30 px de ancho y un
+   cuadrado cortaba la fila de sobreturnos. --calendar-cell-min-h viene
+   de la variante del calendario (Calendar.css). */
+
 .calendar-day-cell {
-    aspect-ratio: 1 / 1;
-    min-height: auto;
-    border: 2px solid var(--gray-400);
+    min-height: var(--calendar-cell-min-h, 2.9rem);
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
     margin: 0;
     padding: 0;
     background: white;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     cursor: default;
     position: relative;
     display: flex;
@@ -18,17 +24,11 @@
 .calendar-day-cell__content {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     height: 100%;
     width: 100%;
-    position: relative;
-    padding-top: 1.15rem;
-    /* Space for absolute header */
-}
-
-@media (max-width: 768px) {
-    .calendar-day-cell {
-        padding: 0;
-    }
+    padding: 2px 2px 3px;
+    box-sizing: border-box;
 }
 
 .calendar-day-cell--interactive {
@@ -36,44 +36,31 @@
 }
 
 .calendar-day-cell--interactive:hover {
-    background: var(--gray-50);
-    transform: translateY(-2px);
+    border-color: var(--blue-400);
     box-shadow: var(--shadow-sm);
-    border-color: var(--blue-200);
-    z-index: 10;
+}
+
+.calendar-day-cell:focus-visible {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 1px;
+    z-index: 3;
+}
+
+/* ---- Estados. De menor a mayor prioridad: cada uno pisa al anterior ---- */
+
+.calendar-day-cell--sunday {
+    background: var(--rose-50);
+    border-color: var(--rose-200);
+}
+
+.calendar-day-cell--saturday {
+    background: var(--indigo-50);
+    border-color: var(--indigo-200);
 }
 
 .calendar-day-cell--other-month {
     background: var(--gray-50);
     color: var(--gray-300);
-}
-
-.calendar-day-cell--today {
-    background: var(--blue-50);
-    border-color: var(--blue-300);
-    z-index: 1;
-}
-
-.calendar-day-cell--selected {
-    background: var(--blue-100);
-    border-color: var(--blue-500);
-    box-shadow: inset 0 0 0 1px var(--blue-500);
-    z-index: 2;
-}
-
-.calendar-day-cell--holiday {
-    background: var(--red-50);
-    border-color: var(--red-300);
-    z-index: 1;
-}
-
-.calendar-day-cell--holiday .calendar-day-cell__number {
-    color: var(--red-600);
-}
-
-.calendar-day-cell--disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
 }
 
 .calendar-day-cell--past {
@@ -84,62 +71,99 @@
     color: var(--gray-400);
 }
 
-.calendar-day-cell__date {
-    position: absolute;
-    top: 0.15rem;
-    left: 0.3rem;
-    right: 0.3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* Lo pasado ya no se reserva: contadores más tenues, pero legibles */
+.calendar-day-cell--past .calendar-day-indicator {
+    opacity: 0.7;
+}
+
+.calendar-day-cell--holiday {
+    background: var(--red-50);
+    border-color: var(--red-300);
+}
+
+.calendar-day-cell--holiday .calendar-day-cell__number {
+    color: var(--red-600);
+}
+
+/* Hoy: el número en un círculo azul, sin ocupar lugar con texto */
+.calendar-day-cell--today .calendar-day-cell__number {
+    color: white;
+    background: var(--blue-600);
+}
+
+/* Seleccionado: borde azul fuerte (sombra interna: no corre el contenido) */
+.calendar-day-cell--selected {
+    background: var(--blue-100);
+    border-color: var(--blue-600);
+    box-shadow: inset 0 0 0 1px var(--blue-600);
     z-index: 2;
 }
 
-.calendar-day-cell__markers {
+.calendar-day-cell--selected.calendar-day-cell--interactive:hover {
+    box-shadow: inset 0 0 0 1px var(--blue-600), var(--shadow-sm);
+}
+
+.calendar-day-cell--disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* ---- Fila de fecha ---- */
+
+.calendar-day-cell__date {
     display: flex;
-    gap: 4px;
     align-items: center;
+    gap: 3px;
+    min-width: 0;
 }
 
 .calendar-day-cell__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35em;
+    height: 1.35em;
+    padding: 0 2px;
+    border-radius: 999px;
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--gray-800);
+    box-sizing: border-box;
 }
 
-@media (max-width: 640px) {
-    .calendar-day-cell__number {
-        font-size: 0.75rem;
-    }
+.calendar-day-cell__holiday-dot {
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: var(--red-500);
+    flex-shrink: 0;
 }
 
 .calendar-day-cell__today-marker,
-.calendar-day-cell__holiday-marker {
+.calendar-day-cell__holiday-label {
     font-size: 0.625rem;
     font-weight: 800;
+    line-height: 1.4;
     padding: 0 4px;
     border-radius: 4px;
-    line-height: 1.4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    white-space: nowrap;
 }
 
 .calendar-day-cell__today-marker {
-    color: var(--blue-600);
+    color: var(--blue-700);
     background: white;
     border: 1px solid var(--blue-200);
+    text-transform: uppercase;
 }
 
-.calendar-day-cell__holiday-marker {
-    color: white;
-    background: var(--red-500);
-    border: 1px solid var(--red-600);
-    min-width: 14px;
-    min-height: 14px;
-}
-
-@media (max-width: 480px) {
-    .calendar-day-cell__today-marker {
-        display: none;
-    }
+.calendar-day-cell__holiday-label {
+    margin-left: auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--red-700);
+    background: white;
+    border: 1px solid var(--red-200);
 }

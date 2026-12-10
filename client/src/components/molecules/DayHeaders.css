@@ -3,9 +3,9 @@
 .day-headers {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
     background-color: white;
     padding: 0.25rem 0;
-    /* Removed redundant borders as main container handles it */
 }
 
 /* Sunday Header */
@@ -20,9 +20,9 @@
 
 .day-headers__day {
     text-align: center;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     font-weight: 800;
-    color: var(--text-muted);
+    color: var(--gray-600);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.05em;
 }

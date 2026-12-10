@@ -96,6 +96,13 @@
     align-items: center;
 }
 
+.day-schedule__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    align-items: center;
+}
+
 .day-schedule__print-btn {
     display: flex;
     align-items: center;

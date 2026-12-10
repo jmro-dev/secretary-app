@@ -10,6 +10,7 @@ import ScheduleSection from '../components/organisms/ScheduleSection';
 import MainLayout from '../components/templates/MainLayout';
 import NavTabs from '../components/molecules/NavTabs';
 import DoctorFilter from '../components/molecules/DoctorFilter';
+import PatientSearchSelect from '../components/molecules/PatientSearchSelect';
 import RescheduleBanner from '../components/molecules/RescheduleBanner';
 
 // Modals
@@ -100,6 +101,15 @@ const Appointments = () => {
                     <p className="dashboard-header__subtitle">{t('appointments_subtitle')}</p>
                 </div>
                 <div className="appointments-header__actions" ref={nextSlotAnchorRef}>
+                    {/* Buscar el historial de un paciente: siempre a mano, arriba */}
+                    <div className="appointments-header__search" title="Buscar historial">
+                        <PatientSearchSelect
+                            value={searchPatientId}
+                            placeholder="Buscar historial: nombre o DNI..."
+                            onChange={setSearchPatientId}
+                            onCreatePatient={booking.createPatient}
+                        />
+                    </div>
                     <Button
                         variant="accent"
                         size="sm"
@@ -178,10 +188,6 @@ const Appointments = () => {
                                 showOutOfHours={showOutOfHours}
                                 setShowOutOfHours={setShowOutOfHours}
                                 viewDoctorId={viewDoctorId}
-                                onSearchPatientId={setSearchPatientId}
-                                searchPatientId={searchPatientId}
-                                onCreatePatient={booking.createPatient}
-                                onSyncDayToGoogle={() => handlers.syncDayToGoogle(viewDoctorId, selectedDate)}
                             />
                         </aside>
 
@@ -199,6 +205,7 @@ const Appointments = () => {
                                 onDeleteHoliday={handlers.handleDeleteHoliday}
                                 showOutOfHours={showOutOfHours}
                                 setShowOutOfHours={setShowOutOfHours}
+                                onSyncDay={() => handlers.syncDayToGoogle(viewDoctorId, selectedDate)}
                             />
                         )}
                     </div>

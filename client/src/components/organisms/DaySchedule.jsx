@@ -15,7 +15,7 @@ import './DaySchedule.css';
  */
 const DaySchedule = ({
     date, appointments, onSlotClick, doctor, schedule, onDateSelect,
-    holidays = [], showOutOfHours, setShowOutOfHours
+    holidays = [], showOutOfHours, setShowOutOfHours, onSyncDay
 }) => {
     const { t } = useLanguage();
     const [showCancelled, setShowCancelled] = React.useState(false);
@@ -208,6 +208,7 @@ const DaySchedule = ({
                 onToday={handleToday}
                 onNextDay={handleNextDay}
                 onPrint={handlePrint}
+                onSync={onSyncDay}
                 t={t}
             />
 

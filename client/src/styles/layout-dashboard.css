@@ -80,7 +80,9 @@
 .dashboard-grid {
     display: grid;
     /* Use minmax(0, ...) to ensure content can shrink and doesn't push the layout */
-    grid-template-columns: clamp(18rem, 22vw, 24rem) minmax(0, 1fr);
+    /* Barra lateral más ancha (antes 18rem/22vw/24rem): el calendario de
+       Turnos quedaba con celdas de ~30 px y no entraban los contadores */
+    grid-template-columns: clamp(20rem, 28vw, 28rem) minmax(0, 1fr);
     gap: clamp(1rem, 2vw, 1.5rem);
     align-items: start;
     width: 100%;
@@ -90,7 +92,7 @@
     display: flex;
     flex-direction: column;
     gap: clamp(0.75rem, 2vh, 1.25rem);
-    padding: 0 clamp(0.5rem, 2vw, 1.5rem);
+    padding: 0;
     align-items: center;
     position: sticky;
     top: 0.5rem;
