@@ -234,7 +234,7 @@ exports.generateRequestDebt = async (req, res) => {
 
 exports.payRequest = async (req, res) => {
     try {
-        const balance = await financeService.payRequest(req.params.id, (req.body || {}).payments);
+        const balance = await financeService.payRequest(req.params.id, (req.body || {}).payments, (req.body || {}).paid_on);
         const total = ((req.body || {}).payments || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
         logAction(req, 'FINANCE_REQUEST_PAYMENT', `Pago del pedido ${req.params.id}: $${total}`);
         res.json(balance);

@@ -8,6 +8,9 @@ const medicationRepository = require('../../repositories/medicationRepository');
 const doctorRepository = require('../../repositories/doctorRepository');
 const systemSettingsRepository = require('../../repositories/systemSettingsRepository');
 const transactionRepository = require('../../repositories/transactionRepository');
+
+// Tipo de pedido (medical_requests.type) → servicio con precio (doctors.*_price).
+const REQUEST_SERVICE = { prescription: 'prescription', license: 'medical_license', certificate: 'certificate' };
 const financeService = require('../finance/financeService');
 const { ROLES } = require('../../constants/roles');
 
@@ -198,7 +201,10 @@ class MedicalRequestService {
         const reqInfo = await medicalRequestRepository.findDetailedById(requestId, conn);
         if (!reqInfo) return;
 
-        const q = await pricingService.quote(conn, { doctorId: reqInfo.doctor_id, patientId: reqInfo.patient_id, service: reqInfo.type });
+        // El pedido guarda 'license' pero el precio es 'medical_license': sin esto se cotizaba como consulta.
+        // Precio del día del pedido (migración 63), no el de hoy: si se genera tarde, no cobra un aumento posterior.
+        const [day] = await conn.query("SELECT DATE_FORMAT(fn_request_day(?), '%Y-%m-%d') AS d", [requestId]);
+        const q = await pricingService.quote(conn, { doctorId: reqInfo.doctor_id, patientId: reqInfo.patient_id, service: REQUEST_SERVICE[reqInfo.type] || reqInfo.type, date: day && day.d });
         // Solo lo que falta: si ya hay pagos o deuda del pedido (p. ej. se cobró por adelantado o se
         // regenera la deuda después de un pago parcial) no se vuelve a cobrar el precio entero.
         const [already] = await conn.query(
