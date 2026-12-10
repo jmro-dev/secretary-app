@@ -56,3 +56,6 @@ android_sdk/
 *.sln
 *.sw?
 *.DS_Store
+
+# Scripts que Claude arma para correr a mano en producción (pueden tener datos de pacientes). No se versionan.
+Claude outputs/
