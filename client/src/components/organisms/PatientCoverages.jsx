@@ -147,7 +147,7 @@ const PatientCoverages = ({ patientId, doctors = [], institutions = [] }) => {
                             <Badge size="sm" variant={c.payer_type === 'insurance' ? 'sky' : 'indigo'}>
                                 {c.payer_type === 'insurance' ? 'Obra social' : 'Institución'}
                             </Badge>
-                            {c.status !== 'active' && <Badge size="sm" variant="cancelled">Dada de baja</Badge>}
+                            {c.status !== 'active' && <Badge size="sm" variant="neutral">Dada de baja</Badge>}
                         </div>
                         <div className={`${base}__item-detail`}>
                             {describeCoverage(c)}

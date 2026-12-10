@@ -36,7 +36,7 @@ const ActiveMedicationsList = ({ medications, loading, t, onDiscontinue, onRemin
                                     {med.medication_name}
                                     {med.is_chronic && (
                                         <Badge variant="indigo" size="sm">
-                                            {t('chronic') || 'CRÓNICO'}
+                                            Crónico
                                         </Badge>
                                     )}
                                 </div>

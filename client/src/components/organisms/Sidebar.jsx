@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Badge from '../atoms/Badge';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useConfig } from '../../context/ConfigContext';
@@ -129,7 +130,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                     <Link to="/reviews" className={getLinkClass('/reviews')}>
                         <Icon size="md" name="FACT_CHECK" className="sidebar__link-icon" />
                         Para revisar
-                        {reviewCount > 0 && <span className="sidebar__count">{reviewCount}</span>}
+                        <Badge variant="count" size="sm" className="sidebar__count">{reviewCount}</Badge>
                     </Link>
                 )}
 

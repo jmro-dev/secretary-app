@@ -1,4 +1,5 @@
 import React from 'react';
+import Badge from '../atoms/Badge';
 import Icon from '../atoms/Icon';
 import Button from '../atoms/Button';
 import { formatDate, formatTime } from '../../utils/dateUtils';
@@ -40,9 +41,7 @@ const PatientHistoryTable = ({ details, t, onPayDebt }) => {
                                         </td>
                                         <td className="patient-details__history-cell">{app.doctor_name}</td>
                                         <td className="patient-details__history-cell">
-                                            <span className={`patient-details__status-tag status-${app.status}`}>
-                                                {t(app.status) || app.status}
-                                            </span>
+                                            <Badge domain="appointment" status={app.status} size="sm" />
                                         </td>
                                         <td className="patient-details__history-cell text-success patient-details__table-cell-bold">
                                             {Number(app.paid_amount) > 0 ? formatMoney(app.paid_amount) : '-'}

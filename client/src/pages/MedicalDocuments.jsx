@@ -312,11 +312,8 @@ const MedicalDocuments = () => {
                                 </td>
                                 <td>
                                     {item.source_type === 'request' ? (
-                                        <Badge variant={item.payment_status}>
-                                            {item.payment_status === 'paid' ? 'PAGADO' :
-                                                item.payment_status === 'debt' ? 'DEUDA' :
-                                                    item.payment_status === 'bonified' ? 'BONIF.' : item.payment_status}
-                                            {item.amount > 0 && ` ${formatMoney(item.amount)}`}
+                                        <Badge domain="payment" status={item.payment_status}>
+                                            {item.amount > 0 ? formatMoney(item.amount) : null}
                                         </Badge>
                                     ) : '-'}
                                 </td>

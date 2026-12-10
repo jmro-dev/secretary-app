@@ -1,4 +1,6 @@
 import React from 'react';
+import Badge from '../atoms/Badge';
+import { getStatusBadge } from '../../constants/statusBadges';
 import Button from '../atoms/Button';
 import Icon from '../atoms/Icon';
 import Input from '../atoms/Input';
@@ -125,9 +127,9 @@ const FinanceLedger = ({
                                     </td>
                                     <td>{methodLabel(row)}</td>
                                     <td>
-                                        <span className={`finance-ledger__status finance-ledger__status--${statusTone(row)}`}>
+                                        <Badge variant={getStatusBadge('tone', statusTone(row)).variant} size="sm">
                                             {statusLabel(row)}
-                                        </span>
+                                        </Badge>
                                     </td>
                                     <td className={`finance-ledger__num finance-ledger__amount finance-ledger__amount--${row.kind}`}>
                                         {sign}{formatMoney(row.amount)}

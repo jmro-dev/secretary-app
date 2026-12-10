@@ -1,4 +1,5 @@
 import React from 'react';
+import Badge from '../atoms/Badge';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { isToday } from '../../utils/time';
@@ -51,10 +52,6 @@ const MedicalRequestList = ({
                         {filteredRequests.map(r => {
                             const isPending = r.status === 'pending';
 
-                            const paymentStatusClass = r.payment_status === 'paid' ? 'paid' :
-                                r.payment_status === 'debt' || r.payment_status === 'partial' ? 'debt' :
-                                    r.payment_status === 'bonified' ? 'bonified' : 'pending';
-
                             return (
                                 <tr key={r.id} className={`medical-requests__row ${!isPending ? 'medical-requests__row--completed' : ''}`}>
                                     <td className="medical-requests__td medical-requests__td--type">
@@ -88,9 +85,7 @@ const MedicalRequestList = ({
                                     </td>
                                     <td className="medical-requests__td">
                                         <div className="medical-requests__status-cell">
-                                            <span className={`medical-requests__status-tag medical-requests__status-tag--${r.status}`}>
-                                                {t(r.status) || r.status}
-                                            </span>
+                                            <Badge domain="request" status={r.status} size="sm" />
                                             {r.doctor_note && (
                                                 <div className="medical-requests__reply" title={r.doctor_note}>
                                                     <b>{t('reply')}:</b> {r.doctor_note}
@@ -100,12 +95,9 @@ const MedicalRequestList = ({
                                     </td>
                                     <td className="medical-requests__td">
                                         <div className="medical-requests__payment-info">
-                                            <div className={`medical-requests__payment-badge medical-requests__payment-badge--${paymentStatusClass}`}>
-                                                <span className="medical-requests__payment-dot"></span>
-                                                {r.payment_status === 'paid' ? t('paid') :
-                                                    ((r.payment_status === 'debt' || r.payment_status === 'partial') ? `${t(r.payment_status) || (r.payment_status === 'partial' ? 'Parcial' : 'Deuda')} ${formatMoney(r.debt_amount)}` :
-                                                        (r.payment_status === 'bonified' ? (t('bonified') || 'Bonificado') : t('pending')))}
-                                            </div>
+                                            <Badge domain="payment" status={r.payment_status || 'pending'} size="sm" dot>
+                                                {(r.payment_status === 'debt' || r.payment_status === 'partial') ? formatMoney(r.debt_amount) : null}
+                                            </Badge>
 
                                             {r.payment_method && (
                                                 <div className="medical-requests__payment-method">

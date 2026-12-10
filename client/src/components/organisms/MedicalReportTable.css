@@ -60,45 +60,6 @@
     color: var(--text-muted);
 }
 
-.medical-report__badge {
-    padding: 0.25rem 0.75rem;
-    border-radius: 2rem;
-    font-size: 0.65rem;
-    font-weight: 800;
-    display: inline-flex;
-    text-transform: uppercase;
-}
-
-.medical-report__badge--paid {
-    background: var(--green-100);
-    color: var(--green-700);
-}
-
-.medical-report__badge--debt {
-    background: var(--red-100);
-    color: var(--red-700);
-}
-
-.medical-report__method-badge {
-    padding: 0.2rem 0.6rem;
-    border-radius: 0.25rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    background: var(--gray-100);
-    color: var(--text-secondary);
-}
-
-.medical-report__method-badge--cash,
-.medical-report__method-badge--efectivo {
-    background: var(--green-50);
-    color: var(--green-700);
-}
-
-.medical-report__method-badge--transfer {
-    background: var(--blue-50);
-    color: var(--blue-700);
-}
-
 .medical-report__date-header {
     background: var(--blue-900);
     color: white;

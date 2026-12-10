@@ -41,9 +41,7 @@ const InstitutionList = ({ institutions, onEdit, onDelete, t }) => {
                                 <span className="institution-list__debt">{formatMoney(inst.total_debt || 0)}</span>
                             </td>
                             <td className="institution-list__td">
-                                <Badge variant={inst.status === 'active' ? 'green' : 'red'}>
-                                    {t(inst.status) || inst.status}
-                                </Badge>
+                                <Badge domain="entity" status={inst.status} />
                             </td>
                             <td className="institution-list__td">
                                 <div className="institution-list__actions">

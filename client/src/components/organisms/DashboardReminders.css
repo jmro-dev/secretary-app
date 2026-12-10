@@ -40,21 +40,6 @@
     border-bottom-color: var(--primary);
 }
 
-.dashboard-reminders__count {
-    margin-left: 0.5rem;
-    font-size: 0.75rem;
-    background: var(--gray-100);
-    color: var(--gray-600);
-    padding: 0.1rem 0.5rem;
-    border-radius: 1rem;
-    transition: all 0.2s ease;
-}
-
-.dashboard-reminders__tab--active .dashboard-reminders__count {
-    background: var(--primary);
-    color: white;
-}
-
 .dashboard-reminders__title {
     font-size: 1.1rem;
     font-weight: 700;

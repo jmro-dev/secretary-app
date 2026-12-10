@@ -126,16 +126,12 @@ const AppointmentHeader = ({ appt, t, onWhatsApp }) => {
             </div>
 
             <div className={`${baseClass}__badges`}>
-                <Badge variant={appt.status}>
-                    {t(appt.status) || appt.status}
-                </Badge>
-                <Badge variant={{ paid: 'green', no_charge: 'default', partial: 'warning' }[appt.payment_status] || 'red'}>
-                    {t('payment')}: {t(appt.payment_status) || appt.payment_status}
-                </Badge>
-                {(appt.bonified === 1 || appt.bonified === true) && (
-                    <Badge variant="accent">
-                        {t('bonified') || 'Bonificado'}
-                    </Badge>
+                <Badge domain="appointment" status={appt.status} />
+                {appt.payment_status && (
+                    <Badge domain="payment" status={appt.payment_status} />
+                )}
+                {(appt.bonified === 1 || appt.bonified === true) && appt.payment_status !== 'bonified' && (
+                    <Badge domain="payment" status="bonified" />
                 )}
             </div>
         </div>

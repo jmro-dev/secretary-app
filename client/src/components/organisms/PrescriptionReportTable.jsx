@@ -1,4 +1,5 @@
 
+import Badge from '../atoms/Badge';
 import React from 'react';
 import { formatDate, parseDate } from '../../utils/dateUtils';
 import { formatMoney } from '../../utils/format';
@@ -140,19 +141,12 @@ const PrescriptionReportTable = ({ data, t }) => {
                                             </div>
                                         </td>
                                         <td>
-                                            <span className={`prescription-report__method-badge prescription-report__method-badge--${item.payment_method}`}>
-                                                {item.payment_method === 'cash' || item.payment_method === 'efectivo' ? t('cash') :
-                                                    item.payment_method === 'transfer' ? t('transfer') :
-                                                        item.payment_method === 'on_account' ? t('on_account') : item.payment_method}
-                                            </span>
+                                            <Badge domain="method" status={item.payment_method} size="sm" />
                                         </td>
                                         <td>
-                                            <span className={`prescription-report__badge prescription-report__badge--${item.payment_status}`}>
-                                                {item.payment_status === 'paid' ? t('paid') :
-                                                    item.payment_status === 'debt' ? `${t('debt')} (${formatMoney(item.debt_amount || 0)})` :
-                                                        item.payment_status === 'partial' ? `${t('partial')} (${formatMoney(item.debt_amount || 0)})` :
-                                                            item.payment_status === 'bonified' ? t('bonified') : item.payment_status}
-                                            </span>
+                                            <Badge domain="payment" status={item.payment_status} size="sm">
+                                                {(item.payment_status === 'debt' || item.payment_status === 'partial') ? formatMoney(item.debt_amount || 0) : null}
+                                            </Badge>
                                         </td>
                                         <td className="prescription-report__cell-amount text-right">
                                             {Number(item.amount) > 0 ? formatMoney(item.amount) : '-'}

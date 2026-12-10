@@ -219,18 +219,6 @@
     box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
 }
 
-.floating-chat__badge {
-    background: var(--error);
-    color: white;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 10px;
-    min-width: 18px;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
 .floating-chat__section-title {
     padding: 0.5rem 1rem;
     font-size: 0.65rem;
