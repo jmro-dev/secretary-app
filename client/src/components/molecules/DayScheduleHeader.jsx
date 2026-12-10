@@ -20,6 +20,7 @@ const DayScheduleHeader = ({
     onToday,
     onNextDay,
     onPrint,
+    onSync,
     t
 }) => {
     const plural = (n, one, many) => `${n} ${n === 1 ? t(one) : t(many)}`;
@@ -87,16 +88,30 @@ const DayScheduleHeader = ({
                     />
                 </div>
 
-                <Button
-                    variant="ghost"
-                    size="sm-compact"
-                    onClick={onPrint}
-                    className="day-schedule__print-btn"
-                    title={t('print_list_tooltip')}
-                    icon={<Icon name="PRINT" size="sm" />}
-                >
-                    {t('print')}
-                </Button>
+                <div className="day-schedule__actions">
+                    {onSync && (
+                        <Button
+                            variant="ghost"
+                            size="sm-compact"
+                            onClick={onSync}
+                            className="day-schedule__print-btn"
+                            title="Sincronizar este día con Google Calendar"
+                            icon={<Icon name="SYNC" size="sm" />}
+                        >
+                            Google Calendar
+                        </Button>
+                    )}
+                    <Button
+                        variant="ghost"
+                        size="sm-compact"
+                        onClick={onPrint}
+                        className="day-schedule__print-btn"
+                        title={t('print_list_tooltip')}
+                        icon={<Icon name="PRINT" size="sm" />}
+                    >
+                        {t('print')}
+                    </Button>
+                </div>
             </div>
         </header>
     );

@@ -10,12 +10,6 @@
     margin: 0;
 }
 
-.calendar-section__filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
 .holiday-card {
     height: auto;
     animation: fadeIn 0.3s ease-out;

@@ -19,6 +19,7 @@ const ScheduleSection = ({
     onDateSelect,
     showOutOfHours,
     setShowOutOfHours,
+    onSyncDay,
     className
 }) => {
     // Helper to determine styling based on doctor ID
@@ -44,6 +45,7 @@ const ScheduleSection = ({
                         holidays={holidays}
                         showOutOfHours={showOutOfHours}
                         setShowOutOfHours={setShowOutOfHours}
+                        onSyncDay={onSyncDay}
                     />
                 ) : (
                     <>
