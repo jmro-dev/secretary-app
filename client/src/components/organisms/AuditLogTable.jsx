@@ -1,19 +1,20 @@
 import React from 'react';
 import Button from '../atoms/Button';
 import Badge from '../atoms/Badge';
+import { auditActionLabel } from '../../constants/statusBadges';
 
 const AuditLogTable = ({ logs, onSelectLog, t }) => {
 
     const formatAction = (action) => {
-        let variant = 'gray'; // Default badge variant
+        let variant = 'neutral'; // Default badge variant
 
-        if (action.includes('LOGIN')) variant = 'blue';
-        if (action.includes('CREATE')) variant = 'green';
-        if (action.includes('UPDATE')) variant = 'yellow';
-        if (action.includes('DELETE')) variant = 'red';
-        if (action.includes('ERROR')) variant = 'red';
+        if (action.includes('LOGIN')) variant = 'info';
+        if (action.includes('CREATE')) variant = 'success';
+        if (action.includes('UPDATE')) variant = 'warning';
+        if (action.includes('DELETE')) variant = 'danger';
+        if (action.includes('ERROR')) variant = 'danger';
 
-        return <Badge variant={variant}>{action}</Badge>;
+        return <Badge variant={variant} title={action}>{auditActionLabel(action)}</Badge>;
     };
 
     return (
